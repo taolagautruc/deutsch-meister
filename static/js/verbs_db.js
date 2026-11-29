@@ -2038,3 +2038,83 @@ if (typeof GERMAN_VERBS_DB !== 'undefined') {
         }
     );
 }
+
+// =============================================================================
+// BỔ SUNG 6 ĐỘNG TỪ TÁCH MỚI BÀI 14 (14 động từ khác đã có từ Bài 1->13)
+// =============================================================================
+if (typeof GERMAN_VERBS_DB !== 'undefined') {
+    GERMAN_VERBS_DB.push(
+        {
+            infinitiv: "mitbringen",
+            meaning: "mang theo",
+            group: "Động từ tách (Trennbare Verben) • Ôn tập A1 (Bài 14)",
+            stem: "mit-bring-",
+            ending: "-en",
+            forms: { ich: "bringe ... mit", du: "bringst ... mit", er_sie_es: "bringt ... mit", wir: "bringen ... mit", ihr: "bringt ... mit", sie_Sie: "bringen ... mit" },
+            imperativ: { du: "bring mit", ihr: "bringt mit", Sie: "bringen Sie mit" },
+            perfekt: "hat mitgebracht",
+            note: "Động từ tách (mit + bringen). Tiền tố mit- đứng cuối câu ở hiện tại; Perfekt: hat mitgebracht.",
+            example: "Bringst du einen Kuchen mit?"
+        },
+        {
+            infinitiv: "anfangen",
+            meaning: "bắt đầu",
+            group: "Động từ tách (Trennbare Verben) • Biến âm (a → ä) • Ôn tập A1 (Bài 14)",
+            stem: "an-fang- / an-fäng-",
+            ending: "-en",
+            forms: { ich: "fange ... an", du: "fängst ... an", er_sie_es: "fängt ... an", wir: "fangen ... an", ihr: "fangt ... an", sie_Sie: "fangen ... an" },
+            imperativ: { du: "fang an", ihr: "fangt an", Sie: "fangen Sie an" },
+            perfekt: "hat angefangen",
+            note: "Động từ tách + bất quy tắc (a → ä ở ngôi du và er/sie/es; ngôi ihr không biến âm). Tiền tố an- ở cuối câu.",
+            example: "Der Film fängt um acht Uhr an."
+        },
+        {
+            infinitiv: "aufhören",
+            meaning: "dừng, kết thúc",
+            group: "Động từ tách (Trennbare Verben) • Ôn tập A1 (Bài 14)",
+            stem: "auf-hör-",
+            ending: "-en",
+            forms: { ich: "höre ... auf", du: "hörst ... auf", er_sie_es: "hört ... auf", wir: "hören ... auf", ihr: "hört ... auf", sie_Sie: "hören ... auf" },
+            imperativ: { du: "hör auf", ihr: "hört auf", Sie: "hören Sie auf" },
+            perfekt: "hat aufgehört",
+            note: "Động từ tách (auf + hören). Tiền tố auf- luôn bị đẩy xuống cuối câu chính.",
+            example: "Das Konzert hört um elf Uhr auf."
+        },
+        {
+            infinitiv: "einladen",
+            meaning: "mời",
+            group: "Động từ tách (Trennbare Verben) • Biến âm (a → ä) • Ôn tập A1 (Bài 14)",
+            stem: "ein-lad- / ein-läd-",
+            ending: "-en",
+            forms: { ich: "lade ... ein", du: "lädst ... ein", er_sie_es: "lädt ... ein", wir: "laden ... ein", ihr: "ladet ... ein", sie_Sie: "laden ... ein" },
+            imperativ: { du: "lad ein", ihr: "ladet ein", Sie: "laden Sie ein" },
+            perfekt: "hat eingeladen",
+            note: "Động từ tách + bất quy tắc (du lädst ... ein, er lädt ... ein; ngôi ihr ladet ... ein không biến âm).",
+            example: "Wir laden unsere Freunde zur Party ein."
+        },
+        {
+            infinitiv: "vorlesen",
+            meaning: "đọc to cho ai nghe",
+            group: "Động từ tách (Trennbare Verben) • Biến âm (e → ie) • Ôn tập A1 (Bài 14)",
+            stem: "vor-les- / vor-lies-",
+            ending: "-en",
+            forms: { ich: "lese ... vor", du: "liest ... vor", er_sie_es: "liest ... vor", wir: "lesen ... vor", ihr: "lest ... vor", sie_Sie: "lesen ... vor" },
+            imperativ: { du: "lies vor", ihr: "lest vor", Sie: "lesen Sie vor" },
+            perfekt: "hat vorgelesen",
+            note: "Động từ tách + biến âm e → ie ở du và er/sie/es (du/er liest ... vor); ngôi ihr lest ... vor không biến âm.",
+            example: "Die Mutter liest ein Buch vor."
+        },
+        {
+            infinitiv: "zurückkommen",
+            meaning: "quay lại",
+            group: "Động từ tách (Trennbare Verben) • Ôn tập A1 (Bài 14)",
+            stem: "zurück-komm-",
+            ending: "-en",
+            forms: { ich: "komme ... zurück", du: "kommst ... zurück", er_sie_es: "kommt ... zurück", wir: "kommen ... zurück", ihr: "kommt ... zurück", sie_Sie: "kommen ... zurück" },
+            imperativ: { du: "komm zurück", ihr: "kommt zurück", Sie: "kommen Sie zurück" },
+            perfekt: "ist zurückgekommen",
+            note: "Động từ tách chỉ sự di chuyển (zurück + kommen), dùng trợ động từ sein ở Perfekt (ist zurückgekommen).",
+            example: "Mein Chef kommt um fünf Uhr zurück."
+        }
+    );
+}

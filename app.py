@@ -473,26 +473,30 @@ def ensure_db_initialized():
             from lessons.a1.seed_a1_b13 import seed_lesson_13
             seed_lesson_13()
 
-        # Kiểm tra tự động nạp Bài 14 (A1)
-        cursor.execute("SELECT id, grammar_content FROM lessons WHERE title LIKE '%Bài 14%';")
+        # Kiểm tra tự động nạp Bài 14 (A1 — Ôn tập A1 mới)
+        cursor.execute("SELECT id, title, grammar_content FROM lessons WHERE title LIKE '%Bài 14%';")
         lesson_b14 = cursor.fetchone()
         need_seed_b14 = False
         if not lesson_b14:
             need_seed_b14 = True
         else:
             b14_id = lesson_b14["id"]
+            b14_title = lesson_b14["title"] or ""
             b14_gc = lesson_b14["grammar_content"] or ""
             cursor.execute("SELECT count(*) as cnt FROM vocabularies WHERE lesson_id = ?;", (b14_id,))
             v_cnt14 = cursor.fetchone()["cnt"]
             cursor.execute("SELECT count(*) as cnt FROM exercises WHERE lesson_id = ?;", (b14_id,))
             e_cnt14 = cursor.fetchone()["cnt"]
-            cursor.execute("SELECT count(*) as cnt FROM exercises WHERE lesson_id = ? AND question LIKE '%Câu 62:%' AND correct_answer = 'Ägyptisch';", (b14_id,))
-            e_old14 = cursor.fetchone()["cnt"]
-            cursor.execute("SELECT count(*) as cnt FROM vocabularies WHERE lesson_id = ? AND german_word = 'Zentrum' AND vietnamese_meaning LIKE '%Mitte =%';", (b14_id,))
-            v_old14 = cursor.fetchone()["cnt"]
             cursor.execute("SELECT count(DISTINCT exercise_type) as cnt FROM exercises WHERE lesson_id = ?;", (b14_id,))
             t_cnt14 = cursor.fetchone()["cnt"]
-            if v_cnt14 < 18 or e_cnt14 < 125 or t_cnt14 < 18 or e_old14 > 0 or v_old14 > 0 or ("b14-compass-svg-container" not in b14_gc) or ("2 CÁCH NÓI KHÁC NGHĨA" not in b14_gc) or ("Warst du gestern zu Hause?" not in b14_gc) or ("Wir waren gestern in Berlin." not in b14_gc):
+            if (
+                v_cnt14 < 50
+                or e_cnt14 != 150
+                or t_cnt14 != 18
+                or ("b14-svg-v1" not in b14_gc)
+                or ("b14-svg-v6" not in b14_gc)
+                or ("Mạo từ, Động từ sein" in b14_title)
+            ):
                 need_seed_b14 = True
         if need_seed_b14:
             from lessons.a1.seed_a1_b14 import seed_lesson_14

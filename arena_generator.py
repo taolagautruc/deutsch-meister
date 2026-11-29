@@ -1930,3 +1930,112 @@ ARENA_DATA_BY_LESSON[14] = {
         }
     ]
 }
+
+# -----------------------------------------------------------------------------
+# BÀI 14: Ôn tập A1 (§4 + §5) — Akkusativ, Possessiv, Trennbare Verben, Präteritum & Uhrzeit
+# -----------------------------------------------------------------------------
+LESSON_ORDER_MAP[28] = ("A1", 15, "Bài 14: Ôn tập A1 — Akkusativ, Possessivartikel, Trennbare Verben, Präteritum (haben/sein) & Uhrzeit")
+
+ARENA_DATA_BY_LESSON[15] = {
+    "name": "Bài 14: Ôn tập A1 — Akkusativ, Possessivartikel, Trennbare Verben, Präteritum (haben/sein) & Uhrzeit",
+    "vocab_pairs": [
+        ("der Film", "bộ phim"),
+        ("das Konzert", "buổi hòa nhạc"),
+        ("die Zeitung", "tờ báo"),
+        ("das Bild", "bức tranh"),
+        ("der Chef", "ông / bà chủ, sếp"),
+        ("die Arbeit", "công việc"),
+        ("der Stress", "căng thẳng"),
+        ("die Eltern", "bố mẹ"),
+        ("die Tochter", "con gái"),
+        ("die Suppe", "món súp"),
+        ("einkaufen", "mua sắm"),
+        ("mitbringen", "mang theo"),
+        ("anfangen", "bắt đầu"),
+        ("aufhören", "dừng, kết thúc"),
+        ("einladen", "mời")
+    ],
+    "noi_o_sets": [
+        [
+            {"left": "ich + die Tochter", "right": "meine Tochter"},
+            {"left": "du + der Bruder", "right": "dein Bruder"},
+            {"left": "wir + die Kinder", "right": "unsere Kinder"},
+            {"left": "ihr + das Haus", "right": "euer Haus"}
+        ],
+        [
+            {"left": "ein Uhr dreißig", "right": "halb zwei"},
+            {"left": "vier Uhr fünfundfünfzig", "right": "fünf vor fünf"},
+            {"left": "drei Uhr fünfundvierzig", "right": "Viertel vor vier"},
+            {"left": "neun Uhr zwanzig", "right": "zwanzig nach neun"}
+        ],
+        [
+            {"left": "ich / er / sie / es (haben)", "right": "hatte"},
+            {"left": "du (haben)", "right": "hattest"},
+            {"left": "ihr (sein)", "right": "wart"},
+            {"left": "wir / sie (sein)", "right": "waren"}
+        ]
+    ],
+    "sentences_vd": [
+        ("Anh ấy mua một chiếc máy tính.", ["Er kauft einen Computer.", "Er kauft einen Computer"]),
+        ("Nhà của các bạn rất rộng.", ["Euer Haus ist sehr groß.", "Euer Haus ist sehr groß"]),
+        ("Tàu hỏa khởi hành lúc bảy giờ rưỡi.", ["Der Zug fährt um halb acht ab.", "Um halb acht fährt der Zug ab."]),
+        ("Hôm qua các bạn ở đâu?", ["Wo wart ihr gestern?", "Wo wart ihr gestern"]),
+        ("Bây giờ là tám giờ kém mười lăm.", ["Es ist Viertel vor acht.", "Es ist sieben Uhr fünfundvierzig."])
+    ],
+    "sentences_dv": [
+        ("Wir sehen heute Abend einen Film.", ["Tối nay chúng tôi xem một bộ phim.", "Hôm nay buổi tối chúng tôi xem một bộ phim."]),
+        ("Unsere Wohnung ist hell und modern.", ["Căn hộ của chúng tôi sáng sủa và hiện đại.", "Căn hộ của chúng tôi sáng và hiện đại."]),
+        ("Lan ruft ihre Mutter jeden Abend an.", ["Lan gọi điện cho mẹ mỗi tối.", "Mỗi tối Lan gọi điện cho mẹ của cô ấy."]),
+        ("Wir hatten am Montag keinen Stress.", ["Thứ Hai chúng tôi không bị căng thẳng.", "Vào thứ Hai chúng tôi đã không bị căng thẳng."]),
+        ("Der Kurs fängt um Viertel nach neun an.", ["Khóa học bắt đầu lúc chín giờ mười lăm.", "Lớp học bắt đầu lúc chín giờ mười lăm."])
+    ],
+    "nghe_dien_items": [
+        {
+            "audio_text": "Wir sehen einen Film im Kino.",
+            "display_sentence": "Wir sehen ___ Film im Kino.",
+            "hint_vi": "Chúng tôi xem một bộ phim ở rạp.",
+            "accepted_answers": ["einen"]
+        },
+        {
+            "audio_text": "Eure Wohnung ist groß und hell.",
+            "display_sentence": "___ Wohnung ist groß und hell.",
+            "hint_vi": "Căn hộ của các bạn rộng và sáng.",
+            "accepted_answers": ["Eure"]
+        },
+        {
+            "audio_text": "Der Film fängt um halb acht an.",
+            "display_sentence": "Der Film fängt um halb acht ___.",
+            "hint_vi": "Bộ phim bắt đầu lúc bảy giờ rưỡi.",
+            "accepted_answers": ["an"]
+        },
+        {
+            "audio_text": "Es ist ein Uhr dreißig.",
+            "display_sentence": "Es ist ___ Uhr dreißig.",
+            "hint_vi": "Bây giờ là một giờ ba mươi.",
+            "accepted_answers": ["ein"]
+        }
+    ],
+    "dien_tao_cau_items": [
+        {
+            "question": "Điền 2 từ (mạo từ sở hữu + Akkusativ): \"Căn hộ của chúng tôi có một khu vườn.\"",
+            "display_frame": "[1] Wohnung hat [2] Garten.",
+            "word_bank_hints": ["Unsere", "einen", "Unser", "ein", "eine"],
+            "accepted_answers": ["Unsere / einen", "Unsere/einen"],
+            "explanation": "die Wohnung (f) -> Unsere; der Garten (m, Akk) -> einen."
+        },
+        {
+            "question": "Điền 2 từ (động từ tách anrufen): \"Tôi gọi điện cho bố mẹ tôi.\"",
+            "display_frame": "Ich [1] meine Eltern [2].",
+            "word_bank_hints": ["rufe", "an", "anrufe", "rufen", "ab"],
+            "accepted_answers": ["rufe / an", "rufe/an"],
+            "explanation": "anrufen chia ngôi ich: rufe ... an (tiền tố an ở cuối câu)."
+        },
+        {
+            "question": "Điền 2 từ (Präteritum + giờ): \"Tối qua lúc chín giờ kém mười lăm tôi đã ở nhà.\"",
+            "display_frame": "Gestern [1] ich um Viertel [2] neun zu Hause.",
+            "word_bank_hints": ["war", "vor", "bin", "nach", "hatte"],
+            "accepted_answers": ["war / vor", "war/vor"],
+            "explanation": "Gestern -> war (ich); 8:45 -> Viertel vor neun."
+        }
+    ]
+}
