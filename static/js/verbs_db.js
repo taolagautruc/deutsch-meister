@@ -2118,3 +2118,47 @@ if (typeof GERMAN_VERBS_DB !== 'undefined') {
         }
     );
 }
+
+// =============================================================================
+// BỔ SUNG ĐỘNG TỪ MỚI BÀI 13 (§2+3 - ÔN TẬP A1) - CHỈ THÊM, KHÔNG SỬA CŨ
+// =============================================================================
+if (typeof GERMAN_VERBS_DB !== 'undefined') {
+    GERMAN_VERBS_DB.push(
+        {
+            infinitiv: "duzen",
+            meaning: "xưng „du“",
+            group: "Gốc -s, -ß, -z (heißen, tanzen)",
+            stem: "duz-",
+            ending: "-en",
+            forms: { ich: "duze", du: "duzt", er_sie_es: "duzt", wir: "duzen", ihr: "duzt", sie_Sie: "duzen" },
+            perfekt: "hat geduzt",
+            note: "Gốc kết thúc bằng -z nên ngôi du chỉ thêm -t (du duzt). Dùng khi xưng hô thân mật với bạn bè, người thân, bạn cùng lớp.",
+            example: "Wir duzen unsere Lehrerin.",
+            example_vi: "Chúng tôi xưng „du“ với cô giáo."
+        },
+        {
+            infinitiv: "siezen",
+            meaning: "xưng „Sie“",
+            group: "Gốc -s, -ß, -z (heißen, tanzen)",
+            stem: "siez-",
+            ending: "-en",
+            forms: { ich: "sieze", du: "siezt", er_sie_es: "siezt", wir: "siezen", ihr: "siezt", sie_Sie: "siezen" },
+            perfekt: "hat gesiezt",
+            note: "Gốc kết thúc bằng -z nên ngôi du chỉ thêm -t (du siezt). Dùng khi xưng hô lịch sự với người lạ, cấp trên, người lớn tuổi.",
+            example: "Der Chef siezt seine Kunden.",
+            example_vi: "Ông chủ xưng „Sie“ với khách hàng."
+        },
+        {
+            infinitiv: "übersetzen",
+            meaning: "dịch",
+            group: "Gốc -s, -ß, -z (heißen, tanzen)",
+            stem: "übersetz-",
+            ending: "-en",
+            forms: { ich: "übersetze", du: "übersetzt", er_sie_es: "übersetzt", wir: "übersetzen", ihr: "übersetzt", sie_Sie: "übersetzen" },
+            perfekt: "hat übersetzt",
+            note: "Gốc kết thúc bằng -z nên ngôi du chỉ thêm -t (du übersetzt). Động từ không tách khi mang nghĩa 'dịch ngôn ngữ'.",
+            example: "Sie übersetzt den Brief.",
+            example_vi: "Cô ấy dịch bức thư."
+        }
+    );
+}

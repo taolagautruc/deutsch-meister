@@ -222,9 +222,9 @@
                                 📖
                             </div>
                             <div>
-                                <h4 class="font-extrabold text-slate-900 text-base flex items-center gap-2">
+                                <h4 class="font-extrabold text-slate-900 text-base flex flex-wrap items-center gap-2">
                                     <span>Nắm Vững Toàn Bộ Lý Thuyết Bài Học?</span>
-                                    <span id="theory-status-badge" class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-slate-200 text-slate-700">Chưa xong</span>
+                                    <span id="theory-status-badge" class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-slate-200 text-slate-700 whitespace-nowrap shrink-0">Chưa xong</span>
                                 </h4>
                                 <p class="text-xs text-slate-600 mt-1 leading-relaxed">
                                     Nhấn nút bên cạnh để xác nhận đã học xong lý thuyết và tiếp tục sang phần bài tập thực hành!
@@ -383,7 +383,7 @@
     <script src="/static/js/essen_svg.js?v=20261116_v4"></script>
     <script src="/static/js/kleidung_svg.js?v=20261118_v1"></script>
     <script src="/static/js/gesundheit_svg.js?v=20261120_v1"></script>
-    <script src="/static/js/b13_review_svg.js?v=20261126_v3"></script>
+    <script src="/static/js/on_tap_a1_b13_svg.js?v=20261201_v1"></script>
     <script src="/static/js/on_tap_a1_svg.js?v=20261130_v1"></script>
     <script src="/static/js/verbs_db.js?v=20261116_v4"></script>
     <script src="/static/js/lexikon_db.js?v=20261116_v4"></script>
@@ -541,31 +541,32 @@
         };
 
         const B13_ORDER = [
-            "trac_nghiem", "dien_khuyet", "dien_chia_dong_tu", "dich_nghia_vd", "dich_nghia_dv",
+            "trac_nghiem", "dien_khuyet", "dich_nghia_vd", "dich_nghia_dv",
             "noi_o", "dien_tao_cau", "nghe_dien", "dich_cau_vd", "dich_cau_dv",
-            "sap_xep_cau", "phan_loai_dong_tu", "phan_loai_tu_hoi", "tim_loi_sai", "viet_lai_cau_w",
-            "dung_sai", "hoi_thoai_sap_xep", "doc_menu_cafe"
+            "sap_xep_cau", "phan_loai_giong", "tim_loi_sai", "dung_sai",
+            "hoi_thoai_sap_xep", "chia_sein_bang", "viet_lai_cau_kein",
+            "chon_huong_la_ban", "chon_cau_dia_ly"
         ];
         const B13_TYPE_LABELS = {
             "all": "Tất cả",
             "trac_nghiem": "1. Trắc nghiệm",
             "dien_khuyet": "2. Điền khuyết",
-            "dien_chia_dong_tu": "3. Chia ĐT bất quy tắc",
-            "dich_nghia_vd": "4. Dịch từ: Việt → Đức",
-            "dich_nghia_dv": "5. Dịch từ: Đức → Việt",
-            "noi_o": "6. Nối ô tương ứng",
-            "dien_tao_cau": "7. Điền 2 chỗ trống tạo câu",
-            "nghe_dien": "8. Nghe chép chính tả",
-            "dich_cau_vd": "9. Dịch câu: Việt → Đức",
-            "dich_cau_dv": "10. Dịch câu: Đức → Việt",
-            "sap_xep_cau": "11. Sắp xếp từ thành câu",
-            "phan_loai_dong_tu": "12. Phân loại động từ",
-            "phan_loai_tu_hoi": "13. Phân loại từ để hỏi",
-            "tim_loi_sai": "14. Tìm và sửa lỗi sai",
-            "viet_lai_cau_w": "15. Đặt câu hỏi cho từ gạch chân",
-            "dung_sai": "16. Đọc hiểu Đúng / Sai",
-            "hoi_thoai_sap_xep": "17. Sắp xếp hội thoại",
-            "doc_menu_cafe": "18. Đọc menu chọn phản hồi"
+            "dich_nghia_vd": "3. Dịch từ: Việt → Đức",
+            "dich_nghia_dv": "4. Dịch từ / câu ngắn: Đức → Việt",
+            "noi_o": "5. Nối ô",
+            "dien_tao_cau": "6. Điền 2 chỗ trống tạo câu",
+            "nghe_dien": "7. Nghe de-DE và điền từ",
+            "dich_cau_vd": "8. Dịch câu: Việt → Đức",
+            "dich_cau_dv": "9. Dịch câu: Đức → Việt",
+            "sap_xep_cau": "10. Sắp xếp từ thành câu",
+            "phan_loai_giong": "11. Phân loại der / die / das",
+            "tim_loi_sai": "12. Tìm lỗi và sửa câu",
+            "dung_sai": "13. Đọc hiểu Đúng / Sai",
+            "hoi_thoai_sap_xep": "14. Sắp xếp hội thoại",
+            "chia_sein_bang": "15. Điền bảng chia sein",
+            "viet_lai_cau_kein": "16. Viết câu trả lời phủ định",
+            "chon_huong_la_ban": "17. Nhìn la bàn chọn hướng",
+            "chon_cau_dia_ly": "18. Nhìn bản đồ chọn câu đúng"
         };
 
         const B14_ORDER = [
@@ -1269,8 +1270,8 @@
             const derCount = currentLesson.vocabularies.filter(v => v.article === 'der').length;
             const dieCount = currentLesson.vocabularies.filter(v => v.article === 'die' || v.article === 'die (Plural)' || (v.german_word && v.german_word.includes('Alpen'))).length;
             const dasCount = currentLesson.vocabularies.filter(v => v.article === 'das').length;
-            const nurSgCount = currentLesson.vocabularies.filter(v => v.plural && /nur\s+Sg\.?/i.test(v.plural)).length;
-            const nurPlCount = currentLesson.vocabularies.filter(v => v.plural && /nur\s+Pl\.?/i.test(v.plural)).length;
+            const nurSgCount = currentLesson.vocabularies.filter(v => (v.plural && /nur\s+Sg\.?/i.test(v.plural)) || (v.vietnamese_meaning || '').includes('nur Sg.')).length;
+            const nurPlCount = currentLesson.vocabularies.filter(v => (v.plural && /nur\s+Pl\.?/i.test(v.plural)) || (v.vietnamese_meaning || '').includes('nur Pl.')).length;
 
             document.querySelectorAll('.vocab-filter-btn').forEach(btn => {
                 const f = btn.getAttribute('data-filter');
@@ -1282,9 +1283,9 @@
                         btn.style.display = 'inline-block';
                     }
                 } else if (f === 'nur_sg') {
-                    btn.style.display = (isLesson14Vocab && nurSgCount > 0) ? 'inline-block' : 'none';
+                    btn.style.display = ((isLesson13Vocab || isLesson14Vocab) && nurSgCount > 0) ? 'inline-block' : 'none';
                 } else if (f === 'nur_pl') {
-                    btn.style.display = (isLesson14Vocab && nurPlCount > 0) ? 'inline-block' : 'none';
+                    btn.style.display = ((isLesson13Vocab || isLesson14Vocab) && nurPlCount > 0) ? 'inline-block' : 'none';
                 }
             });
 
@@ -1318,8 +1319,8 @@
                 if (currentVocabFilter === 'der') return v.article === 'der';
                 if (currentVocabFilter === 'die') return v.article === 'die' || v.article === 'die (Plural)' || (v.german_word && v.german_word.includes('Alpen'));
                 if (currentVocabFilter === 'das') return v.article === 'das';
-                if (currentVocabFilter === 'nur_sg') return Boolean(v.plural && /nur\s+Sg\.?/i.test(v.plural));
-                if (currentVocabFilter === 'nur_pl') return Boolean(v.plural && /nur\s+Pl\.?/i.test(v.plural));
+                if (currentVocabFilter === 'nur_sg') return Boolean((v.plural && /nur\s+Sg\.?/i.test(v.plural)) || (v.vietnamese_meaning || '').includes('nur Sg.'));
+                if (currentVocabFilter === 'nur_pl') return Boolean((v.plural && /nur\s+Pl\.?/i.test(v.plural)) || (v.vietnamese_meaning || '').includes('nur Pl.'));
                 if (currentVocabFilter === 'verb') return v.article === 'Verb' || v.article === 'Modalverb' || v.article === 'Động từ';
                 if (currentVocabFilter === 'adj') return v.article === 'Adj.' || v.article === 'Adjektiv' || v.article === 'Tính từ';
                 if (currentVocabFilter === 'other') return v.article !== 'der' && v.article !== 'die' && v.article !== 'das';
@@ -1358,7 +1359,7 @@
                     const deDisplay = rawEx.slice(0, splitIdx).trim();
                     const viDisplay = rawEx.slice(splitIdx + 3).trim();
                     const cleanDeSpeak = deDisplay.replace(/[„“"]/g, '').trim().replace(/'/g, "\\'");
-                    const formattedDeDisplay = isLesson14Vocab
+                    const formattedDeDisplay = (isLesson13Vocab || isLesson14Vocab)
                         ? deDisplay.replace(/(\S+)$/, '<span class="whitespace-nowrap">$1</span>')
                         : deDisplay;
                     exampleBlockHtml = `
@@ -1537,6 +1538,13 @@
                     activeSession = null;
                 }
             }
+            if (activeSession && (lId === 27 || (currentLesson && currentLesson.title && /bài 13\b/i.test(currentLesson.title)))) {
+                const savedTypes13 = new Set((activeSession.allRenderExercises || []).map(x => x && x.exercise_type).filter(Boolean));
+                if ((activeSession.allRenderExercises || []).length !== 150 || savedTypes13.size < 18 || !savedTypes13.has('chia_sein_bang')) {
+                    clearActiveLessonSession(lId);
+                    activeSession = null;
+                }
+            }
             if (activeSession && (lId === 28 || (currentLesson && currentLesson.title && /bài 14\b/i.test(currentLesson.title)))) {
                 const savedArr14 = activeSession.allRenderExercises || [];
                 const savedTypes14 = new Set(savedArr14.map(x => x && x.exercise_type).filter(Boolean));
@@ -1552,7 +1560,7 @@
                     activeSession = null;
                 }
             }
-            if (activeSession && ([24, 25, 26, 27].includes(Number(lId)) || (currentLesson && currentLesson.title && /bài (1[0-3])\b/i.test(currentLesson.title)))) {
+            if (activeSession && ([24, 25, 26].includes(Number(lId)) || (currentLesson && currentLesson.title && /bài (10|11|12)\b/i.test(currentLesson.title)))) {
                 const hasLegacyB10To14Quotes = (activeSession.allRenderExercises || []).some(ex => {
                     const txt = `${ex && ex.question ? ex.question : ''} ${ex && ex.explanation ? ex.explanation : ''} ${ex && ex.extra_data ? JSON.stringify(ex.extra_data) : ''}`;
                     return /[„“”]/.test(txt);
@@ -2184,6 +2192,48 @@
                 if (isLesson9 && extra.visual && typeof renderExercisePerfektSvg === 'function') {
                     extraHtml += `<div class="my-3 overflow-hidden rounded-2xl border border-slate-700/50 shadow-md">${renderExercisePerfektSvg(extra.visual)}</div>`;
                 }
+                if (isLesson13 && typeof renderB13ExerciseSvg === 'function' && ['chon_huong_la_ban', 'chon_cau_dia_ly', 'viet_lai_cau_kein'].includes(ex.exercise_type)) {
+                    extraHtml += renderB13ExerciseSvg(ex, extra);
+                }
+                if (isLesson13 && ex.exercise_type === 'chia_sein_bang' && Array.isArray(extra.rows) && extra.rows.length > 0) {
+                    if (!window._seinTableInputs) window._seinTableInputs = {};
+                    if (!window._seinTableInputs[i]) {
+                        window._seinTableInputs[i] = extra.rows.map((r, rIdx) => {
+                            if (Array.isArray(ex._seinRowValues) && ex._seinRowValues[rIdx] !== undefined) return ex._seinRowValues[rIdx];
+                            return isDone ? (r.accepted_answers && r.accepted_answers[0] ? r.accepted_answers[0] : '') : '';
+                        });
+                    }
+                    const tenseLabel = extra.tense || 'Präsens';
+                    extraHtml += `
+                        <div class="my-3 p-4 rounded-2xl bg-purple-50/80 border border-purple-200 space-y-3">
+                            <div class="flex items-center justify-between flex-wrap gap-2">
+                                <span class="text-xs font-black text-purple-900">📋 Bảng chia động từ „sein“ (${tenseLabel}):</span>
+                                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-black ${tenseLabel === 'Präteritum' ? 'bg-amber-600 text-white' : 'bg-indigo-600 text-white'}">${tenseLabel}</span>
+                            </div>
+                            <div class="space-y-2">
+                                ${extra.rows.map((row, rIdx) => {
+                                    const val = (window._seinTableInputs[i] && window._seinTableInputs[i][rIdx]) || '';
+                                    const rowState = ex._seinRowResults ? ex._seinRowResults[rIdx] : null;
+                                    const rowCls = rowState === true
+                                        ? 'border-emerald-400 bg-emerald-50 text-emerald-950 font-bold'
+                                        : (rowState === false ? 'border-rose-400 bg-rose-50 text-rose-950 font-bold' : 'border-slate-300 bg-white text-slate-900');
+                                    const rowHint = rowState === false && row.accepted_answers && row.accepted_answers[0]
+                                        ? `<span class="text-[11px] font-extrabold text-rose-700 shrink-0">✗ Đúng: <b>${row.accepted_answers[0]}</b></span>`
+                                        : (rowState === true ? `<span class="text-[11px] font-extrabold text-emerald-700 shrink-0">✓</span>` : '');
+                                    return `
+                                        <div class="p-2.5 rounded-xl bg-white border border-purple-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+                                            <label for="sein-row-${i}-${rIdx}" class="font-bold text-slate-800 sm:min-w-[190px]">${row.label || row.pronoun}</label>
+                                            <div class="flex items-center gap-2 flex-1">
+                                                <input id="sein-row-${i}-${rIdx}" type="text" value="${String(val).replace(/"/g, '&quot;')}" oninput="updateSeinTableRow(${i}, ${rIdx}, this.value)" onfocus="activeInputId='sein-row-${i}-${rIdx}'" onkeydown="if(event.key==='Enter'){event.preventDefault();submitSeinTable(${i});}" placeholder="Nhập dạng sein..." class="w-full sm:max-w-[160px] px-3 py-1.5 rounded-lg border text-xs font-bold focus:outline-none focus:border-purple-500 ${rowCls}" spellcheck="false" autocorrect="off" autocapitalize="off" autocomplete="off">
+                                                ${rowHint}
+                                            </div>
+                                        </div>
+                                    `;
+                                }).join('')}
+                            </div>
+                        </div>
+                    `;
+                }
                 // Trong Bài 10: Tuyệt đối không hiển thị bất kỳ sơ đồ hay bảng tra cứu nào bên trong thẻ câu hỏi bài tập
                 if (!isLesson10 && extra.visual && typeof renderExerciseEssenSvg === 'function') {
                     extraHtml += `<div class="my-3 overflow-hidden rounded-2xl border border-slate-700/50 shadow-md">${renderExerciseEssenSvg(extra.visual)}</div>`;
@@ -2653,7 +2703,7 @@
                         textToSpeak = ex.correct_answer || '';
                     }
                     const cleanSpeak = textToSpeak.replace(/'/g, "\\'");
-                    const isDictation13Card = Boolean((isLesson13 || isLesson14) && ex.exercise_type === 'nghe_dien');
+                    const isDictation13Card = Boolean((isLesson14 || (extra && extra.dictation_mode)) && ex.exercise_type === 'nghe_dien');
                     extraHtml = '';
                     if (extra.display_sentence && !isDictation13Card) {
                         extraHtml += `
@@ -2781,13 +2831,15 @@
                             `;
                         }).join('')}
                     </div>`;
-                } else if (ex.exercise_type === 'hoi_thoai_sap_xep' || ex.exercise_type === 'phan_loai_cach' || ex.exercise_type === 'phan_loai_giong' || ex.exercise_type === 'phan_loai_dong_tu' || ex.exercise_type === 'phan_loai_tu_hoi') {
+                } else if (ex.exercise_type === 'hoi_thoai_sap_xep' || ex.exercise_type === 'phan_loai_cach' || ex.exercise_type === 'phan_loai_giong' || ex.exercise_type === 'phan_loai_dong_tu' || ex.exercise_type === 'phan_loai_tu_hoi' || ex.exercise_type === 'chia_sein_bang') {
                     const cleanAns = isDone 
                         ? (ex._userAnswer || String(ex.correct_answer || '').trim()) 
                         : (ex._userAnswer || '');
                     const submitCall = (ex.exercise_type === 'phan_loai_giong')
                         ? `submitGenderChoices(${i})`
-                        : `checkExerciseAnswer(${i}, document.getElementById('ex-input-${i}').value)`;
+                        : ((ex.exercise_type === 'chia_sein_bang')
+                            ? `submitSeinTable(${i})`
+                            : `checkExerciseAnswer(${i}, document.getElementById('ex-input-${i}').value)`);
                     inputHtml = `
                         <div class="flex justify-end gap-2 mt-3">
                             <input id="ex-input-${i}" type="hidden" value="${cleanAns.replace(/"/g, '&quot;')}">
@@ -2801,7 +2853,7 @@
                                         (Boolean(ex.question) && (ex.question.includes('[1]') || ex.question.includes('ngăn cách bởi dấu /') || ex.question.includes('cách nhau bởi dấu /') || ex.question.includes('ngăn cách bởi dấu phẩy') || ex.question.includes('cách nhau bởi dấu phẩy') || /điền\s+[2-9]\s+từ/i.test(ex.question)));
                     const isDeToVi = (ex && (ex.exercise_type === 'dich_nghia_dv' || ex.exercise_type === 'dich_cau_dv' || ex.exercise_type === 'dich')) &&
                                      (ex.question && /(?:sang tiếng việt|đức\s*→\s*việt|dịch câu sau sang tiếng việt)/i.test(ex.question));
-                    const isDictation13Input = Boolean((isLesson13 || isLesson14) && (ex.exercise_type === 'nghe_dien' || (extra && extra.dictation_mode)));
+                    const isDictation13Input = Boolean((isLesson14 || (extra && extra.dictation_mode)) && ex.exercise_type === 'nghe_dien');
                     const cleanAns = isDone 
                         ? (ex._userAnswer || (isMultiSlot ? String(ex.correct_answer || '').trim() : String(ex.correct_answer || '').split('/')[0].trim())) 
                         : (ex._userAnswer || '');
@@ -2851,7 +2903,7 @@
                 }
 
                 let displayQuestion = (typeof ensureQuestionNumber === 'function') ? ensureQuestionNumber(ex.question, ex.question, i + 1) : ex.question;
-                if ((ex.exercise_type === 'nghe' || ex.exercise_type === 'nghe_dien') && extra && extra.display_sentence && !((isLesson13 || isLesson14) && ex.exercise_type === 'nghe_dien')) {
+                if ((ex.exercise_type === 'nghe' || ex.exercise_type === 'nghe_dien') && extra && extra.display_sentence && !((isLesson14 || (extra && extra.dictation_mode)) && ex.exercise_type === 'nghe_dien')) {
                     displayQuestion = displayQuestion.replace(/[:\s]+['"„][^'"“”]+['"“”]?.*$/, ':');
                     if (!displayQuestion.endsWith(':')) displayQuestion += ':';
                 }
@@ -3016,6 +3068,46 @@
             if (typeof handleExerciseInputChange === 'function') handleExerciseInputChange(exIdx);
         }
         window.clearTokenInput = clearTokenInput;
+
+        window._seinTableInputs = window._seinTableInputs || {};
+        function updateSeinTableRow(exIdx, rowIdx, val) {
+            if (!window._seinTableInputs[exIdx]) window._seinTableInputs[exIdx] = [];
+            window._seinTableInputs[exIdx][rowIdx] = val;
+            const ex = currentLesson && currentLesson.allRenderExercises ? currentLesson.allRenderExercises[exIdx] : null;
+            if (ex) {
+                ex._seinRowValues = window._seinTableInputs[exIdx].slice();
+                delete ex._seinRowResults;
+            }
+            const hiddenInp = document.getElementById(`ex-input-${exIdx}`);
+            if (hiddenInp) {
+                hiddenInp.value = window._seinTableInputs[exIdx].join(' / ');
+            }
+            const rowEl = document.getElementById(`sein-row-${exIdx}-${rowIdx}`);
+            if (rowEl) {
+                rowEl.classList.remove('border-rose-400', 'bg-rose-50', 'text-rose-950', 'border-emerald-400', 'bg-emerald-50', 'text-emerald-950');
+                rowEl.classList.add('border-slate-300', 'bg-white', 'text-slate-900');
+            }
+            if (typeof handleExerciseInputChange === 'function') handleExerciseInputChange(exIdx);
+        }
+        function submitSeinTable(exIdx) {
+            const ex = currentLesson && currentLesson.allRenderExercises ? currentLesson.allRenderExercises[exIdx] : null;
+            if (!ex) return;
+            let extra = {};
+            try { extra = typeof ex.extra_data === 'string' ? JSON.parse(ex.extra_data) : (ex.extra_data || {}); } catch (e) {}
+            const rows = Array.isArray(extra.rows) ? extra.rows : [];
+            const vals = rows.map((_, rIdx) => {
+                const el = document.getElementById(`sein-row-${exIdx}-${rIdx}`);
+                return el ? el.value.trim() : ((window._seinTableInputs[exIdx] && window._seinTableInputs[exIdx][rIdx]) || '');
+            });
+            window._seinTableInputs[exIdx] = vals;
+            ex._seinRowValues = vals.slice();
+            const joined = vals.join(' / ');
+            const hiddenInp = document.getElementById(`ex-input-${exIdx}`);
+            if (hiddenInp) hiddenInp.value = joined;
+            checkExerciseAnswer(exIdx, joined);
+        }
+        window.updateSeinTableRow = updateSeinTableRow;
+        window.submitSeinTable = submitSeinTable;
 
         // --- HÀM HỖ TRỢ CHO DẠNG PHÂN LOẠI GIỐNG (BÀI 10 & 11) ---
         window._genderChoices = window._genderChoices || {};
@@ -3852,6 +3944,44 @@
                     const accList = [ex.correct_answer, ...(extra && Array.isArray(extra.accepted_answers) ? extra.accepted_answers : [])];
                     isCorrect = accList.some(a => normalizeAnswer(a) === normalizeAnswer(userAnswer));
                 }
+            } else if (ex.exercise_type === 'chia_sein_bang' && Array.isArray(extra.rows) && extra.rows.length === 6) {
+                const uVals = (window._seinTableInputs && Array.isArray(window._seinTableInputs[index]))
+                    ? window._seinTableInputs[index]
+                    : String(userAnswer || '').split('/').map(s => s.trim());
+                const rowResults = extra.rows.map((row, rIdx) => {
+                    const uNorm = normalizeAnswer(uVals[rIdx] || '');
+                    const acc = Array.isArray(row.accepted_answers) ? row.accepted_answers : [];
+                    return acc.some(a => normalizeAnswer(a) === uNorm);
+                });
+                ex._seinRowResults = rowResults;
+                ex._seinRowValues = uVals.slice();
+                isCorrect = rowResults.every(Boolean);
+                extra.rows.forEach((row, rIdx) => {
+                    const inp = document.getElementById(`sein-row-${index}-${rIdx}`);
+                    if (!inp) return;
+                    inp.classList.remove('border-slate-300', 'bg-white', 'border-rose-400', 'bg-rose-50', 'text-rose-950', 'border-emerald-400', 'bg-emerald-50', 'text-emerald-950');
+                    if (rowResults[rIdx]) {
+                        inp.classList.add('border-emerald-400', 'bg-emerald-50', 'text-emerald-950');
+                    } else {
+                        inp.classList.add('border-rose-400', 'bg-rose-50', 'text-rose-950');
+                    }
+                    const siblingHint = inp.nextElementSibling;
+                    if (siblingHint) siblingHint.remove();
+                    const hintSpan = document.createElement('span');
+                    if (rowResults[rIdx]) {
+                        hintSpan.className = 'text-[11px] font-extrabold text-emerald-700 shrink-0';
+                        hintSpan.innerText = '✓';
+                    } else {
+                        hintSpan.className = 'text-[11px] font-extrabold text-rose-700 shrink-0';
+                        hintSpan.innerHTML = `✗ Đúng: <b>${row.accepted_answers && row.accepted_answers[0] ? row.accepted_answers[0] : ''}</b>`;
+                    }
+                    inp.insertAdjacentElement('afterend', hintSpan);
+                });
+            } else if (ex.exercise_type === 'viet_lai_cau_kein') {
+                const normKein = (s) => normalizeAnswer(s).replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss');
+                const uNorm = normKein(userAnswer);
+                const cands = [ex.correct_answer, ...(Array.isArray(extra.accepted_answers) ? extra.accepted_answers : [])];
+                isCorrect = Boolean(uNorm) && cands.some(c => c && normKein(c) === uNorm);
             } else if (ex.exercise_type === 'dien_duoi_tinh_tu') {
                 const normUser = String(userAnswer || '').trim().toLowerCase().replace(/^-+/, '');
                 const accepted = (extra.accepted_answers || [ex.correct_answer]).map(a => String(a).trim().toLowerCase().replace(/^-+/, ''));
@@ -4039,7 +4169,7 @@
                     const l11DVMatch = isLesson11 && (ex.question || '').match(/Câu\s+(38|6[4-8])\b/i);
                     const l12DVMatch = isLesson12 && (ex.question || '').match(/Câu\s+(8[7-9]|9[0-2]|11[1-4])\b/i);
                     const l12VDMatch = isLesson12 && (ex.question || '').match(/Câu\s+(8[1-6]|10[7-9]|110)\b/i);
-                    const l13DVMatch = isLesson13 && (ex.question || '').match(/Câu\s+(8[0-6])\b/i);
+                    const l13DVMatch = isLesson13 && (ex.exercise_type === 'dich_cau_dv' || ex.exercise_type === 'dich_nghia_dv') && (ex.question || '').match(/Câu\s+(39|4[0-4]|8[5-9]|9[0-2])\b/i);
                     const isL14DV = isLesson14 && (ex.exercise_type === 'dich_cau_dv' || ex.exercise_type === 'dich_nghia_dv');
 
                     if (isL14DV && typeof window.b14EvaluateDeToVi === 'function' && window.b14EvaluateDeToVi(userAnswer, ex)) {
@@ -4090,12 +4220,10 @@
                         const isDictation13 = Boolean(
                             ex && ex.exercise_type === 'nghe_dien' && (
                                 (extra && extra.dictation_mode) ||
-                                String(ex.lesson_id) === '27' ||
                                 String(ex.lesson_id) === '28' ||
                                 (typeof currentLesson !== 'undefined' && currentLesson && (
-                                    String(currentLesson.id) === '27' ||
                                     String(currentLesson.id) === '28' ||
-                                    /bài (13|14)\b/i.test(currentLesson.title || '')
+                                    /bài 14\b/i.test(currentLesson.title || '')
                                 ))
                             )
                         );
@@ -4281,12 +4409,10 @@
                 const isDictation13Cap = Boolean(
                     ex && ex.exercise_type === 'nghe_dien' && (
                         (extra && extra.dictation_mode) ||
-                        String(ex.lesson_id) === '27' ||
                         String(ex.lesson_id) === '28' ||
                         (typeof currentLesson !== 'undefined' && currentLesson && (
-                            String(currentLesson.id) === '27' ||
                             String(currentLesson.id) === '28' ||
-                            /bài (13|14)\b/i.test(currentLesson.title || '')
+                            /bài 14\b/i.test(currentLesson.title || '')
                         ))
                     )
                 );
@@ -4753,12 +4879,10 @@
                             } else if ((ex.exercise_type === 'nghe_dien' || ex.exercise_type === 'nghe') && extra && extra.full_sentence) {
                                 const isDictation13Wrong = Boolean(
                                     (extra && extra.dictation_mode) ||
-                                    String(ex.lesson_id) === '27' ||
                                     String(ex.lesson_id) === '28' ||
                                     (typeof currentLesson !== 'undefined' && currentLesson && (
-                                        String(currentLesson.id) === '27' ||
                                         String(currentLesson.id) === '28' ||
-                                        /bài (13|14)\b/i.test(currentLesson.title || '')
+                                        /bài 14\b/i.test(currentLesson.title || '')
                                     ))
                                 );
                                 ansBlockHtml = isDictation13Wrong ? `
@@ -4877,6 +5001,15 @@
             }
             if (window._genderChoices) {
                 delete window._genderChoices[index];
+            }
+            if (window._seinTableInputs) {
+                delete window._seinTableInputs[index];
+            }
+            delete ex._seinRowValues;
+            delete ex._seinRowResults;
+            if (currentLesson && (String(currentLesson.id) === '27' || /bài 13\b/i.test(currentLesson.title || '')) && window.lessonPracticeMode && window.lessonPracticeMode[currentLesson.id] === 'retake' && typeof b13_generateSingleQuestion === 'function') {
+                const fresh13 = b13_generateSingleQuestion(ex.exercise_type, index);
+                currentLesson.allRenderExercises[index] = fresh13;
             }
             if (window._caseChoices) {
                 delete window._caseChoices[index];
@@ -5057,24 +5190,33 @@
                 window.noiOShuffledRight = {};
                 window.noiOMatches = {};
                 window.noiOSelectedLeft = {};
+                window._seinTableInputs = {};
+                window._genderChoices = {};
 
-                currentLesson.allRenderExercises = (currentLesson.exercises || []).map(ex => ({ ...ex }));
+                const isL13 = Boolean(currentLesson && (String(currentLesson.id) === '27' || /bài 13\b/i.test(currentLesson.title || '')));
+                if (isL13 && typeof b13_generateRandomSet === 'function') {
+                    const generated = b13_generateRandomSet(currentLesson.exercises || []);
+                    currentLesson.allRenderExercises = generated.questions;
+                    currentLesson._b13RandomSeed = generated.seed;
+                } else {
+                    currentLesson.allRenderExercises = (currentLesson.exercises || []).map(ex => ({ ...ex }));
 
-                if (typeof randomizeAllNumberExercises === 'function') {
-                    randomizeAllNumberExercises(currentLesson.allRenderExercises);
-                }
-                if ((lId === 28 || (currentLesson && /bài 14\b/i.test(currentLesson.title || ''))) && typeof randomizeLesson14Exercises === 'function') {
-                    randomizeLesson14Exercises(currentLesson.allRenderExercises);
-                }
-                currentLesson.allRenderExercises.forEach(ex => {
-                    delete ex._retrying;
-                    delete ex._selectedOptIndex;
-                    delete ex._isUserCorrect;
-                    delete ex._userAnswer;
-                    if (ex && ex.options && Array.isArray(ex.options) && ex.options.length > 1) {
-                        ex.options = shuffleArray(ex.options);
+                    if (typeof randomizeAllNumberExercises === 'function') {
+                        randomizeAllNumberExercises(currentLesson.allRenderExercises);
                     }
-                });
+                    if ((lId === 28 || (currentLesson && /bài 14\b/i.test(currentLesson.title || ''))) && typeof randomizeLesson14Exercises === 'function') {
+                        randomizeLesson14Exercises(currentLesson.allRenderExercises);
+                    }
+                    currentLesson.allRenderExercises.forEach(ex => {
+                        delete ex._retrying;
+                        delete ex._selectedOptIndex;
+                        delete ex._isUserCorrect;
+                        delete ex._userAnswer;
+                        if (ex && ex.options && Array.isArray(ex.options) && ex.options.length > 1) {
+                            ex.options = shuffleArray(ex.options);
+                        }
+                    });
+                }
                 saveActiveLessonSession(lId);
                 updateEngineBannerUI();
                 filterExercises(currentFilterType);

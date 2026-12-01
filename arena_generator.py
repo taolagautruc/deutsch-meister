@@ -2039,3 +2039,220 @@ ARENA_DATA_BY_LESSON[15] = {
         }
     ]
 }
+
+# =============================================================================
+# E8. BỔ SUNG CỘNG DỒN 20 CÂU ĐẤU TRƯỜNG BÀI 13 (§2+3) — CHỈ THÊM, 0 DÒNG XÓA
+# (6 mạo từ, 4 sein, 4 quốc gia–ngôn ngữ, 4 phương hướng, 2 trật tự từ)
+# =============================================================================
+LESSON_ORDER_MAP[27] = ("A1", 14, "Bài 13: Ôn tập A1 — Mạo từ, Động từ sein, Quốc gia – Ngôn ngữ & Phương hướng")
+
+B13_ARENA_EXTENSION_20 = [
+    # 6 câu Mạo từ (Nominativ)
+    {
+        "type": "trac_nghiem",
+        "question": "Chọn mạo từ đúng (Nominativ): „Das ist ___ Laptop.“",
+        "options": ["ein", "eine", "keine", "einen"],
+        "correct_answer": "ein",
+        "accepted_answers": ["ein"],
+        "explanation": "der Laptop (giống đực) ở Nominativ dùng ein.",
+        "translation": "Đây là một chiếc laptop."
+    },
+    {
+        "type": "trac_nghiem",
+        "question": "Chọn từ phủ định đúng: „Nein, das ist ___ Lampe. Das ist eine Uhr.“",
+        "options": ["keine", "kein", "nicht", "eine"],
+        "correct_answer": "keine",
+        "accepted_answers": ["keine"],
+        "explanation": "die Lampe (giống cái) phủ định dùng keine.",
+        "translation": "Không, đây không phải cái đèn. Đây là cái đồng hồ."
+    },
+    {
+        "type": "dien_khuyet",
+        "question": "Điền mạo từ phủ định (số nhiều): „Das sind ___ Stühle. Das sind Tische.“",
+        "correct_answer": "keine",
+        "accepted_answers": ["keine"],
+        "explanation": "Số nhiều phủ định luôn dùng keine.",
+        "translation": "Đây không phải những cái ghế. Đây là những cái bàn."
+    },
+    {
+        "type": "dien_khuyet",
+        "question": "Điền mạo từ xác định (đã nhắc đến): „Ich habe ein Radio. ___ Radio ist alt.“",
+        "correct_answer": "Das",
+        "accepted_answers": ["Das", "das"],
+        "explanation": "das Radio (giống trung), nhắc lại dùng Das Radio.",
+        "translation": "Tôi có một cái đài. Cái đài (đó) thì cũ."
+    },
+    {
+        "type": "dich_cau_vd",
+        "question": "Dịch sang tiếng Đức: „Đây không phải quyển vở. Đây là một quyển sách.“",
+        "correct_answer": "Das ist kein Heft. Das ist ein Buch.",
+        "accepted_answers": ["Das ist kein Heft. Das ist ein Buch."],
+        "explanation": "das Heft → kein Heft; das Buch → ein Buch.",
+        "translation": "Đây không phải quyển vở. Đây là một quyển sách."
+    },
+    {
+        "type": "dich_nghia_vd",
+        "question": "Dịch sang tiếng Đức (kèm mạo từ): „cửa ra vào“",
+        "correct_answer": "die Tür",
+        "accepted_answers": ["die Tür", "Tür"],
+        "explanation": "Cửa ra vào là die Tür.",
+        "translation": "die Tür = cửa ra vào"
+    },
+    # 4 câu sein (Präsens & Präteritum)
+    {
+        "type": "trac_nghiem",
+        "question": "Chọn dạng đúng của sein: „Wo ___ ihr gestern?“",
+        "options": ["wart", "warst", "seid", "waren"],
+        "correct_answer": "wart",
+        "accepted_answers": ["wart"],
+        "explanation": "gestern → Präteritum; ngôi ihr + sein → wart.",
+        "translation": "Hôm qua các bạn ở đâu?"
+    },
+    {
+        "type": "dien_khuyet",
+        "question": "Chia sein ở Präteritum: „Wir ___ gestern in der Oper.“",
+        "correct_answer": "waren",
+        "accepted_answers": ["waren"],
+        "explanation": "wir + sein ở Präteritum là waren.",
+        "translation": "Hôm qua chúng tôi ở nhà hát opera."
+    },
+    {
+        "type": "dien_khuyet",
+        "question": "Chia sein ở Präsens: „Du ___ heute im Deutschkurs.“",
+        "correct_answer": "bist",
+        "accepted_answers": ["bist"],
+        "explanation": "heute → Präsens; du + sein → bist.",
+        "translation": "Hôm nay bạn ở lớp tiếng Đức."
+    },
+    {
+        "type": "dich_cau_dv",
+        "question": "Dịch sang tiếng Việt: „Warst du schon mal im Theater?“",
+        "correct_answer": "Bạn đã từng đến nhà hát chưa?",
+        "accepted_answers": ["Bạn đã từng đến nhà hát chưa?", "Bạn đã từng ở nhà hát chưa?"],
+        "explanation": "Warst du schon mal ... = Bạn đã từng ... chưa?",
+        "translation": "Bạn đã từng đến nhà hát chưa?"
+    },
+    # 4 câu Quốc gia – Ngôn ngữ
+    {
+        "type": "trac_nghiem",
+        "question": "Chọn mạo từ đúng: „Sie kommt aus ___ Niederlanden.“",
+        "options": ["den", "der", "die", "dem"],
+        "correct_answer": "den",
+        "accepted_answers": ["den"],
+        "explanation": "die Niederlande luôn số nhiều, sau aus dùng den → aus den Niederlanden.",
+        "translation": "Cô ấy đến từ Hà Lan."
+    },
+    {
+        "type": "trac_nghiem",
+        "question": "Ở Ai Cập (Ägypten) ngôn ngữ thông dụng là gì?",
+        "options": ["Arabisch", "Ägyptisch", "Türkisch", "Griechisch"],
+        "correct_answer": "Arabisch",
+        "accepted_answers": ["Arabisch"],
+        "explanation": "Ngôn ngữ thông dụng của Ai Cập là Arabisch.",
+        "translation": "Ở Ai Cập người ta nói tiếng Ả Rập."
+    },
+    {
+        "type": "dien_khuyet",
+        "question": "Điền mạo từ đúng: „Er kommt aus ___ Schweiz und spricht Deutsch.“",
+        "correct_answer": "der",
+        "accepted_answers": ["der"],
+        "explanation": "die Schweiz có mạo từ, sau aus dùng der → aus der Schweiz.",
+        "translation": "Anh ấy đến từ Thụy Sĩ và nói tiếng Đức."
+    },
+    {
+        "type": "dich_cau_vd",
+        "question": "Dịch sang tiếng Đức: „Cô ấy đến từ Thổ Nhĩ Kỳ và nói tiếng Thổ Nhĩ Kỳ.“",
+        "correct_answer": "Sie kommt aus der Türkei und spricht Türkisch.",
+        "accepted_answers": ["Sie kommt aus der Türkei und spricht Türkisch."],
+        "explanation": "aus der Türkei (có mạo từ) + Türkisch (không mạo từ).",
+        "translation": "Cô ấy đến từ Thổ Nhĩ Kỳ và nói tiếng Thổ Nhĩ Kỳ."
+    },
+    # 4 câu Phương hướng (A6 verified)
+    {
+        "type": "trac_nghiem",
+        "question": "Chọn câu đúng (Berlin nằm trong Đức):",
+        "options": [
+            "Berlin liegt im Nordosten von Deutschland.",
+            "Berlin liegt nordöstlich von Deutschland.",
+            "Berlin liegt Nordosten von Deutschland.",
+            "Berlin liegt südwestlich von Deutschland."
+        ],
+        "correct_answer": "Berlin liegt im Nordosten von Deutschland.",
+        "accepted_answers": ["Berlin liegt im Nordosten von Deutschland."],
+        "explanation": "Berlin nằm trong nước Đức nên dùng im Nordosten von Deutschland.",
+        "translation": "Berlin nằm ở miền đông bắc nước Đức."
+    },
+    {
+        "type": "trac_nghiem",
+        "question": "Chọn câu đúng (Dresden và Köln tách rời):",
+        "options": [
+            "Dresden liegt östlich von Köln.",
+            "Dresden liegt im Osten von Köln.",
+            "Dresden liegt westlich von Köln.",
+            "Dresden liegt Osten von Köln."
+        ],
+        "correct_answer": "Dresden liegt östlich von Köln.",
+        "accepted_answers": ["Dresden liegt östlich von Köln."],
+        "explanation": "Dresden không nằm trong Köln → dùng tính từ östlich von Köln.",
+        "translation": "Dresden nằm ở phía đông của Köln."
+    },
+    {
+        "type": "dien_khuyet",
+        "question": "Điền từ còn thiếu: „Hanoi liegt ___ Norden von Vietnam.“",
+        "correct_answer": "im",
+        "accepted_answers": ["im"],
+        "explanation": "Hà Nội nằm trong Việt Nam → im Norden von Vietnam.",
+        "translation": "Hà Nội nằm ở miền bắc Việt Nam."
+    },
+    {
+        "type": "dien_khuyet",
+        "question": "Điền tính từ chỉ hướng: „Polen liegt ___ von Deutschland.“ (hướng đông)",
+        "correct_answer": "östlich",
+        "accepted_answers": ["östlich", "oestlich"],
+        "explanation": "Ba Lan tách rời Đức → dùng tính từ östlich von Deutschland.",
+        "translation": "Ba Lan nằm ở phía đông của nước Đức."
+    },
+    # 2 câu Trật tự từ (Satzbau)
+    {
+        "type": "dien_tao_cau",
+        "question": "Điền 2 từ theo đúng trật tự câu hỏi: `[1] [2] du schon mal in Wien?`",
+        "display_frame": "[1] [2] du schon mal in Wien?",
+        "word_bank_hints": ["Warst", "du", "Bist", "in", "schon"],
+        "correct_answer": "Warst / du",
+        "accepted_answers": ["Warst / du", "Warst/du", "Warst du"],
+        "explanation": "Câu hỏi Ja/Nein động từ Warst đứng đầu câu → Warst du schon mal in Wien?",
+        "translation": "Bạn đã từng ở Wien chưa?"
+    },
+    {
+        "type": "dien_tao_cau",
+        "question": "Điền 2 từ (động từ ở vị trí 2): `Gestern [1] [2] in der Oper.` (chúng tôi)",
+        "display_frame": "Gestern [1] [2] in der Oper.",
+        "word_bank_hints": ["waren", "wir", "sind", "wart"],
+        "correct_answer": "waren / wir",
+        "accepted_answers": ["waren / wir", "waren/wir", "waren wir"],
+        "explanation": "Trạng ngữ Gestern đứng đầu → động từ waren ở vị trí 2, wir đứng sau.",
+        "translation": "Hôm qua chúng tôi ở nhà hát opera."
+    }
+]
+
+_orig_build_arena_questions_for_user = build_arena_questions_for_user
+
+
+def build_arena_questions_for_user(user_id, count=70):
+    questions = _orig_build_arena_questions_for_user(user_id, count=count)
+    allowed_lids = get_user_allowed_lessons(user_id)
+    if 27 in allowed_lids:
+        ext_items = []
+        for raw in B13_ARENA_EXTENSION_20:
+            pts = TYPE_POINTS.get(raw["type"], TYPE_POINTS["trac_nghiem"])
+            item = dict(raw)
+            item["type_label"] = pts["label"]
+            item["points_correct"] = pts["correct"]
+            item["points_wrong"] = pts["wrong"]
+            ext_items.append(item)
+        # Trộn thêm tối đa 10 câu mới từ B13_ARENA_EXTENSION_20 vào bộ đề để giữ nguyên phân bổ độ dài
+        random.shuffle(ext_items)
+        questions = (ext_items[:10] + questions)
+        random.shuffle(questions)
+        return questions[:count]
+    return questions

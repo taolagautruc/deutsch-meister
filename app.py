@@ -444,8 +444,8 @@ def ensure_db_initialized():
             from lessons.a1.seed_a1_b12 import seed_lesson_12
             seed_lesson_12()
 
-        # Kiểm tra tự động nạp Bài 13 (A1)
-        cursor.execute("SELECT id, grammar_content FROM lessons WHERE title LIKE '%Bài 13%';")
+        # Kiểm tra tự động nạp Bài 13 (A1 - Ôn tập §2+3)
+        cursor.execute("SELECT id, title, grammar_content FROM lessons WHERE id = 27 OR title LIKE '%Bài 13%';")
         lesson_b13 = cursor.fetchone()
         need_seed_b13 = False
         if not lesson_b13:
@@ -453,21 +453,20 @@ def ensure_db_initialized():
         else:
             b13_id = lesson_b13["id"]
             b13_gc = lesson_b13["grammar_content"] or ""
+            b13_title = lesson_b13["title"] or ""
             cursor.execute("SELECT count(*) as cnt FROM vocabularies WHERE lesson_id = ?;", (b13_id,))
             v_cnt = cursor.fetchone()["cnt"]
             cursor.execute("SELECT count(*) as cnt FROM exercises WHERE lesson_id = ?;", (b13_id,))
             e_cnt = cursor.fetchone()["cnt"]
-            cursor.execute("SELECT count(*) as cnt FROM vocabularies WHERE lesson_id = ? AND (example_sentence LIKE '%Hotelzimmer%' OR example_sentence LIKE '%Erdbeereis%' OR example_sentence NOT LIKE '% — %');", (b13_id,))
-            v_old = cursor.fetchone()["cnt"]
-            cursor.execute("SELECT count(*) as cnt FROM exercises WHERE lesson_id = ? AND (extra_data IS NULL OR extra_data NOT LIKE '%\"audio_text\"%' OR extra_data NOT LIKE '%\"translation\"%');", (b13_id,))
-            e_missing_qa = cursor.fetchone()["cnt"]
-            cursor.execute("SELECT count(*) as cnt FROM exercises WHERE lesson_id = ? AND exercise_type = 'nghe_dien' AND (extra_data LIKE '%display_sentence%' OR extra_data NOT LIKE '%dictation_mode%');", (b13_id,))
-            e_old_dictation = cursor.fetchone()["cnt"]
-            cursor.execute("SELECT count(*) as cnt FROM exercises WHERE lesson_id = ? AND exercise_type = 'dich_cau_dv' AND question LIKE '%Câu 80:%' AND extra_data NOT LIKE '%ngài tên gì%';", (b13_id,))
-            e_old_dv80 = cursor.fetchone()["cnt"]
-            cursor.execute("SELECT count(*) as cnt FROM exercises WHERE lesson_id = ? AND exercise_type = 'viet_lai_cau_w' AND question LIKE '%Câu 116:%' AND extra_data NOT LIKE '%möchtet ihr trinken%';", (b13_id,))
-            e_old_w116 = cursor.fetchone()["cnt"]
-            if v_cnt < 19 or e_cnt < 125 or v_old > 0 or e_missing_qa > 0 or e_old_dictation > 0 or e_old_dv80 > 0 or e_old_w116 > 0 or ("ÖK A1" in b13_gc) or ("Vowel-Shift" in b13_gc) or ("Luôn đi với" in b13_gc) or ("-est nếu gốc -t/-d" not in b13_gc) or ("b13_speakGerman('sie sind')" in b13_gc) or ("*„sien“*" in b13_gc) or ("b13_speakGerman('sie kommen, sie sind')" in b13_gc):
+            cursor.execute("SELECT count(DISTINCT exercise_type) as cnt FROM exercises WHERE lesson_id = ?;", (b13_id,))
+            t_cnt13 = cursor.fetchone()["cnt"]
+            if (
+                v_cnt != 50
+                or e_cnt != 150
+                or t_cnt13 != 18
+                or "on-tap-a1-b13-v1" not in b13_gc
+                or "Mạo từ, Động từ sein, Quốc gia – Ngôn ngữ & Phương hướng" not in b13_title
+            ):
                 need_seed_b13 = True
         if need_seed_b13:
             from lessons.a1.seed_a1_b13 import seed_lesson_13
