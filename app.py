@@ -530,6 +530,35 @@ def ensure_db_initialized():
             from lessons.a1.seed_a1_b15 import seed_lesson_15
             seed_lesson_15()
 
+        # Kiểm tra tự động nạp Bài 16 (A1 - Ôn tập §8+9)
+        cursor.execute("SELECT id, title, grammar_content FROM lessons WHERE id = 30 OR title LIKE '%Bài 16%';")
+        lesson_b16 = cursor.fetchone()
+        need_seed_b16 = False
+        if not lesson_b16:
+            need_seed_b16 = True
+        else:
+            b16_id = lesson_b16["id"]
+            b16_gc = lesson_b16["grammar_content"] or ""
+            b16_title = lesson_b16["title"] or ""
+            cursor.execute("SELECT count(*) as cnt FROM vocabularies WHERE lesson_id = ?;", (b16_id,))
+            v_cnt16 = cursor.fetchone()["cnt"]
+            cursor.execute("SELECT count(*) as cnt FROM exercises WHERE lesson_id = ?;", (b16_id,))
+            e_cnt16 = cursor.fetchone()["cnt"]
+            cursor.execute("SELECT count(DISTINCT exercise_type) as cnt FROM exercises WHERE lesson_id = ?;", (b16_id,))
+            t_cnt16 = cursor.fetchone()["cnt"]
+            if (
+                v_cnt16 != 40
+                or e_cnt16 != 150
+                or t_cnt16 != 18
+                or "on-tap-a1-b16-v1" not in b16_gc
+                or "on-tap-a1-b16-v5" not in b16_gc
+                or "Wegbeschreibung, Modalverben" not in b16_title
+            ):
+                need_seed_b16 = True
+        if need_seed_b16:
+            from lessons.a1.seed_a1_b16 import seed_lesson_16
+            seed_lesson_16()
+
         conn.close()
     except Exception as e:
         print("ensure_db_initialized:", e)

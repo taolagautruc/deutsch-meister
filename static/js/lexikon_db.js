@@ -3855,3 +3855,18 @@ if (typeof GERMAN_LEXIKON_DB !== 'undefined') {
 }
 
 
+// =============================================================================
+// BỔ SUNG 8 DANH TỪ MỚI BÀI 16 (§8+9) — BỎ QUA 32 TỪ ĐÃ CÓ TỪ BÀI TRƯỚC
+// =============================================================================
+if (typeof GERMAN_LEXIKON_DB !== 'undefined') {
+    GERMAN_LEXIKON_DB.push(
+        {"word": "Fischmarkt", "article": "der", "gender": "der", "plural": "die Fischmärkte", "indefinite": "ein Fischmarkt", "negation": "kein Fischmarkt", "meaning": "chợ cá", "category": "Chỉ đường & Địa điểm", "rule": "Danh từ ghép lấy giống theo der Markt (der), số nhiều biến âm a→ä: die Fischmärkte.", "example": "Der Fischmarkt ist gleich hier links.", "example_vi": "Chợ cá ở ngay bên trái đây."},
+        {"word": "Weg", "article": "der", "gender": "der", "plural": "die Wege", "indefinite": "ein Weg", "negation": "kein Weg", "meaning": "con đường, lối đi", "category": "Chỉ đường & Địa điểm", "rule": "Danh từ giống đực (der), số nhiều thêm -e: die Wege.", "example": "Der Weg zum Bahnhof ist einfach.", "example_vi": "Đường đến nhà ga rất đơn giản."},
+        {"word": "Prüfung", "article": "die", "gender": "die", "plural": "die Prüfungen", "indefinite": "eine Prüfung", "negation": "keine Prüfung", "meaning": "kỳ thi, bài thi", "category": "Học tập & Đời sống", "rule": "Danh từ kết thúc bằng -ung luôn mang giống cái (die), số nhiều thêm -en: die Prüfungen.", "example": "Morgen habe ich eine Prüfung.", "example_vi": "Ngày mai tôi có một kỳ thi."},
+        {"word": "Test", "article": "der", "gender": "der", "plural": "die Tests", "indefinite": "ein Test", "negation": "kein Test", "meaning": "bài kiểm tra", "category": "Học tập & Đời sống", "rule": "Danh từ giống đực (der), số nhiều thêm -s: die Tests.", "example": "Hast du den Test schon geschrieben?", "example_vi": "Bạn đã làm bài kiểm tra chưa?"},
+        {"word": "Blume", "article": "die", "gender": "die", "plural": "die Blumen", "indefinite": "eine Blume", "negation": "keine Blume", "meaning": "bông hoa", "category": "Học tập & Đời sống", "rule": "Danh từ đuôi -e mang giống cái (die), số nhiều thêm -n: die Blumen.", "example": "Sie hat die Blumen fotografiert.", "example_vi": "Cô ấy đã chụp ảnh những bông hoa."},
+        {"word": "Schwester", "article": "die", "gender": "die", "plural": "die Schwestern", "indefinite": "eine Schwester", "negation": "keine Schwester", "meaning": "chị / em gái", "category": "Học tập & Đời sống", "rule": "Danh từ chỉ người nữ giới mang giống cái (die), số nhiều thêm -n: die Schwestern.", "example": "Meine Schwester will Deutsch lernen.", "example_vi": "Em gái tôi muốn học tiếng Đức."},
+        {"word": "Mutter", "article": "die", "gender": "die", "plural": "die Mütter", "indefinite": "eine Mutter", "negation": "keine Mutter", "meaning": "mẹ", "category": "Học tập & Đời sống", "rule": "Danh từ giống cái (die), số nhiều biến âm u→ü: die Mütter.", "example": "Meine Mutter ist heute krank.", "example_vi": "Hôm nay mẹ tôi bị ốm."},
+        {"word": "Hilfe", "article": "die", "gender": "die", "plural": "nur Sg.", "indefinite": "eine Hilfe", "negation": "keine Hilfe", "meaning": "sự giúp đỡ", "category": "Học tập & Đời sống", "rule": "Danh từ trừu tượng đuôi -e mang giống cái (die), thường chỉ dùng ở số ít (nur Sg.).", "example": "Ich brauche deine Hilfe.", "example_vi": "Tôi cần sự giúp đỡ của bạn."}
+    );
+}

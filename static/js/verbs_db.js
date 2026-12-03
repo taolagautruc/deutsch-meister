@@ -2198,3 +2198,25 @@ if (typeof GERMAN_VERBS_DB !== 'undefined') {
 }
 
 
+// =============================================================================
+// BỔ SUNG ĐỘNG TỪ MỚI BÀI 16 (§8+9 - ÔN TẬP A1) - CHỈ THÊM, KHÔNG SỬA CŨ
+// (19 động từ khác: wollen, müssen, können, machen, arbeiten, lernen, hören,
+//  fotografieren, studieren, wiederholen, fahren, laufen, kommen, essen, finden,
+//  sprechen, lesen, schlafen, geben đã có ở bài trước -> bỏ qua)
+// =============================================================================
+if (typeof GERMAN_VERBS_DB !== 'undefined') {
+    GERMAN_VERBS_DB.push(
+        {
+            infinitiv: "gehen",
+            meaning: "đi (bộ)",
+            group: "BQT (sein) • Ôn tập A1 (Bài 16)",
+            stem: "geh-",
+            ending: "-en",
+            forms: { ich: "gehe", du: "gehst", er_sie_es: "geht", wir: "gehen", ihr: "geht", sie_Sie: "gehen" },
+            perfekt: "ist gegangen",
+            note: "Động từ chỉ sự di chuyển nên Perfekt dùng trợ động từ sein + Partizip II bất quy tắc gegangen.",
+            example: "Ich bin gestern ins Kino gegangen.",
+            example_vi: "Hôm qua tôi đã đi xem phim."
+        }
+    );
+}

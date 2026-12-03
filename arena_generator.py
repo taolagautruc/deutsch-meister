@@ -2482,4 +2482,218 @@ def build_arena_questions_for_user(user_id, count=70):
         return questions[:count]
     return questions
 
+# =============================================================================
+# BỔ SUNG ĐẤU TRƯỜNG BÀI 16 (§8+9 - WEGBESCHREIBUNG · MODALVERBEN · PERFEKT)
+# =============================================================================
+LESSON_ORDER_MAP[30] = ("A1", 17, "Bài 16: Ôn tập A1 — Wegbeschreibung, Modalverben (wollen, müssen, können) & Perfekt (haben / sein)")
 
+B16_ARENA_EXTENSION_20 = [
+    # 6 câu Wegbeschreibung
+    {
+        "type": "trac_nghiem",
+        "question": "Chọn giới từ chỉ đường đúng: „Gehen Sie geradeaus ___ die Brücke.“",
+        "options": ["über", "in", "auf", "an"],
+        "correct_answer": "über",
+        "accepted_answers": ["über"],
+        "explanation": "Đi băng qua cầu dùng über + Akkusativ (über die Brücke).",
+        "translation": "Ngài hãy đi thẳng qua cây cầu."
+    },
+    {
+        "type": "trac_nghiem",
+        "question": "Chọn câu đúng tại ngã tư: „___ der Kreuzung gehen Sie rechts.“",
+        "options": ["An", "In", "Auf", "Über"],
+        "correct_answer": "An",
+        "accepted_answers": ["An"],
+        "explanation": "Tại ngã tư dùng giới từ an (Dativ): An der Kreuzung gehen Sie rechts.",
+        "translation": "Ở ngã tư ngài rẽ phải."
+    },
+    {
+        "type": "dien_khuyet",
+        "question": "Điền số thứ tự: „Nehmen Sie die ___ Straße rechts.“ (thứ hai)",
+        "sentence": "Nehmen Sie die ___ Straße rechts.",
+        "correct_answer": "zweite",
+        "accepted_answers": ["zweite"],
+        "explanation": "die Straße ở số ít giống cái dùng số thứ tự zweite.",
+        "translation": "Ngài hãy rẽ vào con đường thứ hai bên phải."
+    },
+    {
+        "type": "dien_khuyet",
+        "question": "Điền từ chỉ hướng: „Gehen Sie hier ___ bis zum Park.“ (đi thẳng)",
+        "sentence": "Gehen Sie hier ___ bis zum Park.",
+        "correct_answer": "geradeaus",
+        "accepted_answers": ["geradeaus"],
+        "explanation": "Đi thẳng là geradeaus.",
+        "translation": "Ngài hãy đi thẳng ở đây cho đến công viên."
+    },
+    {
+        "type": "trac_nghiem",
+        "question": "Chọn câu hỏi đường đúng: „Wie komme ich ___ Kino?“ (das Kino)",
+        "options": ["zum", "zur", "zu der", "zu den"],
+        "correct_answer": "zum",
+        "accepted_answers": ["zum"],
+        "explanation": "das Kino (giống trung) đi với zu + dem = zum Kino.",
+        "translation": "Tôi đi đến rạp chiếu phim bằng cách nào?"
+    },
+    {
+        "type": "dich_cau_vd",
+        "question": "Dịch sang tiếng Đức: „Xin lỗi, nhà ga ở đâu ạ?“",
+        "correct_answer": "Entschuldigung, wo ist der Bahnhof?",
+        "accepted_answers": ["Entschuldigung, wo ist der Bahnhof?", "Entschuldigung wo ist der Bahnhof"],
+        "explanation": "der Bahnhof dùng Nominativ sau sein → Entschuldigung, wo ist der Bahnhof?",
+        "translation": "Xin lỗi, nhà ga ở đâu ạ?"
+    },
+    # 7 câu Modalverben (wollen, müssen, können)
+    {
+        "type": "trac_nghiem",
+        "question": "Chia wollen: „Mein Bruder ___ nächstes Jahr in Wien studieren.“",
+        "options": ["will", "willt", "willst", "wollen"],
+        "correct_answer": "will",
+        "accepted_answers": ["will"],
+        "explanation": "Ngôi er (Mein Bruder) của wollen là will, không thêm -t.",
+        "translation": "Anh trai tôi muốn học đại học ở Viên vào năm tới."
+    },
+    {
+        "type": "trac_nghiem",
+        "question": "Chia müssen: „Kinder, ihr ___ heute früh schlafen.“",
+        "options": ["müsst", "musst", "muss", "müssen"],
+        "correct_answer": "müsst",
+        "accepted_answers": ["müsst"],
+        "explanation": "Ngôi ihr của müssen giữ Umlaut ü → müsst.",
+        "translation": "Các con ơi, hôm nay các con phải đi ngủ sớm."
+    },
+    {
+        "type": "dien_khuyet",
+        "question": "Chia können lịch sự: „___ Sie das bitte wiederholen?“",
+        "sentence": "___ Sie das bitte wiederholen?",
+        "correct_answer": "Können",
+        "accepted_answers": ["Können", "können"],
+        "explanation": "Nhờ vả lịch sự với ngôi Sie dùng Können.",
+        "translation": "Ngài có thể vui lòng nhắc lại điều đó không?"
+    },
+    {
+        "type": "dien_khuyet",
+        "question": "Chia müssen: „Meine Mutter ist krank. Ich ___ heute Reis kochen.“",
+        "sentence": "Meine Mutter ist krank. Ich ___ heute Reis kochen.",
+        "correct_answer": "muss",
+        "accepted_answers": ["muss"],
+        "explanation": "Ngôi ich của müssen là muss (không thêm -e).",
+        "translation": "Mẹ tôi bị ốm. Hôm nay tôi phải nấu cơm."
+    },
+    {
+        "type": "trac_nghiem",
+        "question": "Chọn trật tự đúng: „(tôi / tối nay / có thể / đón bạn / không?)“",
+        "options": [
+            "Kannst du mich heute Abend abholen?",
+            "Kannst du abholen mich heute Abend?",
+            "Du kannst heute Abend abholen mich?",
+            "Kannst du mich heute Abend abholst?"
+        ],
+        "correct_answer": "Kannst du mich heute Abend abholen?",
+        "accepted_answers": ["Kannst du mich heute Abend abholen?"],
+        "explanation": "Động từ tách đứng cuối câu viết liền dạng nguyên mẫu abholen.",
+        "translation": "Tối nay bạn có thể đón tôi được không?"
+    },
+    {
+        "type": "dien_tao_cau",
+        "question": "Điền 2 từ (wollen + học đại học): `Wir [1] zusammen Medizin [2].`",
+        "display_frame": "Wir [1] zusammen Medizin [2].",
+        "word_bank_hints": ["wollen", "studieren", "will", "studiert"],
+        "correct_answer": "wollen / studieren",
+        "accepted_answers": ["wollen / studieren", "wollen/studieren", "wollen studieren"],
+        "explanation": "wir + wollen; động từ chính cuối câu nguyên mẫu studieren.",
+        "translation": "Chúng tôi muốn cùng nhau học ngành Y."
+    },
+    {
+        "type": "dich_cau_vd",
+        "question": "Dịch sang tiếng Đức: „Bạn có thể giúp tôi không?“ (ngôi du)",
+        "correct_answer": "Kannst du mir helfen?",
+        "accepted_answers": ["Kannst du mir helfen?", "Kannst du mir bitte helfen?"],
+        "explanation": "helfen đi với Dativ mir → Kannst du mir helfen?",
+        "translation": "Bạn có thể giúp tôi không?"
+    },
+    # 7 câu Perfekt (haben / sein & Partizip II)
+    {
+        "type": "trac_nghiem",
+        "question": "Chọn trợ động từ: „Am Wochenende ___ wir nach Dresden gefahren.“",
+        "options": ["sind", "haben", "seid", "habt"],
+        "correct_answer": "sind",
+        "accepted_answers": ["sind"],
+        "explanation": "fahren chỉ chuyển động dùng sein; ngôi wir là sind.",
+        "translation": "Cuối tuần chúng tôi đã đi đến Dresden."
+    },
+    {
+        "type": "trac_nghiem",
+        "question": "Chọn Partizip II đúng của fotografieren: „Sie hat viele Blumen ___.“",
+        "options": ["fotografiert", "gefotografiert", "fotografieren", "fotografierte"],
+        "correct_answer": "fotografiert",
+        "accepted_answers": ["fotografiert"],
+        "explanation": "Động từ đuôi -ieren không thêm ge- → fotografiert.",
+        "translation": "Cô ấy đã chụp ảnh rất nhiều hoa."
+    },
+    {
+        "type": "trac_nghiem",
+        "question": "Chọn Partizip II đúng của arbeiten: „Ich habe bei einer Bank ___.“",
+        "options": ["gearbeitet", "gearbeitt", "arbeitete", "arbeitet"],
+        "correct_answer": "gearbeitet",
+        "accepted_answers": ["gearbeitet"],
+        "explanation": "Gốc arbeit- tận cùng -t thêm -et → gearbeitet.",
+        "translation": "Tôi đã làm việc tại một ngân hàng."
+    },
+    {
+        "type": "dien_khuyet",
+        "question": "Điền trợ động từ Perfekt: „Wann ___ du gestern nach Hause gekommen?“",
+        "sentence": "Wann ___ du gestern nach Hause gekommen?",
+        "correct_answer": "bist",
+        "accepted_answers": ["bist"],
+        "explanation": "kommen chỉ chuyển động dùng sein; ngôi du là bist.",
+        "translation": "Hôm qua bạn đã về nhà lúc nào?"
+    },
+    {
+        "type": "dien_khuyet",
+        "question": "Điền Partizip II của essen: „Zum Mittag haben wir Suppe ___.“",
+        "sentence": "Zum Mittag haben wir Suppe ___.",
+        "correct_answer": "gegessen",
+        "accepted_answers": ["gegessen"],
+        "explanation": "essen có Partizip II bất quy tắc gegessen.",
+        "translation": "Bữa trưa chúng tôi đã ăn súp."
+    },
+    {
+        "type": "dien_tao_cau",
+        "question": "Điền 2 từ (Perfekt của gehen): `Jan und Jenny [1] zur Schule [2].`",
+        "display_frame": "Jan und Jenny [1] zur Schule [2].",
+        "word_bank_hints": ["sind", "gegangen", "haben", "gegeht"],
+        "correct_answer": "sind / gegangen",
+        "accepted_answers": ["sind / gegangen", "sind/gegangen", "sind gegangen"],
+        "explanation": "gehen dùng sein (số nhiều → sind) + PII bất quy tắc gegangen.",
+        "translation": "Jan và Jenny đã đi bộ đến trường."
+    },
+    {
+        "type": "dich_cau_vd",
+        "question": "Dịch sang tiếng Đức: „Hôm qua tôi đã đọc một quyển sách.“",
+        "correct_answer": "Gestern habe ich ein Buch gelesen.",
+        "accepted_answers": ["Gestern habe ich ein Buch gelesen.", "Ich habe gestern ein Buch gelesen."],
+        "explanation": "lesen dùng haben + PII gelesen → Gestern habe ich ein Buch gelesen.",
+        "translation": "Hôm qua tôi đã đọc một quyển sách."
+    }
+]
+
+_prev_build_arena_for_b16 = build_arena_questions_for_user
+
+
+def build_arena_questions_for_user(user_id, count=70):
+    questions = _prev_build_arena_for_b16(user_id, count=count)
+    allowed_lids = get_user_allowed_lessons(user_id)
+    if 30 in allowed_lids:
+        ext_items = []
+        for raw in B16_ARENA_EXTENSION_20:
+            pts = TYPE_POINTS.get(raw["type"], TYPE_POINTS["trac_nghiem"])
+            item = dict(raw)
+            item["type_label"] = pts["label"]
+            item["points_correct"] = pts["correct"]
+            item["points_wrong"] = pts["wrong"]
+            ext_items.append(item)
+        random.shuffle(ext_items)
+        questions = (ext_items[:10] + questions)
+        random.shuffle(questions)
+        return questions[:count]
+    return questions
