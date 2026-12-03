@@ -2162,3 +2162,39 @@ if (typeof GERMAN_VERBS_DB !== 'undefined') {
         }
     );
 }
+
+// =============================================================================
+// BỔ SUNG ĐỘNG TỪ MỚI BÀI 15 (§6+7 - ÔN TẬP A1) - CHỈ THÊM, KHÔNG SỬA CŨ
+// (12 động từ khác: können, müssen, sprechen, kochen, arbeiten, kosten,
+//  brauchen, essen, hängen, stehen, liegen, kaufen đã có ở bài trước -> bỏ qua)
+// =============================================================================
+if (typeof GERMAN_VERBS_DB !== 'undefined') {
+    GERMAN_VERBS_DB.push(
+        {
+            infinitiv: "funktionieren",
+            meaning: "hoạt động, chạy tốt",
+            group: "Quy tắc (Regelmäßig) • Ôn tập A1 (Bài 15)",
+            stem: "funktionier-",
+            ending: "-en",
+            forms: { ich: "funktioniere", du: "funktionierst", er_sie_es: "funktioniert", wir: "funktionieren", ihr: "funktioniert", sie_Sie: "funktionieren" },
+            perfekt: "hat funktioniert",
+            note: "Động từ có quy tắc, đuôi -ieren nên ở Perfekt không thêm ge- (hat funktioniert).",
+            example: "Mein Handy funktioniert nicht.",
+            example_vi: "Điện thoại của tôi không hoạt động."
+        },
+        {
+            infinitiv: "feiern",
+            meaning: "ăn mừng, tổ chức (tiệc)",
+            group: "Quy tắc (Regelmäßig) • Ôn tập A1 (Bài 15)",
+            stem: "feier-",
+            ending: "-n",
+            forms: { ich: "feiere", du: "feierst", er_sie_es: "feiert", wir: "feiern", ihr: "feiert", sie_Sie: "feiern" },
+            perfekt: "hat gefeiert",
+            note: "Động từ đuôi -ern; ngôi ich có thể dùng feiere hoặc feire, wir/sie/Sie chỉ thêm -n: feiern.",
+            example: "Wir feiern am fünften Mai Geburtstag.",
+            example_vi: "Chúng tôi mừng sinh nhật vào ngày 5 tháng 5."
+        }
+    );
+}
+
+

@@ -2256,3 +2256,230 @@ def build_arena_questions_for_user(user_id, count=70):
         random.shuffle(questions)
         return questions[:count]
     return questions
+LESSON_ORDER_MAP[29] = ("A1", 16, "Bài 15: Ôn tập A1 — Akkusativ, Modalverben (können/müssen), Số đếm – Số thứ tự – Ngày tháng & Giới từ chỉ vị trí + Dativ")
+
+B15_ARENA_EXTENSION_20 = [
+    # 4 câu Akkusativ
+    {
+        "type": "trac_nghiem",
+        "question": "Chọn mạo từ đúng (Akkusativ): „Wir haben ___ großen Garten.“",
+        "options": ["einen", "ein", "eine", "einem"],
+        "correct_answer": "einen",
+        "accepted_answers": ["einen"],
+        "explanation": "der Garten (giống đực) ở Akkusativ đổi sang einen.",
+        "translation": "Chúng tôi có một khu vườn rộng."
+    },
+    {
+        "type": "dien_khuyet",
+        "question": "Điền sở hữu Akkusativ (unser): „Wir besuchen ___ Onkel in Hamburg.“",
+        "sentence": "Wir besuchen ___ Onkel in Hamburg.",
+        "correct_answer": "unseren",
+        "accepted_answers": ["unseren"],
+        "explanation": "der Onkel (giống đực) làm tân ngữ Akkusativ → unseren.",
+        "translation": "Chúng tôi thăm chú của chúng tôi ở Hamburg."
+    },
+    {
+        "type": "trac_nghiem",
+        "question": "Chọn từ phủ định đúng: „Ich brauche ___ Regenschirm.“",
+        "options": ["keinen", "kein", "keine", "keinem"],
+        "correct_answer": "keinen",
+        "accepted_answers": ["keinen"],
+        "explanation": "der Regenschirm (giống đực) ở Akkusativ phủ định bằng keinen.",
+        "translation": "Tôi không cần ô."
+    },
+    {
+        "type": "dich_cau_vd",
+        "question": "Dịch sang tiếng Đức: „Cô ấy thăm ông của cô ấy.“",
+        "correct_answer": "Sie besucht ihren Opa.",
+        "accepted_answers": ["Sie besucht ihren Opa.", "Sie besucht ihren Opa"],
+        "explanation": "der Opa giống đực Akkusativ, chủ sở hữu sie → ihren Opa.",
+        "translation": "Cô ấy thăm ông của cô ấy."
+    },
+    # 3 câu Modalverben
+    {
+        "type": "trac_nghiem",
+        "question": "Chọn dạng đúng của müssen: „___ ihr am Samstag arbeiten?“",
+        "options": ["Müsst", "Musst", "Muss", "Müssen"],
+        "correct_answer": "Müsst",
+        "accepted_answers": ["Müsst"],
+        "explanation": "Ngôi ihr của müssen có umlaut ü → Müsst (du mới là musst).",
+        "translation": "Thứ Bảy các bạn có phải làm việc không?"
+    },
+    {
+        "type": "trac_nghiem",
+        "question": "Chọn câu đúng với động từ tách + modalverb:",
+        "options": [
+            "Ich muss um sechs Uhr aufstehen.",
+            "Ich muss um sechs Uhr stehe auf.",
+            "Ich muss aufstehen um sechs Uhr.",
+            "Ich aufstehe muss um sechs Uhr."
+        ],
+        "correct_answer": "Ich muss um sechs Uhr aufstehen.",
+        "accepted_answers": ["Ich muss um sechs Uhr aufstehen."],
+        "explanation": "Sau modal, động từ tách ở nguyên mẫu không tách và đứng cuối câu.",
+        "translation": "Tôi phải dậy lúc sáu giờ."
+    },
+    {
+        "type": "dien_khuyet",
+        "question": "Điền dạng đúng của können: „Er ___ drei Sprachen sprechen.“",
+        "sentence": "Er ___ drei Sprachen sprechen.",
+        "correct_answer": "kann",
+        "accepted_answers": ["kann"],
+        "explanation": "Ngôi er của können là kann (không thêm -t).",
+        "translation": "Anh ấy nói được ba ngôn ngữ."
+    },
+    # 4 câu Số đếm / Giá tiền
+    {
+        "type": "trac_nghiem",
+        "question": "Số 10.000 đọc bằng chữ tiếng Đức là gì?",
+        "options": ["zehntausend", "hunderttausend", "tausendzehn", "zehnhundert"],
+        "correct_answer": "zehntausend",
+        "accepted_answers": ["zehntausend"],
+        "explanation": "10 × 1.000 = zehntausend.",
+        "translation": "Mười nghìn."
+    },
+    {
+        "type": "trac_nghiem",
+        "question": "Cách đọc đúng của số 21 là:",
+        "options": ["einundzwanzig", "zwanzigundeins", "einsundzwanzig", "zweiundzwanzig"],
+        "correct_answer": "einundzwanzig",
+        "accepted_answers": ["einundzwanzig"],
+        "explanation": "Đơn vị đứng trước: ein + und + zwanzig.",
+        "translation": "Hai mươi mốt."
+    },
+    {
+        "type": "dien_khuyet",
+        "question": "Viết bằng chữ giá tiền 2,50 €: „Der Kaffee kostet ___“ (zwei Euro ...)",
+        "sentence": "Der Kaffee kostet zwei Euro ___",
+        "correct_answer": "fünfzig",
+        "accepted_answers": ["fünfzig", "fuenfzig", "zwei Euro fünfzig"],
+        "explanation": "2,50 € đọc là zwei Euro fünfzig.",
+        "translation": "Cà phê giá 2 euro 50 xu."
+    },
+    {
+        "type": "noi_o",
+        "question": "Nối số với cách đọc tiếng Đức:",
+        "pairs": [
+            {"left": "16", "right": "sechzehn"},
+            {"left": "17", "right": "siebzehn"},
+            {"left": "30", "right": "dreißig"},
+            {"left": "101", "right": "einhunderteins"}
+        ],
+        "correct_answer": "16 ↔ sechzehn; 17 ↔ siebzehn; 30 ↔ dreißig; 101 ↔ einhunderteins",
+        "explanation": "sechzehn bỏ s, siebzehn bỏ en, dreißig có ß, 101 cuối số dùng eins.",
+        "translation": "mười sáu; mười bảy; ba mươi; một trăm linh một."
+    },
+    # 4 câu Số thứ tự / Ngày sinh
+    {
+        "type": "trac_nghiem",
+        "question": "Chọn số thứ tự đúng cho 3.: „Ich bin am ___ Mai geboren.“",
+        "options": ["dritten", "dritte", "dreiten", "drei"],
+        "correct_answer": "dritten",
+        "accepted_answers": ["dritten"],
+        "explanation": "Sau am (Dativ) số thứ tự thêm -en; 3 bất quy tắc → dritten.",
+        "translation": "Tôi sinh ngày 3 tháng 5."
+    },
+    {
+        "type": "trac_nghiem",
+        "question": "Chọn số thứ tự đúng (Nominativ): „Heute ist der ___ Dezember.“ (7.)",
+        "options": ["siebte", "siebten", "siebzehnte", "sieben"],
+        "correct_answer": "siebte",
+        "accepted_answers": ["siebte"],
+        "explanation": "Sau der (Nominativ) dùng đuôi -e; 7 bất quy tắc là siebte.",
+        "translation": "Hôm nay là ngày 7 tháng 12."
+    },
+    {
+        "type": "dien_khuyet",
+        "question": "Viết năm 2012 bằng chữ: „Meine Tochter ist ___ geboren.“",
+        "sentence": "Meine Tochter ist ___ geboren.",
+        "correct_answer": "zweitausendzwölf",
+        "accepted_answers": ["zweitausendzwölf", "zweitausend zwölf", "zweitausendzwoelf"],
+        "explanation": "Năm từ 2000 trở đi đọc như số đếm thường: zweitausendzwölf.",
+        "translation": "Con gái tôi sinh năm 2012."
+    },
+    {
+        "type": "dien_tao_cau",
+        "question": "Điền 2 từ (ngày 12.4.1990): `Ich bin am [1] April [2] geboren.`",
+        "display_frame": "Ich bin am [1] April [2] geboren.",
+        "word_bank_hints": ["zwölften", "neunzehnhundertneunzig", "zwölfte", "neunzehnhundert"],
+        "correct_answer": "zwölften / neunzehnhundertneunzig",
+        "accepted_answers": ["zwölften / neunzehnhundertneunzig", "zwölften/neunzehnhundertneunzig", "zwölften neunzehnhundertneunzig"],
+        "explanation": "12. sau am là zwölften; năm 1990 là neunzehnhundertneunzig.",
+        "translation": "Tôi sinh ngày 12 tháng 4 năm 1990."
+    },
+    # 3 câu Dativ vị trí
+    {
+        "type": "trac_nghiem",
+        "question": "Chọn đáp án đúng: „Das Foto hängt ___ Wand.“",
+        "options": ["an der", "auf der", "an dem", "in der"],
+        "correct_answer": "an der",
+        "accepted_answers": ["an der"],
+        "explanation": "Treo sát mặt tường thẳng đứng dùng an + die Wand (Dativ → der) = an der Wand.",
+        "translation": "Bức ảnh treo trên tường."
+    },
+    {
+        "type": "trac_nghiem",
+        "question": "Chọn đáp án đúng: „Die Flasche steht ___ Tisch.“",
+        "options": ["auf dem", "auf der", "an der", "in dem"],
+        "correct_answer": "auf dem",
+        "accepted_answers": ["auf dem"],
+        "explanation": "Trên bề mặt dùng auf; der Tisch ở Dativ → dem.",
+        "translation": "Cái chai đứng trên bàn."
+    },
+    {
+        "type": "dien_khuyet",
+        "question": "Điền mạo từ Dativ: „Das Glas steht neben ___ Flasche.“",
+        "sentence": "Das Glas steht neben ___ Flasche.",
+        "correct_answer": "der",
+        "accepted_answers": ["der"],
+        "explanation": "die Flasche (giống cái) ở Dativ đổi thành der.",
+        "translation": "Cái ly đứng cạnh cái chai."
+    },
+    # 2 câu Tòa nhà (Gebäudeplan)
+    {
+        "type": "trac_nghiem",
+        "question": "Theo sơ đồ tòa nhà: văn phòng ở tầng 1 (erste Etage) bên trái. Câu đúng là:",
+        "options": [
+            "Das Büro liegt in der ersten Etage links.",
+            "Das Büro liegt in dem erste Etage links.",
+            "Das Büro liegt im Erdgeschoss links.",
+            "Das Büro liegt in der erste Etage links."
+        ],
+        "correct_answer": "Das Büro liegt in der ersten Etage links.",
+        "accepted_answers": ["Das Büro liegt in der ersten Etage links."],
+        "explanation": "die Etage giống cái → in der + số thứ tự -en (ersten).",
+        "translation": "Văn phòng nằm ở tầng một (1.) bên trái."
+    },
+    {
+        "type": "dien_khuyet",
+        "question": "Hoàn thành câu về lối vào ở tầng trệt: „Der Eingang liegt ___ Erdgeschoss links.“",
+        "sentence": "Der Eingang liegt ___ Erdgeschoss links.",
+        "correct_answer": "im",
+        "accepted_answers": ["im", "in dem"],
+        "explanation": "das Erdgeschoss ở Dativ → in dem = im Erdgeschoss.",
+        "translation": "Lối vào nằm ở tầng trệt bên trái."
+    }
+]
+
+_prev_build_arena_for_b15 = build_arena_questions_for_user
+
+
+def build_arena_questions_for_user(user_id, count=70):
+    questions = _prev_build_arena_for_b15(user_id, count=count)
+    allowed_lids = get_user_allowed_lessons(user_id)
+    if 29 in allowed_lids:
+        ext_items = []
+        for raw in B15_ARENA_EXTENSION_20:
+            pts = TYPE_POINTS.get(raw["type"], TYPE_POINTS["trac_nghiem"])
+            item = dict(raw)
+            item["type_label"] = pts["label"]
+            item["points_correct"] = pts["correct"]
+            item["points_wrong"] = pts["wrong"]
+            ext_items.append(item)
+        random.shuffle(ext_items)
+        questions = (ext_items[:10] + questions)
+        random.shuffle(questions)
+        return questions[:count]
+    return questions
+
+

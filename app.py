@@ -500,7 +500,36 @@ def ensure_db_initialized():
         if need_seed_b14:
             from lessons.a1.seed_a1_b14 import seed_lesson_14
             seed_lesson_14()
-            
+
+        # Kiểm tra tự động nạp Bài 15 (A1 - Ôn tập §6+7)
+        cursor.execute("SELECT id, title, grammar_content FROM lessons WHERE id = 29 OR title LIKE '%Bài 15%';")
+        lesson_b15 = cursor.fetchone()
+        need_seed_b15 = False
+        if not lesson_b15:
+            need_seed_b15 = True
+        else:
+            b15_id = lesson_b15["id"]
+            b15_gc = lesson_b15["grammar_content"] or ""
+            b15_title = lesson_b15["title"] or ""
+            cursor.execute("SELECT count(*) as cnt FROM vocabularies WHERE lesson_id = ?;", (b15_id,))
+            v_cnt15 = cursor.fetchone()["cnt"]
+            cursor.execute("SELECT count(*) as cnt FROM exercises WHERE lesson_id = ?;", (b15_id,))
+            e_cnt15 = cursor.fetchone()["cnt"]
+            cursor.execute("SELECT count(DISTINCT exercise_type) as cnt FROM exercises WHERE lesson_id = ?;", (b15_id,))
+            t_cnt15 = cursor.fetchone()["cnt"]
+            if (
+                v_cnt15 != 40
+                or e_cnt15 != 150
+                or t_cnt15 != 18
+                or "on-tap-a1-b15-v1" not in b15_gc
+                or "on-tap-a1-b15-v6" not in b15_gc
+                or "Akkusativ, Modalverben" not in b15_title
+            ):
+                need_seed_b15 = True
+        if need_seed_b15:
+            from lessons.a1.seed_a1_b15 import seed_lesson_15
+            seed_lesson_15()
+
         conn.close()
     except Exception as e:
         print("ensure_db_initialized:", e)
