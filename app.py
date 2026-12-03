@@ -559,6 +559,35 @@ def ensure_db_initialized():
             from lessons.a1.seed_a1_b16 import seed_lesson_16
             seed_lesson_16()
 
+        # Kiểm tra tự động nạp Bài 17 (A1 - Ôn tập §10+11)
+        cursor.execute("SELECT id, title, grammar_content FROM lessons WHERE id = 31 OR title LIKE '%Bài 17%';")
+        lesson_b17 = cursor.fetchone()
+        need_seed_b17 = False
+        if not lesson_b17:
+            need_seed_b17 = True
+        else:
+            b17_id = lesson_b17["id"]
+            b17_gc = lesson_b17["grammar_content"] or ""
+            b17_title = lesson_b17["title"] or ""
+            cursor.execute("SELECT count(*) as cnt FROM vocabularies WHERE lesson_id = ?;", (b17_id,))
+            v_cnt17 = cursor.fetchone()["cnt"]
+            cursor.execute("SELECT count(*) as cnt FROM exercises WHERE lesson_id = ?;", (b17_id,))
+            e_cnt17 = cursor.fetchone()["cnt"]
+            cursor.execute("SELECT count(DISTINCT exercise_type) as cnt FROM exercises WHERE lesson_id = ?;", (b17_id,))
+            t_cnt17 = cursor.fetchone()["cnt"]
+            if (
+                v_cnt17 != 50
+                or e_cnt17 != 150
+                or t_cnt17 != 18
+                or "on-tap-a1-b17-v1" not in b17_gc
+                or "on-tap-a1-b17-v6" not in b17_gc
+                or "Komparativ & Superlativ" not in b17_title
+            ):
+                need_seed_b17 = True
+        if need_seed_b17:
+            from lessons.a1.seed_a1_b17 import seed_lesson_17
+            seed_lesson_17()
+
         conn.close()
     except Exception as e:
         print("ensure_db_initialized:", e)

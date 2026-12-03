@@ -2220,3 +2220,37 @@ if (typeof GERMAN_VERBS_DB !== 'undefined') {
         }
     );
 }
+// =============================================================================
+// BỔ SUNG ĐỘNG TỪ MỚI BÀI 17 (§10+11 - ÔN TẬP A1) - CHỈ THÊM, KHÔNG SỬA CŨ
+// (18 động từ khác: tragen, kaufen, verkaufen, mieten, finden, nehmen, suchen,
+//  besuchen, mögen, möchten, sprechen, probieren, anprobieren, vergleichen,
+//  empfehlen, brauchen, bestellen, gefallen đã có ở bài trước -> bỏ qua)
+// =============================================================================
+if (typeof GERMAN_VERBS_DB !== 'undefined') {
+    GERMAN_VERBS_DB.push(
+        {
+            infinitiv: "schauen",
+            meaning: "xem, nhìn",
+            group: "Quy tắc (Regelmäßig) • Ôn tập A1 (Bài 17)",
+            stem: "schau-",
+            ending: "-en",
+            forms: { ich: "schaue", du: "schaust", er_sie_es: "schaut", wir: "schauen", ihr: "schaut", sie_Sie: "schauen" },
+            perfekt: "hat geschaut",
+            note: "Động từ có quy tắc, đi với tân ngữ Akkusativ khi mang nghĩa xem phim/chương trình (einen Film schauen).",
+            example: "Welchen Film schaust du gern?",
+            example_vi: "Bạn thích xem bộ phim nào?"
+        },
+        {
+            infinitiv: "bevorzugen",
+            meaning: "ưa chuộng hơn",
+            group: "Không tách (be-) • Ôn tập A1 (Bài 17)",
+            stem: "bevorzug-",
+            ending: "-en",
+            forms: { ich: "bevorzuge", du: "bevorzugst", er_sie_es: "bevorzugt", wir: "bevorzugen", ihr: "bevorzugt", sie_Sie: "bevorzugen" },
+            perfekt: "hat bevorzugt",
+            note: "Tiền tố không tách be- nên Partizip II không thêm ge- (hat bevorzugt); đi với Akkusativ.",
+            example: "Mein Vater bevorzugt dunklen Kaffee.",
+            example_vi: "Bố tôi ưa chuộng cà phê đậm hơn."
+        }
+    );
+}

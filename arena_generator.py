@@ -2697,3 +2697,215 @@ def build_arena_questions_for_user(user_id, count=70):
         random.shuffle(questions)
         return questions[:count]
     return questions
+# =============================================================================
+# BỔ SUNG ĐẤU TRƯỜNG BÀI 17 (§10+11 - KOMPARATION · DIES-/WELCH- · ADJ IM AKK)
+# =============================================================================
+LESSON_ORDER_MAP[31] = ("A1", 18, "Bài 17: Ôn tập A1 — Komparativ & Superlativ, Demonstrativ- & Fragepronomen (dies- / welch-) & Adjektive im Akkusativ")
+
+B17_ARENA_EXTENSION_20 = [
+    # 5 câu Komparativ
+    {
+        "type": "trac_nghiem",
+        "question": "Chọn dạng đúng: „Ich lese ___ Bücher als Comics.“",
+        "options": ["lieber", "gern", "am liebsten", "besser"],
+        "correct_answer": "lieber",
+        "accepted_answers": ["lieber"],
+        "explanation": "So sánh hơn đi với als của gern là lieber.",
+        "translation": "Tôi thích đọc sách hơn truyện tranh."
+    },
+    {
+        "type": "trac_nghiem",
+        "question": "Chọn Komparativ đúng của teuer: „Dieser Mantel ist ___ als die Jacke.“",
+        "options": ["teurer", "teuerer", "am teuersten", "teure"],
+        "correct_answer": "teurer",
+        "accepted_answers": ["teurer"],
+        "explanation": "Tính từ teuer rơi chữ e trước r ở Komparativ → teurer.",
+        "translation": "Chiếc áo khoác dài này đắt hơn chiếc áo khoác ngắn."
+    },
+    {
+        "type": "dien_khuyet",
+        "question": "Điền Komparativ của gut: „Quynh lernt ___ Deutsch als Manh.“",
+        "sentence": "Quynh lernt ___ Deutsch als Manh.",
+        "correct_answer": "besser",
+        "accepted_answers": ["besser"],
+        "explanation": "gut bất quy tắc sang Komparativ là besser.",
+        "translation": "Quỳnh học tiếng Đức giỏi hơn Mạnh."
+    },
+    {
+        "type": "dien_khuyet",
+        "question": "Điền từ so sánh hơn: „Berlin ist größer ___ Bonn.“",
+        "sentence": "Berlin ist größer ___ Bonn.",
+        "correct_answer": "als",
+        "accepted_answers": ["als"],
+        "explanation": "So sánh hơn bắt buộc đi với als (không dùng wie).",
+        "translation": "Berlin lớn hơn Bonn."
+    },
+    {
+        "type": "dien_khuyet",
+        "question": "Điền Komparativ của dunkel: „Das Schlafzimmer ist ___ als das Wohnzimmer.“",
+        "sentence": "Das Schlafzimmer ist ___ als das Wohnzimmer.",
+        "correct_answer": "dunkler",
+        "accepted_answers": ["dunkler"],
+        "explanation": "dunkel rơi chữ e trước l ở Komparativ → dunkler.",
+        "translation": "Phòng ngủ tối hơn phòng khách."
+    },
+    # 5 câu Superlativ
+    {
+        "type": "trac_nghiem",
+        "question": "Chọn Superlativ đúng của groß: „Dieses Zimmer ist ___.“",
+        "options": ["am größten", "am größesten", "am großten", "größer"],
+        "correct_answer": "am größten",
+        "accepted_answers": ["am größten"],
+        "explanation": "Ngoại lệ của groß ở Superlativ là am größten (không thêm e).",
+        "translation": "Căn phòng này là rộng nhất."
+    },
+    {
+        "type": "trac_nghiem",
+        "question": "Chọn Superlativ đúng của gern: „Er trinkt ___ Kamillentee.“",
+        "options": ["am liebsten", "am gernsten", "am besten", "lieber"],
+        "correct_answer": "am liebsten",
+        "accepted_answers": ["am liebsten"],
+        "explanation": "Superlativ bất quy tắc của gern là am liebsten.",
+        "translation": "Anh ấy thích uống trà hoa cúc nhất."
+    },
+    {
+        "type": "dien_khuyet",
+        "question": "Điền Superlativ của viel (có am): „Ich esse viel Gemüse, ___ Weißkohl.“",
+        "sentence": "Ich esse viel Gemüse, ___ Weißkohl.",
+        "correct_answer": "am meisten",
+        "accepted_answers": ["am meisten"],
+        "explanation": "viel → mehr → am meisten.",
+        "translation": "Tôi ăn nhiều rau củ, nhiều nhất là bắp cải trắng."
+    },
+    {
+        "type": "dien_khuyet",
+        "question": "Điền Superlativ của alt (có am): „Meine Oma ist in der Familie ___.“",
+        "sentence": "Meine Oma ist in der Familie ___.",
+        "correct_answer": "am ältesten",
+        "accepted_answers": ["am ältesten", "am aeltesten"],
+        "explanation": "alt thêm Umlaut ä và -esten → am ältesten.",
+        "translation": "Bà tôi là người lớn tuổi nhất trong gia đình."
+    },
+    {
+        "type": "trac_nghiem",
+        "question": "Chọn Superlativ đúng của hoch: „Welcher Berg ist ___?“",
+        "options": ["am höchsten", "am höhsten", "am hochsten", "höher"],
+        "correct_answer": "am höchsten",
+        "accepted_answers": ["am höchsten"],
+        "explanation": "Superlativ của hoch giữ nguyên ch → am höchsten.",
+        "translation": "Ngọn núi nào cao nhất?"
+    },
+    # 5 câu welch- / dies-
+    {
+        "type": "trac_nghiem",
+        "question": "Chọn từ đúng: „___ Kühlschrank findest du besser?“",
+        "options": ["Welchen", "Welcher", "Welches", "Welche"],
+        "correct_answer": "Welchen",
+        "accepted_answers": ["Welchen"],
+        "explanation": "der Kühlschrank (m) là tân ngữ Akkusativ của finden → Welchen.",
+        "translation": "Bạn thấy chiếc tủ lạnh nào tốt hơn?"
+    },
+    {
+        "type": "trac_nghiem",
+        "question": "Chọn từ đúng: „___ Kühlschrank ist günstiger?“",
+        "options": ["Welcher", "Welchen", "Welches", "Welche"],
+        "correct_answer": "Welcher",
+        "accepted_answers": ["Welcher"],
+        "explanation": "der Kühlschrank làm chủ ngữ Nominativ của ist → Welcher.",
+        "translation": "Chiếc tủ lạnh nào rẻ hơn?"
+    },
+    {
+        "type": "dien_khuyet",
+        "question": "Điền dạng welch-: „___ Mädchen mag er in der Schule?“",
+        "sentence": "___ Mädchen mag er in der Schule?",
+        "correct_answer": "Welches",
+        "accepted_answers": ["Welches", "welches"],
+        "explanation": "das Mädchen là giống trung (đuôi -chen) → Welches.",
+        "translation": "Anh ấy thích cô gái nào ở trường?"
+    },
+    {
+        "type": "dien_khuyet",
+        "question": "Điền dạng dies- đứng độc lập: „Welchen Pullover nimmst du? — Ich nehme ___.“",
+        "sentence": "Welchen Pullover nimmst du? — Ich nehme ___.",
+        "correct_answer": "diesen",
+        "accepted_answers": ["diesen"],
+        "explanation": "der Pullover (m) sau nehmen ở Akkusativ → diesen.",
+        "translation": "Bạn lấy chiếc áo len nào? — Tôi lấy chiếc này."
+    },
+    {
+        "type": "dich_cau_vd",
+        "question": "Dịch sang tiếng Đức: „Ngài muốn thuê căn hộ nào?“",
+        "correct_answer": "Welche Wohnung möchten Sie mieten?",
+        "accepted_answers": ["Welche Wohnung möchten Sie mieten?", "Welche Wohnung moechten Sie mieten?"],
+        "explanation": "die Wohnung (f) Akkusativ → Welche Wohnung möchten Sie mieten?",
+        "translation": "Ngài muốn thuê căn hộ nào?"
+    },
+    # 5 câu Adjektive im Akkusativ
+    {
+        "type": "trac_nghiem",
+        "question": "Chọn cụm đúng: „Ich möchte ___ Kleid kaufen.“ (grün)",
+        "options": ["ein grünes", "ein grüne", "einen grünen", "ein grün"],
+        "correct_answer": "ein grünes",
+        "accepted_answers": ["ein grünes"],
+        "explanation": "das Kleid (n) sau ein ở Akkusativ thêm -es → ein grünes Kleid.",
+        "translation": "Tôi muốn mua một chiếc đầm màu xanh lá."
+    },
+    {
+        "type": "trac_nghiem",
+        "question": "Chọn cụm đúng: „Er hat ___ Hund gekauft.“ (braun)",
+        "options": ["einen braunen", "einen braune", "ein braunes", "ein brauner"],
+        "correct_answer": "einen braunen",
+        "accepted_answers": ["einen braunen"],
+        "explanation": "der Hund (m) ở Akkusativ → einen braunen Hund.",
+        "translation": "Anh ấy đã mua một con chó màu nâu."
+    },
+    {
+        "type": "dien_khuyet",
+        "question": "Chia tính từ blau: „Anna trägt eine ___ Bluse.“",
+        "sentence": "Anna trägt eine ___ Bluse.",
+        "correct_answer": "blaue",
+        "accepted_answers": ["blaue"],
+        "explanation": "die Bluse (f) sau eine ở Akkusativ thêm -e → blaue.",
+        "translation": "Anna mặc một chiếc áo sơ mi nữ màu xanh dương."
+    },
+    {
+        "type": "dien_tao_cau",
+        "question": "Điền 2 từ (ein + alt): `Heute besuche ich [1] [2] Museum.`",
+        "display_frame": "Heute besuche ich [1] [2] Museum.",
+        "word_bank_hints": ["ein", "altes", "einen", "alten"],
+        "correct_answer": "ein / altes",
+        "accepted_answers": ["ein / altes", "ein/altes", "ein altes"],
+        "explanation": "das Museum (n) ở Akkusativ → ein altes Museum.",
+        "translation": "Hôm nay tôi tham quan một viện bảo tàng cổ."
+    },
+    {
+        "type": "trac_nghiem",
+        "question": "Chọn từ đúng: „Ich brauche keine ___ Schuhe.“ (neu)",
+        "options": ["neuen", "neue", "neues", "neuer"],
+        "correct_answer": "neuen",
+        "accepted_answers": ["neuen"],
+        "explanation": "Số nhiều có mạo từ phủ định keine → tính từ thêm đuôi -en (keine neuen Schuhe).",
+        "translation": "Tôi không cần những đôi giày mới."
+    }
+]
+
+_prev_build_arena_for_b17 = build_arena_questions_for_user
+
+
+def build_arena_questions_for_user(user_id, count=70):
+    questions = _prev_build_arena_for_b17(user_id, count=count)
+    allowed_lids = get_user_allowed_lessons(user_id)
+    if 31 in allowed_lids:
+        ext_items = []
+        for raw in B17_ARENA_EXTENSION_20:
+            pts = TYPE_POINTS.get(raw["type"], TYPE_POINTS["trac_nghiem"])
+            item = dict(raw)
+            item["type_label"] = pts["label"]
+            item["points_correct"] = pts["correct"]
+            item["points_wrong"] = pts["wrong"]
+            ext_items.append(item)
+        random.shuffle(ext_items)
+        questions = (ext_items[:10] + questions)
+        random.shuffle(questions)
+        return questions[:count]
+    return questions
