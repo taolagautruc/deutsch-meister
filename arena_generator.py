@@ -2909,3 +2909,225 @@ def build_arena_questions_for_user(user_id, count=70):
         random.shuffle(questions)
         return questions[:count]
     return questions
+# =============================================================================
+# BỔ SUNG ĐẤU TRƯỜNG BÀI 18 (§12 - MODALVERBEN DÜRFEN/MÜSSEN & IMPERATIV)
+# (7 dürfen/nicht dürfen · 6 müssen · 7 Imperativ = 20 câu)
+# =============================================================================
+LESSON_ORDER_MAP[32] = ("A1", 19, "Bài 18: Ôn tập A1 — Modalverben (dürfen, nicht dürfen & müssen) & Imperativ")
+
+B18_ARENA_EXTENSION_20 = [
+    # 7 câu dürfen / nicht dürfen
+    {
+        "type": "trac_nghiem",
+        "question": "Chọn dạng đúng: „In der U-Bahn ___ man nicht rauchen.“",
+        "options": ["darf", "muss", "dürfen", "darfst"],
+        "correct_answer": "darf",
+        "accepted_answers": ["darf"],
+        "explanation": "Lệnh cấm nơi công cộng dùng nicht dürfen; chủ ngữ man đi với darf.",
+        "translation": "Trong tàu điện ngầm người ta không được phép hút thuốc."
+    },
+    {
+        "type": "trac_nghiem",
+        "question": "Chọn dạng đúng: „Mama, ___ ich heute Abend ins Kino gehen?“",
+        "options": ["darf", "darfst", "muss", "dürfen"],
+        "correct_answer": "darf",
+        "accepted_answers": ["darf"],
+        "explanation": "Câu hỏi xin phép với ngôi ich → darf.",
+        "translation": "Mẹ ơi, tối nay con có được phép đi rạp chiếu phim không?"
+    },
+    {
+        "type": "trac_nghiem",
+        "question": "Chọn dạng đúng: „Kinder, ___ ihr hier im Garten spielen?“",
+        "options": ["dürft", "dürfen", "darf", "müsst"],
+        "correct_answer": "dürft",
+        "accepted_answers": ["dürft"],
+        "explanation": "Ngôi ihr của dürfen chia là dürft.",
+        "translation": "Các em ơi, các em có được phép chơi trong vườn ở đây không?"
+    },
+    {
+        "type": "dien_khuyet",
+        "question": "Điền dạng đúng của dürfen: „Frau Meier, Sie ___ hier nicht telefonieren.“",
+        "sentence": "Frau Meier, Sie ___ hier nicht telefonieren.",
+        "correct_answer": "dürfen",
+        "accepted_answers": ["dürfen", "duerfen"],
+        "explanation": "Ngôi lịch sự Sie của dürfen chia là dürfen.",
+        "translation": "Bà Meier, bà không được phép gọi điện ở đây."
+    },
+    {
+        "type": "dien_khuyet",
+        "question": "Điền dạng đúng của dürfen: „___ du heute mit deinen Freunden ausgehen?“",
+        "sentence": "___ du heute mit deinen Freunden ausgehen?",
+        "correct_answer": "Darfst",
+        "accepted_answers": ["Darfst", "darfst"],
+        "explanation": "Ngôi du của dürfen chia là darfst.",
+        "translation": "Hôm nay bạn có được phép đi chơi với bạn bè không?"
+    },
+    {
+        "type": "dich_cau_vd",
+        "question": "Dịch sang tiếng Đức: „Ở đây người ta không được phép đỗ xe.“",
+        "correct_answer": "Hier darf man nicht parken.",
+        "accepted_answers": ["Hier darf man nicht parken.", "Man darf hier nicht parken."],
+        "explanation": "Biển báo cấm dùng nicht dürfen → Hier darf man nicht parken.",
+        "translation": "Ở đây người ta không được phép đỗ xe."
+    },
+    {
+        "type": "trac_nghiem",
+        "question": "Chọn câu đúng với dürfen:",
+        "options": [
+            "Die Kinder dürfen im Garten spielen.",
+            "Die Kinder dürfen spielen im Garten.",
+            "Die Kinder im Garten dürfen spielen.",
+            "Die Kinder darfen im Garten spielen."
+        ],
+        "correct_answer": "Die Kinder dürfen im Garten spielen.",
+        "accepted_answers": ["Die Kinder dürfen im Garten spielen."],
+        "explanation": "Khung câu Modalverb: dürfen ở vị trí 2, nguyên mẫu spielen ở cuối câu.",
+        "translation": "Bọn trẻ được phép chơi trong vườn."
+    },
+    # 6 câu müssen / nicht müssen
+    {
+        "type": "trac_nghiem",
+        "question": "Chọn dạng đúng: „Ich bin krank. Ich ___ Medikamente einnehmen.“",
+        "options": ["muss", "musst", "darf", "müssen"],
+        "correct_answer": "muss",
+        "accepted_answers": ["muss"],
+        "explanation": "Bị ốm bắt buộc uống thuốc; ngôi ich của müssen là muss.",
+        "translation": "Tôi bị ốm. Tôi phải uống thuốc."
+    },
+    {
+        "type": "trac_nghiem",
+        "question": "Chọn dạng đúng: „Der Kühlschrank ist leer. Wir ___ heute einkaufen.“",
+        "options": ["müssen", "dürfen", "musst", "muss"],
+        "correct_answer": "müssen",
+        "accepted_answers": ["müssen"],
+        "explanation": "Ngôi wir của müssen là müssen.",
+        "translation": "Tủ lạnh trống rỗng rồi. Hôm nay chúng ta phải đi mua sắm."
+    },
+    {
+        "type": "dien_khuyet",
+        "question": "Điền dạng đúng của müssen: „___ du heute Hausaufgaben machen?“",
+        "sentence": "___ du heute Hausaufgaben machen?",
+        "correct_answer": "Musst",
+        "accepted_answers": ["Musst", "musst"],
+        "explanation": "Ngôi du của müssen chia là musst.",
+        "translation": "Hôm nay bạn có phải làm bài tập về nhà không?"
+    },
+    {
+        "type": "dien_khuyet",
+        "question": "Điền dạng đúng của müssen: „Ihr ___ morgen früh aufstehen.“",
+        "sentence": "Ihr ___ morgen früh aufstehen.",
+        "correct_answer": "müsst",
+        "accepted_answers": ["müsst", "muesst"],
+        "explanation": "Ngôi ihr của müssen giữ Umlaut ü → müsst.",
+        "translation": "Ngày mai các bạn phải dậy sớm."
+    },
+    {
+        "type": "trac_nghiem",
+        "question": "Câu „Am Sonntag muss ich nicht arbeiten.“ có nghĩa là gì?",
+        "options": [
+            "Chủ nhật tôi không cần phải làm việc.",
+            "Chủ nhật tôi bị cấm làm việc.",
+            "Chủ nhật tôi phải làm việc.",
+            "Chủ nhật tôi được phép nghỉ học."
+        ],
+        "correct_answer": "Chủ nhật tôi không cần phải làm việc.",
+        "accepted_answers": ["Chủ nhật tôi không cần phải làm việc."],
+        "explanation": "nicht müssen mang nghĩa không cần phải (không bắt buộc), khác hẳn nicht dürfen (cấm).",
+        "translation": "Chủ nhật tôi không cần phải làm việc."
+    },
+    {
+        "type": "dien_tao_cau",
+        "question": "Điền 2 từ (müssen + einnehmen): `Ich bin krank und [1] Medikamente [2].`",
+        "display_frame": "Ich bin krank und [1] Medikamente [2].",
+        "word_bank_hints": ["muss", "einnehmen", "nehme", "ein"],
+        "correct_answer": "muss / einnehmen",
+        "accepted_answers": ["muss / einnehmen", "muss/einnehmen", "muss einnehmen"],
+        "explanation": "Ngôi ich → muss; động từ tách đi với Modalverb viết liền nguyên mẫu cuối câu → einnehmen.",
+        "translation": "Tôi bị ốm và phải uống thuốc."
+    },
+    # 7 câu Imperativ (du / ihr / Sie)
+    {
+        "type": "trac_nghiem",
+        "question": "Chọn Imperativ đúng (ngôi du, geben): „___ mir bitte die Butter!“",
+        "options": ["Gib", "Geb", "Gebe", "Gibst"],
+        "correct_answer": "Gib",
+        "accepted_answers": ["Gib"],
+        "explanation": "geben đổi nguyên âm e → i ở ngôi du, bỏ -st → Gib.",
+        "translation": "Làm ơn đưa cho tôi bơ với!"
+    },
+    {
+        "type": "trac_nghiem",
+        "question": "Chọn Imperativ đúng (ngôi du, fahren): „___ bitte langsam!“",
+        "options": ["Fahr", "Fähr", "Fährst", "Fahrt"],
+        "correct_answer": "Fahr",
+        "accepted_answers": ["Fahr"],
+        "explanation": "Imperativ ngôi du bỏ Umlaut ä → Fahr.",
+        "translation": "Làm ơn lái xe chậm thôi nhé!"
+    },
+    {
+        "type": "trac_nghiem",
+        "question": "Chọn Imperativ đúng (ngôi ihr, nehmen): „___ die U-Bahn Linie drei!“",
+        "options": ["Nehmt", "Nimmt", "Nimm", "Nehmen"],
+        "correct_answer": "Nehmt",
+        "accepted_answers": ["Nehmt"],
+        "explanation": "Imperativ ngôi ihr lấy dạng chia ihr nehmt bỏ ihr → Nehmt.",
+        "translation": "Các bạn hãy đi tàu điện ngầm tuyến số 3!"
+    },
+    {
+        "type": "dien_khuyet",
+        "question": "Điền Imperativ ngôi du của warten: „___ bitte fünf Minuten auf mich!“",
+        "sentence": "___ bitte fünf Minuten auf mich!",
+        "correct_answer": "Warte",
+        "accepted_answers": ["Warte", "warte"],
+        "explanation": "Gốc wart- tận cùng bằng -t nên thêm -e ở Imperativ ngôi du → Warte.",
+        "translation": "Làm ơn đợi mình năm phút nhé!"
+    },
+    {
+        "type": "dien_khuyet",
+        "question": "Điền Imperativ ngôi du của sein: „___ bitte pünktlich!“",
+        "sentence": "___ bitte pünktlich!",
+        "correct_answer": "Sei",
+        "accepted_answers": ["Sei", "sei"],
+        "explanation": "Ngoại lệ của sein ở Imperativ ngôi du là Sei.",
+        "translation": "Làm ơn hãy đúng giờ nhé!"
+    },
+    {
+        "type": "dien_tao_cau",
+        "question": "Điền 2 từ (Imperativ ngôi Sie của aussteigen): `[1] Sie am Hauptbahnhof [2]!`",
+        "display_frame": "[1] Sie am Hauptbahnhof [2]!",
+        "word_bank_hints": ["Steigen", "aus", "Aussteigen", "ein"],
+        "correct_answer": "Steigen / aus",
+        "accepted_answers": ["Steigen / aus", "Steigen/aus", "Steigen aus"],
+        "explanation": "Imperativ ngôi Sie của động từ tách aussteigen: Steigen Sie ... aus!",
+        "translation": "Ngài hãy xuống ở nhà ga trung tâm!"
+    },
+    {
+        "type": "dich_cau_vd",
+        "question": "Dịch sang tiếng Đức (ngôi ihr): „Các em hãy rửa tay đi!“",
+        "correct_answer": "Wascht euch die Hände!",
+        "accepted_answers": ["Wascht euch die Hände!", "Wascht euch die Haende!"],
+        "explanation": "Imperativ ngôi ihr của waschen (không Umlaut) → Wascht euch die Hände!",
+        "translation": "Các em hãy rửa tay đi!"
+    }
+]
+
+_prev_build_arena_for_b18 = build_arena_questions_for_user
+
+
+def build_arena_questions_for_user(user_id, count=70):
+    questions = _prev_build_arena_for_b18(user_id, count=count)
+    allowed_lids = get_user_allowed_lessons(user_id)
+    if 32 in allowed_lids:
+        ext_items = []
+        for raw in B18_ARENA_EXTENSION_20:
+            pts = TYPE_POINTS.get(raw["type"], TYPE_POINTS["trac_nghiem"])
+            item = dict(raw)
+            item["type_label"] = pts["label"]
+            item["points_correct"] = pts["correct"]
+            item["points_wrong"] = pts["wrong"]
+            ext_items.append(item)
+        random.shuffle(ext_items)
+        questions = (ext_items[:10] + questions)
+        random.shuffle(questions)
+        return questions[:count]
+    return questions

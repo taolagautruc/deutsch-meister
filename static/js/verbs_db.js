@@ -2254,3 +2254,85 @@ if (typeof GERMAN_VERBS_DB !== 'undefined') {
         }
     );
 }
+// =============================================================================
+// BỔ SUNG ĐỘNG TỪ MỚI BÀI 18 (§12 - ÔN TẬP A1) - CHỈ THÊM, KHÔNG SỬA CŨ
+// (14 động từ khác: dürfen, müssen, rauchen, fotografieren, aussteigen,
+//  einsteigen, geben, fragen, helfen, aufräumen, warten, öffnen, schließen,
+//  bleiben đã có ở bài trước -> bỏ qua)
+// =============================================================================
+if (typeof GERMAN_VERBS_DB !== 'undefined') {
+    GERMAN_VERBS_DB.push(
+        {
+            infinitiv: "einnehmen",
+            meaning: "uống (thuốc)",
+            group: "Tách + BQT (e→i) • Ôn tập A1 (Bài 18)",
+            stem: "nehm- ... ein",
+            ending: "-en",
+            forms: { ich: "nehme ein", du: "nimmst ein", er_sie_es: "nimmt ein", wir: "nehmen ein", ihr: "nehmt ein", sie_Sie: "nehmen ein" },
+            perfekt: "hat eingenommen",
+            note: "Động từ tách bất quy tắc (e→i ở du/er/sie/es). Imperativ: Nimm ... ein! / Nehmt ... ein! / Nehmen Sie ... ein!",
+            example: "Nehmen Sie die Tabletten nach dem Essen ein!",
+            example_vi: "Ngài hãy uống thuốc sau bữa ăn nhé!"
+        },
+        {
+            infinitiv: "telefonieren",
+            meaning: "gọi điện thoại",
+            group: "Quy tắc (-ieren) • Ôn tập A1 (Bài 18)",
+            stem: "telefonier-",
+            ending: "-en",
+            forms: { ich: "telefoniere", du: "telefonierst", er_sie_es: "telefoniert", wir: "telefonieren", ihr: "telefoniert", sie_Sie: "telefonieren" },
+            perfekt: "hat telefoniert",
+            note: "Động từ đuôi -ieren (Partizip II không có ge-). Imperativ: Telefonier! / Telefoniert! / Telefonieren Sie!",
+            example: "Frau Meier, Sie dürfen hier nicht telefonieren.",
+            example_vi: "Bà Meier, bà không được phép gọi điện ở đây."
+        },
+        {
+            infinitiv: "parken",
+            meaning: "đỗ xe, đậu xe",
+            group: "Quy tắc (Regelmäßig) • Ôn tập A1 (Bài 18)",
+            stem: "park-",
+            ending: "-en",
+            forms: { ich: "parke", du: "parkst", er_sie_es: "parkt", wir: "parken", ihr: "parkt", sie_Sie: "parken" },
+            perfekt: "hat geparkt",
+            note: "Động từ có quy tắc. Imperativ: Park! / Parkt! / Parken Sie!",
+            example: "Hier darf man nicht parken.",
+            example_vi: "Ở đây người ta không được phép đỗ xe."
+        },
+        {
+            infinitiv: "waschen",
+            meaning: "rửa, giặt",
+            group: "BQT (a→ä) • Ôn tập A1 (Bài 18)",
+            stem: "wasch-",
+            ending: "-en",
+            forms: { ich: "wasche", du: "wäschst", er_sie_es: "wäscht", wir: "waschen", ihr: "wascht", sie_Sie: "waschen" },
+            perfekt: "hat gewaschen",
+            note: "Đổi a→ä ở du/er/sie/es, nhưng Imperativ ngôi du BỎ Umlaut: Wasch! / Wascht! / Waschen Sie!",
+            example: "Wascht euch die Hände vor dem Essen!",
+            example_vi: "Các em hãy rửa tay trước khi ăn!"
+        },
+        {
+            infinitiv: "spazieren gehen",
+            meaning: "đi dạo",
+            group: "Cụm ĐT (sein) • Ôn tập A1 (Bài 18)",
+            stem: "geh- ... spazieren",
+            ending: "-en",
+            forms: { ich: "gehe spazieren", du: "gehst spazieren", er_sie_es: "geht spazieren", wir: "gehen spazieren", ihr: "geht spazieren", sie_Sie: "gehen spazieren" },
+            perfekt: "ist spazieren gegangen",
+            note: "Khi chia hoặc lập Imperativ, spazieren đứng ở cuối câu: Geh ... spazieren! / Geht ... spazieren! / Gehen Sie ... spazieren!",
+            example: "Geht mit dem Hund spazieren!",
+            example_vi: "Các bạn hãy dắt chó đi dạo đi!"
+        },
+        {
+            infinitiv: "vergessen",
+            meaning: "quên",
+            group: "BQT (e→i, ver-) • Ôn tập A1 (Bài 18)",
+            stem: "vergess-",
+            ending: "-en",
+            forms: { ich: "vergesse", du: "vergisst", er_sie_es: "vergisst", wir: "vergessen", ihr: "vergesst", sie_Sie: "vergessen" },
+            perfekt: "hat vergessen",
+            note: "Đổi e→i ở du/er/sie/es và giữ nguyên ở Imperativ ngôi du: Vergiss! / Vergesst! / Vergessen Sie!",
+            example: "Vergiss deinen Regenschirm nicht!",
+            example_vi: "Đừng quên chiếc ô của bạn nhé!"
+        }
+    );
+}

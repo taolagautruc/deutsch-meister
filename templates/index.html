@@ -388,6 +388,7 @@
     <script src="/static/js/on_tap_a1_b15_svg.js?v=20261203_v1"></script>
     <script src="/static/js/on_tap_a1_b16_svg.js?v=20261203_v1"></script>
     <script src="/static/js/on_tap_a1_b17_svg.js?v=20261204_v1"></script>
+    <script src="/static/js/on_tap_a1_b18_svg.js?v=20261206_v1"></script>
     <script src="/static/js/verbs_db.js?v=20261116_v4"></script>
     <script src="/static/js/lexikon_db.js?v=20261116_v4"></script>
     <script src="/static/js/arena_engine.js?v=20261116_v4"></script>
@@ -685,6 +686,35 @@
             "chia_bac_so_sanh": "16. Điền 2 bậc Komparativ & Superlativ",
             "nhin_hinh_chon_cum_akk": "17. Nhìn thẻ trực quan chọn cụm đúng",
             "viet_lai_cau_tong_hop": "18. Viết lại / Chuyển đổi câu tổng hợp"
+        };
+
+        const B18_ORDER = [
+            "trac_nghiem", "dien_khuyet", "dich_nghia_vd", "dich_nghia_dv",
+            "noi_o", "dien_tao_cau", "nghe_dien", "dich_cau_vd", "dich_cau_dv",
+            "sap_xep_cau", "phan_loai_giong", "tim_loi_sai", "dung_sai",
+            "hoi_thoai_sap_xep", "phan_loai_modal_ngu_canh", "chuyen_doi_imperativ",
+            "nhin_bien_bao_chon_cau", "viet_lai_cau_modal_imperativ"
+        ];
+        const B18_TYPE_LABELS = {
+            "all": "Tất cả",
+            "trac_nghiem": "1. Trắc nghiệm",
+            "dien_khuyet": "2. Điền khuyết",
+            "dich_nghia_vd": "3. Dịch từ: Việt → Đức",
+            "dich_nghia_dv": "4. Dịch cụm ngắn: Đức → Việt",
+            "noi_o": "5. Nối ô (Matching)",
+            "dien_tao_cau": "6. Điền 2 chỗ trống tạo câu",
+            "nghe_dien": "7. Nghe de-DE và điền từ",
+            "dich_cau_vd": "8. Dịch câu: Việt → Đức",
+            "dich_cau_dv": "9. Dịch câu: Đức → Việt",
+            "sap_xep_cau": "10. Sắp xếp từ thành câu",
+            "phan_loai_giong": "11. Phân loại der / die / das",
+            "tim_loi_sai": "12. Tìm lỗi và sửa câu",
+            "dung_sai": "13. Đọc hiểu Đúng / Sai",
+            "hoi_thoai_sap_xep": "14. Sắp xếp hội thoại",
+            "phan_loai_modal_ngu_canh": "15. Phân loại dürfen / nicht dürfen / müssen",
+            "chuyen_doi_imperativ": "16. Chia Imperativ 3 ngôi (du / ihr / Sie)",
+            "nhin_bien_bao_chon_cau": "17. Nhìn biển báo SVG chọn câu đúng",
+            "viet_lai_cau_modal_imperativ": "18. Viết lại câu (Modalverb & Imperativ)"
         };
 
         let currentLevelData = null;
@@ -1360,6 +1390,7 @@
             const isLesson15Vocab = Boolean(currentLesson && (currentLesson.id === 29 || (currentLesson.title && /bài 15\b/i.test(currentLesson.title))));
             const isLesson16Vocab = Boolean(currentLesson && (currentLesson.id === 30 || (currentLesson.title && /bài 16\b/i.test(currentLesson.title))));
             const isLesson17Vocab = Boolean(currentLesson && (currentLesson.id === 31 || (currentLesson.title && /bài 17\b/i.test(currentLesson.title))));
+            const isLesson18Vocab = Boolean(currentLesson && (currentLesson.id === 32 || (currentLesson.title && /bài 18\b/i.test(currentLesson.title))));
             const derCount = currentLesson.vocabularies.filter(v => v.article === 'der').length;
             const dieCount = currentLesson.vocabularies.filter(v => v.article === 'die' || v.article === 'die (Plural)' || (v.german_word && v.german_word.includes('Alpen'))).length;
             const dasCount = currentLesson.vocabularies.filter(v => v.article === 'das').length;
@@ -1369,16 +1400,16 @@
             document.querySelectorAll('.vocab-filter-btn').forEach(btn => {
                 const f = btn.getAttribute('data-filter');
                 if (f === 'der' || f === 'die' || f === 'das') {
-                    if (isLesson13Vocab || isLesson14Vocab || isLesson15Vocab || isLesson16Vocab || isLesson17Vocab) {
+                    if (isLesson13Vocab || isLesson14Vocab || isLesson15Vocab || isLesson16Vocab || isLesson17Vocab || isLesson18Vocab) {
                         const c = f === 'der' ? derCount : (f === 'die' ? dieCount : dasCount);
                         btn.style.display = c > 0 ? 'inline-block' : 'none';
                     } else {
                         btn.style.display = 'inline-block';
                     }
                 } else if (f === 'nur_sg') {
-                    btn.style.display = ((isLesson13Vocab || isLesson14Vocab || isLesson15Vocab || isLesson16Vocab || isLesson17Vocab) && nurSgCount > 0) ? 'inline-block' : 'none';
+                    btn.style.display = ((isLesson13Vocab || isLesson14Vocab || isLesson15Vocab || isLesson16Vocab || isLesson17Vocab || isLesson18Vocab) && nurSgCount > 0) ? 'inline-block' : 'none';
                 } else if (f === 'nur_pl') {
-                    btn.style.display = ((isLesson13Vocab || isLesson14Vocab || isLesson15Vocab || isLesson16Vocab || isLesson17Vocab) && nurPlCount > 0) ? 'inline-block' : 'none';
+                    btn.style.display = ((isLesson13Vocab || isLesson14Vocab || isLesson15Vocab || isLesson16Vocab || isLesson17Vocab || isLesson18Vocab) && nurPlCount > 0) ? 'inline-block' : 'none';
                 }
             });
 
@@ -1447,12 +1478,12 @@
                 const safeSpeak = fullWord.replace(/'/g, "\\'");
                 const rawEx = v.example_sentence || '';
                 let exampleBlockHtml = '';
-                if ((isLesson13Vocab || isLesson14Vocab || isLesson15Vocab || isLesson16Vocab || isLesson17Vocab) && rawEx.includes(' — ')) {
+                if ((isLesson13Vocab || isLesson14Vocab || isLesson15Vocab || isLesson16Vocab || isLesson17Vocab || isLesson18Vocab) && rawEx.includes(' — ')) {
                     const splitIdx = rawEx.indexOf(' — ');
                     const deDisplay = rawEx.slice(0, splitIdx).trim();
                     const viDisplay = rawEx.slice(splitIdx + 3).trim();
                     const cleanDeSpeak = deDisplay.replace(/[„“"]/g, '').trim().replace(/'/g, "\\'");
-                    const formattedDeDisplay = (isLesson13Vocab || isLesson14Vocab || isLesson15Vocab || isLesson16Vocab || isLesson17Vocab)
+                    const formattedDeDisplay = (isLesson13Vocab || isLesson14Vocab || isLesson15Vocab || isLesson16Vocab || isLesson17Vocab || isLesson18Vocab)
                         ? deDisplay.replace(/(\S+)$/, '<span class="whitespace-nowrap">$1</span>')
                         : deDisplay;
                     exampleBlockHtml = `
@@ -1577,6 +1608,10 @@
                 const fn17 = window.b17_initReviewSvgDiagrams;
                 if (typeof fn17 === 'function') setTimeout(fn17, 50);
             }
+            if (currentLesson && (currentLesson.id === 32 || (currentLesson.title && /bài 18\b/i.test(currentLesson.title)))) {
+                const fn18 = window.b18_initReviewSvgDiagrams;
+                if (typeof fn18 === 'function') setTimeout(fn18, 50);
+            }
 
             // Cập nhật nhãn số dạng bài tập động
             const subtabEx = document.getElementById('subtab-exercises');
@@ -1682,6 +1717,13 @@
             if (activeSession && (lId === 31 || (currentLesson && currentLesson.title && /bài 17\b/i.test(currentLesson.title)))) {
                 const savedTypes17 = new Set((activeSession.allRenderExercises || []).map(x => x && x.exercise_type).filter(Boolean));
                 if ((activeSession.allRenderExercises || []).length !== 150 || savedTypes17.size < 18 || !savedTypes17.has('chia_bac_so_sanh')) {
+                    clearActiveLessonSession(lId);
+                    activeSession = null;
+                }
+            }
+            if (activeSession && (lId === 32 || (currentLesson && currentLesson.title && /bài 18\b/i.test(currentLesson.title)))) {
+                const savedTypes18 = new Set((activeSession.allRenderExercises || []).map(x => x && x.exercise_type).filter(Boolean));
+                if ((activeSession.allRenderExercises || []).length !== 150 || savedTypes18.size < 18 || !savedTypes18.has('chuyen_doi_imperativ')) {
                     clearActiveLessonSession(lId);
                     activeSession = null;
                 }
@@ -2260,15 +2302,16 @@
             const isLesson15 = Boolean(currentLesson && (currentLesson.id === 29 || (currentLesson.title && /bài 15\b/i.test(currentLesson.title))));
             const isLesson16 = Boolean(currentLesson && (currentLesson.id === 30 || (currentLesson.title && /bài 16\b/i.test(currentLesson.title))));
             const isLesson17 = Boolean(currentLesson && (currentLesson.id === 31 || (currentLesson.title && /bài 17\b/i.test(currentLesson.title))));
-            if (isLesson13 || isLesson14 || isLesson15 || isLesson16 || isLesson17) {
+            const isLesson18 = Boolean(currentLesson && (currentLesson.id === 32 || (currentLesson.title && /bài 18\b/i.test(currentLesson.title))));
+            if (isLesson13 || isLesson14 || isLesson15 || isLesson16 || isLesson17 || isLesson18) {
                 const subtabExEl = document.getElementById('subtab-exercises');
                 if (subtabExEl && list.length > 0) {
                     const realTypeCount = new Set(list.map(x => x.exercise_type).filter(Boolean)).size;
                     subtabExEl.innerText = `✍️ Phần 2: Bài tập (Đủ ${realTypeCount} Dạng)`;
                 }
             }
-            const chipKeys = isLesson17 ? ['all', ...B17_ORDER] : (isLesson16 ? ['all', ...B16_ORDER] : (isLesson15 ? ['all', ...B15_ORDER] : (isLesson14 ? ['all', ...B14_ORDER] : (isLesson13 ? ['all', ...B13_ORDER] : (isLesson12 ? ['all', ...B12_ORDER] : (isLesson11 ? ['all', ...B11_ORDER] : Object.keys(TYPE_LABELS)))))));
-            const getLabel = (k) => isLesson17 ? (B17_TYPE_LABELS[k] || TYPE_LABELS[k] || k) : (isLesson16 ? (B16_TYPE_LABELS[k] || TYPE_LABELS[k] || k) : (isLesson15 ? (B15_TYPE_LABELS[k] || TYPE_LABELS[k] || k) : (isLesson14 ? (B14_TYPE_LABELS[k] || TYPE_LABELS[k] || k) : (isLesson13 ? (B13_TYPE_LABELS[k] || TYPE_LABELS[k] || k) : (isLesson12 ? (B12_TYPE_LABELS[k] || TYPE_LABELS[k] || k) : (isLesson11 ? (B11_TYPE_LABELS[k] || TYPE_LABELS[k] || k) : (TYPE_LABELS[k] || k)))))));
+            const chipKeys = isLesson18 ? ['all', ...B18_ORDER] : (isLesson17 ? ['all', ...B17_ORDER] : (isLesson16 ? ['all', ...B16_ORDER] : (isLesson15 ? ['all', ...B15_ORDER] : (isLesson14 ? ['all', ...B14_ORDER] : (isLesson13 ? ['all', ...B13_ORDER] : (isLesson12 ? ['all', ...B12_ORDER] : (isLesson11 ? ['all', ...B11_ORDER] : Object.keys(TYPE_LABELS))))))));
+            const getLabel = (k) => isLesson18 ? (B18_TYPE_LABELS[k] || TYPE_LABELS[k] || k) : (isLesson17 ? (B17_TYPE_LABELS[k] || TYPE_LABELS[k] || k) : (isLesson16 ? (B16_TYPE_LABELS[k] || TYPE_LABELS[k] || k) : (isLesson15 ? (B15_TYPE_LABELS[k] || TYPE_LABELS[k] || k) : (isLesson14 ? (B14_TYPE_LABELS[k] || TYPE_LABELS[k] || k) : (isLesson13 ? (B13_TYPE_LABELS[k] || TYPE_LABELS[k] || k) : (isLesson12 ? (B12_TYPE_LABELS[k] || TYPE_LABELS[k] || k) : (isLesson11 ? (B11_TYPE_LABELS[k] || TYPE_LABELS[k] || k) : (TYPE_LABELS[k] || k))))))));
 
             const filterBarHtml = `
                 <div class="flex flex-wrap gap-2 pb-3 border-b border-slate-100">
@@ -2332,6 +2375,85 @@
                 }
                 if (isLesson17 && typeof renderB17VisualCardSvg === 'function' && ex.exercise_type === 'nhin_hinh_chon_cum_akk') {
                     extraHtml += renderB17VisualCardSvg(ex, extra);
+                }
+                if (isLesson18 && typeof renderB18SignSvg === 'function' && ex.exercise_type === 'nhin_bien_bao_chon_cau') {
+                    extraHtml += renderB18SignSvg(ex, extra);
+                }
+                if (ex.exercise_type === 'phan_loai_modal_ngu_canh' && Array.isArray(extra.items) && extra.items.length > 0) {
+                    if (!window._modalCtxChoices) window._modalCtxChoices = {};
+                    if (!window._modalCtxChoices[i]) window._modalCtxChoices[i] = {};
+                    if (isDone && !Object.keys(window._modalCtxChoices[i]).length) {
+                        extra.items.forEach((it, itIdx) => {
+                            if (it && it.correct_modal) window._modalCtxChoices[i][itIdx] = it.correct_modal;
+                        });
+                    }
+                    extraHtml += `
+                        <div class="my-3 p-4 rounded-2xl bg-indigo-50/80 border border-indigo-200 space-y-3">
+                            <div class="text-xs font-extrabold text-indigo-900">🚦 Chọn đúng sắc thái Modalverb (<b>dürfen</b> / <b>nicht dürfen</b> / <b>müssen</b>) cho 4 tình huống:</div>
+                            <div class="space-y-2">
+                                ${extra.items.map((item, itIdx) => {
+                                    const uCh = window._modalCtxChoices[i][itIdx];
+                                    const isD = uCh === 'dürfen';
+                                    const isND = uCh === 'nicht dürfen';
+                                    const isM = uCh === 'müssen';
+                                    const isRowWrong = Boolean(ex._wrongModalRows && ex._wrongModalRows.includes(itIdx));
+                                    const rowBorder = isRowWrong ? 'bg-rose-50 border-2 border-rose-500' : 'bg-white border border-indigo-200';
+                                    const rHtml = (isRowWrong && item.reason_vi) ? ('⚠️ ' + (typeof formatMarkdownB15 === 'function' ? formatMarkdownB15(item.reason_vi) : item.reason_vi)) : '';
+                                    return `
+                                        <div id="mc-row-${i}-${itIdx}" class="p-2.5 rounded-xl ${rowBorder} flex flex-col gap-1.5 text-xs">
+                                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                                                <div class="space-y-0.5">
+                                                    <div class="font-bold text-slate-900 text-sm">${'abcd'[itIdx]}) ${item.sentence || ''}</div>
+                                                    <div class="text-slate-500 italic text-[11px]">${item.translation_vi || ''}</div>
+                                                </div>
+                                                <div class="flex flex-wrap gap-1.5 shrink-0">
+                                                    <button type="button" onclick="setModalContextChoice(${i}, ${itIdx}, 'dürfen')" id="mc-btn-${i}-${itIdx}-d" class="px-2.5 py-1.5 rounded-lg ${isD ? 'bg-emerald-600 text-white font-black shadow-xs' : 'bg-slate-100 text-slate-700 font-bold'} hover:bg-emerald-500 hover:text-white text-xs cursor-pointer transition">dürfen</button>
+                                                    <button type="button" onclick="setModalContextChoice(${i}, ${itIdx}, 'nicht dürfen')" id="mc-btn-${i}-${itIdx}-nd" class="px-2.5 py-1.5 rounded-lg ${isND ? 'bg-rose-600 text-white font-black shadow-xs' : 'bg-slate-100 text-slate-700 font-bold'} hover:bg-rose-500 hover:text-white text-xs cursor-pointer transition">nicht dürfen</button>
+                                                    <button type="button" onclick="setModalContextChoice(${i}, ${itIdx}, 'müssen')" id="mc-btn-${i}-${itIdx}-m" class="px-2.5 py-1.5 rounded-lg ${isM ? 'bg-amber-600 text-white font-black shadow-xs' : 'bg-slate-100 text-slate-700 font-bold'} hover:bg-amber-500 hover:text-white text-xs cursor-pointer transition">müssen</button>
+                                                </div>
+                                            </div>
+                                            <div id="mc-reason-${i}-${itIdx}" class="${isRowWrong && item.reason_vi ? '' : 'hidden'} text-rose-700 font-bold text-[11px] bg-rose-100/70 px-2.5 py-1 rounded-lg border border-rose-200">${rHtml}</div>
+                                        </div>
+                                    `;
+                                }).join('')}
+                            </div>
+                        </div>
+                    `;
+                }
+                if (ex.exercise_type === 'chuyen_doi_imperativ') {
+                    if (!window._imp3Inputs) window._imp3Inputs = {};
+                    if (!window._imp3Inputs[i]) {
+                        const defParts = isDone ? String(ex.correct_answer || '').split('/').map(s => s.trim()) : ['', '', ''];
+                        window._imp3Inputs[i] = [defParts[0] || '', defParts[1] || '', defParts[2] || ''];
+                    }
+                    const [valDu, valIhr, valSie] = window._imp3Inputs[i];
+                    extraHtml += `
+                        <div class="my-3 p-4 rounded-2xl bg-emerald-50/80 border border-emerald-200 space-y-3">
+                            <div class="text-xs font-extrabold text-emerald-900">📢 Động từ nguyên mẫu: <span class="px-2 py-0.5 rounded bg-white border border-emerald-300 text-slate-900 font-black">${extra.infinitive || ''}</span> <span class="text-slate-600 font-medium">(${extra.meaning_vi || ''})</span></div>
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                                <div>
+                                    <label class="block text-[11px] font-black text-amber-800 mb-1">[1] Ngôi du (bạn)</label>
+                                    <input id="imp-du-${i}" value="${String(valDu || '').replace(/"/g, '&quot;')}" oninput="updateImperativ3Input(${i})" onfocus="activeInputId='imp-du-${i}'" onkeydown="if(event.key==='Enter'){event.preventDefault();checkExerciseAnswer(${i}, document.getElementById('ex-input-${i}').value);}" type="text" placeholder="VD: Geh, Gib, Fahr..." class="w-full px-3.5 py-2 rounded-xl bg-white border border-emerald-300 text-sm font-bold focus:outline-none focus:border-amber-500" spellcheck="false" autocomplete="off">
+                                </div>
+                                <div>
+                                    <label class="block text-[11px] font-black text-emerald-800 mb-1">[2] Ngôi ihr (các bạn)</label>
+                                    <input id="imp-ihr-${i}" value="${String(valIhr || '').replace(/"/g, '&quot;')}" oninput="updateImperativ3Input(${i})" onfocus="activeInputId='imp-ihr-${i}'" onkeydown="if(event.key==='Enter'){event.preventDefault();checkExerciseAnswer(${i}, document.getElementById('ex-input-${i}').value);}" type="text" placeholder="VD: Geht, Gebt, Fahrt..." class="w-full px-3.5 py-2 rounded-xl bg-white border border-emerald-300 text-sm font-bold focus:outline-none focus:border-emerald-500" spellcheck="false" autocomplete="off">
+                                </div>
+                                <div>
+                                    <label class="block text-[11px] font-black text-indigo-800 mb-1">[3] Ngôi Sie (Ngài)</label>
+                                    <input id="imp-sie-${i}" value="${String(valSie || '').replace(/"/g, '&quot;')}" oninput="updateImperativ3Input(${i})" onfocus="activeInputId='imp-sie-${i}'" onkeydown="if(event.key==='Enter'){event.preventDefault();checkExerciseAnswer(${i}, document.getElementById('ex-input-${i}').value);}" type="text" placeholder="VD: Gehen Sie..." class="w-full px-3.5 py-2 rounded-xl bg-white border border-emerald-300 text-sm font-bold focus:outline-none focus:border-indigo-500" spellcheck="false" autocomplete="off">
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }
+                if (ex.exercise_type === 'viet_lai_cau_modal_imperativ' && extra.source_sentence) {
+                    extraHtml += `
+                        <div class="my-2.5 p-3 rounded-xl bg-indigo-50/70 border border-indigo-200 text-xs space-y-1">
+                            <div class="font-bold text-slate-900">📌 Câu gốc: „${extra.source_sentence}“</div>
+                            ${extra.instruction_vi ? `<div class="text-indigo-800 font-semibold">👉 Yêu cầu: ${typeof formatMarkdownB15 === 'function' ? formatMarkdownB15(extra.instruction_vi) : extra.instruction_vi}</div>` : ''}
+                        </div>
+                    `;
                 }
                 if (ex.exercise_type === 'phan_loai_cach_chi_dinh' && Array.isArray(extra.items) && extra.items.length > 0) {
                     if (!window._cdChoices) window._cdChoices = {};
@@ -2491,7 +2613,7 @@
                     extraHtml += `<div class="my-3 overflow-hidden rounded-2xl border border-slate-700/50 shadow-md">${renderExerciseEssenSvg(extra.visual)}</div>`;
                 }
                 if (extra.reading_text) {
-                    const readingSpeakBtnHtml = ((isLesson13 || isLesson14 || isLesson15 || isLesson16 || isLesson17) && extra.audio_text)
+                    const readingSpeakBtnHtml = ((isLesson13 || isLesson14 || isLesson15 || isLesson16 || isLesson17 || isLesson18) && extra.audio_text)
                         ? `<button type="button" onclick="speakGerman('${String(extra.audio_text).replace(/'/g, "\\'")}', 0.95)" class="ml-auto px-2.5 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs shadow-xs transition cursor-pointer flex items-center gap-1">🔊 Nghe đoạn văn</button>`
                         : '';
                     extraHtml += `
@@ -3009,7 +3131,7 @@
                         <div class="p-4 rounded-xl bg-indigo-50/60 border border-indigo-200 text-xs sm:text-sm text-slate-800 whitespace-pre-line font-medium my-2">${extra.passage}</div>
                     `;
                 }
-                if ((isLesson13 || isLesson14 || isLesson15 || isLesson16 || isLesson17) && extra && extra.audio_text && ['dich_nghia_dv', 'dich_cau_dv', 'phan_loai_dong_tu', 'phan_loai_tu_hoi'].includes(ex.exercise_type)) {
+                if ((isLesson13 || isLesson14 || isLesson15 || isLesson16 || isLesson17 || isLesson18) && extra && extra.audio_text && ['dich_nghia_dv', 'dich_cau_dv', 'phan_loai_dong_tu', 'phan_loai_tu_hoi'].includes(ex.exercise_type)) {
                     const promptAudio = String(extra.audio_text).replace(/'/g, "\\'");
                     extraHtml += `
                         <div class="flex flex-wrap items-center gap-2 mt-2">
@@ -3095,7 +3217,7 @@
                             `;
                         }).join('')}
                     </div>`;
-                } else if (ex.exercise_type === 'hoi_thoai_sap_xep' || ex.exercise_type === 'phan_loai_cach' || ex.exercise_type === 'chon_haben_sein' || ex.exercise_type === 'phan_loai_cach_chi_dinh' || ex.exercise_type === 'chia_bac_so_sanh' || ex.exercise_type === 'phan_loai_giong' || ex.exercise_type === 'phan_loai_dong_tu' || ex.exercise_type === 'phan_loai_tu_hoi' || ex.exercise_type === 'chia_sein_bang') {
+                } else if (ex.exercise_type === 'hoi_thoai_sap_xep' || ex.exercise_type === 'phan_loai_cach' || ex.exercise_type === 'chon_haben_sein' || ex.exercise_type === 'phan_loai_cach_chi_dinh' || ex.exercise_type === 'chia_bac_so_sanh' || ex.exercise_type === 'phan_loai_modal_ngu_canh' || ex.exercise_type === 'chuyen_doi_imperativ' || ex.exercise_type === 'phan_loai_giong' || ex.exercise_type === 'phan_loai_dong_tu' || ex.exercise_type === 'phan_loai_tu_hoi' || ex.exercise_type === 'chia_sein_bang') {
                     const cleanAns = isDone 
                         ? (ex._userAnswer || String(ex.correct_answer || '').trim()) 
                         : (ex._userAnswer || '');
@@ -3145,7 +3267,7 @@
                                                                 ? 'Nhập Partizip II (VD: gemacht, gearbeitet, fotografiert)...'
                                                                 : (ex && ex.exercise_type === 'chuyen_doi_modal_perfekt')
                                                                     ? 'Viết câu hoàn chỉnh sau khi chuyển đổi... (nhấn Enter để kiểm tra)'
-                                                                    : (ex && ex.exercise_type === 'viet_lai_cau_tong_hop')
+                                                                    : (ex && (ex.exercise_type === 'viet_lai_cau_tong_hop' || ex.exercise_type === 'viet_lai_cau_modal_imperativ'))
                                                                         ? 'Nhập câu viết lại hoàn chỉnh... (nhấn Enter để kiểm tra)'
                                                                         : (isMultiSlot 
                                                         ? 'Điền từ vào các chỗ trống theo thứ tự, ngăn cách bằng dấu /...' 
@@ -3177,7 +3299,7 @@
                 }
 
                 let displayQuestion = (typeof ensureQuestionNumber === 'function') ? ensureQuestionNumber(ex.question, ex.question, i + 1) : ex.question;
-                if ((isLesson15 || isLesson16 || isLesson17) && typeof formatMarkdownB15 === 'function') {
+                if ((isLesson15 || isLesson16 || isLesson17 || isLesson18) && typeof formatMarkdownB15 === 'function') {
                     displayQuestion = formatMarkdownB15(displayQuestion);
                 }
                 if ((ex.exercise_type === 'nghe' || ex.exercise_type === 'nghe_dien') && extra && extra.display_sentence && !((isLesson14 || (extra && extra.dictation_mode)) && ex.exercise_type === 'nghe_dien')) {
@@ -3223,7 +3345,7 @@
                                         🎯 Câu hoàn chỉnh: <span class="font-bold text-emerald-900">${extra.full_sentence}</span>
                                     </div>
                                 ` : ''}
-                                ${((isLesson13 || isLesson14 || isLesson15 || isLesson16 || isLesson17) && extra && extra.audio_text && !['nghe_dien', 'nghe', 'hoi_thoai_sap_xep', 'dung_sai', 'dich_nghia_dv', 'dich_cau_dv', 'phan_loai_dong_tu', 'phan_loai_tu_hoi'].includes(ex.exercise_type)) ? `
+                                ${((isLesson13 || isLesson14 || isLesson15 || isLesson16 || isLesson17 || isLesson18) && extra && extra.audio_text && !['nghe_dien', 'nghe', 'hoi_thoai_sap_xep', 'dung_sai', 'dich_nghia_dv', 'dich_cau_dv', 'phan_loai_dong_tu', 'phan_loai_tu_hoi'].includes(ex.exercise_type)) ? `
                                     <div class="pt-1">
                                         <button type="button" onclick="speakGerman('${String(extra.audio_text).replace(/'/g, "\\'")}', 0.95)" class="px-3 py-1.5 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 text-xs font-bold cursor-pointer inline-flex items-center gap-1">
                                             🔊 Nghe câu tiếng Đức chuẩn
@@ -3238,7 +3360,9 @@
                     `
                     : `<div id="ex-feedback-${i}" class="hidden text-xs p-3.5 rounded-xl mt-2"></div>`;
 
-                const typeBadgeLabel = isLesson17
+                const typeBadgeLabel = isLesson18
+                    ? (B18_TYPE_LABELS[ex.exercise_type] || TYPE_LABELS[ex.exercise_type] || ex.exercise_type)
+                    : (isLesson17
                     ? (B17_TYPE_LABELS[ex.exercise_type] || TYPE_LABELS[ex.exercise_type] || ex.exercise_type)
                     : (isLesson16
                     ? (B16_TYPE_LABELS[ex.exercise_type] || TYPE_LABELS[ex.exercise_type] || ex.exercise_type)
@@ -3252,7 +3376,7 @@
                                 ? (B12_TYPE_LABELS[ex.exercise_type] || TYPE_LABELS[ex.exercise_type] || ex.exercise_type)
                                 : (isLesson11
                                     ? (B11_TYPE_LABELS[ex.exercise_type] || TYPE_LABELS[ex.exercise_type] || ex.exercise_type)
-                                    : (TYPE_LABELS[ex.exercise_type] || ex.exercise_type)))))));
+                                    : (TYPE_LABELS[ex.exercise_type] || ex.exercise_type))))))));
 
                 return `
                     <div id="ex-card-${i}" class="p-5 rounded-2xl ${cardBorder} space-y-2 transition-all">
@@ -3711,6 +3835,55 @@
             const hidden = document.getElementById(`ex-input-${exIdx}`);
             if (hidden) {
                 hidden.value = `${kv} / ${sv}`;
+                if (typeof handleExerciseInputChange === 'function') handleExerciseInputChange(exIdx);
+            }
+        }
+
+        window._modalCtxChoices = window._modalCtxChoices || {};
+        function setModalContextChoice(exIdx, itemIdx, choice) {
+            if (!window._modalCtxChoices[exIdx]) window._modalCtxChoices[exIdx] = {};
+            window._modalCtxChoices[exIdx][itemIdx] = choice;
+            const dBtn = document.getElementById(`mc-btn-${exIdx}-${itemIdx}-d`);
+            const ndBtn = document.getElementById(`mc-btn-${exIdx}-${itemIdx}-nd`);
+            const mBtn = document.getElementById(`mc-btn-${exIdx}-${itemIdx}-m`);
+            if (dBtn && ndBtn && mBtn) {
+                dBtn.className = choice === 'dürfen'
+                    ? "px-2.5 py-1.5 rounded-lg bg-emerald-600 text-white font-black text-xs cursor-pointer shadow-xs transition"
+                    : "px-2.5 py-1.5 rounded-lg bg-slate-100 text-slate-700 font-bold hover:bg-emerald-500 hover:text-white text-xs cursor-pointer transition";
+                ndBtn.className = choice === 'nicht dürfen'
+                    ? "px-2.5 py-1.5 rounded-lg bg-rose-600 text-white font-black text-xs cursor-pointer shadow-xs transition"
+                    : "px-2.5 py-1.5 rounded-lg bg-slate-100 text-slate-700 font-bold hover:bg-rose-500 hover:text-white text-xs cursor-pointer transition";
+                mBtn.className = choice === 'müssen'
+                    ? "px-2.5 py-1.5 rounded-lg bg-amber-600 text-white font-black text-xs cursor-pointer shadow-xs transition"
+                    : "px-2.5 py-1.5 rounded-lg bg-slate-100 text-slate-700 font-bold hover:bg-amber-500 hover:text-white text-xs cursor-pointer transition";
+            }
+            const rowEl = document.getElementById(`mc-row-${exIdx}-${itemIdx}`);
+            if (rowEl) rowEl.className = "p-2.5 rounded-xl bg-white border border-indigo-200 flex flex-col gap-1.5 text-xs";
+            const reasonEl = document.getElementById(`mc-reason-${exIdx}-${itemIdx}`);
+            if (reasonEl) reasonEl.classList.add('hidden');
+            const parts = [];
+            for (let k = 0; k < 4; k++) {
+                parts.push(window._modalCtxChoices[exIdx][k] || '');
+            }
+            const input = document.getElementById(`ex-input-${exIdx}`);
+            if (input) {
+                input.value = parts.join('; ');
+                if (typeof handleExerciseInputChange === 'function') handleExerciseInputChange(exIdx);
+            }
+        }
+
+        function updateImperativ3Input(exIdx) {
+            if (!window._imp3Inputs) window._imp3Inputs = {};
+            const dIn = document.getElementById(`imp-du-${exIdx}`);
+            const iIn = document.getElementById(`imp-ihr-${exIdx}`);
+            const sIn = document.getElementById(`imp-sie-${exIdx}`);
+            const dv = dIn ? dIn.value.trim() : '';
+            const iv = iIn ? iIn.value.trim() : '';
+            const sv = sIn ? sIn.value.trim() : '';
+            window._imp3Inputs[exIdx] = [dv, iv, sv];
+            const hidden = document.getElementById(`ex-input-${exIdx}`);
+            if (hidden) {
+                hidden.value = `${dv} / ${iv} / ${sv}`;
                 if (typeof handleExerciseInputChange === 'function') handleExerciseInputChange(exIdx);
             }
         }
@@ -4268,6 +4441,16 @@
             );
         }
 
+        function isLesson18Exercise(ex) {
+            return Boolean(
+                (ex && String(ex.lesson_id) === '32') ||
+                (typeof currentLesson !== 'undefined' && currentLesson && (
+                    String(currentLesson.id) === '32' ||
+                    /bài 18\b/i.test(currentLesson.title || '')
+                ))
+            );
+        }
+
         function formatMarkdownB15(text) {
             let s = String(text || '');
             s = s.replace(/\*\*([^*]+?)\*\*/g, '<strong>$1</strong>');
@@ -4279,7 +4462,7 @@
         function formatExerciseExplanation(explanation, ex, colorClass) {
             const cls = colorClass || 'text-emerald-900';
             let raw = String(explanation || '');
-            const isL15Or16 = isLesson15Exercise(ex) || isLesson16Exercise(ex) || isLesson17Exercise(ex);
+            const isL15Or16 = isLesson15Exercise(ex) || isLesson16Exercise(ex) || isLesson17Exercise(ex) || isLesson18Exercise(ex);
             if (!isLesson10To14Exercise(ex) && !isL15Or16) {
                 return `<div class="${cls} leading-relaxed pt-1 whitespace-pre-line"><span class="font-bold">💡 Giải thích:</span> ${raw}</div>`;
             }
@@ -4509,6 +4692,73 @@
                 if (sEl) sEl.className = `w-full px-3.5 py-2 rounded-xl border text-sm font-bold focus:outline-none ${okS ? 'border-emerald-400 bg-emerald-50 text-emerald-950' : 'border-rose-400 bg-rose-50 text-rose-950'}`;
                 userAnswer = `${rawPair[0] || ''} / ${rawPair[1] || ''}`;
                 isCorrect = okK && okS;
+            } else if (ex.exercise_type === 'phan_loai_modal_ngu_canh') {
+                const normMod = (t) => {
+                    const s = String(t || '').toLowerCase().replace(/ü/g, 'ue').replace(/ß/g, 'ss').trim();
+                    if (s.includes('nicht')) return 'nicht duerfen';
+                    if (s.includes('duerf') || s.includes('darf')) return 'duerfen';
+                    if (s.includes('muess') || s.includes('muss')) return 'muessen';
+                    return '';
+                };
+                const rawTokens = (window._modalCtxChoices && window._modalCtxChoices[index])
+                    ? [0, 1, 2, 3].map(k => window._modalCtxChoices[index][k] || '')
+                    : String(userAnswer || '').split(/[;,]+/).map(s => s.trim());
+                const uParts = rawTokens.map(normMod);
+                const cParts = (extra && Array.isArray(extra.items) && extra.items.length === 4)
+                    ? extra.items.map(it => normMod(it.correct_modal))
+                    : String(ex.correct_answer || '').split(/[;,]+/).map(normMod);
+                const wrongRows = [];
+                if (uParts.length === 4 && cParts.length === 4) {
+                    isCorrect = uParts.every((u, rIdx) => {
+                        const ok = Boolean(u) && u === cParts[rIdx];
+                        if (!ok) wrongRows.push(rIdx);
+                        return ok;
+                    });
+                } else {
+                    for (let rIdx = 0; rIdx < 4; rIdx++) {
+                        if (!uParts[rIdx] || uParts[rIdx] !== cParts[rIdx]) wrongRows.push(rIdx);
+                    }
+                    isCorrect = false;
+                }
+                ex._wrongModalRows = wrongRows;
+                for (let rIdx = 0; rIdx < 4; rIdx++) {
+                    const rowEl = document.getElementById(`mc-row-${index}-${rIdx}`);
+                    const reasonEl = document.getElementById(`mc-reason-${index}-${rIdx}`);
+                    const itObj = (extra && Array.isArray(extra.items)) ? extra.items[rIdx] : null;
+                    if (rowEl) {
+                        rowEl.className = wrongRows.includes(rIdx)
+                            ? "p-2.5 rounded-xl bg-rose-50 border-2 border-rose-500 flex flex-col gap-1.5 text-xs"
+                            : "p-2.5 rounded-xl bg-white border border-indigo-200 flex flex-col gap-1.5 text-xs";
+                    }
+                    if (reasonEl) {
+                        if (wrongRows.includes(rIdx) && itObj && itObj.reason_vi) {
+                            reasonEl.innerHTML = '⚠️ ' + (typeof formatMarkdownB15 === 'function' ? formatMarkdownB15(itObj.reason_vi) : itObj.reason_vi);
+                            reasonEl.classList.remove('hidden');
+                        } else {
+                            reasonEl.classList.add('hidden');
+                        }
+                    }
+                }
+            } else if (ex.exercise_type === 'chuyen_doi_imperativ') {
+                const dEl = document.getElementById(`imp-du-${index}`);
+                const iEl = document.getElementById(`imp-ihr-${index}`);
+                const sEl = document.getElementById(`imp-sie-${index}`);
+                const rawTri = (dEl && iEl && sEl)
+                    ? [dEl.value.trim(), iEl.value.trim(), sEl.value.trim()]
+                    : String(userAnswer || '').split('/').map(s => s.trim());
+                const normImp = (s) => normalizeAnswer(String(s || '').replace(/!/g, '')).replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss');
+                const defParts = String(ex.correct_answer || '').split('/').map(s => s.trim());
+                const duAcc = (extra && Array.isArray(extra.du_accepted) && extra.du_accepted.length) ? extra.du_accepted : [defParts[0] || ''];
+                const ihrAcc = (extra && Array.isArray(extra.ihr_accepted) && extra.ihr_accepted.length) ? extra.ihr_accepted : [defParts[1] || ''];
+                const sieAcc = (extra && Array.isArray(extra.sie_accepted) && extra.sie_accepted.length) ? extra.sie_accepted : [defParts[2] || ''];
+                const okDu = Boolean(rawTri[0]) && duAcc.some(a => normImp(a) === normImp(rawTri[0]));
+                const okIhr = Boolean(rawTri[1]) && ihrAcc.some(a => normImp(a) === normImp(rawTri[1]));
+                const okSie = Boolean(rawTri[2]) && sieAcc.some(a => normImp(a) === normImp(rawTri[2]));
+                if (dEl) dEl.className = `w-full px-3.5 py-2 rounded-xl border text-sm font-bold focus:outline-none ${okDu ? 'border-emerald-400 bg-emerald-50 text-emerald-950' : 'border-rose-400 bg-rose-50 text-rose-950'}`;
+                if (iEl) iEl.className = `w-full px-3.5 py-2 rounded-xl border text-sm font-bold focus:outline-none ${okIhr ? 'border-emerald-400 bg-emerald-50 text-emerald-950' : 'border-rose-400 bg-rose-50 text-rose-950'}`;
+                if (sEl) sEl.className = `w-full px-3.5 py-2 rounded-xl border text-sm font-bold focus:outline-none ${okSie ? 'border-emerald-400 bg-emerald-50 text-emerald-950' : 'border-rose-400 bg-rose-50 text-rose-950'}`;
+                userAnswer = `${rawTri[0] || ''} / ${rawTri[1] || ''} / ${rawTri[2] || ''}`;
+                isCorrect = okDu && okIhr && okSie;
             } else if (ex.exercise_type === 'viet_lai_dong_tu_tach') {
                 const accList = [ex.correct_answer, ...(extra && Array.isArray(extra.accepted_answers) ? extra.accepted_answers : [])];
                 isCorrect = (typeof window.b14CheckGermanAnswers === 'function')
@@ -4743,6 +4993,7 @@
                     const isLesson15 = isLesson15Exercise(ex);
                     const isLesson16 = isLesson16Exercise(ex);
                     const isLesson17 = isLesson17Exercise(ex);
+                    const isLesson18 = isLesson18Exercise(ex);
                     const l8QMatch = isLesson8 && (ex.question || '').match(/Câu\s+(4[6-9]|5[0-7])\b/i);
                     const l8VDMatch = isLesson8 && (ex.question || '').match(/Câu\s+(8[7-9]|9[0-3])\b/i);
                     const l8DVMatch = isLesson8 && (ex.question || '').match(/Câu\s+(9[4-9]|100)\b/i);
@@ -4833,7 +5084,7 @@
                             if (normalizeAnswer(userAnswer) === normalizeAnswer(cand)) {
                                 return true;
                             }
-                            if (isLesson15 || isLesson16 || isLesson17) {
+                            if (isLesson15 || isLesson16 || isLesson17 || isLesson18) {
                                 const normL15 = (s) => normalizeAnswer(s).replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss');
                                 if (normL15(userAnswer) === normL15(cand)) return true;
                             }
@@ -5114,14 +5365,15 @@
                 }
 
                 const isLesson13Live = Boolean(
-                    (ex && (String(ex.lesson_id) === '27' || String(ex.lesson_id) === '28' || String(ex.lesson_id) === '29' || String(ex.lesson_id) === '30' || String(ex.lesson_id) === '31')) ||
+                    (ex && (String(ex.lesson_id) === '27' || String(ex.lesson_id) === '28' || String(ex.lesson_id) === '29' || String(ex.lesson_id) === '30' || String(ex.lesson_id) === '31' || String(ex.lesson_id) === '32')) ||
                     (typeof currentLesson !== 'undefined' && currentLesson && (
                         String(currentLesson.id) === '27' ||
                         String(currentLesson.id) === '28' ||
                         String(currentLesson.id) === '29' ||
                         String(currentLesson.id) === '30' ||
                         String(currentLesson.id) === '31' ||
-                        /bài (13|14|15|16|17)\b/i.test(currentLesson.title || '')
+                        String(currentLesson.id) === '32' ||
+                        /bài (13|14|15|16|17|18)\b/i.test(currentLesson.title || '')
                     ))
                 );
                 const audioFeedbackBtnHtml = (isLesson13Live && extra && extra.audio_text && !['nghe_dien', 'nghe', 'hoi_thoai_sap_xep', 'dung_sai', 'dich_nghia_dv', 'dich_cau_dv', 'phan_loai_dong_tu', 'phan_loai_tu_hoi'].includes(ex.exercise_type))
@@ -5612,6 +5864,13 @@
                 const fresh17 = b17_generateSingleQuestion(ex.exercise_type, index, currentLesson.exercises || []);
                 if (fresh17) currentLesson.allRenderExercises[index] = fresh17;
             }
+            if (currentLesson && (String(currentLesson.id) === '32' || /bài 18\b/i.test(currentLesson.title || '')) && window.lessonPracticeMode && window.lessonPracticeMode[currentLesson.id] === 'retake' && typeof b18_generateSingleQuestion === 'function') {
+                const fresh18 = b18_generateSingleQuestion(ex.exercise_type, index, currentLesson.exercises || []);
+                if (fresh18) currentLesson.allRenderExercises[index] = fresh18;
+            }
+            delete ex._wrongModalRows;
+            if (window._modalCtxChoices) delete window._modalCtxChoices[index];
+            if (window._imp3Inputs) delete window._imp3Inputs[index];
             delete ex._wrongCdRows;
             if (window._cdChoices) delete window._cdChoices[index];
             if (window._kompSupInputs) delete window._kompSupInputs[index];
@@ -5810,6 +6069,7 @@
                 const isL15 = Boolean(currentLesson && (String(currentLesson.id) === '29' || /bài 15\b/i.test(currentLesson.title || '')));
                 const isL16 = Boolean(currentLesson && (String(currentLesson.id) === '30' || /bài 16\b/i.test(currentLesson.title || '')));
                 const isL17 = Boolean(currentLesson && (String(currentLesson.id) === '31' || /bài 17\b/i.test(currentLesson.title || '')));
+                const isL18 = Boolean(currentLesson && (String(currentLesson.id) === '32' || /bài 18\b/i.test(currentLesson.title || '')));
                 if (isL13 && typeof b13_generateRandomSet === 'function') {
                     const generated = b13_generateRandomSet(currentLesson.exercises || []);
                     currentLesson.allRenderExercises = generated.questions;
@@ -5826,6 +6086,10 @@
                     const generated17 = b17_generateRandomSet(currentLesson.exercises || []);
                     currentLesson.allRenderExercises = generated17.questions;
                     currentLesson._b17RandomSeed = generated17.seed;
+                } else if (isL18 && typeof b18_generateRandomSet === 'function') {
+                    const generated18 = b18_generateRandomSet(currentLesson.exercises || []);
+                    currentLesson.allRenderExercises = generated18.questions;
+                    currentLesson._b18RandomSeed = generated18.seed;
                 } else {
                     currentLesson.allRenderExercises = (currentLesson.exercises || []).map(ex => ({ ...ex }));
 
