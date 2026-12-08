@@ -4,6 +4,86 @@
  * Tự động khóa giọng bản xứ de-DE & bảng ánh xạ từ vựng dễ phát âm nhầm
  */
 
+const GERMAN_ALPHABET_AUDIO_MAP = {
+    "A": "/static/audio/alphabet/a.mp3",
+    "B": "/static/audio/alphabet/b.mp3",
+    "C": "/static/audio/alphabet/c.mp3",
+    "D": "/static/audio/alphabet/d.mp3",
+    "E": "/static/audio/alphabet/e.mp3",
+    "F": "/static/audio/alphabet/f.mp3",
+    "G": "/static/audio/alphabet/g.mp3",
+    "H": "/static/audio/alphabet/h.mp3",
+    "I": "/static/audio/alphabet/i.mp3",
+    "J": "/static/audio/alphabet/j.mp3",
+    "K": "/static/audio/alphabet/k.mp3",
+    "L": "/static/audio/alphabet/l.mp3",
+    "M": "/static/audio/alphabet/m.mp3",
+    "N": "/static/audio/alphabet/n.mp3",
+    "O": "/static/audio/alphabet/o.mp3",
+    "P": "/static/audio/alphabet/p.mp3",
+    "Q": "/static/audio/alphabet/q.mp3",
+    "R": "/static/audio/alphabet/r.mp3",
+    "S": "/static/audio/alphabet/s.mp3",
+    "T": "/static/audio/alphabet/t.mp3",
+    "U": "/static/audio/alphabet/u.mp3",
+    "V": "/static/audio/alphabet/v.mp3",
+    "W": "/static/audio/alphabet/w.mp3",
+    "X": "/static/audio/alphabet/x.mp3",
+    "Y": "/static/audio/alphabet/y.mp3",
+    "Z": "/static/audio/alphabet/z.mp3",
+    "Ä": "/static/audio/alphabet/ae.mp3",
+    "Ö": "/static/audio/alphabet/oe.mp3",
+    "Ü": "/static/audio/alphabet/ue.mp3",
+    "ß": "/static/audio/alphabet/eszett.mp3",
+    "Eszett": "/static/audio/alphabet/eszett.mp3"
+};
+
+function parseAlphabetAudioSequence(textTrimmed) {
+    if (!textTrimmed) return null;
+    if (GERMAN_ALPHABET_AUDIO_MAP[textTrimmed]) {
+        return [GERMAN_ALPHABET_AUDIO_MAP[textTrimmed]];
+    }
+    if (textTrimmed.includes(',')) {
+        const parts = textTrimmed.split(',').map(p => p.trim()).filter(Boolean);
+        if (parts.length > 1 && parts.every(p => Boolean(GERMAN_ALPHABET_AUDIO_MAP[p]))) {
+            return parts.map(p => GERMAN_ALPHABET_AUDIO_MAP[p]);
+        }
+    }
+    return null;
+}
+
+function playAlphabetAudioSequence(urls, playbackRate = 1.0) {
+    if (typeof window === 'undefined' || !Array.isArray(urls) || urls.length === 0) return false;
+    stopSpeaking();
+    const token = (window._dmAlphabetSeqToken || 0) + 1;
+    window._dmAlphabetSeqToken = token;
+
+    let idx = 0;
+    const playNext = () => {
+        if (window._dmAlphabetSeqToken !== token || idx >= urls.length) return;
+        const audio = new Audio(urls[idx]);
+        audio.playbackRate = Math.min(1.2, Math.max(0.75, playbackRate || 1.0));
+        window._dmCurrentTtsAudio = audio;
+        audio.onended = () => {
+            if (window._dmAlphabetSeqToken !== token) return;
+            idx += 1;
+            if (idx < urls.length) {
+                window._dmAlphabetSeqTimer = setTimeout(playNext, 160);
+            }
+        };
+        audio.onerror = () => {
+            if (window._dmAlphabetSeqToken !== token) return;
+            idx += 1;
+            if (idx < urls.length) {
+                window._dmAlphabetSeqTimer = setTimeout(playNext, 80);
+            }
+        };
+        audio.play().catch(err => console.warn('Alphabet audio playback blocked:', err));
+    };
+    playNext();
+    return true;
+}
+
 const GERMAN_PRONUNCIATION_MAP = {
     // Chữ cái đặc biệt ß đọc đúng tên "Eszett" (26 chữ Latinh & Ä, Ö, Ü giữ nguyên ký tự gốc để giọng de-DE phát âm chuẩn thống nhất với bảng chữ cái)
     "ß": "Eszett",
@@ -232,6 +312,13 @@ function speakGerman(rawText, rate = 0.9) {
     if (!rawText) return;
     const textTrimmed = String(rawText).trim();
 
+    // 0. Ưu tiên phát file audio bản xứ chuẩn xác cho 30 chữ cái bảng chữ cái tiếng Đức (đồng nhất 100% giữa từng chữ và đọc cả bảng / đánh vần từng chữ)
+    const alphaUrls = parseAlphabetAudioSequence(textTrimmed);
+    if (alphaUrls) {
+        playAlphabetAudioSequence(alphaUrls, 1.0);
+        return;
+    }
+
     // 1. Chuẩn hóa qua từ điển GERMAN_PRONUNCIATION_MAP
     let textToSpeak = GERMAN_PRONUNCIATION_MAP[textTrimmed] || textTrimmed;
 
@@ -241,13 +328,20 @@ function speakGerman(rawText, rate = 0.9) {
         textToSpeak += '.';
     }
 
-    // Dừng mọi audio fallback đang phát (nếu có) để tránh chồng giọng khác nhau
-    if (typeof window !== 'undefined' && window._dmCurrentTtsAudio) {
-        try {
-            window._dmCurrentTtsAudio.pause();
-            window._dmCurrentTtsAudio.currentTime = 0;
-        } catch (e) {}
-        window._dmCurrentTtsAudio = null;
+    // Dừng mọi audio đang phát (nếu có) để tránh chồng giọng khác nhau
+    if (typeof window !== 'undefined') {
+        window._dmAlphabetSeqToken = (window._dmAlphabetSeqToken || 0) + 1;
+        if (window._dmAlphabetSeqTimer) {
+            clearTimeout(window._dmAlphabetSeqTimer);
+            window._dmAlphabetSeqTimer = null;
+        }
+        if (window._dmCurrentTtsAudio) {
+            try {
+                window._dmCurrentTtsAudio.pause();
+                window._dmCurrentTtsAudio.currentTime = 0;
+            } catch (e) {}
+            window._dmCurrentTtsAudio = null;
+        }
     }
 
     // 2. Phát âm bằng Web Speech API nếu khả dụng
@@ -348,12 +442,19 @@ function playFallbackAudio(text) {
  * Dừng mọi âm thanh đang phát (hủy hàng đợi speech)
  */
 function stopSpeaking() {
-    if (typeof window !== 'undefined' && window._dmCurrentTtsAudio) {
-        try {
-            window._dmCurrentTtsAudio.pause();
-            window._dmCurrentTtsAudio.currentTime = 0;
-        } catch (e) {}
-        window._dmCurrentTtsAudio = null;
+    if (typeof window !== 'undefined') {
+        window._dmAlphabetSeqToken = (window._dmAlphabetSeqToken || 0) + 1;
+        if (window._dmAlphabetSeqTimer) {
+            clearTimeout(window._dmAlphabetSeqTimer);
+            window._dmAlphabetSeqTimer = null;
+        }
+        if (window._dmCurrentTtsAudio) {
+            try {
+                window._dmCurrentTtsAudio.pause();
+                window._dmCurrentTtsAudio.currentTime = 0;
+            } catch (e) {}
+            window._dmCurrentTtsAudio = null;
+        }
     }
     if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
         window.speechSynthesis.cancel();
@@ -367,4 +468,7 @@ if (typeof window !== 'undefined') {
     window.getBestGermanVoice = getBestGermanVoice;
     window.playFallbackAudio = playFallbackAudio;
     window.GERMAN_PRONUNCIATION_MAP = GERMAN_PRONUNCIATION_MAP;
+    window.GERMAN_ALPHABET_AUDIO_MAP = GERMAN_ALPHABET_AUDIO_MAP;
+    window.parseAlphabetAudioSequence = parseAlphabetAudioSequence;
+    window.playAlphabetAudioSequence = playAlphabetAudioSequence;
 }

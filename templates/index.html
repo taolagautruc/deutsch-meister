@@ -376,7 +376,7 @@
     <!-- ========================================================= -->
     <!-- JAVASCRIPT XỬ LÝ TƯƠNG TÁC, PHÁT ÂM & KẾT NỐI API PYTHON   -->
     <!-- ========================================================= -->
-    <script src="/static/js/audio_tts.js?v=20261208_v5"></script>
+    <script src="/static/js/audio_tts.js?v=20261208_v6"></script>
     <script src="/static/js/number_trainer.js?v=20261208_v6"></script>
     <script src="/static/js/city_map_svg.js?v=20261116_v4"></script>
     <script src="/static/js/perfekt_svg.js?v=20261116_v4"></script>
@@ -1004,6 +1004,16 @@
         function speakGerman(rawText, rate = 0.9) {
             if (!rawText) return;
             const textTrimmed = String(rawText).trim();
+
+            // Ưu tiên phát file audio bản xứ chuẩn xác cho 30 chữ cái bảng chữ cái tiếng Đức (đồng nhất 100% giữa từng chữ và đọc cả bảng / đánh vần từng chữ)
+            if (typeof parseAlphabetAudioSequence === 'function' && typeof playAlphabetAudioSequence === 'function') {
+                const alphaUrls = parseAlphabetAudioSequence(textTrimmed);
+                if (alphaUrls) {
+                    playAlphabetAudioSequence(alphaUrls, 1.0);
+                    return;
+                }
+            }
+
             const mapObj = (typeof GERMAN_PRONUNCIATION_MAP !== 'undefined') ? GERMAN_PRONUNCIATION_MAP : INLINE_GERMAN_MAP;
             let textToSpeak = mapObj[textTrimmed] || textTrimmed;
 
@@ -1013,6 +1023,11 @@
                 textToSpeak += '.';
             }
 
+            window._dmAlphabetSeqToken = (window._dmAlphabetSeqToken || 0) + 1;
+            if (window._dmAlphabetSeqTimer) {
+                clearTimeout(window._dmAlphabetSeqTimer);
+                window._dmAlphabetSeqTimer = null;
+            }
             if (window._dmCurrentTtsAudio) {
                 try {
                     window._dmCurrentTtsAudio.pause();
