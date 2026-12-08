@@ -1728,7 +1728,7 @@ function ensureQuestionNumber(origQuestion, newQuestionBody, fallbackIndex = nul
 /**
  * Sinh đề ngẫu nhiên mới cho 1 câu hỏi cụ thể (Số đếm, Giá tiền Euro hoặc Chia động từ)
  */
-function generateNewNumberData(ex, fallbackIndex = null) {
+function generateNewNumberData(ex, fallbackIndex = null, usedNumbers = null) {
     let extra = {};
     try {
         extra = typeof ex.extra_data === 'string' ? JSON.parse(ex.extra_data) : (ex.extra_data || {});
@@ -2937,8 +2937,20 @@ function generateNewNumberData(ex, fallbackIndex = null) {
     const min = extra.min || 21;
     const max = extra.max || 99;
 
+    const pickUniqueInt = (lo, hi) => {
+        let candidate = getRandomInt(lo, hi);
+        if (usedNumbers && usedNumbers instanceof Set) {
+            for (let attempt = 0; attempt < 40; attempt++) {
+                if (!usedNumbers.has(candidate)) break;
+                candidate = getRandomInt(lo, hi);
+            }
+            usedNumbers.add(candidate);
+        }
+        return candidate;
+    };
+
     if (mode === 'mcq_num_to_de') {
-        const num = getRandomInt(min, max);
+        const num = pickUniqueInt(min, max);
         const correct = numberToGerman(num);
         // Tạo các phương án gây nhiễu
         const distractors = new Set();
@@ -2962,9 +2974,12 @@ function generateNewNumberData(ex, fallbackIndex = null) {
         ex.translation = extra.translation;
     }
     else if (mode === 'de_to_num') {
-        const num = getRandomInt(min, max);
+        const num = pickUniqueInt(min, max);
         const german = numberToGerman(num);
-        ex.question = `[Đức → Số (Random)]: Chuyển chữ số tiếng Đức sau thành số tự nhiên: '${german}'`;
+        let deTag = '[Đức → Số (Random)]';
+        if (min >= 1000) deTag = '[Đức → Số (Random 4 chữ số)]';
+        else if (min >= 100) deTag = '[Đức → Số (Random 3 chữ số)]';
+        ex.question = `${deTag}: Đọc số viết bằng chữ tiếng Đức sau và nhập con số tương ứng: '${german}'`;
         ex.correct_answer = String(num);
         ex.explanation = `'${german}' biểu thị con số tự nhiên ${num}.`;
         extra.translation = `Số ${num}: ${german}`;
@@ -2972,7 +2987,7 @@ function generateNewNumberData(ex, fallbackIndex = null) {
         ex.translation = extra.translation;
     }
     else if (mode === 'listen_num') {
-        const num = getRandomInt(min, max);
+        const num = pickUniqueInt(min, max);
         const german = numberToGerman(num);
         extra.audio_text = german;
         extra.translation = `Số ${num}: ${german}`;
@@ -2982,17 +2997,21 @@ function generateNewNumberData(ex, fallbackIndex = null) {
         ex.translation = extra.translation;
     }
     else if (mode === 'num_to_de') {
-        const num = getRandomInt(min, max);
+        const num = pickUniqueInt(min, max);
         const german = numberToGerman(num);
+        let tag = '[Viết số (Random)]';
+        if (max <= 20) tag = '[Viết số 11–19 (Random)]';
+        else if (min >= 1000) tag = '[Viết số 4 chữ số (Random)]';
+        else if (min >= 100) tag = '[Viết số 3 chữ số (Random)]';
+        else if (min >= 21 && max <= 99) tag = '[Viết số 2 chữ số (Random)]';
+
         let prefix = '';
-        if (num >= 1000) {
+        if (num >= 1000 && num <= 1999) {
             prefix = ' (bắt đầu bằng eintausend... hoặc tausend...)';
-        } else if (num >= 100) {
-            prefix = ' (viết liền không dấu cách)';
-        } else {
+        } else if (num >= 21) {
             prefix = ' (viết liền không dấu cách)';
         }
-        ex.question = `Hãy viết số ${num} bằng chữ tiếng Đức${prefix}:`;
+        ex.question = `${tag}: Hãy viết số ${num} bằng chữ tiếng Đức${prefix}:`;
         ex.correct_answer = german;
         ex.explanation = `Số ${num} viết bằng chữ tiếng Đức chuẩn là: ${german}.`;
         extra.translation = `Số ${num}: ${german}`;
@@ -3001,7 +3020,12 @@ function generateNewNumberData(ex, fallbackIndex = null) {
     }
     else if (mode === 'tens_to_de') {
         const tensList = [20, 30, 40, 50, 60, 70, 80, 90];
-        const num = tensList[Math.floor(Math.random() * tensList.length)];
+        let num = tensList[Math.floor(Math.random() * tensList.length)];
+        if (usedNumbers && usedNumbers instanceof Set) {
+            const avail = tensList.filter(t => !usedNumbers.has(t));
+            if (avail.length > 0) num = avail[Math.floor(Math.random() * avail.length)];
+            usedNumbers.add(num);
+        }
         const german = numberToGerman(num);
         ex.question = `[Viết số tròn chục (Random)]: Hãy viết số ${num} bằng chữ tiếng Đức:`;
         ex.correct_answer = german;
@@ -3012,7 +3036,12 @@ function generateNewNumberData(ex, fallbackIndex = null) {
     }
     else if (mode === 'special_3digit_to_de') {
         const specials = [912, 815, 716, 617, 511, 418, 319, 212, 116, 707, 808, 909];
-        const num = specials[Math.floor(Math.random() * specials.length)];
+        let num = specials[Math.floor(Math.random() * specials.length)];
+        if (usedNumbers && usedNumbers instanceof Set) {
+            const avail = specials.filter(s => !usedNumbers.has(s));
+            if (avail.length > 0) num = avail[Math.floor(Math.random() * avail.length)];
+            usedNumbers.add(num);
+        }
         const german = numberToGerman(num);
         ex.question = `[Viết số 3 chữ số đặc biệt (Random)]: Hãy viết số ${num} bằng chữ tiếng Đức (viết liền không dấu cách):`;
         ex.correct_answer = german;
@@ -3022,9 +3051,10 @@ function generateNewNumberData(ex, fallbackIndex = null) {
         ex.translation = extra.translation;
     }
     else if (mode === 'pair_num_to_de') {
-        const n1 = getRandomInt(21, 99);
-        let n2 = getRandomInt(21, 99);
+        const n1 = pickUniqueInt(21, 99);
+        let n2 = pickUniqueInt(21, 99);
         while (n2 === n1) n2 = getRandomInt(21, 99);
+        if (usedNumbers && usedNumbers instanceof Set) usedNumbers.add(n2);
 
         const de1 = numberToGerman(n1);
         const de2 = numberToGerman(n2);
@@ -3036,15 +3066,15 @@ function generateNewNumberData(ex, fallbackIndex = null) {
         ex.translation = extra.translation;
     }
     else if (mode === 'speak_num' || mode === 'arrange_num') {
-        const num = getRandomInt(min, max);
+        const num = pickUniqueInt(min, max);
         const german = numberToGerman(num);
         extra.audio_text = german;
         extra.translation = `Số ${num}`;
         ex.exercise_type = 'sap_xep';
         ex.extra_data = JSON.stringify(extra);
-        ex.question = `[Sắp xếp chữ số tiếng Đức (Random)]: Hãy viết số ${num} bằng chữ tiếng Đức (chú ý quy tắc: Hàng đơn vị + und + Hàng chục):`;
+        ex.question = `[Sắp xếp số tiếng Đức (Random)]: Hãy viết số ${num} bằng chữ tiếng Đức (viết liền thành một từ):`;
         ex.correct_answer = german;
-        ex.explanation = `Số ${num} trong tiếng Đức viết là: '${german}'.`;
+        ex.explanation = `Số ${num} trong tiếng Đức viết là: '${german}' (Hàng đơn vị + und + Hàng chục).`;
     }
 
     return finalize(ex);
@@ -3055,6 +3085,7 @@ function generateNewNumberData(ex, fallbackIndex = null) {
  */
 function randomizeAllNumberExercises(exercisesList) {
     if (!exercisesList || !Array.isArray(exercisesList)) return;
+    const usedNumbers = new Set();
     exercisesList.forEach((ex, idx) => {
         let isDynamic = false;
         try {
@@ -3063,7 +3094,7 @@ function randomizeAllNumberExercises(exercisesList) {
         } catch (e) {}
 
         if (isDynamic) {
-            generateNewNumberData(ex, idx + 1);
+            generateNewNumberData(ex, idx + 1, usedNumbers);
         }
     });
 }

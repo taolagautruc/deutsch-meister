@@ -377,7 +377,7 @@
     <!-- JAVASCRIPT XỬ LÝ TƯƠNG TÁC, PHÁT ÂM & KẾT NỐI API PYTHON   -->
     <!-- ========================================================= -->
     <script src="/static/js/audio_tts.js?v=20261116_v4"></script>
-    <script src="/static/js/number_trainer.js?v=20261116_v4"></script>
+    <script src="/static/js/number_trainer.js?v=20261208_v5"></script>
     <script src="/static/js/city_map_svg.js?v=20261116_v4"></script>
     <script src="/static/js/perfekt_svg.js?v=20261116_v4"></script>
     <script src="/static/js/essen_svg.js?v=20261116_v4"></script>
@@ -1266,15 +1266,86 @@
             }).join('');
         }
 
+        function getLessonPracticeProgressState(lId, totalExercises) {
+            const p = userLessonsProgress[lId] || {};
+            const totalEx = totalExercises || 50;
+            const mode = (window.lessonPracticeMode && window.lessonPracticeMode[lId]) || 'normal';
+            const isRetakeMode = (mode === 'retake');
+            const sessionSet = (window.sessionPracticeAnswers && window.sessionPracticeAnswers[lId])
+                ? window.sessionPracticeAnswers[lId]
+                : new Set();
+            const savedSet = new Set(Array.isArray(p.correct_exercises) ? p.correct_exercises : []);
+            const isLifetimeCompleted = Boolean(p.practice_completed) || (savedSet.size >= totalEx && totalEx > 0) || ((p.best_practice_score || 0) >= totalEx && totalEx > 0);
+
+            let currentDoneCount = 0;
+            let nextNum = null;
+            let activeDoneSet = new Set();
+
+            if (isRetakeMode) {
+                activeDoneSet = new Set(sessionSet);
+                if (currentLesson && currentLesson.id === lId && Array.isArray(currentLesson.allRenderExercises)) {
+                    currentLesson.allRenderExercises.forEach((exItem, idx) => {
+                        if (exItem && (exItem._retrying || exItem._isUserCorrect === false)) {
+                            activeDoneSet.delete(idx);
+                        }
+                    });
+                }
+                currentDoneCount = Math.min(totalEx, activeDoneSet.size);
+                for (let i = 0; i < totalEx; i++) {
+                    if (!activeDoneSet.has(i)) {
+                        nextNum = i + 1;
+                        break;
+                    }
+                }
+            } else {
+                activeDoneSet = new Set(savedSet);
+                sessionSet.forEach(idx => activeDoneSet.add(idx));
+                let hasActiveUnfinished = false;
+                if (currentLesson && currentLesson.id === lId && Array.isArray(currentLesson.allRenderExercises)) {
+                    currentLesson.allRenderExercises.forEach((exItem, idx) => {
+                        if (exItem && (exItem._retrying || exItem._isUserCorrect === false)) {
+                            activeDoneSet.delete(idx);
+                            hasActiveUnfinished = true;
+                        }
+                    });
+                }
+                if (isLifetimeCompleted && !hasActiveUnfinished) {
+                    currentDoneCount = totalEx;
+                    nextNum = null;
+                } else {
+                    currentDoneCount = Math.min(totalEx, activeDoneSet.size);
+                    for (let i = 0; i < totalEx; i++) {
+                        if (!activeDoneSet.has(i)) {
+                            nextNum = i + 1;
+                            break;
+                        }
+                    }
+                }
+            }
+
+            const isCurrentCompleted = (currentDoneCount >= totalEx && totalEx > 0);
+            return {
+                isRetakeMode,
+                isLifetimeCompleted,
+                isCurrentCompleted,
+                currentDoneCount,
+                totalEx,
+                nextNum,
+                activeDoneSet
+            };
+        }
+
         function updateLessonProgressUI() {
             if (!currentLesson) return;
             const lId = currentLesson.id;
             const p = userLessonsProgress[lId] || {};
             const isTheoryDone = Boolean(p.studied_theory);
-            const correctCount = Array.isArray(p.correct_exercises) ? Math.max(p.correct_exercises.length, p.best_practice_score || 0) : (p.best_practice_score || 0);
-            const totalExercises = (currentLesson.exercises && currentLesson.exercises.length) ? currentLesson.exercises.length : 50;
-            const isPracticeDone = Boolean(p.practice_completed) || (correctCount >= totalExercises && totalExercises > 0);
-            const isAllDone = isTheoryDone && isPracticeDone;
+            const list = currentLesson.allRenderExercises || currentLesson.exercises || [];
+            const totalExercises = list.length ? list.length : 50;
+            const progState = getLessonPracticeProgressState(lId, totalExercises);
+            const correctCount = progState.currentDoneCount;
+            const isPracticeDone = progState.isCurrentCompleted;
+            const isAllDone = isTheoryDone && progState.isLifetimeCompleted;
 
             // Cập nhật tiêu đề bài học
             const titleEl = document.getElementById('current-lesson-title');
@@ -1644,6 +1715,29 @@
                 clearActiveLessonSession(lId);
                 activeSession = null;
             }
+            if (activeSession && (lId === 14 || (currentLesson && currentLesson.title && /bài 1\s*\(p1\)/i.test(currentLesson.title)))) {
+                const savedArr1 = activeSession.allRenderExercises || [];
+                const hasOutdatedB1P1 = savedArr1.length !== 50 || savedArr1.some(ex =>
+                    (ex && ex.question && (
+                        ex.question.includes("nguyên âm đôi 'ie'") ||
+                        ex.question.includes('Điền tính từ sở hữu') ||
+                        ex.question.includes('Chuyển chữ số tiếng Đức') ||
+                        ex.question.includes('Die Küche') ||
+                        ex.question.includes('[Sắp xếp câu hội thoại]') ||
+                        ex.question.includes('đoạn hội thoại trên, Anna') ||
+                        ex.question.includes('Câu 45 [Viết số 2 chữ số') ||
+                        (ex.question.includes('Câu 35') && ex.question.includes('Tschüss!'))
+                    )) ||
+                    (ex && ex.correct_answer && (
+                        ex.correct_answer.includes('Việt Nam') ||
+                        ex.correct_answer.includes('Mein Name ist Anna. / Mein Name ist Anna / Ich heiße Anna.')
+                    ))
+                );
+                if (hasOutdatedB1P1) {
+                    clearActiveLessonSession(lId);
+                    activeSession = null;
+                }
+            }
             if (activeSession && lId === 22) {
                 const hasOutdatedL8 = (activeSession.version !== CURRENT_SESSION_VERSION) || (activeSession.allRenderExercises || []).some(ex => 
                     (ex.correct_answer && (ex.correct_answer.includes('để vào') || ex.correct_answer.includes('Xin lỗi Ngài'))) ||
@@ -1836,6 +1930,7 @@
             if (typeof updateEngineBannerUI === 'function') {
                 updateEngineBannerUI();
             }
+            updateLessonProgressUI();
             filterExercises('all');
         }
 
@@ -2335,7 +2430,7 @@
                 if (currentFilterType !== 'all' && ex.exercise_type !== currentFilterType) return '';
 
                 let isDone = false;
-                if (ex && ex._retrying) {
+                if (ex && (ex._retrying || ex._isUserCorrect === false)) {
                     isDone = false;
                 } else if (isRetakeMode) {
                     isDone = sessionSet.has(i);
@@ -3240,6 +3335,7 @@
                 } else {
                     const isMultiSlot = (ex.exercise_type === 'dien_tao_cau') || 
                                         (Boolean(ex.question) && (ex.question.includes('[1]') || ex.question.includes('ngăn cách bởi dấu /') || ex.question.includes('cách nhau bởi dấu /') || ex.question.includes('ngăn cách bởi dấu phẩy') || ex.question.includes('cách nhau bởi dấu phẩy') || /điền\s+[2-9]\s+từ/i.test(ex.question)));
+                    const isCommaPairNum = Boolean((extra && extra.dynamic_mode === 'pair_num_to_de') || (ex.question && /(?:ngăn cách bởi dấu phẩy|cách nhau bởi dấu phẩy)/i.test(ex.question)));
                     const isDeToVi = (ex && (ex.exercise_type === 'dich_nghia_dv' || ex.exercise_type === 'dich_cau_dv' || ex.exercise_type === 'dich')) &&
                                      (ex.question && /(?:sang tiếng việt|đức\s*→\s*việt|dịch câu sau sang tiếng việt)/i.test(ex.question));
                     const isDictation13Input = Boolean((isLesson14 || (extra && extra.dictation_mode)) && ex.exercise_type === 'nghe_dien');
@@ -3273,14 +3369,14 @@
                                                                     : (ex && (ex.exercise_type === 'viet_lai_cau_tong_hop' || ex.exercise_type === 'viet_lai_cau_modal_imperativ'))
                                                                         ? 'Nhập câu viết lại hoàn chỉnh... (nhấn Enter để kiểm tra)'
                                                                         : (isMultiSlot 
-                                                        ? 'Điền từ vào các chỗ trống theo thứ tự, ngăn cách bằng dấu /...' 
+                                                        ? (isCommaPairNum ? 'Viết 2 số bằng chữ tiếng Đức, ngăn cách bằng dấu phẩy...' : 'Điền từ vào các chỗ trống theo thứ tự, ngăn cách bằng dấu /...') 
                                                         : (isDeToVi 
                                                             ? 'Nhập bản dịch tiếng Việt của bạn... (nhấn Enter để kiểm tra và chuyển câu)' 
                                                             : 'Nhập đáp án tiếng Đức của bạn... (nhấn Enter để kiểm tra và chuyển câu)'));
                     const multiSlotHintHtml = (isMultiSlot || (ex && ex.exercise_type === 'dien_tao_cau'))
                         ? `<div class="text-xs font-semibold text-slate-500 flex items-center gap-1.5 mt-2.5">
                                <span class="text-indigo-600 font-bold">👉 Hướng dẫn:</span>
-                               <span>Điền từ vào các chỗ trống theo thứ tự, ngăn cách bằng dấu /</span>
+                               <span>${isCommaPairNum ? 'Viết 2 số bằng chữ tiếng Đức, ngăn cách bằng dấu phẩy (ví dụ: einundzwanzig, dreißig)' : 'Điền từ vào các chỗ trống theo thứ tự, ngăn cách bằng dấu /'}</span>
                            </div>`
                         : '';
                     inputHtml = isDictation13Input ? `
@@ -3317,10 +3413,13 @@
                     ? 'bg-white border-2 border-emerald-400 shadow-md ring-1 ring-emerald-300/40'
                     : 'bg-slate-50 border border-slate-200';
 
+                const wasPreviouslyAchieved = Boolean(correctExercisesSet && correctExercisesSet.has(i));
                 const statusBadge = isDone
-                    ? `<span class="px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-700 font-black text-[11px] flex items-center gap-1 border border-emerald-300">✓ ĐÃ HOÀN THÀNH</span>
+                    ? `<span data-ex-status-badge="${i}" class="px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-700 font-black text-[11px] flex items-center gap-1 border border-emerald-300">✓ ĐÃ HOÀN THÀNH</span>
                        <button onclick="refreshSingleExercise(${i})" title="Làm lại câu này" class="px-2 py-0.5 rounded-md bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold text-[11px] flex items-center gap-1 transition cursor-pointer">🔄 Làm lại</button>`
-                    : '';
+                    : ((ex && ex._isUserCorrect === false && wasPreviouslyAchieved)
+                        ? `<span data-ex-status-badge="${i}" class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-600 font-bold text-[11px] flex items-center gap-1 border border-slate-300">Đã từng đạt</span>`
+                        : '');
 
                 const expBadge = isDone
                     ? `<span class="text-emerald-700 font-extrabold flex items-center gap-1">⚡ +${ex.exp_reward} EXP <span class="text-[11px] px-1.5 py-0.2 rounded bg-emerald-100 text-emerald-800 font-bold">(Đã nhận)</span></span>`
@@ -5035,6 +5134,9 @@
                         if (extra && Array.isArray(extra.accepted_answers)) {
                             candidates.push(...extra.accepted_answers);
                         }
+                        if (extra && Array.isArray(extra.silent_accepted_answers)) {
+                            candidates.push(...extra.silent_accepted_answers);
+                        }
                         // Tách các phương án độc lập nếu ngăn cách bởi /, ||, \n, hoặc
                         const expandedCandidates = [];
                         candidates.forEach(cand => {
@@ -5051,6 +5153,8 @@
                         const isDeToViEx = (ex && (ex.exercise_type === 'dich_nghia_dv' || ex.exercise_type === 'dich_cau_dv' || ex.exercise_type === 'dich')) &&
                                            (ex.question && /(?:sang tiếng việt|đức\s*→\s*việt|dịch câu sau sang tiếng việt)/i.test(ex.question));
 
+                        const isStrictNumericMode = Boolean(extra && (extra.dynamic_mode === 'listen_num' || extra.dynamic_mode === 'de_to_num'));
+
                         const isDictation13 = Boolean(
                             ex && ex.exercise_type === 'nghe_dien' && (
                                 (extra && extra.dictation_mode) ||
@@ -5062,7 +5166,18 @@
                             )
                         );
 
-                        if (isLesson15 && (ex.exercise_type === 'viet_so_bang_chu' || ex.exercise_type === 'viet_ngay_thang') && typeof evaluateLesson15NumberOrDateAnswer === 'function') {
+                        if (isStrictNumericMode) {
+                            const rawNum = String(userAnswer || '').trim();
+                            const expectedNum = String(ex.correct_answer || '').trim();
+                            if (!/^\d+$/.test(rawNum)) {
+                                isCorrect = false;
+                                if (/[a-zA-ZäöüÄÖÜß]/.test(rawNum)) {
+                                    ex._vdHint = 'Đề bài yêu cầu nhập con số tự nhiên bằng chữ số (ví dụ: 4217), không nhập số viết bằng chữ tiếng Đức.';
+                                }
+                            } else {
+                                isCorrect = (rawNum === expectedNum);
+                            }
+                        } else if (isLesson15 && (ex.exercise_type === 'viet_so_bang_chu' || ex.exercise_type === 'viet_ngay_thang') && typeof evaluateLesson15NumberOrDateAnswer === 'function') {
                             isCorrect = evaluateLesson15NumberOrDateAnswer(userAnswer, ex, extra);
                         } else if (ex && ex.exercise_type === 'sap_xep_cau') {
                             isCorrect = checkSapXepAnswer(userAnswer, expandedCandidates);
@@ -5108,6 +5223,16 @@
                                 })
                                 : normalizeAnswer(userAnswer) === normalizeAnswer(cand);
                         });
+                        }
+
+                        // Bắt buộc kiểm tra viết hoa chính xác nếu câu hỏi đánh dấu strict_case (vd: Bài 1 P1 Câu 13 'Ihr' vs 'ihr')
+                        if (isCorrect && extra && extra.strict_case && typeof userAnswer === 'string') {
+                            const rawTrim = userAnswer.trim();
+                            const expectedTrim = String(ex.correct_answer || '').trim();
+                            if (rawTrim !== expectedTrim) {
+                                isCorrect = false;
+                                ex._vdHint = extra.case_note || `Chú ý viết hoa chính xác trong tiếng Đức: "${expectedTrim}".`;
+                            }
                         }
                     }
                 }
@@ -5264,13 +5389,37 @@
                         ))
                     )
                 );
+                const isLesson1P1ExCap = Boolean(
+                    ex && (
+                        String(ex.lesson_id) === '14' ||
+                        (typeof currentLesson !== 'undefined' && currentLesson && (
+                            String(currentLesson.id) === '14' || /bài 1\s*\(p1\)/i.test(currentLesson.title || '')
+                        ))
+                    )
+                );
+                const isLesson1P1DeToVi = Boolean(ex && ex.exercise_type === 'dich' && ex.question && /(?:sang tiếng việt|đức\s*→\s*việt)/i.test(ex.question));
+                const isLesson1P1Numeric = Boolean(extra && (extra.dynamic_mode === 'de_to_num' || extra.dynamic_mode === 'listen_num'));
+                const isLesson1P1GermanInput = isLesson1P1ExCap && !isMultipleChoice && !isLesson1P1DeToVi && !isLesson1P1Numeric && ['dien_khuyet', 'dich', 'nghe', 'sap_xep', 'viet'].includes(ex.exercise_type);
                 const isLesson14GermanInput = isLesson14ExCap && !isMultipleChoice && ['dien_khuyet', 'dich_nghia_vd', 'dien_tao_cau', 'dich_cau_vd', 'sap_xep_cau', 'tim_loi_sai', 'nghe_dien', 'viet_lai_dong_tu_tach'].includes(ex.exercise_type);
-                if ((isDictation13Cap || isLesson14GermanInput) && typeof userAnswer === 'string') {
+                if ((isDictation13Cap || isLesson14GermanInput || isLesson1P1GermanInput) && typeof userAnswer === 'string') {
                     const stripPunct = (w) => String(w || '').replace(/^[.,!?;:"'„“”«»()\/]+|[.,!?;:"'„“”«»()\/]+$/g, '');
                     let targetSentence = (extra && extra.full_sentence) ? String(extra.full_sentence) : String(ex.correct_answer || '');
-                    if (isLesson14GermanInput && extra && Array.isArray(extra.accepted_answers) && extra.accepted_answers.length > 0) {
+                    const extraPool = [
+                        ex.correct_answer,
+                        ...(extra && Array.isArray(extra.accepted_answers) ? extra.accepted_answers : []),
+                        ...(extra && Array.isArray(extra.silent_accepted_answers) ? extra.silent_accepted_answers : [])
+                    ].filter(Boolean);
+                    if ((isLesson14GermanInput || isLesson1P1GermanInput) && extraPool.length > 0) {
                         const uCleanCap = String(userAnswer || '').replace(/[,;/]+/g, ' ').trim();
-                        const matchedCand = [ex.correct_answer, ...extra.accepted_answers].find(c => {
+                        const flatPool = [];
+                        extraPool.forEach(c => {
+                            if (typeof c === 'string' && c.includes('/')) {
+                                c.split('/').forEach(p => { if (p.trim()) flatPool.push(p.trim()); });
+                            } else {
+                                flatPool.push(String(c));
+                            }
+                        });
+                        const matchedCand = flatPool.find(c => {
                             if (!c) return false;
                             const cClean = String(c).replace(/[,;/]+/g, ' ').trim();
                             return normalizeAnswer(uCleanCap) === normalizeAnswer(cClean);
@@ -5292,12 +5441,15 @@
                     });
                     if (capMismatches.length > 0) {
                         ex._capWarning = true;
-                        ex._capWarningText = `Trong tiếng Đức, chữ cái đầu câu, tên riêng và mọi danh từ đều bắt buộc phải viết hoa (cần viết hoa: <b>${capMismatches.join(', ')}</b> • Mẫu chuẩn: <b>${ex.correct_answer}</b>).`;
+                        const displaySample = String(ex.correct_answer || '').split('/')[0].trim();
+                        ex._capWarningText = isLesson1P1GermanInput
+                            ? `✓ Đúng từ vựng, nhưng lưu ý viết hoa chuẩn tiếng Đức: <b>"${displaySample}"</b> (cần viết hoa: <b>${capMismatches.join(', ')}</b>).`
+                            : `Trong tiếng Đức, chữ cái đầu câu, tên riêng và mọi danh từ đều bắt buộc phải viết hoa (cần viết hoa: <b>${capMismatches.join(', ')}</b> • Mẫu chuẩn: <b>${ex.correct_answer}</b>).`;
                         capitalizationWarningHtml = `
                             <div class="mt-2 p-3 rounded-xl bg-amber-50 border border-amber-300 text-amber-900 text-xs leading-relaxed flex items-start gap-2 shadow-xs">
                                 <span class="text-base leading-none">⚠️</span>
                                 <div>
-                                    <span class="font-extrabold text-amber-950">Tuy nhiên cần chú ý:</span> ${ex._capWarningText}
+                                    <span class="font-extrabold text-amber-950">${isLesson1P1GermanInput ? 'Lưu ý viết hoa:' : 'Tuy nhiên cần chú ý:'}</span> ${ex._capWarningText}
                                 </div>
                             </div>
                         `;
@@ -5344,7 +5496,8 @@
                         ))
                     )
                 );
-                if ((isTranslation || isLesson13QuestionWrite) && ex.correct_answer) {
+                const hasSampleInTransBox = Boolean(translationHtml && translationHtml.includes('Đáp án mẫu:'));
+                if ((isTranslation || isLesson13QuestionWrite) && ex.correct_answer && !capitalizationWarningHtml && !hasSampleInTransBox) {
                     const normUser = normalizeAnswer(userAnswer);
                     const normSample = normalizeAnswer(ex.correct_answer);
                     if (normUser !== normSample) {
@@ -5481,8 +5634,12 @@
                     if (card) {
                         card.className = "p-5 rounded-2xl bg-white border-2 border-emerald-400 shadow-md ring-1 ring-emerald-300/40 space-y-2 transition-all";
                         const typeTag = card.querySelector('.uppercase');
-                        if (typeTag && !card.querySelector('.bg-emerald-100')) {
-                            typeTag.insertAdjacentHTML('afterend', ` <span class="px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-700 font-black text-[11px] flex items-center gap-1 border border-emerald-300">✓ ĐÃ HOÀN THÀNH</span>`);
+                        const existingStatusBadge = card.querySelector('[data-ex-status-badge]');
+                        if (existingStatusBadge) {
+                            existingStatusBadge.className = "px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-700 font-black text-[11px] flex items-center gap-1 border border-emerald-300";
+                            existingStatusBadge.innerText = "✓ ĐÃ HOÀN THÀNH";
+                        } else if (typeTag) {
+                            typeTag.insertAdjacentHTML('afterend', ` <span data-ex-status-badge="${index}" class="px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-700 font-black text-[11px] flex items-center gap-1 border border-emerald-300">✓ ĐÃ HOÀN THÀNH</span>`);
                         }
                     }
                     const inputEl = document.getElementById(`ex-input-${index}`);
@@ -5536,12 +5693,29 @@
                     }
                 }
                 if (currentLesson) {
+                    if (window.sessionPracticeAnswers && window.sessionPracticeAnswers[currentLesson.id]) {
+                        window.sessionPracticeAnswers[currentLesson.id].delete(index);
+                    }
                     saveActiveLessonSession(currentLesson.id);
+                    if (typeof updateEngineBannerUI === 'function') {
+                        updateEngineBannerUI();
+                    }
+                    updateLessonProgressUI();
                 }
 
                 // Cập nhật thẻ câu hỏi và ô input sang màu đỏ khi làm sai
                 if (card) {
                     card.className = "p-5 rounded-2xl bg-white border-2 border-rose-300 shadow-md ring-1 ring-rose-200/40 space-y-2 transition-all";
+                    const existingStatusBadge = card.querySelector('[data-ex-status-badge]');
+                    const wasPreviouslyDone = Boolean(currentLesson && userLessonsProgress[currentLesson.id] && Array.isArray(userLessonsProgress[currentLesson.id].correct_exercises) && userLessonsProgress[currentLesson.id].correct_exercises.includes(index));
+                    if (existingStatusBadge) {
+                        if (wasPreviouslyDone) {
+                            existingStatusBadge.className = "px-2 py-0.5 rounded-md bg-slate-100 text-slate-600 font-bold text-[11px] flex items-center gap-1 border border-slate-300";
+                            existingStatusBadge.innerText = "Đã từng đạt";
+                        } else {
+                            existingStatusBadge.remove();
+                        }
+                    }
                 }
                 const inputEl = document.getElementById(`ex-input-${index}`);
                 const checkBtn = document.getElementById(`ex-btn-${index}`) || (inputEl ? inputEl.nextElementSibling : null);
@@ -5670,9 +5844,12 @@
                     } else {
                         if (isMultiSlot) {
                             const rawUser = String(userAnswer || '').trim();
+                            const isCommaPairErr = Boolean((extra && extra.dynamic_mode === 'pair_num_to_de') || (ex.question && /(?:ngăn cách bởi dấu phẩy|cách nhau bởi dấu phẩy)/i.test(ex.question)));
                             const uPartsCount = rawUser.includes('/') ? rawUser.split('/').filter(p => p.trim()).length : (rawUser.includes(',') || rawUser.includes(';')) ? rawUser.split(/[,;]/).filter(p => p.trim()).length : rawUser.split(/\s+/).filter(Boolean).length;
                             if (uPartsCount < 2) {
-                                wrongTitle = "❌ Chưa chính xác (bạn cần điền đủ cả 2 từ ngăn cách bởi dấu /).";
+                                wrongTitle = isCommaPairErr
+                                    ? "❌ Chưa chính xác (bạn cần điền đủ cả 2 số bằng chữ, ngăn cách bởi dấu phẩy)."
+                                    : "❌ Chưa chính xác (bạn cần điền đủ cả 2 từ ngăn cách bởi dấu /).";
                             }
                         }
                         if (ex.exercise_type === 'hoi_thoai_sap_xep' && Array.isArray(extra.lines)) {
@@ -5895,6 +6072,10 @@
             }
             if (currentLesson) {
                 saveActiveLessonSession(currentLesson.id);
+                if (typeof updateEngineBannerUI === 'function') {
+                    updateEngineBannerUI();
+                }
+                updateLessonProgressUI();
             }
             filterExercises(currentFilterType);
             setTimeout(() => {
@@ -5912,21 +6093,20 @@
             const curMode = window.lessonPracticeMode[lId] || 'normal';
             window.lessonPracticeMode[lId] = (curMode === 'retake') ? 'normal' : 'retake';
             updateEngineBannerUI();
+            updateLessonProgressUI();
             filterExercises(currentFilterType);
         }
 
         function updateEngineBannerUI() {
             if (!currentLesson) return;
             const lId = currentLesson.id;
-            const p = userLessonsProgress[lId] || {};
-            const isLifetimeCompleted = Boolean(p.practice_completed) || ((p.best_practice_score || 0) >= ((currentLesson.exercises || []).length || 50));
-            const mode = (window.lessonPracticeMode && window.lessonPracticeMode[lId]) || 'normal';
-            const isRetakeMode = (mode === 'retake');
-            const sessionSet = (window.sessionPracticeAnswers && window.sessionPracticeAnswers[lId])
-                ? window.sessionPracticeAnswers[lId]
-                : new Set();
             const list = currentLesson.allRenderExercises || currentLesson.exercises || [];
-            const totalEx = list.length || 100;
+            const totalEx = list.length || 50;
+            const progState = getLessonPracticeProgressState(lId, totalEx);
+            const isRetakeMode = progState.isRetakeMode;
+            const isLifetimeCompleted = progState.isLifetimeCompleted;
+            const currentDoneCount = progState.currentDoneCount;
+            const nextNum = progState.nextNum;
 
             const pill = document.getElementById('engine-status-pill');
             const desc = document.getElementById('engine-status-desc');
@@ -5935,32 +6115,6 @@
 
             if (!pill || !desc) return;
             if (btnToggle) btnToggle.classList.add('hidden');
-
-            let currentDoneCount = 0;
-            let nextNum = null;
-
-            if (isRetakeMode) {
-                currentDoneCount = sessionSet.size;
-                for (let i = 0; i < totalEx; i++) {
-                    if (!sessionSet.has(i)) {
-                        nextNum = i + 1;
-                        break;
-                    }
-                }
-            } else if (isLifetimeCompleted) {
-                currentDoneCount = totalEx;
-                nextNum = null;
-            } else {
-                const correctSet = new Set(Array.isArray(p.correct_exercises) ? p.correct_exercises : []);
-                sessionSet.forEach(idx => correctSet.add(idx));
-                currentDoneCount = Math.min(totalEx, correctSet.size);
-                for (let i = 0; i < totalEx; i++) {
-                    if (!correctSet.has(i)) {
-                        nextNum = i + 1;
-                        break;
-                    }
-                }
-            }
 
             if (isRetakeMode) {
                 if (currentDoneCount >= totalEx) {
@@ -5988,7 +6142,7 @@
                     }
                 }
             } else {
-                if (isLifetimeCompleted) {
+                if (progState.isCurrentCompleted) {
                     pill.className = "px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-800 text-[10px] font-bold";
                     pill.innerText = `Đã hoàn thành 100% (${totalEx}/${totalEx} câu)`;
                     desc.innerText = "Bạn đã hoàn thành xuất sắc toàn bộ bài tập của bài này. Bấm 'Đổi bộ đề ngẫu nhiên mới' để tạo lượt ôn tập mới.";
@@ -6015,21 +6169,9 @@
         function jumpToNextUnfinishedExercise() {
             if (!currentLesson || !currentLesson.allRenderExercises) return;
             const lId = currentLesson.id;
-            const mode = (window.lessonPracticeMode && window.lessonPracticeMode[lId]) || 'normal';
-            const isRetakeMode = (mode === 'retake');
-            const sessionSet = (window.sessionPracticeAnswers && window.sessionPracticeAnswers[lId])
-                ? window.sessionPracticeAnswers[lId]
-                : new Set();
-            const p = userLessonsProgress[lId] || {};
-            const correctSet = isRetakeMode ? sessionSet : (sessionSet.size > 0 ? sessionSet : new Set(p.correct_exercises || []));
             const list = currentLesson.allRenderExercises;
-            let targetIdx = -1;
-            for (let i = 0; i < list.length; i++) {
-                if (!correctSet.has(i)) {
-                    targetIdx = i;
-                    break;
-                }
-            }
+            const progState = getLessonPracticeProgressState(lId, list.length || 50);
+            const targetIdx = (progState.nextNum !== null) ? (progState.nextNum - 1) : -1;
             if (targetIdx !== -1) {
                 if (currentFilterType !== 'all') {
                     filterExercises('all');
@@ -6114,6 +6256,7 @@
                 }
                 saveActiveLessonSession(lId);
                 updateEngineBannerUI();
+                updateLessonProgressUI();
                 filterExercises(currentFilterType);
 
                 const toast = document.createElement('div');

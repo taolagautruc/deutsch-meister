@@ -112,6 +112,25 @@ def ensure_db_initialized():
                         ("Das Brandenburger Tor ist in Berlin. (Cổng Brandenburg ở Berlin.)",),
                     )
                     conn.commit()
+                cursor.execute(
+                    """
+                    SELECT COUNT(*) as cnt FROM exercises
+                    WHERE lesson_id = 14 AND (
+                        question LIKE '%nguyên âm đôi ''ie''%'
+                        OR question LIKE '%Điền tính từ sở hữu%'
+                        OR question LIKE '%Chuyển chữ số tiếng Đức%'
+                        OR question LIKE '%Die Küche%'
+                        OR question LIKE '%[Sắp xếp câu hội thoại]%'
+                        OR question LIKE '%đoạn hội thoại trên, Anna%'
+                        OR question LIKE '%Câu 45 [Viết số 2 chữ số%'
+                        OR correct_answer LIKE '%Việt Nam%'
+                        OR correct_answer LIKE '%Ich heiße Anna. / Ich bin Anna.%'
+                    );
+                    """
+                )
+                if cursor.fetchone()["cnt"] > 0:
+                    from lessons.a1.seed_a1_b1_p1 import seed_lesson_1_part_1
+                    seed_lesson_1_part_1()
             
         cursor.execute("SELECT COUNT(*) as cnt FROM lessons WHERE title LIKE 'Bài 1 (P2)%';")
         has_b1_p2 = cursor.fetchone()["cnt"] > 0
