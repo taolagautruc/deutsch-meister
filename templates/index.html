@@ -377,7 +377,7 @@
     <!-- JAVASCRIPT XỬ LÝ TƯƠNG TÁC, PHÁT ÂM & KẾT NỐI API PYTHON   -->
     <!-- ========================================================= -->
     <script src="/static/js/audio_tts.js?v=20261116_v4"></script>
-    <script src="/static/js/number_trainer.js?v=20261208_v5"></script>
+    <script src="/static/js/number_trainer.js?v=20261208_v6"></script>
     <script src="/static/js/city_map_svg.js?v=20261116_v4"></script>
     <script src="/static/js/perfekt_svg.js?v=20261116_v4"></script>
     <script src="/static/js/essen_svg.js?v=20261116_v4"></script>
@@ -1726,6 +1726,7 @@
                         ex.question.includes('[Sắp xếp câu hội thoại]') ||
                         ex.question.includes('đoạn hội thoại trên, Anna') ||
                         ex.question.includes('Câu 45 [Viết số 2 chữ số') ||
+                        ex.question.includes('(ví dụ: 67)') ||
                         (ex.question.includes('Câu 35') && ex.question.includes('Tschüss!'))
                     )) ||
                     (ex && ex.correct_answer && (

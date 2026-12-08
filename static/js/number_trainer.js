@@ -2937,13 +2937,30 @@ function generateNewNumberData(ex, fallbackIndex = null, usedNumbers = null) {
     const min = extra.min || 21;
     const max = extra.max || 99;
 
+    const excludedNums = new Set();
+    if (Array.isArray(extra.exclude)) {
+        extra.exclude.forEach(n => {
+            const parsed = Number(n);
+            if (!Number.isNaN(parsed)) excludedNums.add(parsed);
+        });
+    }
+    if (mode === 'listen_num' && typeof ex.question === 'string') {
+        const exampleMatches = ex.question.matchAll(/ví dụ\s*:\s*(\d+)/gi);
+        for (const m of exampleMatches) {
+            const parsed = Number(m[1]);
+            if (!Number.isNaN(parsed)) excludedNums.add(parsed);
+        }
+    }
+
     const pickUniqueInt = (lo, hi) => {
         let candidate = getRandomInt(lo, hi);
+        for (let attempt = 0; attempt < 60; attempt++) {
+            const inUsed = Boolean(usedNumbers && usedNumbers instanceof Set && usedNumbers.has(candidate));
+            const inExcl = excludedNums.has(candidate);
+            if (!inUsed && !inExcl) break;
+            candidate = getRandomInt(lo, hi);
+        }
         if (usedNumbers && usedNumbers instanceof Set) {
-            for (let attempt = 0; attempt < 40; attempt++) {
-                if (!usedNumbers.has(candidate)) break;
-                candidate = getRandomInt(lo, hi);
-            }
             usedNumbers.add(candidate);
         }
         return candidate;

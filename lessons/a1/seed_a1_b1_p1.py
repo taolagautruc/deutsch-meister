@@ -354,7 +354,7 @@ def seed_lesson_1_part_1():
     "7": "Chào hỏi lịch sự khi mới gặp: Xin chào! (Hallo! / Guten Tag!).",
     "8": "Cách viết số 16 và 17: sechzehn (16) và siebzehn (17).",
     "9": "Cách viết các số tròn chục: dreißig (30), sechzig (60), siebzig (70).",
-    "10": "Số 21: einundzwanzig.",
+    "10": "Số 48: achtundvierzig.",
     "11": "Ngài là ai? -> Tôi là Anna. (Wer sind Sie? -> Ich bin Anna.)",
     "12": "Ngài tên là gì? -> Tôi tên là Anna. (Wie heißen Sie? -> Ich heiße Anna.)",
     "13": "Tên của Ngài là gì? -> Tên của tôi là Anna. (Wie ist Ihr Name? -> Mein Name ist Anna.)",
@@ -376,8 +376,8 @@ def seed_lesson_1_part_1():
     "29": "Ngài đến từ đâu? (Woher kommen Sie?)",
     "30": "Tên tôi là Anna. (Mein Name ist Anna.)",
     "31": "Số 67: siebenundsechzig.",
-    "32": "Số 677: sechshundertsiebenundsiebzig.",
-    "33": "Số 1234: eintausendzweihundertvierunddreißig.",
+    "32": "Số 357: dreihundertsiebenundfünfzig.",
+    "33": "Số 4217: viertausendzweihundertsiebzehn.",
     "34": "Người bán hàng thân thiện. (Der Verkäufer ist freundlich.)",
     "35": "Ngài đến từ đâu? (Woher kommen Sie?)",
     "36": "Xin chào! Tôi tên là Anna. Tôi đến từ Việt Nam. Tôi sống ở Hải Phòng. (Guten Tag! Ich heiße Anna. Ich komme aus Vietnam. Ich wohne in Hai Phong.)",
@@ -393,7 +393,7 @@ def seed_lesson_1_part_1():
     "46": "Số 83 (dreiundachtzig) và số 92 (zweiundneunzig).",
     "47": "Số 677: sechshundertsiebenundsiebzig.",
     "48": "Số 912: neunhundertzwölf.",
-    "49": "Số 1234: eintausendzweihundertvierunddreißig.",
+    "49": "Số 2546: zweitausendfünfhundertsechsundvierzig.",
     "50": "Chào buổi sáng! Tôi tên là Minh. Tôi sống ở Berlin. (Guten Morgen! Ich heiße Minh. Ich wohne in Berlin.)"
 }
 
@@ -475,10 +475,10 @@ def seed_lesson_1_part_1():
         ),
         (
             lesson_id, "trac_nghiem",
-            "Câu 10 [Random Đọc Số]: Cách viết tiếng Đức chính xác của số 21 là gì?",
-            json.dumps(["einundzwanzig", "einsundzwanzig", "zwanzigundeins", "einzwanzig"]),
-            "einundzwanzig",
-            "Hàng đơn vị đọc trước + und + hàng chục (số 1 bỏ s thành ein): einundzwanzig.",
+            "Câu 10 [Random Đọc Số]: Cách viết tiếng Đức chính xác của số 48 là gì?",
+            json.dumps(["achtundvierzig", "vierundachtzig", "achtzigundvier", "achtvierzig"]),
+            "achtundvierzig",
+            "Hàng đơn vị đọc trước + und + hàng chục: acht (8) + und + vierzig (40) = achtundvierzig.",
             20,
             json.dumps({"dynamic_number": True, "dynamic_mode": "mcq_num_to_de", "min": 21, "max": 99})
         ),
@@ -609,21 +609,21 @@ def seed_lesson_1_part_1():
         ),
         (
             lesson_id, "nghe",
-            "Câu 31 [Nghe Số 2 chữ số (Random)]: Bấm nút Nghe phát âm số đếm và nhập con số tự nhiên tương ứng (ví dụ: 67):",
+            "Câu 31 [Nghe Số 2 chữ số (Random)]: Bấm nút Nghe phát âm số đếm và nhập con số tự nhiên tương ứng (ví dụ: 47):",
             None, "67", "Âm thanh đọc là 'siebenundsechzig' -> Số 67.", 25,
-            json.dumps({"audio_text": "siebenundsechzig", "dynamic_number": True, "dynamic_mode": "listen_num", "min": 21, "max": 99})
+            json.dumps({"audio_text": "siebenundsechzig", "dynamic_number": True, "dynamic_mode": "listen_num", "min": 21, "max": 99, "exclude": [47]})
         ),
         (
             lesson_id, "nghe",
             "Câu 32 [Nghe Số 3 chữ số (Random)]: Bấm nút Nghe phát âm số đếm và nhập con số tự nhiên tương ứng:",
-            None, "677", "Âm thanh đọc là 'sechshundertsiebenundsiebzig' -> Số 677.", 25,
-            json.dumps({"audio_text": "sechshundertsiebenundsiebzig", "dynamic_number": True, "dynamic_mode": "listen_num", "min": 101, "max": 999})
+            None, "357", "Âm thanh đọc là 'dreihundertsiebenundfünfzig' -> Số 357.", 25,
+            json.dumps({"audio_text": "dreihundertsiebenundfünfzig", "dynamic_number": True, "dynamic_mode": "listen_num", "min": 101, "max": 999})
         ),
         (
             lesson_id, "nghe",
             "Câu 33 [Nghe Số 4 chữ số (Random)]: Bấm nút Nghe phát âm số đếm và nhập con số tự nhiên tương ứng:",
-            None, "1234", "Âm thanh đọc là 'eintausendzweihundertvierunddreißig' -> Số 1234.", 30,
-            json.dumps({"audio_text": "eintausendzweihundertvierunddreißig", "dynamic_number": True, "dynamic_mode": "listen_num", "min": 1001, "max": 4999})
+            None, "4217", "Âm thanh đọc là 'viertausendzweihundertsiebzehn' -> Số 4217.", 30,
+            json.dumps({"audio_text": "viertausendzweihundertsiebzehn", "dynamic_number": True, "dynamic_mode": "listen_num", "min": 1001, "max": 4999})
         ),
 
         # =========================================================================
@@ -751,8 +751,8 @@ def seed_lesson_1_part_1():
         ),
         (
             lesson_id, "viet",
-            "Câu 49 [Viết số 4 chữ số (Random)]: Hãy viết số 1234 bằng chữ tiếng Đức (bắt đầu bằng eintausend... hoặc tausend...):",
-            None, "eintausendzweihundertvierunddreißig", "1000 (eintausend) + 200 (zweihundert) + 34 (vierunddreißig).", 35,
+            "Câu 49 [Viết số 4 chữ số (Random)]: Hãy viết số 2546 bằng chữ tiếng Đức (viết liền không dấu cách):",
+            None, "zweitausendfünfhundertsechsundvierzig", "2000 (zweitausend) + 500 (fünfhundert) + 46 (sechsundvierzig) = zweitausendfünfhundertsechsundvierzig.", 35,
             json.dumps({"dynamic_number": True, "dynamic_mode": "num_to_de", "min": 1001, "max": 9999})
         ),
         (

@@ -123,6 +123,9 @@ def ensure_db_initialized():
                         OR question LIKE '%[Sắp xếp câu hội thoại]%'
                         OR question LIKE '%đoạn hội thoại trên, Anna%'
                         OR question LIKE '%Câu 45 [Viết số 2 chữ số%'
+                        OR question LIKE '%(ví dụ: 67)%'
+                        OR question LIKE '%Câu 10 [Random Đọc Số]: Cách viết tiếng Đức chính xác của số 21%'
+                        OR question LIKE '%Câu 49 [Viết số 4 chữ số (Random)]: Hãy viết số 1234%'
                         OR correct_answer LIKE '%Việt Nam%'
                         OR correct_answer LIKE '%Ich heiße Anna. / Ich bin Anna.%'
                     );
