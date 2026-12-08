@@ -47,13 +47,28 @@ def build_b1_p1_grammar_html():
         ("ß", "/ɛsˈtsɛt/", "Eszett (đọc như x nhẹ /s/ vô thanh)", "ß")
     ]
 
+    def _fmt_ipa_badge(ipa_str):
+        if " ~ " in ipa_str:
+            p1, p2 = ipa_str.split(" ~ ", 1)
+            return (
+                f'<div class="self-start inline-block max-w-full whitespace-normal break-words leading-tight '
+                f'font-mono text-[10px] sm:text-[11px] tracking-tight font-bold text-amber-700 '
+                f'bg-amber-50/80 px-1.5 py-0.5 rounded-md border border-amber-200/60">'
+                f'<span class="whitespace-nowrap">{p1}</span> <span class="whitespace-nowrap">~ {p2}</span></div>'
+            )
+        return (
+            f'<div class="self-start inline-block max-w-full whitespace-nowrap leading-tight '
+            f'font-mono text-[10px] sm:text-[11px] tracking-tight font-bold text-amber-700 '
+            f'bg-amber-50/80 px-1.5 py-0.5 rounded-md border border-amber-200/60">{ipa_str}</div>'
+        )
+
     alpha_cards = "".join([
-        f"""<div onclick="speakGerman('{tts}')" class="cursor-pointer p-3 rounded-2xl bg-slate-50/90 hover:bg-indigo-50/80 border border-slate-200/90 hover:border-indigo-400 hover:shadow-md transition-all duration-200 group flex flex-col justify-start gap-2">
-            <div class="flex items-center justify-between">
+        f"""<div onclick="speakGerman('{tts}')" class="cursor-pointer p-2.5 sm:p-3 rounded-2xl bg-slate-50/90 hover:bg-indigo-50/80 border border-slate-200/90 hover:border-indigo-400 hover:shadow-md transition-all duration-200 group flex flex-col justify-start gap-2 min-w-0">
+            <div class="flex items-center justify-between gap-1">
                 <span class="font-black text-base text-slate-900 group-hover:text-indigo-600 transition">{char}</span>
-                <span class="w-6 h-6 rounded-lg bg-white group-hover:bg-indigo-600 text-indigo-600 group-hover:text-white flex items-center justify-center text-xs shadow-xs transition">🔊</span>
+                <span class="w-6 h-6 rounded-lg bg-white group-hover:bg-indigo-600 text-indigo-600 group-hover:text-white flex items-center justify-center text-xs shadow-xs transition shrink-0">🔊</span>
             </div>
-            <div class="self-start max-w-full whitespace-nowrap font-mono text-[10.5px] sm:text-[11px] tracking-tight font-bold text-amber-700 bg-amber-50/80 px-1.5 py-0.5 rounded-md inline-block border border-amber-200/60">{ipa}</div>
+            {_fmt_ipa_badge(ipa)}
             <div class="text-[11px] text-slate-500 font-medium leading-snug">{vi}</div>
         </div>"""
         for char, ipa, vi, tts in alphabet_data
@@ -108,7 +123,7 @@ def build_b1_p1_grammar_html():
             </div>
 
             <!-- Lưới 30 thẻ chữ cái tương tác -->
-            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 lg:grid-cols-6 gap-3">
+            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-3">
                 {alpha_cards}
             </div>
 

@@ -98,6 +98,7 @@ def ensure_db_initialized():
                         or 'ce (tsê)' not in b1_gc
                         or 'đọc như dê' in b1_gc
                         or 'justify-start gap-2' not in b1_gc
+                        or 'lg:grid-cols-5 xl:grid-cols-6' not in b1_gc
                         or 'Thường bỏ <i>und</i> sau hundert/tausend' not in b1_gc
                     )
                 ):
