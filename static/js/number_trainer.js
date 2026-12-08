@@ -1747,9 +1747,32 @@ function generateNewNumberData(ex, fallbackIndex = null, usedNumbers = null) {
     // 1. Xử lý câu hỏi Giá tiền Euro (dynamic_price)
     if (extra.dynamic_price) {
         const centsList = [0, 10, 15, 20, 25, 30, 45, 50, 60, 75, 80, 85, 89, 90, 95, 99];
-        const euros = getRandomInt(1, 25);
-        const cents = centsList[Math.floor(Math.random() * centsList.length)];
-        const formattedPrice = `${euros},${cents < 10 ? '0' + cents : cents}`;
+        const excludedPrices = new Set();
+        if (Array.isArray(extra.exclude_prices)) {
+            extra.exclude_prices.forEach(p => excludedPrices.add(String(p).trim().replace('.', ',')));
+        }
+        if (typeof origQuestion === 'string') {
+            const exMatches = origQuestion.matchAll(/ví dụ\s*:\s*(\d+[.,]\d{1,2})/gi);
+            for (const m of exMatches) {
+                excludedPrices.add(m[1].replace('.', ','));
+            }
+        }
+        if (extra.dynamic_mode === 'listen_price') excludedPrices.add('7,30');
+        if (extra.dynamic_mode === 'de_price_to_num') excludedPrices.add('4,50');
+
+        let euros = getRandomInt(1, 25);
+        let cents = centsList[Math.floor(Math.random() * centsList.length)];
+        let formattedPrice = `${euros},${cents < 10 ? '0' + cents : cents}`;
+        for (let attempt = 0; attempt < 50; attempt++) {
+            const inUsed = Boolean(usedNumbers && usedNumbers instanceof Set && usedNumbers.has(`price:${formattedPrice}`));
+            if (!excludedPrices.has(formattedPrice) && !inUsed) break;
+            euros = getRandomInt(1, 25);
+            cents = centsList[Math.floor(Math.random() * centsList.length)];
+            formattedPrice = `${euros},${cents < 10 ? '0' + cents : cents}`;
+        }
+        if (usedNumbers && usedNumbers instanceof Set) {
+            usedNumbers.add(`price:${formattedPrice}`);
+        }
         const dePrice = priceToGerman(euros, cents);
 
         if (extra.dynamic_mode === 'listen_price') {
@@ -1757,16 +1780,25 @@ function generateNewNumberData(ex, fallbackIndex = null, usedNumbers = null) {
             extra.translation = `Nhân viên phục vụ nói: Tổng cộng hết ${formattedPrice} € (${dePrice}).`;
             ex.extra_data = JSON.stringify(extra);
             ex.translation = extra.translation;
-            ex.question = `[Luyện Nghe giá tiền Euro (Random)]: Nghe câu thông báo của nhân viên phục vụ và điền số tiền:`;
+            ex.question = `[Luyện Nghe giá tiền (Random)]: Nghe câu thông báo của bồi bàn và điền số tiền dạng số (ví dụ: 7,30):`;
             ex.correct_answer = formattedPrice;
-            ex.explanation = `Nhân viên phục vụ nói '${extra.audio_text}' → Số tiền là ${formattedPrice} € (hoặc gõ ${dePrice}).`;
-        } else {
-            extra.translation = `Giá tiền: ${formattedPrice} € (${dePrice})`;
+            ex.explanation = `Bồi bàn thông báo '${extra.audio_text}' → Số tiền là ${formattedPrice} € (hoặc ${formattedPrice.replace(',', '.')}).`;
+        } else if (extra.dynamic_mode === 'de_price_to_num') {
+            extra.translation = `Giá tiền: ${formattedPrice} € (${dePrice}).`;
             ex.extra_data = JSON.stringify(extra);
             ex.translation = extra.translation;
-            ex.question = `[Viết giá tiền Euro (Random)]: Hãy viết giá tiền ${formattedPrice} € bằng chữ tiếng Đức (chấp nhận có hoặc không có chữ Cent):`;
+            ex.question = `[Đọc giá tiền Euro → Số (Random)]: Đọc giá tiền viết bằng chữ tiếng Đức sau và nhập số tiền tương ứng (ví dụ: 4,50): '${dePrice}'`;
+            ex.correct_answer = formattedPrice;
+            ex.explanation = `'${dePrice}' = ${formattedPrice} €.`;
+        } else {
+            extra.words_only_price = true;
+            extra.silent_accepted_answers = [`${dePrice} Cent`];
+            extra.translation = `Giá tiền: ${formattedPrice} € (${dePrice}).`;
+            ex.extra_data = JSON.stringify(extra);
+            ex.translation = extra.translation;
+            ex.question = `[Viết giá tiền Euro (Random)]: Hãy viết cách đọc giá tiền ${formattedPrice} € hoàn toàn bằng chữ tiếng Đức (không dùng chữ số, chấp nhận có hoặc không có chữ Cent):`;
             ex.correct_answer = dePrice;
-            ex.explanation = `Giá tiền ${formattedPrice} € viết bằng chữ tiếng Đức là: '${dePrice}' (hoặc kèm 'Cent').`;
+            ex.explanation = `Giá tiền ${formattedPrice} € viết hoàn toàn bằng chữ tiếng Đức là: '${dePrice}' (hoặc kèm 'Cent').`;
         }
         return finalize(ex);
     }

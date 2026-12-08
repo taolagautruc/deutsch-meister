@@ -185,6 +185,23 @@ def ensure_db_initialized():
                         build_b1_p2_vocabs(15),
                     )
                     conn.commit()
+                cursor.execute(
+                    """
+                    SELECT COUNT(*) as cnt FROM exercises
+                    WHERE lesson_id = 15 AND (
+                        question LIKE '%Cho trà không đường, làm ơn.%'
+                        OR question LIKE '%Câu 44 [Sắp xếp khung câu Satzklammer]%'
+                        OR question LIKE '%Câu 45 [Sắp xếp khung câu Satzklammer]%'
+                        OR question LIKE '%(ví dụ: 12,89)%'
+                        OR (question LIKE '%Câu 32%' AND question LIKE '%(ví dụ: 4,50)%')
+                        OR correct_answer LIKE '%Das macht 6,80 Euro.%'
+                        OR correct_answer LIKE '%drei Euro neunundneunzig / 3,99%'
+                    );
+                    """
+                )
+                if cursor.fetchone()["cnt"] > 0:
+                    from lessons.a1.seed_a1_b1_p2 import seed_lesson_1_part_2
+                    seed_lesson_1_part_2()
             
         cursor.execute("SELECT id FROM lessons WHERE title LIKE 'Bài 2%' LIMIT 1;")
         row_b2 = cursor.fetchone()

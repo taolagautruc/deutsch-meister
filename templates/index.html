@@ -378,7 +378,7 @@
     <!-- JAVASCRIPT XỬ LÝ TƯƠNG TÁC, PHÁT ÂM & KẾT NỐI API PYTHON   -->
     <!-- ========================================================= -->
     <script src="/static/js/audio_tts.js?v=20261208_v6"></script>
-    <script src="/static/js/number_trainer.js?v=20261208_v6"></script>
+    <script src="/static/js/number_trainer.js?v=20261209_v1"></script>
     <script src="/static/js/city_map_svg.js?v=20261116_v4"></script>
     <script src="/static/js/perfekt_svg.js?v=20261116_v4"></script>
     <script src="/static/js/essen_svg.js?v=20261116_v4"></script>
@@ -1777,6 +1777,27 @@
                     ))
                 );
                 if (hasOutdatedB1P1) {
+                    clearActiveLessonSession(lId);
+                    activeSession = null;
+                }
+            }
+            if (activeSession && (lId === 15 || (currentLesson && currentLesson.title && /bài 1\s*\(p2\)/i.test(currentLesson.title)))) {
+                const savedArr2 = activeSession.allRenderExercises || [];
+                const hasOutdatedB1P2 = savedArr2.length !== 50 || savedArr2.some(ex =>
+                    (ex && ex.question && (
+                        ex.question.includes('Cho trà không đường, làm ơn.') ||
+                        ex.question.includes('Câu 44 [Sắp xếp khung câu Satzklammer]') ||
+                        ex.question.includes('Câu 45 [Sắp xếp khung câu Satzklammer]') ||
+                        ex.question.includes('Câu 48 [Viết dạng chia động từ]: Hãy viết dạng chia của động từ \'mieten\'') ||
+                        ex.question.includes('(ví dụ: 12,89)') ||
+                        (ex.question.includes('Câu 32') && ex.question.includes('(ví dụ: 4,50)'))
+                    )) ||
+                    (ex && ex.correct_answer && (
+                        ex.correct_answer.includes('Das macht 6,80 Euro.') ||
+                        ex.correct_answer.includes('drei Euro neunundneunzig / 3,99')
+                    ))
+                );
+                if (hasOutdatedB1P2) {
                     clearActiveLessonSession(lId);
                     activeSession = null;
                 }
@@ -3459,14 +3480,14 @@
                 const wasPreviouslyAchieved = Boolean(correctExercisesSet && correctExercisesSet.has(i));
                 const statusBadge = isDone
                     ? `<span data-ex-status-badge="${i}" class="px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-700 font-black text-[11px] flex items-center gap-1 border border-emerald-300">✓ ĐÃ HOÀN THÀNH</span>
-                       <button onclick="refreshSingleExercise(${i})" title="Làm lại câu này" class="px-2 py-0.5 rounded-md bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold text-[11px] flex items-center gap-1 transition cursor-pointer">🔄 Làm lại</button>`
+                       <button data-ex-retry-btn="${i}" onclick="refreshSingleExercise(${i})" title="Làm lại câu này" class="px-2 py-0.5 rounded-md bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold text-[11px] flex items-center gap-1 transition cursor-pointer">🔄 Làm lại</button>`
                     : ((ex && ex._isUserCorrect === false && wasPreviouslyAchieved)
                         ? `<span data-ex-status-badge="${i}" class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-600 font-bold text-[11px] flex items-center gap-1 border border-slate-300">Đã từng đạt</span>`
                         : '');
 
                 const expBadge = isDone
-                    ? `<span class="text-emerald-700 font-extrabold flex items-center gap-1">⚡ +${ex.exp_reward} EXP <span class="text-[11px] px-1.5 py-0.2 rounded bg-emerald-100 text-emerald-800 font-bold">(Đã nhận)</span></span>`
-                    : `<span class="text-amber-600 font-extrabold">⚡ +${ex.exp_reward} EXP</span>`;
+                    ? `<span data-ex-exp-badge="${i}" class="text-emerald-700 font-extrabold flex items-center gap-1">⚡ +${ex.exp_reward} EXP <span class="text-[11px] px-1.5 py-0.2 rounded bg-emerald-100 text-emerald-800 font-bold">(Đã nhận)</span></span>`
+                    : `<span data-ex-exp-badge="${i}" class="text-amber-600 font-extrabold">⚡ +${ex.exp_reward} EXP</span>`;
 
                 const capWarningStaticHtml = (ex && ex._capWarning) ? `
                     <div class="mt-2 p-3 rounded-xl bg-amber-50 border border-amber-300 text-amber-900 text-xs leading-relaxed flex items-start gap-2 shadow-xs">
@@ -5197,6 +5218,8 @@
                                            (ex.question && /(?:sang tiếng việt|đức\s*→\s*việt|dịch câu sau sang tiếng việt)/i.test(ex.question));
 
                         const isStrictNumericMode = Boolean(extra && (extra.dynamic_mode === 'listen_num' || extra.dynamic_mode === 'de_to_num'));
+                        const isStrictNumericPrice = Boolean(extra && (extra.dynamic_mode === 'listen_price' || extra.dynamic_mode === 'de_price_to_num'));
+                        const isWordsOnlyPrice = Boolean(extra && (extra.words_only_price || extra.dynamic_mode === 'price_to_de'));
 
                         const isDictation13 = Boolean(
                             ex && ex.exercise_type === 'nghe_dien' && (
@@ -5220,6 +5243,21 @@
                             } else {
                                 isCorrect = (rawNum === expectedNum);
                             }
+                        } else if (isStrictNumericPrice) {
+                            const rawPrice = String(userAnswer || '').trim();
+                            if (!/^\d+(?:[.,]\d{1,2})?(?:\s*(?:€|euro))?$/i.test(rawPrice)) {
+                                isCorrect = false;
+                                if (/[a-zA-ZäöüÄÖÜß]/.test(rawPrice)) {
+                                    ex._vdHint = 'Đề bài yêu cầu nhập giá tiền dạng số (ví dụ: 9,86 hoặc 9.86), không nhập bằng chữ.';
+                                }
+                            } else {
+                                const uCents = parsePriceInput(rawPrice);
+                                const cCents = parsePriceInput(ex.correct_answer);
+                                isCorrect = (uCents !== null && cCents !== null && uCents === cCents);
+                            }
+                        } else if (isWordsOnlyPrice && /\d/.test(String(userAnswer || ''))) {
+                            isCorrect = false;
+                            ex._vdHint = 'Hãy viết giá tiền hoàn toàn bằng chữ tiếng Đức thay vì dùng chữ số.';
                         } else if (isLesson15 && (ex.exercise_type === 'viet_so_bang_chu' || ex.exercise_type === 'viet_ngay_thang') && typeof evaluateLesson15NumberOrDateAnswer === 'function') {
                             isCorrect = evaluateLesson15NumberOrDateAnswer(userAnswer, ex, extra);
                         } else if (ex && ex.exercise_type === 'sap_xep_cau') {
@@ -5356,7 +5394,7 @@
                         btnLabel = "🔄 Đổi số tiền khác để luyện tiếp";
                     } else if (extra.dynamic_conjugation) {
                         promptMsg = "🎯 Xuất sắc! Bạn muốn rèn thêm phản xạ chia động từ?";
-                        btnLabel = "🔄 Đổi câu chia động từ khác";
+                        btnLabel = "🔄 Đổi động từ khác để luyện tiếp";
                     } else if (extra.dynamic_article_quiz) {
                         promptMsg = "🎯 Chuẩn xác! Bạn muốn rèn thêm phản xạ mạo từ & phủ định?";
                         btnLabel = "🔄 Đổi cặp từ khác để luyện tiếp";
@@ -5540,6 +5578,7 @@
                     )
                 );
                 const hasSampleInTransBox = Boolean(translationHtml && translationHtml.includes('Đáp án mẫu:'));
+                const isDichDeToViCard = Boolean(ex && ex.exercise_type === 'dich' && ex.question && /(?:sang tiếng việt|đức\s*→\s*việt)/i.test(ex.question));
                 if ((isTranslation || isLesson13QuestionWrite) && ex.correct_answer && !capitalizationWarningHtml && !hasSampleInTransBox) {
                     const normUser = normalizeAnswer(userAnswer);
                     const normSample = normalizeAnswer(ex.correct_answer);
@@ -5552,6 +5591,7 @@
                         `;
                     }
                 }
+                const effectiveTranslationHtml = (isDichDeToViCard && sampleSublineHtml) ? '' : translationHtml;
 
                 let fullSentenceHtml = '';
                 if ((ex.exercise_type === 'nghe_dien' || ex.exercise_type === 'nghe') && extra && extra.full_sentence) {
@@ -5597,7 +5637,7 @@
                         ${capitalizationWarningHtml}
                         ${correctPairsHtml}
                         ${dialogueGermanHtml}
-                        ${translationHtml}
+                        ${effectiveTranslationHtml}
                         ${(ex.explanation && ex.explanation.trim()) ? formatExerciseExplanation(ex.explanation, ex, 'text-emerald-900') : ''}
                         ${nextDynamicHtml}
                     </div>
@@ -5677,12 +5717,21 @@
                     if (card) {
                         card.className = "p-5 rounded-2xl bg-white border-2 border-emerald-400 shadow-md ring-1 ring-emerald-300/40 space-y-2 transition-all";
                         const typeTag = card.querySelector('.uppercase');
-                        const existingStatusBadge = card.querySelector('[data-ex-status-badge]');
-                        if (existingStatusBadge) {
-                            existingStatusBadge.className = "px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-700 font-black text-[11px] flex items-center gap-1 border border-emerald-300";
-                            existingStatusBadge.innerText = "✓ ĐÃ HOÀN THÀNH";
+                        let statusBadgeEl = card.querySelector('[data-ex-status-badge]');
+                        if (statusBadgeEl) {
+                            statusBadgeEl.className = "px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-700 font-black text-[11px] flex items-center gap-1 border border-emerald-300";
+                            statusBadgeEl.innerText = "✓ ĐÃ HOÀN THÀNH";
                         } else if (typeTag) {
                             typeTag.insertAdjacentHTML('afterend', ` <span data-ex-status-badge="${index}" class="px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-700 font-black text-[11px] flex items-center gap-1 border border-emerald-300">✓ ĐÃ HOÀN THÀNH</span>`);
+                            statusBadgeEl = card.querySelector('[data-ex-status-badge]');
+                        }
+                        if (statusBadgeEl && !card.querySelector('[data-ex-retry-btn]')) {
+                            statusBadgeEl.insertAdjacentHTML('afterend', ` <button data-ex-retry-btn="${index}" onclick="refreshSingleExercise(${index})" title="Làm lại câu này" class="px-2 py-0.5 rounded-md bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold text-[11px] flex items-center gap-1 transition cursor-pointer">🔄 Làm lại</button>`);
+                        }
+                        const expBadgeEl = card.querySelector('[data-ex-exp-badge]');
+                        if (expBadgeEl) {
+                            expBadgeEl.className = "text-emerald-700 font-extrabold flex items-center gap-1";
+                            expBadgeEl.innerHTML = `⚡ +${ex.exp_reward} EXP <span class="text-[11px] px-1.5 py-0.2 rounded bg-emerald-100 text-emerald-800 font-bold">(Đã nhận)</span>`;
                         }
                     }
                     const inputEl = document.getElementById(`ex-input-${index}`);
@@ -5835,7 +5884,7 @@
                     let displayAns = (isDeToVi && translation) ? translation : String(ex.correct_answer || '').trim();
                     if (isViToDe) {
                         displayAns = String(ex.correct_answer || '').trim();
-                    } else if (!isDeToVi) {
+                    } else if (!isDeToVi && !displayAns.includes(' ')) {
                         displayAns = displayAns.replace(/[.]+$/, '');
                     }
                     if (ex && (ex.exercise_type === 'dien_tao_cau' || ex.exercise_type === 'dien_tu')) {

@@ -736,21 +736,21 @@ def seed_lesson_1_part_2():
     "16": "Bạn làm việc ở đâu? - Tôi làm việc ở bưu điện. (Wo arbeitest du? - Ich arbeite bei der Post.)",
     "17": "Quý khách dùng đồ uống gì ạ? - Tôi uống cà phê với sữa. (Was trinken Sie? - Ich trinke Kaffee mit Milch.)",
     "18": "Bạn dùng món gì? - Mình dùng trà. (Was nimmst du? - Ich nehme Tee.)",
-    "19": "Chúng tôi muốn thanh toán làm ơn. (Wir möchten bitte zahlen.)",
+    "19": "Làm ơn cho chúng tôi thanh toán ạ. (Wir möchten bitte zahlen.)",
     "20": "Tổng cộng hết 6,80 Euro. (Das macht 6,80 Euro.)",
     "21": "Tôi uống cà phê với nhiều sữa. (Ich trinke Kaffee mit viel Milch.)",
-    "22": "Cho tôi một tách trà không đường làm ơn. (Tee ohne Zucker, bitte.)",
-    "23": "Chúng tôi muốn thanh toán làm ơn. (Wir möchten bitte zahlen.)",
+    "22": "Làm ơn cho trà không đường. (Tee ohne Zucker, bitte.)",
+    "23": "Làm ơn cho chúng tôi thanh toán ạ. (Wir möchten bitte zahlen.)",
     "24": "Thanh toán chung hay thanh toán riêng? (Zusammen oder getrennt?)",
-    "25": "Tổng cộng hết 6,80 Euro. (Das macht 6,80 Euro.)",
-    "26": "Giá tiền: 1,29 € (ein Euro neunundzwanzig).",
-    "27": "Giá tiền: 2,99 € (zwei Euro neunundneunzig).",
+    "25": "Tổng cộng hết 6,80 Euro. (Das macht sechs Euro achtzig.)",
+    "26": "Anna và tôi đang ở quán Café Kafka. Bạn đang ở đâu?",
+    "27": "Bạn đang đọc một cuốn sách tiếng Đức.",
     "28": "Giá tiền: 9,86 € (neun Euro sechsundachtzig).",
     "29": "Quý khách muốn uống gì ạ? (Was möchten Sie trinken?)",
     "30": "Bạn đọc một quyển sách tiếng Đức. (Du liest ein deutsches Buch.)",
     "31": "Anh ấy dùng một cốc trà với chanh. (Er nimmt einen Tee mit Zitrone.)",
-    "32": "Tổng cộng hết 4,50 Euro. (Das macht 4,50 Euro.)",
-    "33": "Tổng cộng hết 12,89 Euro. (Das macht 12,89 Euro.)",
+    "32": "Tổng cộng hết 4,50 Euro. (Das macht vier Euro fünfzig.)",
+    "33": "Làm ơn cho chúng tôi thanh toán riêng. (Wir zahlen getrennt, bitte.)",
     "34": "Làm ơn thanh toán chung. (Zusammen, bitte.)",
     "35": "Quý khách muốn uống gì ạ? (Was möchten Sie trinken?)",
     "36": "Tôi uống cà phê với nhiều sữa. (Ich trinke Kaffee mit viel Milch.)",
@@ -760,13 +760,13 @@ def seed_lesson_1_part_2():
     "40": "Đoạn hội thoại:\nMarc: Bạn đến từ đâu?\nAnna: Mình đến từ Brazil. Đây là bạn của mình, Peter, anh ấy đến từ Nga.\nMarc: Và các bạn sống ở đâu?\nAnna: Chúng mình sống ở Berlin. Cậu làm việc ở đâu?\nMarc: Mình làm việc ở bưu điện.",
     "41": "Tin nhắn Café Kafka:\nMarc: Chào bạn, Anna và mình đang ở quán Café Kafka. Cậu ở đâu thế? Maria cũng ở đây. Cậu đến không?\nPeter: Ôi, các cậu đang ở Café Kafka à! Mình đang ở lớp học tiếng Đức. Cô giáo rất tốt bụng, cô ấy đến từ Mỹ.",
     "42": "Tin nhắn Café Kafka:\nMarc: Chào bạn, Anna và mình đang ở quán Café Kafka. Cậu ở đâu thế? Maria cũng ở đây. Cậu đến không?\nPeter: Ôi, các cậu đang ở Café Kafka à! Mình đang ở lớp học tiếng Đức. Cô giáo rất tốt bụng, cô ấy đến từ Mỹ.",
-    "43": "Hội thoại tại quán cà phê:\nBồi bàn: Quý khách muốn dùng đồ uống gì ạ?\nAnna: Tôi uống cà phê nhiều sữa.\nSophie: Làm ơn cho tôi trà.\n...\nAnna và Sophie: Chúng tôi muốn thanh toán làm ơn.\nBồi bàn: Thanh toán chung hay riêng ạ?\nAnna: Làm ơn tính chung ạ.\nBồi bàn: Tổng cộng hết 6,80 Euro.",
-    "44": "Quý khách muốn uống gì ạ? (Was möchten Sie trinken?)",
-    "45": "Chúng tôi muốn thanh toán làm ơn. (Wir möchten bitte zahlen.)",
+    "43": "Hội thoại tại quán cà phê:\nBồi bàn: Quý khách muốn dùng đồ uống gì ạ?\nAnna: Tôi uống cà phê nhiều sữa.\nSophie: Làm ơn cho tôi trà.\n...\nAnna và Sophie: Làm ơn cho chúng tôi thanh toán ạ.\nBồi bàn: Thanh toán chung hay riêng ạ?\nAnna: Làm ơn tính chung ạ.\nBồi bàn: Tổng cộng hết 6,80 Euro.",
+    "44": "Tôi muốn uống ca cao. (Ich möchte Kakao trinken.)",
+    "45": "Cà phê này giá bao nhiêu? (Wie viel kostet der Kaffee?)",
     "46": "Các bạn thì / là / ở: ihr seid.",
     "47": "Bạn có: du hast.",
-    "48": "Các bạn thuê: ihr mietet.",
-    "49": "Bạn làm việc: du arbeitest.",
+    "48": "Bạn nhảy / khiêu vũ: du tanzt.",
+    "49": "Anh ấy uống: er trinkt.",
     "50": "Giá tiền: 3,99 € (drei Euro neunundneunzig)."
 }
 
@@ -888,7 +888,7 @@ def seed_lesson_1_part_2():
             lesson_id, "dien_khuyet",
             "Câu 17 [Điền khuyết trinken]: Điền dạng đúng của 'trinken': 'Was ___ Sie? - Ich trinke Kaffee mit Milch.'",
             None, "trinken",
-            "Ngôi lịch sự 'Sie' đi với động từ nguyên mẫu có đuôi -en: 'trinken'.", 15, None
+            "Với động từ có quy tắc, ngôi lịch sự 'Sie' chia đuôi -en (giống dạng nguyên mẫu): 'trinken'.", 15, None
         ),
         (
             lesson_id, "dien_khuyet",
@@ -915,53 +915,114 @@ def seed_lesson_1_part_2():
         (
             lesson_id, "dich",
             "Câu 21 [Dịch Việt → Đức]: Dịch câu sau sang tiếng Đức: 'Tôi uống cà phê với nhiều sữa.'",
-            None, "Ich trinke Kaffee mit viel Milch. / Ich nehme Kaffee mit viel Milch. / Ich möchte Kaffee mit viel Milch. / Ich trinke einen Kaffee mit viel Milch.",
-            "Cấu trúc: Ich trinke (Tôi uống) + Kaffee (cà phê) + mit viel Milch (với nhiều sữa).", 20, None
+            None, "Ich trinke Kaffee mit viel Milch.",
+            "Cấu trúc: Ich trinke (Tôi uống) + Kaffee (cà phê) + mit viel Milch (với nhiều sữa).", 20,
+            json.dumps({
+                "silent_accepted_answers": [
+                    "Ich nehme Kaffee mit viel Milch.",
+                    "Ich möchte Kaffee mit viel Milch.",
+                    "Ich trinke einen Kaffee mit viel Milch."
+                ]
+            }, ensure_ascii=False)
         ),
         (
             lesson_id, "dich",
-            "Câu 22 [Dịch Việt → Đức]: Dịch câu sau sang tiếng Đức: 'Cho trà không đường, làm ơn.'",
-            None, "Tee ohne Zucker, bitte. / Einen Tee ohne Zucker, bitte. / Tee ohne Zucker bitte. / Ich möchte Tee ohne Zucker, bitte.",
-            "Cấu trúc: Tee (trà) + ohne Zucker (không đường) + bitte (làm ơn/ạ).", 20, None
+            "Câu 22 [Dịch Việt → Đức]: Dịch câu sau sang tiếng Đức: 'Làm ơn cho trà không đường.'",
+            None, "Tee ohne Zucker, bitte.",
+            "Cấu trúc: Tee (trà) + ohne Zucker (không đường) + bitte (làm ơn/ạ).", 20,
+            json.dumps({
+                "silent_accepted_answers": [
+                    "Einen Tee ohne Zucker, bitte.",
+                    "Tee ohne Zucker bitte.",
+                    "Ich möchte Tee ohne Zucker, bitte.",
+                    "Ich nehme Tee ohne Zucker, bitte."
+                ]
+            }, ensure_ascii=False)
         ),
         (
             lesson_id, "dich",
             "Câu 23 [Dịch Việt → Đức]: Dịch câu sau sang tiếng Đức: 'Chúng tôi muốn thanh toán.'",
-            None, "Wir möchten bitte zahlen. / Wir möchten zahlen, bitte. / Wir möchten zahlen. / Wir möchten bitte bezahlen. / Zahlen, bitte! / Zahlen bitte!",
-            "Cấu trúc khung câu: Wir möchten (Chúng tôi muốn) + bitte + zahlen (thanh toán).", 20, None
+            None, "Wir möchten bitte zahlen. / Wir möchten zahlen.",
+            "Cấu trúc khung câu: Wir möchten (Chúng tôi muốn) + bitte + zahlen (thanh toán).", 20,
+            json.dumps({
+                "silent_accepted_answers": [
+                    "Wir möchten zahlen, bitte.",
+                    "Wir möchten bitte bezahlen.",
+                    "Wir möchten bezahlen.",
+                    "Zahlen, bitte!",
+                    "Zahlen bitte!"
+                ]
+            }, ensure_ascii=False)
         ),
         (
             lesson_id, "dich",
             "Câu 24 [Dịch Việt → Đức]: Dịch câu sau sang tiếng Đức: 'Thanh toán chung hay riêng?'",
-            None, "Zusammen oder getrennt? / Zusammen oder getrennt, bitte? / Zusammen oder getrennt",
-            "Câu hỏi quen thuộc của nhân viên phục vụ: Zusammen (chung) + oder (hay/hoặc) + getrennt (riêng)?", 20, None
+            None, "Zusammen oder getrennt?",
+            "Câu hỏi quen thuộc của nhân viên phục vụ: Zusammen (chung) + oder (hay/hoặc) + getrennt (riêng)?", 20,
+            json.dumps({
+                "silent_accepted_answers": [
+                    "Zusammen oder getrennt, bitte?"
+                ]
+            }, ensure_ascii=False)
         ),
         (
             lesson_id, "dich",
-            "Câu 25 [Dịch Việt → Đức]: Dịch câu sau sang tiếng Đức: 'Tổng cộng hết 6,80 Euro.'",
-            None, "Das macht 6,80 Euro. / Das macht 6,80 €. / Das macht 6.80 Euro. / Das kostet 6,80 Euro. / Das macht 6,80. / Das macht sechs Euro achtzig. / Das macht sechs Euro achtzig Cent. / Das kostet sechs Euro achtzig. / Das macht sechs achtzig.",
-            "Cấu trúc chuẩn khi nhân viên báo tổng tiền: 'Das macht 6,80 Euro.' (sechs Euro achtzig).", 20, None
+            "Câu 25 [Dịch Việt → Đức]: Dịch câu sau sang tiếng Đức (viết giá tiền hoàn toàn bằng chữ tiếng Đức, không dùng chữ số): 'Tổng cộng hết 6,80 Euro.'",
+            None, "Das macht sechs Euro achtzig. / Das macht sechs Euro achtzig Cent.",
+            "Cấu trúc chuẩn khi báo tổng tiền bằng chữ tiếng Đức: 'Das macht sechs Euro achtzig.' (hoặc kèm 'Cent').", 20,
+            json.dumps({
+                "words_only_price": True,
+                "silent_accepted_answers": [
+                    "Das kostet sechs Euro achtzig.",
+                    "Das kostet sechs Euro achtzig Cent."
+                ]
+            }, ensure_ascii=False)
         ),
         (
             lesson_id, "dich",
-            "Câu 26 [Đổi giá tiền Euro (Random)]: Hãy viết giá tiền 1,29 € bằng chữ tiếng Đức (chấp nhận có hoặc không có chữ Cent):",
-            None, "ein Euro neunundzwanzig / 1,29 / 1,29 € / ein Euro 29",
-            "1,29 € đọc là: 'ein Euro neunundzwanzig' (chú ý dùng 'ein Euro' thay vì 'eins Euro').", 20,
-            json.dumps({"dynamic_price": True, "dynamic_mode": "price_to_de", "euros": 1, "cents": 29})
+            "Câu 26 [Dịch Đức → Việt]: Dịch câu sau sang tiếng Việt: 'Anna und ich sind im Café Kafka. Wo bist du?'",
+            None, "Anna và tôi đang ở quán Café Kafka. Bạn đang ở đâu?",
+            "'Anna und ich' = wir → chia sein là 'sind'; 'Wo bist du?' = Bạn đang ở đâu?", 20,
+            json.dumps({
+                "silent_accepted_answers": [
+                    "Anna và mình đang ở quán Café Kafka. Bạn đang ở đâu?",
+                    "Anna và tôi đang ở quán Café Kafka. Cậu đang ở đâu?",
+                    "Anna và mình đang ở quán Café Kafka. Cậu đang ở đâu?",
+                    "Anna và tôi ở quán Café Kafka. Bạn đang ở đâu?",
+                    "Anna và mình ở quán Café Kafka. Cậu đang ở đâu?",
+                    "Anna và tôi đang ở Café Kafka. Bạn đang ở đâu?",
+                    "Anna và mình đang ở Café Kafka. Bạn đang ở đâu?",
+                    "Anna và mình đang ở Café Kafka. Cậu đang ở đâu?",
+                    "Anna và tôi đang ở quán cà phê Kafka. Bạn đang ở đâu?",
+                    "Anna và mình đang ở quán cà phê Kafka. Bạn đang ở đâu?",
+                    "Anna và mình đang ở quán cà phê Kafka. Cậu đang ở đâu?"
+                ]
+            }, ensure_ascii=False)
         ),
         (
             lesson_id, "dich",
-            "Câu 27 [Đổi giá tiền Euro (Random)]: Hãy viết giá tiền 2,99 € bằng chữ tiếng Đức:",
-            None, "zwei Euro neunundneunzig / 2,99 / 2,99 € / 2 Euro 99",
-            "2,99 € viết bằng chữ tiếng Đức là: 'zwei Euro neunundneunzig'.", 20,
-            json.dumps({"dynamic_price": True, "dynamic_mode": "price_to_de", "euros": 2, "cents": 99})
+            "Câu 27 [Dịch Đức → Việt]: Dịch câu sau sang tiếng Việt: 'Du liest ein deutsches Buch.'",
+            None, "Bạn đang đọc một cuốn sách tiếng Đức. / Bạn đọc một cuốn sách tiếng Đức.",
+            "Động từ biến âm 'lesen' ở ngôi du chia là 'liest' (e → ie, chỉ thêm -t).", 20,
+            json.dumps({
+                "silent_accepted_answers": [
+                    "Bạn đang đọc một quyển sách tiếng Đức.",
+                    "Bạn đọc một quyển sách tiếng Đức.",
+                    "Cậu đang đọc một cuốn sách tiếng Đức.",
+                    "Cậu đọc một cuốn sách tiếng Đức.",
+                    "Cậu đang đọc một quyển sách tiếng Đức.",
+                    "Cậu đọc một quyển sách tiếng Đức.",
+                    "Em đang đọc một cuốn sách tiếng Đức.",
+                    "Em đọc một cuốn sách tiếng Đức."
+                ]
+            }, ensure_ascii=False)
         ),
         (
             lesson_id, "dich",
-            "Câu 28 [Đổi giá tiền Euro (Random)]: Hãy viết giá tiền 9,86 € bằng chữ tiếng Đức:",
-            None, "neun Euro sechsundachtzig / 9,86 / 9,86 € / 9 Euro 86",
-            "9,86 € viết bằng chữ tiếng Đức là: 'neun Euro sechsundachtzig'.", 20,
-            json.dumps({"dynamic_price": True, "dynamic_mode": "price_to_de", "euros": 9, "cents": 86})
+            "Câu 28 [Đọc giá tiền Euro → Số (Random)]: Đọc giá tiền viết bằng chữ tiếng Đức sau và nhập số tiền tương ứng (ví dụ: 4,50): 'neun Euro sechsundachtzig'",
+            None, "9,86",
+            "'neun Euro' (9 Euro) + 'sechsundachtzig' (86 Cent) = 9,86 €.", 20,
+            json.dumps({"dynamic_price": True, "dynamic_mode": "de_price_to_num", "euros": 9, "cents": 86, "exclude_prices": ["4,50"]}, ensure_ascii=False)
         ),
 
         # ---------------------------------------------------------------------
@@ -970,7 +1031,7 @@ def seed_lesson_1_part_2():
         (
             lesson_id, "nghe",
             "Câu 29 [Luyện Nghe]: Nghe câu hỏi của nhân viên bồi bàn và viết lại chính xác:",
-            None, "Was möchten Sie trinken? / Was möchten Sie trinken",
+            None, "Was möchten Sie trinken?",
             "Câu nghe được là: 'Was möchten Sie trinken?' (Quý khách muốn uống gì ạ?)", 20,
             json.dumps({"audio_text": "Was möchten Sie trinken?", "translation": "Quý khách muốn uống gì ạ?"}, ensure_ascii=False)
         ),
@@ -990,24 +1051,32 @@ def seed_lesson_1_part_2():
         ),
         (
             lesson_id, "nghe",
-            "Câu 32 [Luyện Nghe giá tiền (Random)]: Nghe câu thông báo của bồi bàn và điền số tiền dạng số (ví dụ: 4,50):",
+            "Câu 32 [Luyện Nghe giá tiền (Random)]: Nghe câu thông báo của bồi bàn và điền số tiền dạng số (ví dụ: 7,30):",
             None, "4,50",
             "Bồi bàn thông báo 'Das macht vier Euro fünfzig.' (Tổng cộng hết 4,50 Euro.) → Số tiền là 4,50 (hoặc 4.50).", 20,
-            json.dumps({"audio_text": "Das macht vier Euro fünfzig.", "translation": "Tổng cộng hết 4,50 Euro.", "dynamic_price": True, "dynamic_mode": "listen_price", "euros": 4, "cents": 50}, ensure_ascii=False)
+            json.dumps({"audio_text": "Das macht vier Euro fünfzig.", "translation": "Tổng cộng hết 4,50 Euro.", "dynamic_price": True, "dynamic_mode": "listen_price", "euros": 4, "cents": 50, "exclude_prices": ["7,30"]}, ensure_ascii=False)
         ),
         (
             lesson_id, "nghe",
-            "Câu 33 [Luyện Nghe giá tiền (Random)]: Nghe câu thông báo của bồi bàn và điền số tiền dạng số (ví dụ: 12,89):",
-            None, "12,89",
-            "Bồi bàn thông báo 'Das macht zwölf Euro neunundachtzig.' (Tổng cộng hết 12,89 Euro.) → Số tiền là 12,89.", 20,
-            json.dumps({"audio_text": "Das macht zwölf Euro neunundachtzig.", "translation": "Tổng cộng hết 12,89 Euro.", "dynamic_price": True, "dynamic_mode": "listen_price", "euros": 12, "cents": 89}, ensure_ascii=False)
+            "Câu 33 [Luyện Nghe]: Nghe câu yêu cầu thanh toán và viết lại chính xác bằng tiếng Đức:",
+            None, "Wir zahlen getrennt, bitte.",
+            "Âm thanh phát: 'Wir zahlen getrennt, bitte.' (getrennt = thanh toán riêng phần từng người).", 20,
+            json.dumps({
+                "audio_text": "Wir zahlen getrennt, bitte.",
+                "translation": "Làm ơn cho chúng tôi thanh toán riêng.",
+                "silent_accepted_answers": ["Wir zahlen getrennt bitte."]
+            }, ensure_ascii=False)
         ),
         (
             lesson_id, "nghe",
             "Câu 34 [Luyện Nghe]: Nghe và viết lại câu trả lời thanh toán:",
-            None, "Zusammen, bitte. / Zusammen bitte. / Zusammen, bitte / Zusammen bitte",
+            None, "Zusammen, bitte.",
             "Âm thanh phát: 'Zusammen, bitte.' (Làm ơn thanh toán chung.)", 20,
-            json.dumps({"audio_text": "Zusammen, bitte.", "translation": "Làm ơn thanh toán chung."}, ensure_ascii=False)
+            json.dumps({
+                "audio_text": "Zusammen, bitte.",
+                "translation": "Làm ơn thanh toán chung.",
+                "silent_accepted_answers": ["Zusammen bitte."]
+            }, ensure_ascii=False)
         ),
 
         # ---------------------------------------------------------------------
@@ -1036,10 +1105,14 @@ def seed_lesson_1_part_2():
         ),
         (
             lesson_id, "sap_xep",
-            "Câu 38 [Sắp xếp từ thành câu]: Sắp xếp các từ sau thành câu ghép miêu tả cô giáo: [nett / ist / Die Lehrerin / sie / , / aus den USA / ist / .]",
+            "Câu 38 [Sắp xếp từ thành câu]: Sắp xếp các từ sau thành câu có nghĩa 'Cô giáo rất tốt bụng, cô ấy đến từ nước Mỹ': [nett / ist / Die Lehrerin / sie / , / aus den USA / ist / .]",
             None, "Die Lehrerin ist nett, sie ist aus den USA.",
             "Mệnh đề 1: Die Lehrerin ist nett. Mệnh đề 2: sie ist aus den USA (Đại từ sie thay thế cho Die Lehrerin).", 25,
-            json.dumps({"audio_text": "Die Lehrerin ist nett, sie ist aus den USA.", "translation": "Cô giáo rất tốt bụng, cô ấy đến từ nước Mỹ."}, ensure_ascii=False)
+            json.dumps({
+                "audio_text": "Die Lehrerin ist nett, sie ist aus den USA.",
+                "translation": "Cô giáo rất tốt bụng, cô ấy đến từ nước Mỹ.",
+                "silent_accepted_answers": ["Die Lehrerin ist aus den USA, sie ist nett."]
+            }, ensure_ascii=False)
         ),
         (
             lesson_id, "sap_xep",
@@ -1095,15 +1168,23 @@ def seed_lesson_1_part_2():
         # ---------------------------------------------------------------------
         (
             lesson_id, "viet",
-            "Câu 44 [Sắp xếp khung câu Satzklammer]: Sắp xếp các từ sau thành câu hỏi hoàn chỉnh: 'trinken / Sie / Was / möchten / ?'",
-            None, "Was möchten Sie trinken? / Was möchten Sie trinken",
-            "Cấu trúc câu hỏi: Từ để hỏi (Was) + möchten chia theo Sie + Sie + động từ nguyên mẫu trinken cuối câu.", 25, None
+            "Câu 44 [Viết câu khung Satzklammer]: Hãy viết câu tiếng Đức có nghĩa: 'Tôi muốn uống ca cao.' (dùng động từ möchten)",
+            None, "Ich möchte Kakao trinken.",
+            "Cấu trúc khung câu (Satzklammer): möchten chia theo ngôi ich đứng vị trí 2 (möchte), động từ chính trinken giữ nguyên mẫu ở cuối câu.", 25,
+            json.dumps({
+                "audio_text": "Ich möchte Kakao trinken.",
+                "silent_accepted_answers": ["Ich möchte einen Kakao trinken."]
+            }, ensure_ascii=False)
         ),
         (
             lesson_id, "viet",
-            "Câu 45 [Sắp xếp khung câu Satzklammer]: Sắp xếp các từ sau thành câu hoàn chỉnh: 'zahlen / möchten / Wir / bitte / .'",
-            None, "Wir möchten bitte zahlen. / Wir möchten zahlen, bitte. / Wir möchten bitte zahlen",
-            "Cấu trúc: Chủ ngữ (Wir) + möchten + bitte + zahlen nguyên mẫu ở cuối câu.", 25, None
+            "Câu 45 [Viết câu hỏi giá]: Hãy viết câu hỏi bằng tiếng Đức: 'Cà phê này giá bao nhiêu?' (dùng động từ kosten)",
+            None, "Wie viel kostet der Kaffee?",
+            "Mẫu câu hỏi giá một món đồ (số ít): 'Wie viel kostet + [Danh từ số ít]?'", 25,
+            json.dumps({
+                "audio_text": "Wie viel kostet der Kaffee?",
+                "silent_accepted_answers": ["Wieviel kostet der Kaffee?"]
+            }, ensure_ascii=False)
         ),
         (
             lesson_id, "viet",
@@ -1119,23 +1200,31 @@ def seed_lesson_1_part_2():
         ),
         (
             lesson_id, "viet",
-            "Câu 48 [Viết dạng chia động từ]: Hãy viết dạng chia của động từ 'mieten' cho ngôi 'er':",
-            None, "mietet",
-            "Gốc 'miet-' kết thúc bằng -t nên thêm -et ở ngôi er: 'mietet'.", 25, None
+            "Câu 48 [Viết dạng chia động từ]: Hãy viết dạng chia của động từ 'tanzen' (gốc -z) cho ngôi 'du':",
+            None, "tanzt",
+            "Gốc 'tanz-' kết thúc bằng âm xuýt -z nên ở ngôi 'du' chỉ thêm đuôi -t (không thêm -st): 'tanzt'.", 25, None
         ),
         (
             lesson_id, "viet",
-            "Câu 49 [Rèn phản xạ Chia Động Từ (Random)]: Hãy chia động từ 'arbeiten' cho chủ ngữ 'du': 'du ___'",
-            None, "arbeitest",
-            "Động từ 'arbeiten' ở ngôi 'du' được chia là 'arbeitest' (du arbeitest: Bạn làm việc).", 25,
-            json.dumps({"dynamic_conjugation": True, "verb": "arbeiten", "subject": "du", "translation": "Bạn làm việc."}, ensure_ascii=False)
+            "Câu 49 [Rèn phản xạ Chia Động Từ (Random)]: Hãy chia động từ 'trinken' (uống) cho chủ ngữ 'er': 'er ___'",
+            None, "trinkt",
+            "Động từ 'trinken' đi với chủ ngữ 'er' được chia là: 'trinkt' (er trinkt: Anh ấy uống).", 25,
+            json.dumps({"dynamic_conjugation": True, "verb": "trinken", "subject": "er", "translation": "Anh ấy uống."}, ensure_ascii=False)
         ),
         (
             lesson_id, "viet",
-            "Câu 50 [Viết giá tiền Euro (Random)]: Hãy viết cách đọc giá tiền 3,99 € bằng chữ tiếng Đức (chấp nhận có hoặc không có chữ Cent):",
-            None, "drei Euro neunundneunzig / 3,99 / 3,99 € / 3.99 / drei Euro neunundneunzig Cent",
-            "3,99 € được viết là: 'drei Euro neunundneunzig'.", 30,
-            json.dumps({"dynamic_price": True, "dynamic_mode": "price_to_de", "euros": 3, "cents": 99, "translation": "Giá tiền: 3,99 € (drei Euro neunundneunzig)."}, ensure_ascii=False)
+            "Câu 50 [Viết giá tiền Euro (Random)]: Hãy viết cách đọc giá tiền 3,99 € hoàn toàn bằng chữ tiếng Đức (không dùng chữ số, chấp nhận có hoặc không có chữ Cent):",
+            None, "drei Euro neunundneunzig",
+            "3,99 € viết hoàn toàn bằng chữ tiếng Đức là: 'drei Euro neunundneunzig' (hoặc kèm 'Cent').", 30,
+            json.dumps({
+                "dynamic_price": True,
+                "dynamic_mode": "price_to_de",
+                "words_only_price": True,
+                "euros": 3,
+                "cents": 99,
+                "translation": "Giá tiền: 3,99 € (drei Euro neunundneunzig).",
+                "silent_accepted_answers": ["drei Euro neunundneunzig Cent"]
+            }, ensure_ascii=False)
         )
     ]
 
