@@ -147,6 +147,44 @@ def ensure_db_initialized():
             if cursor.fetchone()["cnt"] == 0:
                 from lessons.a1.seed_a1_b1_p2 import seed_lesson_1_part_2
                 seed_lesson_1_part_2()
+            else:
+                cursor.execute("SELECT grammar_content FROM lessons WHERE id = 15;")
+                b1p2_row = cursor.fetchone()
+                b1p2_gc = (b1p2_row["grammar_content"] or "") if b1p2_row else ""
+                if (
+                    b1p2_row
+                    and (
+                        'ở Đức, Áo và Thụy Sĩ' in b1p2_gc
+                        or '(không có -t)' in b1p2_gc
+                        or 'Frau Bui;' in b1p2_gc
+                        or 'sie trinken, sie sind' in b1p2_gc
+                        or '1. Gốc kết thúc -s, -ss, -ß, -z, -x' not in b1p2_gc
+                        or '2. Quy tắc Vị trí số 2 (Position 2):' not in b1p2_gc
+                        or 'giữ nguyên mẫu (-en / -n)' not in b1p2_gc
+                    )
+                ):
+                    from lessons.a1.seed_a1_b1_p2 import build_b1_p2_grammar_html
+                    cursor.execute("UPDATE lessons SET grammar_content = ? WHERE id = 15;", (build_b1_p2_grammar_html(),))
+                    conn.commit()
+                cursor.execute(
+                    """
+                    SELECT COUNT(*) as cnt FROM vocabularies
+                    WHERE lesson_id = 15 AND (
+                        (german_word = 'Zucker' AND vietnamese_meaning NOT LIKE '%thường không%')
+                        OR (german_word = 'Euro' AND vietnamese_meaning NOT LIKE '%5 Euro%')
+                        OR (german_word = 'viel' AND article = 'Trạng từ')
+                        OR (german_word = 'möchten' AND vietnamese_meaning NOT LIKE '%Konjunktiv II%')
+                    );
+                    """
+                )
+                if cursor.fetchone()["cnt"] > 0:
+                    from lessons.a1.seed_a1_b1_p2 import build_b1_p2_vocabs
+                    cursor.execute("DELETE FROM vocabularies WHERE lesson_id = 15;")
+                    cursor.executemany(
+                        "INSERT INTO vocabularies (lesson_id, german_word, article, vietnamese_meaning, example_sentence) VALUES (?, ?, ?, ?, ?);",
+                        build_b1_p2_vocabs(15),
+                    )
+                    conn.commit()
             
         cursor.execute("SELECT id FROM lessons WHERE title LIKE 'Bài 2%' LIMIT 1;")
         row_b2 = cursor.fetchone()

@@ -8,38 +8,11 @@ if BASE_DIR not in sys.path:
 
 from database import get_connection
 
-def seed_lesson_1_part_2():
-    conn = get_connection()
-    cursor = conn.cursor()
-
-    # Đảm bảo bảng exercises có cột extra_data
-    cursor.execute("PRAGMA table_info(exercises);")
-    columns = [col["name"] for col in cursor.fetchall()]
-    if "extra_data" not in columns:
-        cursor.execute("ALTER TABLE exercises ADD COLUMN extra_data TEXT;")
-
-    cursor.execute("SELECT id FROM levels WHERE code = 'A1';")
-    level_a1 = cursor.fetchone()
-    if not level_a1:
-        print("❌ Hãy chạy database.py trước!")
-        return
-    a1_id = level_a1["id"]
-
-    # Xóa dữ liệu cũ của Bài 1 (P2) nếu đã có để cập nhật sạch sẽ, bảo toàn lesson_id
-    cursor.execute("SELECT id FROM lessons WHERE level_id = ? AND title LIKE 'Bài 1 (P2)%';", (a1_id,))
-    existing_lesson = cursor.fetchone()
-    fixed_lesson_id = existing_lesson["id"] if existing_lesson else None
-    if fixed_lesson_id:
-        cursor.execute("DELETE FROM vocabularies WHERE lesson_id = ?;", (fixed_lesson_id,))
-        cursor.execute("DELETE FROM exercises WHERE lesson_id = ?;", (fixed_lesson_id,))
-        cursor.execute("DELETE FROM lessons WHERE id = ?;", (fixed_lesson_id,))
-
-    lesson_title = 'Bài 1 (P2): "Kaffee oder Tee - Cà Phê Hoặc Trà"'
-
+def build_b1_p2_grammar_html():
     # =========================================================================
     # NỘI DUNG LÝ THUYẾT CHI TIẾT (6 MỤC CHUẨN ĐẶC TẢ KỸ THUẬT - KHÔNG LINK YOUTUBE)
     # =========================================================================
-    grammar_html = """
+    return """
     <div class="space-y-8 text-slate-700 leading-relaxed">
         <!-- BANNER TỔNG QUAN BÀI 1 (P2) DEUTSCHMEISTER -->
         <div class="p-6 sm:p-8 rounded-3xl bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 text-white shadow-xl border border-slate-800 relative overflow-hidden">
@@ -82,7 +55,7 @@ def seed_lesson_1_part_2():
                         <span class="text-xs text-indigo-600 group-hover:scale-110 transition">🔊</span>
                     </div>
                     <p class="text-xs font-bold text-slate-800 mt-1">tôi (ngôi 1 số ít)</p>
-                    <p class="text-[11px] text-slate-500 mt-0.5">Động từ chia đuôi: <b class="text-indigo-600">-e</b> (ich trinke, wohne)</p>
+                    <p class="text-[11px] text-slate-500 mt-0.5">Động từ chia đuôi: <b class="text-indigo-600 whitespace-nowrap">-e</b> (ich trinke, wohne)</p>
                 </div>
 
                 <div onclick="speakGerman('du')" class="cursor-pointer p-4 rounded-2xl bg-slate-50 hover:bg-indigo-50/80 border border-slate-200 hover:border-indigo-400 transition group flex flex-col justify-between">
@@ -91,7 +64,7 @@ def seed_lesson_1_part_2():
                         <span class="text-xs text-indigo-600 group-hover:scale-110 transition">🔊</span>
                     </div>
                     <p class="text-xs font-bold text-slate-800 mt-1">bạn, cậu, em (ngôi 2 số ít thân mật)</p>
-                    <p class="text-[11px] text-slate-500 mt-0.5">Dùng cho bạn bè, người thân, trẻ em. Đuôi: <b class="text-indigo-600">-st</b></p>
+                    <p class="text-[11px] text-slate-500 mt-0.5">Dùng cho bạn bè, người thân, trẻ em. Đuôi: <b class="text-indigo-600 whitespace-nowrap">-st</b></p>
                 </div>
 
                 <div onclick="speakGerman('er')" class="cursor-pointer p-4 rounded-2xl bg-slate-50 hover:bg-indigo-50/80 border border-slate-200 hover:border-indigo-400 transition group flex flex-col justify-between">
@@ -100,7 +73,7 @@ def seed_lesson_1_part_2():
                         <span class="text-xs text-indigo-600 group-hover:scale-110 transition">🔊</span>
                     </div>
                     <p class="text-xs font-bold text-slate-800 mt-1">anh ấy, ông ấy, nó (giống đực der)</p>
-                    <p class="text-[11px] text-slate-500 mt-0.5">Ngôi 3 số ít giống đực. Đuôi: <b class="text-indigo-600">-t</b></p>
+                    <p class="text-[11px] text-slate-500 mt-0.5">Ngôi 3 số ít giống đực. Đuôi: <b class="text-indigo-600 whitespace-nowrap">-t</b></p>
                 </div>
 
                 <div onclick="speakGerman('sie')" class="cursor-pointer p-4 rounded-2xl bg-rose-50/80 hover:bg-rose-100/80 border border-rose-200 hover:border-rose-400 transition group flex flex-col justify-between">
@@ -109,7 +82,7 @@ def seed_lesson_1_part_2():
                         <span class="text-xs text-rose-600 group-hover:scale-110 transition">🔊</span>
                     </div>
                     <p class="text-xs font-bold text-slate-800 mt-1">cô ấy, bà ấy, nó (giống cái die)</p>
-                    <p class="text-[11px] text-slate-500 mt-0.5">Ngôi 3 số ít giống cái. Đuôi: <b class="text-indigo-600">-t</b></p>
+                    <p class="text-[11px] text-slate-500 mt-0.5">Ngôi 3 số ít giống cái. Đuôi: <b class="text-indigo-600 whitespace-nowrap">-t</b></p>
                 </div>
 
                 <div onclick="speakGerman('es')" class="cursor-pointer p-4 rounded-2xl bg-slate-50 hover:bg-indigo-50/80 border border-slate-200 hover:border-indigo-400 transition group flex flex-col justify-between">
@@ -118,7 +91,7 @@ def seed_lesson_1_part_2():
                         <span class="text-xs text-indigo-600 group-hover:scale-110 transition">🔊</span>
                     </div>
                     <p class="text-xs font-bold text-slate-800 mt-1">nó (danh từ giống trung das)</p>
-                    <p class="text-[11px] text-slate-500 mt-0.5">Ngôi 3 số ít giống trung. Đuôi: <b class="text-indigo-600">-t</b></p>
+                    <p class="text-[11px] text-slate-500 mt-0.5">Ngôi 3 số ít giống trung. Đuôi: <b class="text-indigo-600 whitespace-nowrap">-t</b></p>
                 </div>
 
                 <div onclick="speakGerman('wir')" class="cursor-pointer p-4 rounded-2xl bg-slate-50 hover:bg-indigo-50/80 border border-slate-200 hover:border-indigo-400 transition group flex flex-col justify-between">
@@ -127,7 +100,7 @@ def seed_lesson_1_part_2():
                         <span class="text-xs text-indigo-600 group-hover:scale-110 transition">🔊</span>
                     </div>
                     <p class="text-xs font-bold text-slate-800 mt-1">chúng tôi, chúng ta (ngôi 1 số nhiều)</p>
-                    <p class="text-[11px] text-slate-500 mt-0.5"><b>Anna und ich = wir</b>. Đuôi: <b class="text-indigo-600">-en</b></p>
+                    <p class="text-[11px] text-slate-500 mt-0.5"><b>Anna und ich = wir</b>. Đuôi: <b class="text-indigo-600 whitespace-nowrap">-en</b></p>
                 </div>
 
                 <div onclick="speakGerman('ihr')" class="cursor-pointer p-4 rounded-2xl bg-slate-50 hover:bg-indigo-50/80 border border-slate-200 hover:border-indigo-400 transition group flex flex-col justify-between">
@@ -136,7 +109,7 @@ def seed_lesson_1_part_2():
                         <span class="text-xs text-indigo-600 group-hover:scale-110 transition">🔊</span>
                     </div>
                     <p class="text-xs font-bold text-slate-800 mt-1">các bạn (ngôi 2 số nhiều thân mật)</p>
-                    <p class="text-[11px] text-slate-500 mt-0.5">Hỏi trực tiếp <b>Anna und Peter = ihr</b>. Đuôi: <b class="text-indigo-600">-t</b></p>
+                    <p class="text-[11px] text-slate-500 mt-0.5">Hỏi trực tiếp <b>Anna und Peter = ihr</b>. Đuôi: <b class="text-indigo-600 whitespace-nowrap">-t</b></p>
                 </div>
 
                 <div onclick="speakGerman('sie')" class="cursor-pointer p-4 rounded-2xl bg-purple-50/80 hover:bg-purple-100/80 border border-purple-200 hover:border-purple-400 transition group flex flex-col justify-between">
@@ -145,7 +118,7 @@ def seed_lesson_1_part_2():
                         <span class="text-xs text-purple-600 group-hover:scale-110 transition">🔊</span>
                     </div>
                     <p class="text-xs font-bold text-slate-800 mt-1">họ, chúng nó (ngôi 3 số nhiều)</p>
-                    <p class="text-[11px] text-slate-500 mt-0.5">Ngôi 3 số nhiều. Đuôi: <b class="text-indigo-600">-en</b></p>
+                    <p class="text-[11px] text-slate-500 mt-0.5">Ngôi 3 số nhiều. Đuôi: <b class="text-indigo-600 whitespace-nowrap">-en</b></p>
                 </div>
 
                 <div onclick="speakGerman('Sie')" class="cursor-pointer p-4 rounded-2xl bg-amber-50/90 hover:bg-amber-100/90 border border-amber-300 hover:border-amber-500 transition group flex flex-col justify-between">
@@ -154,7 +127,7 @@ def seed_lesson_1_part_2():
                         <span class="text-xs text-amber-700 group-hover:scale-110 transition">🔊</span>
                     </div>
                     <p class="text-xs font-bold text-slate-800 mt-1">Ngài / các Ngài / Ông / Bà (ngôi 2 lịch sự)</p>
-                    <p class="text-[11px] text-amber-800 mt-0.5 font-semibold">Luôn viết hoa <b>S</b> ở mọi vị trí! Đuôi: <b>-en</b></p>
+                    <p class="text-[11px] text-amber-800 mt-0.5 font-semibold">Luôn viết hoa <b>S</b> ở mọi vị trí! Đuôi: <b class="whitespace-nowrap">-en</b></p>
                 </div>
             </div>
 
@@ -164,10 +137,11 @@ def seed_lesson_1_part_2():
                     ⚠️ Mẹo Phân Biệt Tuyệt Đối 3 Chữ "sie / Sie" Trong Đề Thi:
                 </p>
                 <ul class="list-disc pl-5 space-y-1 text-slate-700">
-                    <li><b>sie (cô ấy)</b>: Đi với động từ chia đuôi <b>-t</b> (ví dụ: <i>sie kommt, sie trinkt, sie ist</i>).</li>
-                    <li><b>sie (họ)</b>: Đi với động từ chia đuôi <b>-en</b> (ví dụ: <i>sie kommen, sie trinken, sie sind</i>).</li>
-                    <li><b>Sie (Ngài - lịch sự)</b>: Luôn viết hoa chữ <b>S</b> ở mọi vị trí (đầu, giữa hay cuối câu), động từ chia đuôi <b>-en</b> (ví dụ: <i>Was trinken Sie?</i>).</li>
+                    <li><b>sie (cô ấy)</b>: Đi với động từ chia đuôi <b class="whitespace-nowrap">-t</b> (ví dụ: <i>sie kommt, sie trinkt, sie ist</i>).</li>
+                    <li><b>sie (họ)</b>: Đi với động từ chia đuôi <b class="whitespace-nowrap">-en</b> (ví dụ: <i>sie kommen, sie trinken</i>; với động từ <i>sein</i> là <i>sie sind</i>).</li>
+                    <li><b>Sie (Ngài - lịch sự)</b>: Luôn viết hoa chữ <b>S</b> ở mọi vị trí (đầu, giữa hay cuối câu), động từ chia đuôi <b class="whitespace-nowrap">-en</b> (ví dụ: <i>Was trinken Sie?</i>).</li>
                 </ul>
+                <p class="text-xs text-amber-900/90 italic pt-1">💡 <b>Lưu ý:</b> Khi đứng đầu câu, cả 3 chữ đều viết hoa <b>Sie</b> → cần nhìn đuôi động từ và ngữ cảnh để phân biệt.</p>
             </div>
         </div>
 
@@ -259,7 +233,7 @@ def seed_lesson_1_part_2():
 
             <!-- Quy tắc vị trí động từ Position 2 -->
             <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 text-xs sm:text-sm text-slate-700 space-y-1.5">
-                <p class="font-extrabold text-slate-900">📌 Quy tắc Vị trí số 2 (Position 2):</p>
+                <p class="font-extrabold text-slate-900">2. Quy tắc Vị trí số 2 (Position 2):</p>
                 <p>Trong câu trần thuật và câu hỏi có từ để hỏi (W-Frage), động từ đã chia theo chủ ngữ <b>luôn luôn đứng ở vị trí thành phần thứ 2 trong câu</b> (tính theo cụm thành phần câu, không đếm theo từng từ đơn lẻ):</p>
                 <div class="flex flex-wrap gap-2 pt-1 font-mono text-xs font-bold">
                     <span class="px-2.5 py-1 rounded-lg bg-white border border-slate-200">Ich [1] <b class="text-indigo-600">komme [2]</b> aus Vietnam.</span>
@@ -279,14 +253,14 @@ def seed_lesson_1_part_2():
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <!-- Nhóm 1: -s, -ß, -z -->
+                <!-- Nhóm 1: -s, -ss, -ß, -z, -x -->
                 <div class="p-5 rounded-2xl bg-purple-50/60 border border-purple-200 space-y-3">
-                    <div class="flex items-center justify-between">
-                        <span class="font-black text-sm text-purple-900">1. Gốc kết thúc -s, -ß, -z, -x</span>
+                    <div class="flex items-center justify-between gap-2 flex-wrap">
+                        <span class="font-black text-sm text-purple-900">1. Gốc kết thúc -s, -ss, -ß, -z, -x</span>
                         <span class="text-xs font-mono px-2 py-0.5 rounded bg-purple-200 text-purple-900 font-bold">heißen, tanzen</span>
                     </div>
                     <p class="text-xs text-slate-700 leading-relaxed">
-                        Vì gốc động từ đã kết thúc bằng nhóm âm xuýt (/s/, /z/, /ts/, /ks/), ở ngôi <b>du</b> ta <b>chỉ thêm -t</b> (không thêm -st). Do đó, ngôi <b>du, er/sie/es và ihr</b> có cách viết giống hệt nhau:
+                        Vì gốc động từ đã kết thúc bằng nhóm âm xuýt (/s/, /z/, /ts/, /ks/), ở ngôi <b>du</b> ta <b>chỉ thêm -t</b> (không thêm -st). Do đó, với động từ có quy tắc (không biến âm), ngôi <b>du, er/sie/es và ihr</b> có cách viết giống hệt nhau:
                     </p>
                     <div class="bg-white p-3 rounded-xl border border-purple-200 text-xs font-mono space-y-1">
                         <div>ich <b>heiße</b> | <b>tanze</b></div>
@@ -300,7 +274,7 @@ def seed_lesson_1_part_2():
 
                 <!-- Nhóm 2: -t, -d -->
                 <div class="p-5 rounded-2xl bg-emerald-50/60 border border-emerald-200 space-y-3">
-                    <div class="flex items-center justify-between">
+                    <div class="flex items-center justify-between gap-2 flex-wrap">
                         <span class="font-black text-sm text-emerald-900">2. Gốc kết thúc -t, -d</span>
                         <span class="text-xs font-mono px-2 py-0.5 rounded bg-emerald-200 text-emerald-900 font-bold">mieten, arbeiten</span>
                     </div>
@@ -309,10 +283,10 @@ def seed_lesson_1_part_2():
                     </p>
                     <div class="bg-white p-3 rounded-xl border border-emerald-200 text-xs font-mono space-y-1">
                         <div>ich <b>miete</b> | <b>arbeite</b></div>
-                        <div>du <b class="text-emerald-700">mietest</b> | <b class="text-emerald-700">arbeitest</b> <span class="text-slate-400 font-sans">(thêm -e-)</span></div>
-                        <div>er/sie/es <b class="text-emerald-700">mietet</b> | <b class="text-emerald-700">arbeitet</b></div>
+                        <div>du miet<b class="text-emerald-700">est</b> | arbeit<b class="text-emerald-700">est</b></div>
+                        <div>er/sie/es miet<b class="text-emerald-700">et</b> | arbeit<b class="text-emerald-700">et</b></div>
                         <div>wir <b>mieten</b> | <b>arbeiten</b></div>
-                        <div>ihr <b class="text-emerald-700">mietet</b> | <b class="text-emerald-700">arbeitet</b> <span class="text-slate-400 font-sans">(thêm -e-)</span></div>
+                        <div>ihr miet<b class="text-emerald-700">et</b> | arbeit<b class="text-emerald-700">et</b></div>
                         <div>sie/Sie <b>mieten</b> | <b>arbeiten</b></div>
                     </div>
                 </div>
@@ -327,9 +301,9 @@ def seed_lesson_1_part_2():
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <!-- Hội thoại 1: Marc, Anna, Peter -->
                     <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2 text-xs">
-                        <div class="font-bold text-slate-900 pb-1 border-b border-slate-200 flex items-center justify-between">
+                        <div class="font-bold text-slate-900 pb-1.5 border-b border-slate-200 flex items-start justify-between gap-4">
                             <span>Hội thoại 1: Quê quán, nơi ở & làm việc</span>
-                            <span class="text-[11px] text-indigo-600 font-semibold">Marc, Anna, Peter</span>
+                            <span class="text-[11px] text-indigo-600 font-semibold shrink-0 text-right">Marc, Anna, Peter</span>
                         </div>
                         <div onclick="speakGerman('Woher kommst du?')" class="cursor-pointer p-2 rounded-lg hover:bg-indigo-50 transition flex justify-between items-center">
                             <span><b>Marc:</b> Woher kommst du? <i>(Bạn đến từ đâu?)</i></span>
@@ -355,9 +329,9 @@ def seed_lesson_1_part_2():
 
                     <!-- Hội thoại 2: Lịch sự với Frau / Herr -->
                     <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2 text-xs">
-                        <div class="font-bold text-slate-900 pb-1 border-b border-slate-200 flex items-center justify-between">
+                        <div class="font-bold text-slate-900 pb-1.5 border-b border-slate-200 flex items-start justify-between gap-4">
                             <span>Hội thoại 2: Giao tiếp lịch sự (ngôi Sie)</span>
-                            <span class="text-[11px] text-amber-700 font-semibold">Frau Bui & Herr Nguyen</span>
+                            <span class="text-[11px] text-amber-700 font-semibold shrink-0 text-right">Frau Bui & Herr Nguyen</span>
                         </div>
                         <div onclick="speakGerman('Guten Tag, wie heißen Sie?')" class="cursor-pointer p-2 rounded-lg hover:bg-amber-50 transition flex justify-between items-center">
                             <span><b>Frau Bui:</b> Guten Tag, wie heißen Sie? <i>(Xin chào, tên Ngài là gì ạ?)</i></span>
@@ -398,18 +372,18 @@ def seed_lesson_1_part_2():
                         <table class="w-full text-xs font-mono text-left">
                             <thead>
                                 <tr class="text-slate-500 border-b border-indigo-200">
-                                    <th class="pb-1.5 font-bold">Ngôi</th>
-                                    <th class="pb-1.5 font-bold text-indigo-700">sein</th>
+                                    <th class="pb-1.5 pr-3 font-bold whitespace-nowrap">Ngôi</th>
+                                    <th class="pb-1.5 pr-3 font-bold text-indigo-700">sein</th>
                                     <th class="pb-1.5 font-bold text-amber-700">haben</th>
                                 </tr>
                             </thead>
                             <tbody class="divide-y divide-indigo-100 font-bold">
-                                <tr><td class="py-1">ich</td><td class="text-indigo-700">bin</td><td class="text-amber-700">habe</td></tr>
-                                <tr><td class="py-1">du</td><td class="text-indigo-700">bist</td><td class="text-amber-700">hast <span class="text-[10px] text-slate-400 font-sans">(bỏ b)</span></td></tr>
-                                <tr><td class="py-1">er/sie/es</td><td class="text-indigo-700">ist</td><td class="text-amber-700">hat <span class="text-[10px] text-slate-400 font-sans">(bỏ b)</span></td></tr>
-                                <tr><td class="py-1">wir</td><td class="text-indigo-700">sind</td><td class="text-amber-700">haben</td></tr>
-                                <tr><td class="py-1">ihr</td><td class="text-indigo-700">seid</td><td class="text-amber-700">habt</td></tr>
-                                <tr><td class="py-1">sie/Sie</td><td class="text-indigo-700">sind</td><td class="text-amber-700">haben</td></tr>
+                                <tr><td class="py-1 pr-3 whitespace-nowrap">ich</td><td class="pr-3 text-indigo-700">bin</td><td class="text-amber-700">habe</td></tr>
+                                <tr><td class="py-1 pr-3 whitespace-nowrap">du</td><td class="pr-3 text-indigo-700">bist</td><td class="text-amber-700">hast <span class="text-[10px] text-slate-400 font-sans">(bỏ b)</span></td></tr>
+                                <tr><td class="py-1 pr-3 whitespace-nowrap">er/sie/es</td><td class="pr-3 text-indigo-700">ist</td><td class="text-amber-700">hat <span class="text-[10px] text-slate-400 font-sans">(bỏ b)</span></td></tr>
+                                <tr><td class="py-1 pr-3 whitespace-nowrap">wir</td><td class="pr-3 text-indigo-700">sind</td><td class="text-amber-700">haben</td></tr>
+                                <tr><td class="py-1 pr-3 whitespace-nowrap">ihr</td><td class="pr-3 text-indigo-700">seid</td><td class="text-amber-700">habt</td></tr>
+                                <tr><td class="py-1 pr-3 whitespace-nowrap">sie/Sie</td><td class="pr-3 text-indigo-700">sind</td><td class="text-amber-700">haben</td></tr>
                             </tbody>
                         </table>
                     </div>
@@ -425,18 +399,18 @@ def seed_lesson_1_part_2():
                         <table class="w-full text-xs font-mono text-left">
                             <thead>
                                 <tr class="text-slate-500 border-b border-amber-200">
-                                    <th class="pb-1.5 font-bold">Ngôi</th>
-                                    <th class="pb-1.5 font-bold text-amber-800">lesen (đọc)</th>
+                                    <th class="pb-1.5 pr-3 font-bold whitespace-nowrap">Ngôi</th>
+                                    <th class="pb-1.5 pr-3 font-bold text-amber-800">lesen (đọc)</th>
                                     <th class="pb-1.5 font-bold text-amber-800">nehmen (chọn/dùng)</th>
                                 </tr>
                             </thead>
                             <tbody class="divide-y divide-amber-100 font-bold">
-                                <tr><td class="py-1">ich</td><td>lese</td><td>nehme</td></tr>
-                                <tr><td class="py-1">du</td><td class="text-rose-600">liest <span class="text-[10px] text-slate-400 font-sans">(chỉ +t)</span></td><td class="text-rose-600">nimmst <span class="text-[10px] text-slate-400 font-sans">(bỏ h, gấp đôi m)</span></td></tr>
-                                <tr><td class="py-1">er/sie/es</td><td class="text-rose-600">liest</td><td class="text-rose-600">nimmt <span class="text-[10px] text-slate-400 font-sans">(bỏ h, gấp đôi m)</span></td></tr>
-                                <tr><td class="py-1">wir</td><td>lesen</td><td>nehmen</td></tr>
-                                <tr><td class="py-1">ihr</td><td>lest</td><td>nehmt</td></tr>
-                                <tr><td class="py-1">sie/Sie</td><td>lesen</td><td>nehmen</td></tr>
+                                <tr><td class="py-1 pr-3 whitespace-nowrap">ich</td><td class="pr-3">lese</td><td>nehme</td></tr>
+                                <tr><td class="py-1 pr-3 whitespace-nowrap">du</td><td class="pr-3 text-rose-600">liest <span class="text-[10px] text-slate-400 font-sans">(chỉ +t)</span></td><td class="text-rose-600">nimmst <span class="text-[10px] text-slate-400 font-sans">(bỏ h, gấp đôi m)</span></td></tr>
+                                <tr><td class="py-1 pr-3 whitespace-nowrap">er/sie/es</td><td class="pr-3 text-rose-600">liest</td><td class="text-rose-600">nimmt <span class="text-[10px] text-slate-400 font-sans">(bỏ h, gấp đôi m)</span></td></tr>
+                                <tr><td class="py-1 pr-3 whitespace-nowrap">wir</td><td class="pr-3">lesen</td><td>nehmen</td></tr>
+                                <tr><td class="py-1 pr-3 whitespace-nowrap">ihr</td><td class="pr-3">lest</td><td>nehmt</td></tr>
+                                <tr><td class="py-1 pr-3 whitespace-nowrap">sie/Sie</td><td class="pr-3">lesen</td><td>nehmen</td></tr>
                             </tbody>
                         </table>
                     </div>
@@ -477,7 +451,7 @@ def seed_lesson_1_part_2():
                 <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
                     <h4 class="font-extrabold text-sm text-slate-900">Bảng chia 'möchten'</h4>
                     <ul class="text-xs font-mono space-y-1 divide-y divide-slate-100">
-                        <li class="py-1">ich <b class="text-indigo-600">möchte</b> <span class="text-[11px] text-slate-400 font-sans">(không có -t)</span></li>
+                        <li class="py-1">ich <b class="text-indigo-600">möchte</b> <span class="text-[11px] text-slate-400 font-sans">(giống er/sie/es)</span></li>
                         <li class="py-1">du <b class="text-indigo-600">möchtest</b></li>
                         <li class="py-1">er/sie/es <b class="text-rose-600">möchte</b> <span class="text-[11px] text-rose-500 font-sans font-bold">(KHÔNG có -t!)</span></li>
                         <li class="py-1">wir <b class="text-indigo-600">möchten</b></li>
@@ -490,17 +464,20 @@ def seed_lesson_1_part_2():
                 <div class="p-5 rounded-2xl bg-indigo-50/60 border border-indigo-200 space-y-3 text-xs sm:text-sm">
                     <h4 class="font-extrabold text-indigo-900">Cấu trúc khung câu (Satzklammer):</h4>
                     <p class="text-slate-700 leading-relaxed">
-                        Khi có <b>möchten</b> đi kèm động từ hành động khác, <b>möchten đứng ở vị trí số 2</b>, động từ chính <b>đẩy về CUỐI CÂU và giữ nguyên mẫu (-en)</b>:
+                        Khi có <b>möchten</b> đi kèm động từ hành động khác, <b>möchten đứng ở vị trí số 2</b>, động từ chính <b>đẩy về CUỐI CÂU và giữ nguyên mẫu (-en / -n)</b>:
                     </p>
-                    <div class="space-y-1.5 font-mono text-xs">
-                        <div class="p-2 rounded-lg bg-white border border-indigo-200">
-                            Was <b class="text-indigo-700">möchten</b> Sie <b class="text-amber-700">trinken</b>?
+                    <div class="space-y-1.5 text-xs">
+                        <div onclick="speakGerman('Was möchten Sie trinken?')" class="cursor-pointer p-2.5 rounded-lg bg-white border border-indigo-200 hover:border-indigo-400 transition">
+                            <div class="font-mono">Was <b class="text-indigo-700">möchten</b> Sie <b class="text-amber-700">trinken</b>?</div>
+                            <div class="text-[11px] text-slate-500 italic mt-0.5">Ngài muốn uống gì?</div>
                         </div>
-                        <div class="p-2 rounded-lg bg-white border border-indigo-200">
-                            Ich <b class="text-indigo-700">möchte</b> Kakao <b class="text-amber-700">trinken</b>.
+                        <div onclick="speakGerman('Ich möchte Kakao trinken.')" class="cursor-pointer p-2.5 rounded-lg bg-white border border-indigo-200 hover:border-indigo-400 transition">
+                            <div class="font-mono">Ich <b class="text-indigo-700">möchte</b> Kakao <b class="text-amber-700">trinken</b>.</div>
+                            <div class="text-[11px] text-slate-500 italic mt-0.5">Tôi muốn uống ca cao.</div>
                         </div>
-                        <div class="p-2 rounded-lg bg-white border border-indigo-200">
-                            Wir <b class="text-indigo-700">möchten</b> bitte <b class="text-amber-700">zahlen</b>.
+                        <div onclick="speakGerman('Wir möchten bitte zahlen.')" class="cursor-pointer p-2.5 rounded-lg bg-white border border-indigo-200 hover:border-indigo-400 transition">
+                            <div class="font-mono">Wir <b class="text-indigo-700">möchten</b> bitte <b class="text-amber-700">zahlen</b>.</div>
+                            <div class="text-[11px] text-slate-500 italic mt-0.5">Làm ơn cho chúng tôi thanh toán.</div>
                         </div>
                     </div>
                 </div>
@@ -513,7 +490,7 @@ def seed_lesson_1_part_2():
                 <span class="w-8 h-8 rounded-xl bg-indigo-600 text-white font-extrabold flex items-center justify-center text-sm shadow-sm">6</span>
                 <div>
                     <h3 class="text-lg font-black text-slate-900">Từ Vựng Đồ Uống, Thành Phần Đi Kèm, Cách Gọi Món & Thanh Toán Euro (€)</h3>
-                    <p class="text-xs text-slate-500">Kỹ năng thực chiến tại quán cà phê ở Đức, Áo và Thụy Sĩ</p>
+                    <p class="text-xs text-slate-500">Kỹ năng thực chiến tại quán cà phê ở Đức và Áo (Lưu ý: Thụy Sĩ dùng đồng Franc - CHF)</p>
                 </div>
             </div>
 
@@ -522,42 +499,42 @@ def seed_lesson_1_part_2():
                 <div onclick="speakGerman('der Kaffee')" class="cursor-pointer p-3 rounded-2xl bg-blue-50/60 border border-blue-200 hover:border-blue-400 transition">
                     <span class="px-2 py-0.5 rounded bg-blue-600 text-white font-black text-[10px]">der</span>
                     <p class="font-extrabold text-slate-900 text-sm mt-1">der Kaffee</p>
-                    <p class="text-slate-500 text-[11px]">cà phê 🔊</p>
+                    <div class="flex items-center justify-between gap-1 text-slate-500 text-[11px] mt-0.5"><span>cà phê</span><span class="shrink-0">🔊</span></div>
                 </div>
                 <div onclick="speakGerman('der Tee')" class="cursor-pointer p-3 rounded-2xl bg-blue-50/60 border border-blue-200 hover:border-blue-400 transition">
                     <span class="px-2 py-0.5 rounded bg-blue-600 text-white font-black text-[10px]">der</span>
                     <p class="font-extrabold text-slate-900 text-sm mt-1">der Tee</p>
-                    <p class="text-slate-500 text-[11px]">trà 🔊</p>
+                    <div class="flex items-center justify-between gap-1 text-slate-500 text-[11px] mt-0.5"><span>trà</span><span class="shrink-0">🔊</span></div>
                 </div>
                 <div onclick="speakGerman('die Milch')" class="cursor-pointer p-3 rounded-2xl bg-rose-50/60 border border-rose-200 hover:border-rose-400 transition">
                     <span class="px-2 py-0.5 rounded bg-rose-600 text-white font-black text-[10px]">die</span>
                     <p class="font-extrabold text-slate-900 text-sm mt-1">die Milch</p>
-                    <p class="text-slate-500 text-[11px]">sữa 🔊</p>
+                    <div class="flex items-center justify-between gap-1 text-slate-500 text-[11px] mt-0.5"><span>sữa</span><span class="shrink-0">🔊</span></div>
                 </div>
                 <div onclick="speakGerman('der Zucker')" class="cursor-pointer p-3 rounded-2xl bg-blue-50/60 border border-blue-200 hover:border-blue-400 transition">
                     <span class="px-2 py-0.5 rounded bg-blue-600 text-white font-black text-[10px]">der</span>
                     <p class="font-extrabold text-slate-900 text-sm mt-1">der Zucker</p>
-                    <p class="text-slate-500 text-[11px]">đường 🔊</p>
+                    <div class="flex items-center justify-between gap-1 text-slate-500 text-[11px] mt-0.5"><span>đường</span><span class="shrink-0">🔊</span></div>
                 </div>
                 <div onclick="speakGerman('das Wasser')" class="cursor-pointer p-3 rounded-2xl bg-emerald-50/60 border border-emerald-200 hover:border-emerald-400 transition">
                     <span class="px-2 py-0.5 rounded bg-emerald-600 text-white font-black text-[10px]">das</span>
                     <p class="font-extrabold text-slate-900 text-sm mt-1">das Wasser</p>
-                    <p class="text-slate-500 text-[11px]">nước lọc 🔊</p>
+                    <div class="flex items-center justify-between gap-1 text-slate-500 text-[11px] mt-0.5"><span>nước lọc</span><span class="shrink-0">🔊</span></div>
                 </div>
                 <div onclick="speakGerman('die Cola')" class="cursor-pointer p-3 rounded-2xl bg-rose-50/60 border border-rose-200 hover:border-rose-400 transition">
                     <span class="px-2 py-0.5 rounded bg-rose-600 text-white font-black text-[10px]">die</span>
                     <p class="font-extrabold text-slate-900 text-sm mt-1">die Cola</p>
-                    <p class="text-slate-500 text-[11px]">nước ngọt Cola 🔊</p>
+                    <div class="flex items-center justify-between gap-1 text-slate-500 text-[11px] mt-0.5"><span>nước Cola</span><span class="shrink-0">🔊</span></div>
                 </div>
                 <div onclick="speakGerman('der Wein')" class="cursor-pointer p-3 rounded-2xl bg-blue-50/60 border border-blue-200 hover:border-blue-400 transition">
                     <span class="px-2 py-0.5 rounded bg-blue-600 text-white font-black text-[10px]">der</span>
                     <p class="font-extrabold text-slate-900 text-sm mt-1">der Wein</p>
-                    <p class="text-slate-500 text-[11px]">rượu vang 🔊</p>
+                    <div class="flex items-center justify-between gap-1 text-slate-500 text-[11px] mt-0.5"><span>rượu vang</span><span class="shrink-0">🔊</span></div>
                 </div>
                 <div onclick="speakGerman('der Kakao')" class="cursor-pointer p-3 rounded-2xl bg-blue-50/60 border border-blue-200 hover:border-blue-400 transition">
                     <span class="px-2 py-0.5 rounded bg-blue-600 text-white font-black text-[10px]">der</span>
                     <p class="font-extrabold text-slate-900 text-sm mt-1">der Kakao</p>
-                    <p class="text-slate-500 text-[11px]">ca cao 🔊</p>
+                    <div class="flex items-center justify-between gap-1 text-slate-500 text-[11px] mt-0.5"><span>ca cao</span><span class="shrink-0">🔊</span></div>
                 </div>
             </div>
 
@@ -585,9 +562,9 @@ def seed_lesson_1_part_2():
 
             <!-- Hội thoại hoàn chỉnh tại Quán Cà Phê -->
             <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2.5 text-xs sm:text-sm">
-                <div class="font-extrabold text-slate-900 pb-1.5 border-b border-slate-200 flex items-center justify-between">
+                <div class="font-extrabold text-slate-900 pb-1.5 border-b border-slate-200 flex items-start justify-between gap-4">
                     <span>☕ Hội thoại gọi món & Thanh toán tại Quán Cà Phê</span>
-                    <span class="text-xs text-indigo-600 font-semibold">Kellner, Anna, Sophie</span>
+                    <span class="text-xs text-indigo-600 font-semibold shrink-0 text-right">Kellner, Anna, Sophie</span>
                 </div>
                 <div onclick="speakGerman('Was möchten Sie trinken?')" class="cursor-pointer p-2.5 rounded-xl hover:bg-white transition flex justify-between items-center">
                     <span><b>Kellner:</b> Was möchten Sie trinken? <i>(Quý khách muốn uống gì ạ?)</i></span>
@@ -623,35 +600,26 @@ def seed_lesson_1_part_2():
     </div>
     """
 
-    if fixed_lesson_id:
-        cursor.execute("INSERT INTO lessons (id, level_id, title, grammar_content) VALUES (?, ?, ?, ?);", (fixed_lesson_id, a1_id, lesson_title, grammar_html))
-        lesson_id = fixed_lesson_id
-    else:
-        cursor.execute("INSERT INTO lessons (level_id, title, grammar_content) VALUES (?, ?, ?);", (a1_id, lesson_title, grammar_html))
-        lesson_id = cursor.lastrowid
-
-    # =========================================================================
-    # DANH SÁCH TỪ VỰNG BÀI 1 (P2)
-    # =========================================================================
-    vocabs = [
+def build_b1_p2_vocabs(lesson_id):
+    return [
         (lesson_id, "Kaffee", "der", "Cà phê (Pl: die Kaffees)", "Ich trinke Kaffee mit viel Milch. (Tôi uống cà phê với nhiều sữa.)"),
         (lesson_id, "Tee", "der", "Trà (Pl: die Tees)", "Ich nehme Tee ohne Zucker, bitte. (Cho tôi dùng trà không đường ạ.)"),
         (lesson_id, "Milch", "die", "Sữa (Pl: kein Plural)", "Möchten Sie Kaffee mit Milch? (Ngài muốn dùng cà phê có sữa không?)"),
-        (lesson_id, "Zucker", "der", "Đường (Pl: die Zucker)", "Tee ohne Zucker, bitte. (Làm ơn cho một ly trà không đường.)"),
+        (lesson_id, "Zucker", "der", "Đường (Pl: thường không dùng số nhiều (các loại đường: die Zucker))", "Tee ohne Zucker, bitte. (Làm ơn cho một ly trà không đường.)"),
         (lesson_id, "Cola", "die", "Nước ngọt Cola (Pl: die Colas)", "Er trinkt eine Cola. (Anh ấy uống một ly/chai nước ngọt Cola.)"),
-        (lesson_id, "Wasser", "das", "Nước lọc (Pl: die Wässer)", "Ein Glas Wasser, bitte. (Làm ơn cho một ly nước lọc.)"),
-        (lesson_id, "Mineralwasser", "das", "Nước khoáng (Pl: die Mineralwässer)", "Ich trinke gern Mineralwasser. (Tôi thích uống nước khoáng.)"),
+        (lesson_id, "Wasser", "das", "Nước lọc (Pl: thường không dùng số nhiều (các loại nước: die Wässer))", "Ein Glas Wasser, bitte. (Làm ơn cho một ly nước lọc.)"),
+        (lesson_id, "Mineralwasser", "das", "Nước khoáng (Pl: thường không dùng số nhiều (các loại nước khoáng: die Mineralwässer))", "Ich trinke gern Mineralwasser. (Tôi thích uống nước khoáng.)"),
         (lesson_id, "Wein", "der", "Rượu vang (Pl: die Weine)", "Wir trinken Wein im Restaurant. (Chúng tôi uống rượu vang trong nhà hàng.)"),
         (lesson_id, "Kakao", "der", "Ca cao (Pl: die Kakaos)", "Ich möchte Kakao trinken. (Tôi muốn uống ca cao.)"),
         (lesson_id, "Saft", "der", "Nước ép hoa quả (Pl: die Säfte)", "Der Saft ist sehr lecker. (Nước ép hoa quả rất ngon.)"),
         (lesson_id, "Eis", "das", "Đá lạnh / Kem (Pl: kein Plural; ghi chú: die Eissorten = các loại kem)", "Cola mit Eis, bitte. (Làm ơn cho một ly Cola có đá.)"),
         (lesson_id, "Café", "das", "Quán cà phê (Pl: die Cafés)", "Wir sind im Café Kafka. (Chúng tôi đang ở quán cà phê Kafka.)"),
         (lesson_id, "Kellner", "der", "Nam bồi bàn / Nam nhân viên phục vụ (nữ: die Kellnerin) (Pl: die Kellner)", "Der Kellner fragt: Was möchten Sie trinken? (Người bồi bàn hỏi: Ngài muốn uống gì?)"),
-        (lesson_id, "Euro", "der", "Đồng tiền Euro (€) (Pl: die Euro)", "Das macht 6,80 Euro. (Tổng cộng hết 6,80 Euro.)"),
-        (lesson_id, "Cent", "der", "Đơn vị xu Cent (1 € = 100 Cent) (Pl: die Cent)", "Ein Euro hat hundert Cent. (Một Euro có một trăm Cent.)"),
+        (lesson_id, "Euro", "der", "Đồng tiền Euro (€) (Pl: die Euro (sau số đếm không thêm -s: 5 Euro; các đồng tiền lẻ: die Euros))", "Das macht 6,80 Euro. (Tổng cộng hết 6,80 Euro.)"),
+        (lesson_id, "Cent", "der", "Đơn vị xu Cent (1 € = 100 Cent) (Pl: die Cent (sau số đếm không thêm -s: 50 Cent; các đồng xu lẻ: die Cents))", "Ein Euro hat hundert Cent. (Một Euro có một trăm Cent.)"),
         (lesson_id, "trinken", "Động từ", "Uống", "Was trinken Sie? Ich trinke Tee. (Ngài uống gì? - Tôi uống trà.)"),
         (lesson_id, "nehmen", "Động từ", "Dùng, lấy, chọn (món)", "Was nehmen Sie? Ich nehme Kaffee. (Ngài dùng món gì? - Tôi dùng cà phê.)"),
-        (lesson_id, "möchten", "Động từ", "Muốn (lịch sự)", "Was möchten Sie trinken? (Ngài muốn uống gì?)"),
+        (lesson_id, "möchten", "Động từ", "Muốn (lịch sự — Konjunktiv II của mögen)", "Was möchten Sie trinken? (Ngài muốn uống gì?)"),
         (lesson_id, "zahlen", "Động từ", "Thanh toán, trả tiền", "Wir möchten bitte zahlen. (Làm ơn cho chúng tôi thanh toán.)"),
         (lesson_id, "kosten", "Động từ", "Có giá là, trị giá, tốn", "Wie viel kostet der Kaffee? (Cà phê này giá bao nhiêu?)"),
         (lesson_id, "mieten", "Động từ", "Thuê (nhà, căn hộ)", "Er mietet eine Wohnung in Berlin. (Anh ấy thuê một căn hộ ở Berlin.)"),
@@ -664,11 +632,55 @@ def seed_lesson_1_part_2():
         (lesson_id, "lesen", "Động từ", "Đọc", "Du liest ein deutsches Buch. (Bạn đang đọc một cuốn sách tiếng Đức.)"),
         (lesson_id, "mit", "Giới từ", "Với, có kèm", "Kaffee mit Milch und Zucker. (Cà phê có sữa và đường.)"),
         (lesson_id, "ohne", "Giới từ", "Không có, không kèm", "Tee ohne Zucker. (Trà không có đường.)"),
-        (lesson_id, "viel", "Trạng từ", "Nhiều", "Ich trinke Kaffee mit viel Milch. (Tôi uống cà phê với nhiều sữa.)"),
-        (lesson_id, "wenig", "Trạng từ", "Ít", "Nur wenig Zucker, bitte. (Chỉ một ít đường thôi ạ.)"),
+        (lesson_id, "viel", "Lượng từ / Trạng từ", "Nhiều", "Ich trinke Kaffee mit viel Milch. (Tôi uống cà phê với nhiều sữa.)"),
+        (lesson_id, "wenig", "Lượng từ / Trạng từ", "Ít", "Nur wenig Zucker, bitte. (Chỉ một ít đường thôi ạ.)"),
         (lesson_id, "zusammen", "Trạng từ", "Cùng nhau, tính chung", "Zusammen, bitte. (Làm ơn tính chung.)"),
-        (lesson_id, "getrennt", "Trạng từ", "Riêng biệt, tính riêng", "Wir zahlen getrennt, bitte. (Làm ơn cho chúng tôi tính riêng.)")
+        (lesson_id, "getrennt", "Tính từ / Trạng từ", "Riêng biệt, tính riêng", "Wir zahlen getrennt, bitte. (Làm ơn cho chúng tôi tính riêng.)")
     ]
+
+
+def seed_lesson_1_part_2():
+    conn = get_connection()
+    cursor = conn.cursor()
+
+    # Đảm bảo bảng exercises có cột extra_data
+    cursor.execute("PRAGMA table_info(exercises);")
+    columns = [col["name"] for col in cursor.fetchall()]
+    if "extra_data" not in columns:
+        cursor.execute("ALTER TABLE exercises ADD COLUMN extra_data TEXT;")
+
+    cursor.execute("SELECT id FROM levels WHERE code = 'A1';")
+    level_a1 = cursor.fetchone()
+    if not level_a1:
+        print("❌ Hãy chạy database.py trước!")
+        return
+    a1_id = level_a1["id"]
+
+    # Cập nhật dữ liệu Bài 1 (P2), giữ nguyên bản ghi lessons nếu đã có
+    cursor.execute("SELECT id FROM lessons WHERE level_id = ? AND title LIKE 'Bài 1 (P2)%';", (a1_id,))
+    existing_lesson = cursor.fetchone()
+    fixed_lesson_id = existing_lesson["id"] if existing_lesson else None
+    if fixed_lesson_id:
+        cursor.execute("DELETE FROM vocabularies WHERE lesson_id = ?;", (fixed_lesson_id,))
+        cursor.execute("DELETE FROM exercises WHERE lesson_id = ?;", (fixed_lesson_id,))
+
+    lesson_title = 'Bài 1 (P2): "Kaffee oder Tee - Cà Phê Hoặc Trà"'
+    grammar_html = build_b1_p2_grammar_html()
+
+    if fixed_lesson_id:
+        cursor.execute(
+            "UPDATE lessons SET level_id = ?, title = ?, grammar_content = ? WHERE id = ?;",
+            (a1_id, lesson_title, grammar_html, fixed_lesson_id),
+        )
+        lesson_id = fixed_lesson_id
+    else:
+        cursor.execute("INSERT INTO lessons (level_id, title, grammar_content) VALUES (?, ?, ?);", (a1_id, lesson_title, grammar_html))
+        lesson_id = cursor.lastrowid
+
+    # =========================================================================
+    # DANH SÁCH TỪ VỰNG BÀI 1 (P2)
+    # =========================================================================
+    vocabs = build_b1_p2_vocabs(lesson_id)
 
     cursor.executemany("""
         INSERT INTO vocabularies (lesson_id, german_word, article, vietnamese_meaning, example_sentence)
