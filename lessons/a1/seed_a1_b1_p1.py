@@ -44,7 +44,7 @@ def build_b1_p1_grammar_html():
         ("Ä ä", "/ɛː/", "a-Umlaut (mở rộng miệng đọc e)", "Ä"),
         ("Ö ö", "/øː/", "o-Umlaut (tròn môi chữ ô đọc ê)", "Ö"),
         ("Ü ü", "/yː/", "u-Umlaut (giữ cố định môi tròn chữ u nhưng lưỡi phát âm chữ i, không trượt môi thành \"uy\")", "Ü"),
-        ("ß", "/ɛsˈtsɛt/", "Eszett (đọc như x nhẹ /s/ vô thanh)", "ß")
+        ("ß", "/ɛsˈtsɛt/", "Eszett (đọc như x nhẹ /s/ vô thanh)", "Eszett")
     ]
 
     def _fmt_ipa_badge(ipa_str):
@@ -63,7 +63,7 @@ def build_b1_p1_grammar_html():
         )
 
     alpha_cards = "".join([
-        f"""<div onclick="speakGerman('{tts}')" class="cursor-pointer p-2.5 sm:p-3 rounded-2xl bg-slate-50/90 hover:bg-indigo-50/80 border border-slate-200/90 hover:border-indigo-400 hover:shadow-md transition-all duration-200 group flex flex-col justify-start gap-2 min-w-0">
+        f"""<div onclick="speakGerman('{tts}', 0.85)" class="cursor-pointer p-2.5 sm:p-3 rounded-2xl bg-slate-50/90 hover:bg-indigo-50/80 border border-slate-200/90 hover:border-indigo-400 hover:shadow-md transition-all duration-200 group flex flex-col justify-start gap-2 min-w-0">
             <div class="flex items-center justify-between gap-1">
                 <span class="font-black text-base text-slate-900 group-hover:text-indigo-600 transition">{char}</span>
                 <span class="w-6 h-6 rounded-lg bg-white group-hover:bg-indigo-600 text-indigo-600 group-hover:text-white flex items-center justify-center text-xs shadow-xs transition shrink-0">🔊</span>
@@ -193,7 +193,7 @@ def build_b1_p1_grammar_html():
                     <p class="font-extrabold text-slate-900 text-sm">🅱️ Phụ âm & Tổ hợp phụ âm đặc trưng:</p>
                     <p>• <b>s [z]</b> (đứng đầu từ hoặc đầu âm tiết trước nguyên âm) → đọc như âm <b>z</b> tiếng Anh (hoặc d giọng Bắc): <button onclick="speakGerman('Sie, sorgen, sieben')" class="text-indigo-600 font-bold underline hover:text-indigo-800">🔊 Sie, sorgen, sieben</button></p>
                     <p>• <b>v [f]</b> → đọc như <b>ph</b>: <button onclick="speakGerman('der Vater, vier')" class="text-indigo-600 font-bold underline hover:text-indigo-800">🔊 Vater, vier</button> <span class="text-slate-500">(Lưu ý: trong từ ngoại lai, <b>v</b> đọc là [v], ví dụ: Universität, Vase)</span> | <b>w [v]</b> → đọc như <b>v</b>: <button onclick="speakGerman('was, wer')" class="text-indigo-600 font-bold underline hover:text-indigo-800">🔊 was, wer</button></p>
-                    <p>• <b>z [ts]</b> → siết hai hàm răng đọc <b>ts</b>: <button onclick="speakGerman('der Zahn, der Zoo, zehn, zwei')" class="text-indigo-600 font-bold underline hover:text-indigo-800">🔊 Zahn, Zoo, zehn</button></p>
+                    <p>• <b>z [ts]</b> → siết hai hàm răng đọc <b>ts</b>: <button onclick="speakGerman('der Zahn, der Zoo, zehn, zwei')" class="text-indigo-600 font-bold underline hover:text-indigo-800">🔊 Zahn, Zoo, zehn, zwei</button></p>
                     <p>• <b>ch</b>: sau <b>a, o, u, au</b> đọc là <b>[x]</b> như <b>kh</b> (<button onclick="speakGerman('auch, der Koch, die Nacht')" class="text-indigo-600 font-bold underline hover:text-indigo-800">🔊 auch, Koch, Nacht</button>); còn lại đọc là <b>[ç]</b> như <b>ch nhẹ</b> xì hơi qua vòm miệng (<button onclick="speakGerman('ich, mich, dich, die Küche')" class="text-indigo-600 font-bold underline hover:text-indigo-800">🔊 ich, mich, dich, Küche</button>) <span class="text-slate-500">(Ngoại lệ: tổ hợp <b>chs</b> đọc là [ks], ví dụ: <button onclick="speakGerman('sechs')" class="text-indigo-600 font-bold underline hover:text-indigo-800">🔊 sechs</button>)</span></p>
                     <p>• <b>sch [ʃ]</b> (chu môi s nặng): <button onclick="speakGerman('die Schule, die Schuhe')" class="text-indigo-600 font-bold underline hover:text-indigo-800">🔊 Schule, Schuhe</button></p>
                     <p>• <b>sp [ʃp] / st [ʃt]</b> (đầu từ/âm tiết) → đọc s như <b>sch</b> (s nặng): <button onclick="speakGerman('der Sport, das Spiel, die Stadt, der Stuhl')" class="text-indigo-600 font-bold underline hover:text-indigo-800">🔊 Sport, Spiel, Stadt, Stuhl</button></p>

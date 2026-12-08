@@ -5,12 +5,8 @@
  */
 
 const GERMAN_PRONUNCIATION_MAP = {
-    // Chữ cái đơn trong bảng chữ cái
-    "A": "A", "B": "Be", "C": "Ce", "D": "De", "E": "E", "F": "Ef",
-    "G": "Ge", "H": "Ha", "I": "I", "J": "Jot", "K": "Ka", "L": "El",
-    "M": "Em", "N": "En", "O": "O", "P": "Pe", "Q": "Ku", "R": "Er",
-    "S": "Es", "T": "Te", "U": "U", "V": "Vau", "W": "We", "X": "Iks",
-    "Y": "Üpsilon", "Z": "Zett", "Ä": "Ä", "Ö": "Ö", "Ü": "Ü", "ß": "Eszett",
+    // Chữ cái đặc biệt ß đọc đúng tên "Eszett" (26 chữ Latinh & Ä, Ö, Ü giữ nguyên ký tự gốc để giọng de-DE phát âm chuẩn thống nhất với bảng chữ cái)
+    "ß": "Eszett",
     // Các từ ngắn dễ bị trình duyệt nhận diện nhầm sang tiếng Anh
     "die": "die.",
     "der": "der.",
@@ -214,10 +210,15 @@ function getBestGermanVoice() {
 
 // Khởi tạo và lắng nghe sự kiện nạp danh sách giọng của trình duyệt
 if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
-    window.speechSynthesis.onvoiceschanged = () => {
+    const _refreshVoices = () => {
         bestGermanVoice = getBestGermanVoice();
         isVoicesLoaded = true;
     };
+    if (typeof window.speechSynthesis.addEventListener === 'function') {
+        window.speechSynthesis.addEventListener('voiceschanged', _refreshVoices);
+    } else {
+        window.speechSynthesis.onvoiceschanged = _refreshVoices;
+    }
     // Gọi ngay lần đầu
     bestGermanVoice = getBestGermanVoice();
 }
@@ -234,9 +235,19 @@ function speakGerman(rawText, rate = 0.9) {
     // 1. Chuẩn hóa qua từ điển GERMAN_PRONUNCIATION_MAP
     let textToSpeak = GERMAN_PRONUNCIATION_MAP[textTrimmed] || textTrimmed;
 
-    // Thêm dấu câu nếu là từ ngắn để macOS Safari không nuốt âm
-    if (!/[.!?]$/.test(textToSpeak) && textToSpeak.length <= 15) {
+    // Không thêm dấu chấm vào chữ cái đơn (A–Z, Ä, Ö, Ü, Eszett) để tránh TTS hiểu nhầm là chữ viết tắt (vd: S. = Seite, B. = Beispiel)
+    const isSingleAlphabetLetter = /^[A-ZÄÖÜ]$/.test(textToSpeak) || textToSpeak === 'Eszett';
+    if (!isSingleAlphabetLetter && !/[.!?]$/.test(textToSpeak) && textToSpeak.length <= 15) {
         textToSpeak += '.';
+    }
+
+    // Dừng mọi audio fallback đang phát (nếu có) để tránh chồng giọng khác nhau
+    if (typeof window !== 'undefined' && window._dmCurrentTtsAudio) {
+        try {
+            window._dmCurrentTtsAudio.pause();
+            window._dmCurrentTtsAudio.currentTime = 0;
+        } catch (e) {}
+        window._dmCurrentTtsAudio = null;
     }
 
     // 2. Phát âm bằng Web Speech API nếu khả dụng
@@ -272,11 +283,11 @@ function speakGerman(rawText, rate = 0.9) {
                 utterance.voice = voice;
             }
 
-            let played = false;
-            utterance.onstart = () => { played = true; };
             utterance.onerror = (e) => {
+                // Bỏ qua sự kiện interrupted/canceled khi người dùng bấm chuyển sang thẻ khác (tránh kích hoạt nhầm giọng /api/tts)
+                if (e && (e.error === 'interrupted' || e.error === 'canceled')) return;
                 console.warn('SpeechSynthesis error, falling back to /api/tts:', e);
-                playFallbackAudio(textTrimmed);
+                playFallbackAudio(textToSpeak);
             };
 
             window.speechSynthesis.speak(utterance);
@@ -287,7 +298,7 @@ function speakGerman(rawText, rate = 0.9) {
     }
 
     // 3. Fallback: Nếu trình duyệt không hỗ trợ hoặc không có giọng Đức
-    playFallbackAudio(textTrimmed);
+    playFallbackAudio(textToSpeak);
 }
 
 /**
@@ -317,7 +328,14 @@ function speakVietnamese(rawText, rate = 0.95) {
  */
 function playFallbackAudio(text) {
     try {
+        if (typeof window !== 'undefined' && window._dmCurrentTtsAudio) {
+            try {
+                window._dmCurrentTtsAudio.pause();
+                window._dmCurrentTtsAudio.currentTime = 0;
+            } catch (e) {}
+        }
         const audio = new Audio('/api/tts?text=' + encodeURIComponent(text));
+        if (typeof window !== 'undefined') window._dmCurrentTtsAudio = audio;
         audio.play().catch(e => {
             console.warn('Fallback audio playback was blocked or failed:', e);
         });
@@ -330,6 +348,13 @@ function playFallbackAudio(text) {
  * Dừng mọi âm thanh đang phát (hủy hàng đợi speech)
  */
 function stopSpeaking() {
+    if (typeof window !== 'undefined' && window._dmCurrentTtsAudio) {
+        try {
+            window._dmCurrentTtsAudio.pause();
+            window._dmCurrentTtsAudio.currentTime = 0;
+        } catch (e) {}
+        window._dmCurrentTtsAudio = null;
+    }
     if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
         window.speechSynthesis.cancel();
     }

@@ -376,7 +376,7 @@
     <!-- ========================================================= -->
     <!-- JAVASCRIPT XỬ LÝ TƯƠNG TÁC, PHÁT ÂM & KẾT NỐI API PYTHON   -->
     <!-- ========================================================= -->
-    <script src="/static/js/audio_tts.js?v=20261116_v4"></script>
+    <script src="/static/js/audio_tts.js?v=20261208_v5"></script>
     <script src="/static/js/number_trainer.js?v=20261208_v6"></script>
     <script src="/static/js/city_map_svg.js?v=20261116_v4"></script>
     <script src="/static/js/perfekt_svg.js?v=20261116_v4"></script>
@@ -953,11 +953,7 @@
 
         // Hệ thống phát âm chuẩn tiếng Đức với khóa giọng de-DE và Bảng ánh xạ
         const INLINE_GERMAN_MAP = {
-            "A": "A", "B": "Be", "C": "Ce", "D": "De", "E": "E", "F": "Ef",
-            "G": "Ge", "H": "Ha", "I": "I", "J": "Jot", "K": "Ka", "L": "El",
-            "M": "Em", "N": "En", "O": "O", "P": "Pe", "Q": "Ku", "R": "Er",
-            "S": "Es", "T": "Te", "U": "U", "V": "Vau", "W": "We", "X": "Iks",
-            "Y": "Üpsilon", "Z": "Zett", "Ä": "Ä", "Ö": "Ö", "Ü": "Ü", "ß": "Eszett",
+            "ß": "Eszett",
             "die": "die.", "der": "der.", "das": "das.", "Tschüss": "Tschüüs!",
             "Tschüss!": "Tschüüs!", "Hi": "Hi!", "das Bier": "das Bier.",
             "das Tier": "das Tier.", "das Tor": "das Tor.", "das Rad": "das Rad.",
@@ -985,18 +981,23 @@
                 return l === 'de-de' || l.startsWith('de');
             });
             if (deVoices.length === 0) return null;
-            const preferred = ['Anna', 'Helena', 'Petra', 'Markus', 'Yannick', 'Google Deutsch', 'Katja'];
+            const preferred = ['Anna', 'Helena', 'Petra', 'Markus', 'Yannick', 'Google Deutsch', 'Microsoft Katja', 'Hedda', 'Stefan', 'Martin'];
             for (const name of preferred) {
-                const match = deVoices.find(v => v.name && v.name.includes(name));
+                const match = deVoices.find(v => v.name && v.name.toLowerCase().includes(name.toLowerCase()));
                 if (match) return match;
             }
             return deVoices[0];
         }
 
         if ('speechSynthesis' in window) {
-            window.speechSynthesis.onvoiceschanged = () => {
+            const _refreshInlineVoices = () => {
                 inlineBestGermanVoice = getInlineGermanVoice();
             };
+            if (typeof window.speechSynthesis.addEventListener === 'function') {
+                window.speechSynthesis.addEventListener('voiceschanged', _refreshInlineVoices);
+            } else {
+                window.speechSynthesis.onvoiceschanged = _refreshInlineVoices;
+            }
             inlineBestGermanVoice = getInlineGermanVoice();
         }
 
@@ -1006,8 +1007,18 @@
             const mapObj = (typeof GERMAN_PRONUNCIATION_MAP !== 'undefined') ? GERMAN_PRONUNCIATION_MAP : INLINE_GERMAN_MAP;
             let textToSpeak = mapObj[textTrimmed] || textTrimmed;
 
-            if (!/[.!?]$/.test(textToSpeak) && textToSpeak.length <= 15) {
+            // Không thêm dấu chấm vào chữ cái đơn (A–Z, Ä, Ö, Ü, Eszett) để tránh TTS hiểu nhầm là chữ viết tắt
+            const isSingleAlphabetLetter = /^[A-ZÄÖÜ]$/.test(textToSpeak) || textToSpeak === 'Eszett';
+            if (!isSingleAlphabetLetter && !/[.!?]$/.test(textToSpeak) && textToSpeak.length <= 15) {
                 textToSpeak += '.';
+            }
+
+            if (window._dmCurrentTtsAudio) {
+                try {
+                    window._dmCurrentTtsAudio.pause();
+                    window._dmCurrentTtsAudio.currentTime = 0;
+                } catch (e) {}
+                window._dmCurrentTtsAudio = null;
             }
 
             if ('speechSynthesis' in window) {
@@ -1017,11 +1028,13 @@
                     u.lang = 'de-DE';
                     u.rate = rate || 0.9;
                     u.pitch = 1.0;
-                    const v = (typeof bestGermanVoice !== 'undefined' && bestGermanVoice) || inlineBestGermanVoice || getInlineGermanVoice();
+                    const v = (typeof getBestGermanVoice === 'function' && getBestGermanVoice()) || inlineBestGermanVoice || getInlineGermanVoice();
                     if (v) u.voice = v;
-                    u.onerror = () => {
-                        const audio = new Audio('/api/tts?text=' + encodeURIComponent(textTrimmed));
-                        audio.play().catch(e => console.log('Audio blocked:', e));
+                    u.onerror = (e) => {
+                        if (e && (e.error === 'interrupted' || e.error === 'canceled')) return;
+                        const audio = new Audio('/api/tts?text=' + encodeURIComponent(textToSpeak));
+                        window._dmCurrentTtsAudio = audio;
+                        audio.play().catch(err => console.log('Audio blocked:', err));
                     };
                     window.speechSynthesis.speak(u);
                     return;
@@ -1032,7 +1045,8 @@
 
             // Fallback audio qua /api/tts
             try {
-                const audio = new Audio('/api/tts?text=' + encodeURIComponent(textTrimmed));
+                const audio = new Audio('/api/tts?text=' + encodeURIComponent(textToSpeak));
+                window._dmCurrentTtsAudio = audio;
                 audio.play().catch(e => console.log('Fallback blocked:', e));
             } catch (e) {}
         }
