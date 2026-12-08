@@ -391,7 +391,7 @@
     <script src="/static/js/on_tap_a1_b18_svg.js?v=20261206_v1"></script>
     <script src="/static/js/verbs_db.js?v=20261116_v4"></script>
     <script src="/static/js/lexikon_db.js?v=20261116_v4"></script>
-    <script src="/static/js/arena_engine.js?v=20261116_v4"></script>
+    <script src="/static/js/arena_engine.js?v=20261208_v1"></script>
     <script>
         const LEVEL_META = {
             "A1": {
@@ -1515,7 +1515,10 @@
                     const plInfo = plMatch[3].trim();
                     const plClean = plInfo.replace(/^Pl:\s*/i, '');
                     const canSpeakPl = !/^(kein|không|nur|-)/i.test(plClean.trim());
-                    const safePlSpeak = plClean.split(/[\(;]|\bhoặc\b/)[0].trim().replace(/'/g, "\\'");
+                    const plSpeakRaw = /\bhoặc\b/i.test(plClean)
+                        ? plClean.split(/\bhoặc\b/i).map(s => s.replace(/\([^)]*\)/g, '').trim()).filter(Boolean).join(', ')
+                        : plClean.split(/[\(;]|\bhoặc\b/)[0].trim();
+                    const safePlSpeak = plSpeakRaw.replace(/'/g, "\\'");
                     meaningHtml = `
                         <p class="text-sm text-indigo-600 font-bold">${baseMeaning}</p>
                         <div class="mt-1.5 flex items-center justify-between gap-1 text-xs px-2.5 py-1 rounded-lg bg-white/90 border border-slate-200/80 shadow-2xs">

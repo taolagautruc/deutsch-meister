@@ -9,34 +9,8 @@ if BASE_DIR not in sys.path:
 
 from database import get_connection
 
-def seed_lesson_1_part_1():
-    conn = get_connection()
-    cursor = conn.cursor()
 
-    # Đảm bảo bảng exercises có cột extra_data
-    cursor.execute("PRAGMA table_info(exercises);")
-    columns = [col["name"] for col in cursor.fetchall()]
-    if "extra_data" not in columns:
-        cursor.execute("ALTER TABLE exercises ADD COLUMN extra_data TEXT;")
-
-    cursor.execute("SELECT id FROM levels WHERE code = 'A1';")
-    level_a1 = cursor.fetchone()
-    if not level_a1:
-        print("❌ Hãy chạy database.py trước!")
-        return
-    a1_id = level_a1["id"]
-
-    # Xóa dữ liệu cũ của Bài 1 (P1) để nạp lại sạch sẽ, giữ nguyên lesson_id nếu đã có
-    cursor.execute("SELECT id FROM lessons WHERE level_id = ? AND title LIKE 'Bài 1 (P1)%';", (a1_id,))
-    existing_lesson = cursor.fetchone()
-    fixed_lesson_id = existing_lesson["id"] if existing_lesson else None
-    if fixed_lesson_id:
-        cursor.execute("DELETE FROM vocabularies WHERE lesson_id = ?;", (fixed_lesson_id,))
-        cursor.execute("DELETE FROM exercises WHERE lesson_id = ?;", (fixed_lesson_id,))
-        cursor.execute("DELETE FROM lessons WHERE id = ?;", (fixed_lesson_id,))
-
-    lesson_title = 'Bài 1 (P1): "Làm Quen Với Tiếng Đức, Bảng Chữ Cái và Đếm Số"'
-
+def build_b1_p1_grammar_html():
     # 1. DANH SÁCH 30 CHỮ CÁI: 26 CHỮ LATINH + 4 KÝ TỰ ĐẶC BIỆT
     # Chuẩn hóa theo tài liệu: Chữ hoa/thường, phiên âm IPA, cách đọc tiếng Việt, từ phát âm TTS
     alphabet_data = [
@@ -61,7 +35,7 @@ def seed_lesson_1_part_1():
         ("S s", "/ɛs/", "đọc như ét-x (1 âm tiết, xì hơi nhẹ)", "S"),
         ("T t", "/teː/", "đọc như thê bật hơi", "T"),
         ("U u", "/uː/", "đọc như u", "U"),
-        ("V v", "/faʊ̯/", "đọc là phao (vào từ: ph)", "V"),
+        ("V v", "/faʊ̯/", "đọc là phao (vào từ: ph; từ ngoại lai đọc v: Universität, Vase)", "V"),
         ("W w", "/veː/", "đọc là vê (vào từ: v)", "W"),
         ("X x", "/ɪks/", "đọc như ích-xờ", "X"),
         ("Y y", "/ˈʏpsilɔn/", "đọc như uýp-xi-lon", "Y"),
@@ -69,18 +43,18 @@ def seed_lesson_1_part_1():
         # 4 chữ cái đặc biệt (Umlaut & Eszett)
         ("Ä ä", "/ɛː/", "a-Umlaut (mở rộng miệng đọc e)", "Ä"),
         ("Ö ö", "/øː/", "o-Umlaut (tròn môi chữ ô đọc ê)", "Ö"),
-        ("Ü ü", "/yː/", "u-Umlaut (tròn môi u, đọc i -> âm uy)", "Ü"),
+        ("Ü ü", "/yː/", "u-Umlaut (giữ cố định môi tròn chữ u nhưng lưỡi phát âm chữ i, không trượt môi thành \"uy\")", "Ü"),
         ("ß", "/ɛsˈtsɛt/", "Eszett (đọc như x nhẹ /s/ vô thanh)", "ß")
     ]
 
     alpha_cards = "".join([
-        f"""<div onclick="speakGerman('{tts}')" class="cursor-pointer p-3 rounded-2xl bg-slate-50/90 hover:bg-indigo-50/80 border border-slate-200/90 hover:border-indigo-400 hover:shadow-md transition-all duration-200 group flex flex-col justify-between">
+        f"""<div onclick="speakGerman('{tts}')" class="cursor-pointer p-3 rounded-2xl bg-slate-50/90 hover:bg-indigo-50/80 border border-slate-200/90 hover:border-indigo-400 hover:shadow-md transition-all duration-200 group flex flex-col justify-start gap-2">
             <div class="flex items-center justify-between">
                 <span class="font-black text-base text-slate-900 group-hover:text-indigo-600 transition">{char}</span>
                 <span class="w-6 h-6 rounded-lg bg-white group-hover:bg-indigo-600 text-indigo-600 group-hover:text-white flex items-center justify-center text-xs shadow-xs transition">🔊</span>
             </div>
-            <div class="mt-2 font-mono text-xs font-bold text-amber-700 bg-amber-50/80 px-2 py-0.5 rounded-md inline-block border border-amber-200/60">{ipa}</div>
-            <div class="text-[11px] text-slate-500 font-medium mt-1 leading-snug">{vi}</div>
+            <div class="self-start max-w-full whitespace-nowrap font-mono text-[10.5px] sm:text-[11px] tracking-tight font-bold text-amber-700 bg-amber-50/80 px-1.5 py-0.5 rounded-md inline-block border border-amber-200/60">{ipa}</div>
+            <div class="text-[11px] text-slate-500 font-medium leading-snug">{vi}</div>
         </div>"""
         for char, ipa, vi, tts in alphabet_data
     ])
@@ -145,7 +119,7 @@ def seed_lesson_1_part_1():
                     </p>
                     <p>• <b>Ä / ä /ɛː/</b>: <i>a-Umlaut</i> — hạ cằm mở rộng miệng đọc âm <b>e kéo dài</b> (<i>Qualität, Universität, Bär</i>)</p>
                     <p>• <b>Ö / ö /øː/</b>: <i>o-Umlaut</i> — giữ tròn môi chữ <b>ô</b> nhưng phát âm chữ <b>ê</b> (<i>mögen, hören</i>)</p>
-                    <p>• <b>Ü / ü /yː/</b>: <i>u-Umlaut</i> — giữ cố định môi tròn chữ <b>u</b> nhưng lưỡi phát âm chữ <b>i</b>, tạo thành âm <b>uy</b> (<i>müde, Tür, Küche</i>)</p>
+                    <p>• <b>Ü / ü /yː/</b>: <i>u-Umlaut</i> — giữ cố định môi tròn chữ <b>u</b> nhưng lưỡi phát âm chữ <b>i</b> (không trượt môi thành "uy") (<i>müde, Tür, grün</i>)</p>
                     <p>• <b>ß /ɛsˈtsɛt/</b>: <i>Eszett</i> — đọc như âm <b>x nhẹ</b> (/s/ vô thanh), luôn đứng sau nguyên âm dài hoặc nguyên âm đôi (<i>heißen, groß, dreißig</i>)</p>
                 </div>
                 <div class="p-4 rounded-2xl bg-emerald-50/70 border border-emerald-200 space-y-2">
@@ -175,7 +149,7 @@ def seed_lesson_1_part_1():
                             </div>
                         </div>
                         <div class="flex items-center justify-between bg-white/70 p-1.5 rounded-lg border border-emerald-200/60">
-                            <span>4) <b>MÜNCHEN</b>: em - ü - en - ce - ha - e - en</span>
+                            <span>4) <b>MÜNCHEN</b>: em - ü - en - ce (tsê) - ha - e - en</span>
                             <div class="flex gap-1">
                                 <button onclick="speakGerman('München')" class="px-2 py-0.5 rounded bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold">🔊 Từ</button>
                                 <button onclick="speakGerman('M, Ü, N, C, H, E, N')" class="px-2 py-0.5 rounded bg-white hover:bg-emerald-50 text-emerald-700 border border-emerald-300 text-[11px]">🔤 Từng chữ</button>
@@ -196,16 +170,16 @@ def seed_lesson_1_part_1():
                     <p>• <b>ie [iː]</b> → đọc là <b>i kéo dài</b> (tuyệt đối không đọc "đai"): <button onclick="speakGerman('die, Sie, wie, sieben')" class="text-indigo-600 font-bold underline hover:text-indigo-800">🔊 die, Sie, wie, sieben</button></p>
                     <p>• <b>eu / äu [ɔʏ̯]</b> → đọc là <b>oi</b>: <button onclick="speakGerman('Deutsch, Verkäufer, neun')" class="text-indigo-600 font-bold underline hover:text-indigo-800">🔊 Deutsch, Verkäufer, neun</button></p>
                     <p>• <b>ir</b> (i-ơ ngắn [ɪɐ̯]): <button onclick="speakGerman('Kirche, Birne, Schirm')" class="text-indigo-600 font-bold underline hover:text-indigo-800">🔊 Kirche, Birne, Schirm</button> | <b>ir / ier</b> (i-ơ dài [iːɐ̯]): <button onclick="speakGerman('mir, dir, wir, vier, hier, das Bier, das Tier')" class="text-indigo-600 font-bold underline hover:text-indigo-800">🔊 mir, dir, wir, vier, hier, Bier, Tier</button></p>
-                    <p>• <b>ur</b> (u-ơ): <button onclick="speakGerman('Kurs, Burg')" class="text-indigo-600 font-bold underline hover:text-indigo-800">🔊 Kurs, Burg</button> | <b>ür</b> (uy-ơ): <button onclick="speakGerman('die Tür, für')" class="text-indigo-600 font-bold underline hover:text-indigo-800">🔊 Tür, für</button></p>
-                    <p>• <b>or</b> (o-ơ ngắn [ɔɐ̯]): <button onclick="speakGerman('sorgen, Wort, Norden')" class="text-indigo-600 font-bold underline hover:text-indigo-800">🔊 sorgen, Wort, Norden</button> | <b>or</b> (ô-ơ dài [oːɐ̯]): <button onclick="speakGerman('Tor, Ohr, vor')" class="text-indigo-600 font-bold underline hover:text-indigo-800">🔊 Tor, Ohr, vor</button></p>
+                    <p>• <b>ur</b> (u-ơ): <button onclick="speakGerman('Kurs, Burg')" class="text-indigo-600 font-bold underline hover:text-indigo-800">🔊 Kurs, Burg</button> | <b>ür</b> (ü-ơ dài [yːɐ̯], giữ môi tròn, không trượt thành "uy"): <button onclick="speakGerman('die Tür, für')" class="text-indigo-600 font-bold underline hover:text-indigo-800">🔊 Tür, für</button></p>
+                    <p>• <b>or</b> (o-ơ ngắn [ɔɐ̯]): <button onclick="speakGerman('sorgen, Wort, Norden')" class="text-indigo-600 font-bold underline hover:text-indigo-800">🔊 sorgen, Wort, Norden</button> | <b>or / ohr</b> (ô-ơ dài [oːɐ̯]): <button onclick="speakGerman('Tor, Ohr, vor')" class="text-indigo-600 font-bold underline hover:text-indigo-800">🔊 Tor, Ohr, vor</button></p>
                     <p>• <b>er</b> (cuối từ không nhấn trọng âm → đọc là ơ ngắn [ɐ]): <button onclick="speakGerman('Vater, Mutter, oder, Verkäufer')" class="text-indigo-600 font-bold underline hover:text-indigo-800">🔊 Vater, Mutter, oder, Verkäufer</button> | <b>er</b> (nhấn trọng âm → đọc là ê-ơ [eːɐ̯]): <button onclick="speakGerman('der, wer, woher')" class="text-indigo-600 font-bold underline hover:text-indigo-800">🔊 der, wer, woher</button></p>
                 </div>
                 <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
                     <p class="font-extrabold text-slate-900 text-sm">🅱️ Phụ âm & Tổ hợp phụ âm đặc trưng:</p>
-                    <p>• <b>s [z]</b> (trước nguyên âm) → đọc như âm <b>z</b> tiếng Anh (hoặc d giọng Bắc): <button onclick="speakGerman('Sie, sorgen, sieben')" class="text-indigo-600 font-bold underline hover:text-indigo-800">🔊 Sie, sorgen, sieben</button></p>
-                    <p>• <b>v [f]</b> → đọc như <b>ph</b>: <button onclick="speakGerman('der Vater, vier')" class="text-indigo-600 font-bold underline hover:text-indigo-800">🔊 Vater, vier</button> | <b>w [v]</b> → đọc như <b>v</b>: <button onclick="speakGerman('was, wer')" class="text-indigo-600 font-bold underline hover:text-indigo-800">🔊 was, wer</button></p>
+                    <p>• <b>s [z]</b> (đứng đầu từ hoặc đầu âm tiết trước nguyên âm) → đọc như âm <b>z</b> tiếng Anh (hoặc d giọng Bắc): <button onclick="speakGerman('Sie, sorgen, sieben')" class="text-indigo-600 font-bold underline hover:text-indigo-800">🔊 Sie, sorgen, sieben</button></p>
+                    <p>• <b>v [f]</b> → đọc như <b>ph</b>: <button onclick="speakGerman('der Vater, vier')" class="text-indigo-600 font-bold underline hover:text-indigo-800">🔊 Vater, vier</button> <span class="text-slate-500">(Lưu ý: trong từ ngoại lai, <b>v</b> đọc là [v], ví dụ: Universität, Vase)</span> | <b>w [v]</b> → đọc như <b>v</b>: <button onclick="speakGerman('was, wer')" class="text-indigo-600 font-bold underline hover:text-indigo-800">🔊 was, wer</button></p>
                     <p>• <b>z [ts]</b> → siết hai hàm răng đọc <b>ts</b>: <button onclick="speakGerman('der Zahn, der Zoo, zehn, zwei')" class="text-indigo-600 font-bold underline hover:text-indigo-800">🔊 Zahn, Zoo, zehn</button></p>
-                    <p>• <b>ch</b>: sau <b>a, o, u, au</b> đọc là <b>[x]</b> như <b>kh</b> (<button onclick="speakGerman('auch, der Koch, die Nacht')" class="text-indigo-600 font-bold underline hover:text-indigo-800">🔊 auch, Koch, Nacht</button>); còn lại đọc là <b>[ç]</b> như <b>ch nhẹ</b> xì hơi qua vòm miệng (<button onclick="speakGerman('ich, mich, dich, die Küche')" class="text-indigo-600 font-bold underline hover:text-indigo-800">🔊 ich, mich, dich, Küche</button>)</p>
+                    <p>• <b>ch</b>: sau <b>a, o, u, au</b> đọc là <b>[x]</b> như <b>kh</b> (<button onclick="speakGerman('auch, der Koch, die Nacht')" class="text-indigo-600 font-bold underline hover:text-indigo-800">🔊 auch, Koch, Nacht</button>); còn lại đọc là <b>[ç]</b> như <b>ch nhẹ</b> xì hơi qua vòm miệng (<button onclick="speakGerman('ich, mich, dich, die Küche')" class="text-indigo-600 font-bold underline hover:text-indigo-800">🔊 ich, mich, dich, Küche</button>) <span class="text-slate-500">(Ngoại lệ: tổ hợp <b>chs</b> đọc là [ks], ví dụ: <button onclick="speakGerman('sechs')" class="text-indigo-600 font-bold underline hover:text-indigo-800">🔊 sechs</button>)</span></p>
                     <p>• <b>sch [ʃ]</b> (chu môi s nặng): <button onclick="speakGerman('die Schule, die Schuhe')" class="text-indigo-600 font-bold underline hover:text-indigo-800">🔊 Schule, Schuhe</button></p>
                     <p>• <b>sp [ʃp] / st [ʃt]</b> (đầu từ/âm tiết) → đọc s như <b>sch</b> (s nặng): <button onclick="speakGerman('der Sport, das Spiel, die Stadt, der Stuhl')" class="text-indigo-600 font-bold underline hover:text-indigo-800">🔊 Sport, Spiel, Stadt, Stuhl</button></p>
                     <p>• <b>tsch [tʃ]</b> (ch nặng): <button onclick="speakGerman('Tschüss, Deutsch')" class="text-indigo-600 font-bold underline hover:text-indigo-800">🔊 Tschüss, Deutsch</button></p>
@@ -224,7 +198,7 @@ def seed_lesson_1_part_1():
                 <p>• <b>Bis dann / Bis morgen / Bis später</b>: Hẹn gặp sau / Hẹn ngày mai / Hẹn lát gặp</p>
             </div>
             <div class="p-6 rounded-3xl bg-white border border-slate-200 shadow-sm space-y-2 text-xs sm:text-sm">
-                <h4 class="text-base font-extrabold text-indigo-700 uppercase tracking-wide">4. 5 Mẫu Câu Giới Thiệu Bản Thân <span class="text-xs font-normal text-slate-500 normal-case">(sử dụng đại từ "Sie" - ngài/bạn lịch sự)</span></h4>
+                <h4 class="text-base font-extrabold text-indigo-700 uppercase tracking-wide">4. Mẫu Câu Giới Thiệu Bản Thân (5 Mẫu Cơ Bản) <span class="text-xs font-normal text-slate-500 normal-case">(sử dụng đại từ "Sie" - ngài/bạn lịch sự)</span></h4>
                 <p>1) <b>Wer sind Sie?</b> (Ngài là ai?) → <i>Ich bin Anna.</i> (Tôi là Anna.)</p>
                 <p>2) <b>Wie ist Ihr Name?</b> (Tên của Ngài là gì?) → <i>Mein Name ist Anna.</i> (Tên tôi là Anna.)</p>
                 <p>3) <b>Wie heißen Sie?</b> (Ngài tên là gì?) → <i>Ich heiße Anna.</i> (Tôi tên là Anna.)</p>
@@ -253,11 +227,42 @@ def seed_lesson_1_part_1():
             <div class="p-4 rounded-2xl bg-indigo-50/70 border border-indigo-200 space-y-1.5">
                 <p class="font-extrabold text-indigo-950">🔢 Quy tắc ghép số (Viết liền một từ duy nhất):</p>
                 <p>• <b>21–99</b>: <b>[Đơn vị] + und + [Chục]</b> (Số 1 bỏ <i>s</i> thành <b>ein</b>: 21 = <i>einundzwanzig</i>, 34 = <i>vierunddreißig</i>).</p>
-                <p>• <b>100–9999</b>: <b>[Nghìn] + [Trăm] + [2 số cuối]</b> (Không có <i>und</i> sau hundert/tausend: 101 = <i>einhunderteins</i>, 707 = <i>siebenhundertsieben</i>, 912 = <i>neunhundertzwölf</i>, 2026 = <i>zweitausendsechsundzwanzig</i>).</p>
+                <p>• <b>100–9999</b>: <b>[Nghìn] + [Trăm] + [2 số cuối]</b> (Thường bỏ <i>und</i> sau hundert/tausend: 101 = <i>einhunderteins</i>, 707 = <i>siebenhundertsieben</i>, 912 = <i>neunhundertzwölf</i>, 2026 = <i>zweitausendsechsundzwanzig</i>).</p>
             </div>
         </div>
     </div>
     """
+    return grammar_html
+
+
+def seed_lesson_1_part_1():
+    conn = get_connection()
+    cursor = conn.cursor()
+
+    # Đảm bảo bảng exercises có cột extra_data
+    cursor.execute("PRAGMA table_info(exercises);")
+    columns = [col["name"] for col in cursor.fetchall()]
+    if "extra_data" not in columns:
+        cursor.execute("ALTER TABLE exercises ADD COLUMN extra_data TEXT;")
+
+    cursor.execute("SELECT id FROM levels WHERE code = 'A1';")
+    level_a1 = cursor.fetchone()
+    if not level_a1:
+        print("❌ Hãy chạy database.py trước!")
+        return
+    a1_id = level_a1["id"]
+
+    # Xóa dữ liệu cũ của Bài 1 (P1) để nạp lại sạch sẽ, giữ nguyên lesson_id nếu đã có
+    cursor.execute("SELECT id FROM lessons WHERE level_id = ? AND title LIKE 'Bài 1 (P1)%';", (a1_id,))
+    existing_lesson = cursor.fetchone()
+    fixed_lesson_id = existing_lesson["id"] if existing_lesson else None
+    if fixed_lesson_id:
+        cursor.execute("DELETE FROM vocabularies WHERE lesson_id = ?;", (fixed_lesson_id,))
+        cursor.execute("DELETE FROM exercises WHERE lesson_id = ?;", (fixed_lesson_id,))
+        cursor.execute("DELETE FROM lessons WHERE id = ?;", (fixed_lesson_id,))
+
+    lesson_title = 'Bài 1 (P1): "Làm Quen Với Tiếng Đức, Bảng Chữ Cái và Đếm Số"'
+    grammar_html = build_b1_p1_grammar_html()
 
     if fixed_lesson_id:
         cursor.execute("INSERT INTO lessons (id, level_id, title, grammar_content) VALUES (?, ?, ?, ?);", (fixed_lesson_id, a1_id, lesson_title, grammar_html))

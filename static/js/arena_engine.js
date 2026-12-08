@@ -261,11 +261,11 @@ function renderAuthUserUI() {
                     🎟️ Đấu trường: ${rem}/2 lượt
                 </div>
                 <div class="relative group">
-                    <button class="flex items-center gap-2 px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-300/80 text-slate-800 text-xs font-bold transition cursor-pointer shadow-xs">
-                        <span class="w-6 h-6 rounded-lg bg-indigo-600 text-white flex items-center justify-center text-[10px] font-black">${initials}</span>
-                        <span class="max-w-[130px] truncate flex items-center gap-1">
-                            <span>${currentAuthUser.username}</span>
-                            <span class="text-indigo-600 font-extrabold text-[11px]">(ID: #${currentAuthUser.id})</span>
+                    <button title="${currentAuthUser.username} (ID: #${currentAuthUser.id})" class="flex items-center gap-2 px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-300/80 text-slate-800 text-xs font-bold transition cursor-pointer shadow-xs whitespace-nowrap">
+                        <span class="w-6 h-6 rounded-lg bg-indigo-600 text-white flex items-center justify-center text-[10px] font-black shrink-0">${initials}</span>
+                        <span class="flex items-center gap-1 whitespace-nowrap">
+                            <span class="truncate max-w-[160px]" title="${currentAuthUser.username}">${currentAuthUser.username}</span>
+                            <span class="text-indigo-600 font-extrabold text-[11px] shrink-0">(ID: #${currentAuthUser.id})</span>
                         </span>
                     </button>
                     <div class="hidden group-hover:block absolute right-0 top-full pt-1.5 w-52 z-50">

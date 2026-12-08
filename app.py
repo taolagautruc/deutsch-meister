@@ -87,12 +87,29 @@ def ensure_db_initialized():
             else:
                 cursor.execute("SELECT grammar_content FROM lessons WHERE id = 14;")
                 b1_row = cursor.fetchone()
-                if b1_row and 'text-slate-500 lowercase">(sử dụng đại từ "Sie"' in (b1_row["grammar_content"] or ""):
-                    new_b1_gc = b1_row["grammar_content"].replace(
-                        '<span class="text-xs font-normal text-slate-500 lowercase">(sử dụng đại từ "Sie" - Ngài/Bạn lịch sự)</span>',
-                        '<span class="text-xs font-normal text-slate-500 normal-case">(sử dụng đại từ "Sie" - ngài/bạn lịch sự)</span>'
+                b1_gc = (b1_row["grammar_content"] or "") if b1_row else ""
+                if (
+                    b1_row
+                    and (
+                        'text-slate-500 lowercase">(sử dụng đại từ "Sie"' in b1_gc
+                        or '4. Mẫu Câu Giới Thiệu Bản Thân (5 Mẫu Cơ Bản)' not in b1_gc
+                        or 'or / ohr' not in b1_gc
+                        or 'tổ hợp <b>chs</b>' not in b1_gc
+                        or 'ce (tsê)' not in b1_gc
+                        or 'đọc như dê' in b1_gc
+                        or 'justify-start gap-2' not in b1_gc
+                        or 'Thường bỏ <i>und</i> sau hundert/tausend' not in b1_gc
                     )
-                    cursor.execute("UPDATE lessons SET grammar_content = ? WHERE id = 14;", (new_b1_gc,))
+                ):
+                    from lessons.a1.seed_a1_b1_p1 import build_b1_p1_grammar_html
+                    cursor.execute("UPDATE lessons SET grammar_content = ? WHERE id = 14;", (build_b1_p1_grammar_html(),))
+                    conn.commit()
+                cursor.execute("SELECT id FROM vocabularies WHERE lesson_id = 14 AND german_word = 'Tor' AND example_sentence LIKE '%Cổng Brandenburger%';")
+                if cursor.fetchone():
+                    cursor.execute(
+                        "UPDATE vocabularies SET example_sentence = ? WHERE lesson_id = 14 AND german_word = 'Tor';",
+                        ("Das Brandenburger Tor ist in Berlin. (Cổng Brandenburg ở Berlin.)",),
+                    )
                     conn.commit()
             
         cursor.execute("SELECT COUNT(*) as cnt FROM lessons WHERE title LIKE 'Bài 1 (P2)%';")
