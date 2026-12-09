@@ -214,6 +214,25 @@ def ensure_db_initialized():
             cursor.execute("SELECT COUNT(*) as cnt FROM vocabularies WHERE lesson_id = ? AND german_word = 'Papier' AND vietnamese_meaning LIKE '%kein Plural%';", (b2_id,))
             if cursor.fetchone()["cnt"] == 0:
                 need_reseed_b2 = True
+            cursor.execute(
+                """
+                SELECT COUNT(*) as cnt FROM exercises
+                WHERE lesson_id = ? AND (
+                    question LIKE '%an die Tafel ___%'
+                    OR question LIKE '%Câu 20 [Mạo từ & Phủ định%'
+                    OR question LIKE '%Câu 44 [Sắp xếp%'
+                    OR question LIKE '%Câu 45 [Sắp xếp%'
+                    OR question LIKE '%[Mạo từ Sở Hữu (Random)]%'
+                    OR question LIKE '%Điền 2 từ mạo từ%'
+                    OR question LIKE '%cây bút bi (Kuli) trên bàn%'
+                    OR correct_answer LIKE '%Kannst du das bitte buchstabieren%'
+                    OR correct_answer LIKE '%Tische, Stühle / Tische und Stühle / Stühle, Tische%'
+                );
+                """,
+                (b2_id,),
+            )
+            if cursor.fetchone()["cnt"] > 0:
+                need_reseed_b2 = True
         if need_reseed_b2:
             from lessons.a1.seed_a1_b2 import seed_lesson_2
             seed_lesson_2()
@@ -229,6 +248,7 @@ def ensure_db_initialized():
                     or 'Hậu tố luôn mang giống cái (100%):' in b2_gc
                     or 'Hậu tố luôn mang giống trung:' in b2_gc
                     or 'Nhóm cấu tạo luôn mang giống trung:' in b2_gc
+                    or 'Können Sie das bitte ...?' in b2_gc
                     or 'min-w-[125px]' not in b2_gc
                 )
             ):

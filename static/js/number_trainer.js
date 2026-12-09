@@ -1474,9 +1474,9 @@ function checkGermanAnswerEquivalence(userAns, correctAns, options = {}) {
         res = res.replace(/\bwas moechtest du trinken\b/g, '__Q_DRINK__');
         res = res.replace(/\bwas trinken sie\b/g, '__Q_DRINK__');
         res = res.replace(/\bwas trinkst du\b/g, '__Q_DRINK__');
-        res = res.replace(/\b(entschuldigung wie bitte|wie bitte)\b/g, '__PARDON__');
-        res = res.replace(/\b(koennen sie das bitte buchstabieren|koennen sie das buchstabieren bitte|koennen sie bitte das buchstabieren|koennen sie das wort bitte buchstabieren|koennen sie bitte buchstabieren|koennen sie buchstabieren bitte|buchstabieren sie das bitte)\b/g, '__SPELL__');
-        res = res.replace(/\b(koennen sie das bitte anschreiben|koennen sie das anschreiben bitte|koennen sie bitte das anschreiben|koennen sie das bitte an die tafel schreiben|schreiben sie das bitte an)\b/g, '__WRITE_BOARD__');
+        res = res.replace(/\b(entschuldigung wie bitte|entschuldigen sie wie bitte|verzeihung wie bitte|wie bitte)\b/g, '__PARDON__');
+        res = res.replace(/\b(koennen sie das bitte buchstabieren|koennen sie das buchstabieren bitte|koennen sie bitte das buchstabieren|koennen sie das wort bitte buchstabieren|koennen sie bitte das wort buchstabieren|koennen sie das wort buchstabieren bitte|koennen sie bitte buchstabieren|koennen sie buchstabieren bitte|buchstabieren sie das bitte)\b/g, '__SPELL__');
+        res = res.replace(/\b(koennen sie das bitte anschreiben|koennen sie das anschreiben bitte|koennen sie bitte das anschreiben|koennen sie das wort bitte anschreiben|koennen sie bitte das wort anschreiben|koennen sie das wort anschreiben bitte|koennen sie das bitte an die tafel schreiben|koennen sie das wort bitte an die tafel schreiben|koennen sie bitte das wort an die tafel schreiben|koennen sie das wort an die tafel schreiben bitte|koennen sie bitte das an die tafel schreiben|koennen sie das an die tafel schreiben bitte|schreiben sie das bitte an)\b/g, '__WRITE_BOARD__');
         res = res.replace(/\b(koennen sie das bitte wiederholen|koennen sie das wiederholen bitte|koennen sie bitte das wiederholen|koennen sie bitte wiederholen|koennen sie wiederholen bitte|wiederholen sie das bitte)\b/g, '__REPEAT__');
         return res;
     };
@@ -1853,23 +1853,26 @@ function generateNewNumberData(ex, fallbackIndex = null, usedNumbers = null) {
         return finalize(ex);
     }
 
-    // 3. Xử lý câu hỏi Mạo từ & Phủ định (dynamic_article_quiz)
+    // 3. Xử lý câu hỏi Mạo từ & Phủ định (dynamic_article_quiz - Bài 2)
     if (extra.dynamic_article_quiz) {
-        const allowedCategories = ['Đồ dùng lớp học', 'Nội thất & Đồ đạc'];
-        const excludedWords = ['Hausaufgabe', 'Tafel', 'verstehen', 'wiederholen', 'buchstabieren', 'anschreiben', 'können'];
+        const cleanViMeaning = (m) => String(m || '').replace(/\s*\([^)]*\)/g, '').split('/')[0].trim();
+        const allowedCategories = ['Đồ dùng lớp học'];
+        const excludedWords = ['Hausaufgabe', 'Papier', 'verstehen', 'wiederholen', 'buchstabieren', 'anschreiben', 'können', 'erklären'];
         const db = (typeof GERMAN_LEXIKON_DB !== 'undefined' && GERMAN_LEXIKON_DB.length > 0)
-            ? GERMAN_LEXIKON_DB.filter(x => 
-                allowedCategories.includes(x.category) && 
+            ? GERMAN_LEXIKON_DB.filter(x =>
+                allowedCategories.includes(x.category) &&
                 !excludedWords.includes(x.word) &&
                 (x.gender === 'der' || x.gender === 'die' || x.gender === 'das')
               )
             : [
                 { word: "Tisch", article: "der", gender: "der", negation: "kein Tisch", indefinite: "ein Tisch", meaning: "cái bàn" },
-                { word: "Brille", article: "die", gender: "die", negation: "keine Brille", indefinite: "eine Brille", meaning: "cái kính" },
-                { word: "Handy", article: "das", gender: "das", negation: "kein Handy", indefinite: "ein Handy", meaning: "điện thoại" },
+                { word: "Brille", article: "die", gender: "die", negation: "keine Brille", indefinite: "eine Brille", meaning: "cái kính mắt" },
+                { word: "Handy", article: "das", gender: "das", negation: "kein Handy", indefinite: "ein Handy", meaning: "điện thoại di động" },
                 { word: "Tasche", article: "die", gender: "die", negation: "keine Tasche", indefinite: "eine Tasche", meaning: "túi xách" },
                 { word: "Buch", article: "das", gender: "das", negation: "kein Buch", indefinite: "ein Buch", meaning: "quyển sách" },
-                { word: "Kuli", article: "der", gender: "der", negation: "kein Kuli", indefinite: "ein Kuli", meaning: "bút bi" }
+                { word: "Kuli", article: "der", gender: "der", negation: "kein Kuli", indefinite: "ein Kuli", meaning: "bút bi" },
+                { word: "Becher", article: "der", gender: "der", negation: "kein Becher", indefinite: "ein Becher", meaning: "cái cốc" },
+                { word: "Heft", article: "das", gender: "das", negation: "kein Heft", indefinite: "ein Heft", meaning: "quyển vở" }
             ];
 
         const idx1 = Math.floor(Math.random() * db.length);
@@ -1883,33 +1886,41 @@ function generateNewNumberData(ex, fallbackIndex = null, usedNumbers = null) {
         const negWord = item1.gender === 'die' ? 'keine' : 'kein';
         const indWord = item2.gender === 'die' ? 'eine' : 'ein';
         const qIndefinite = item1.gender === 'die' ? 'eine' : 'ein';
+        const m1 = cleanViMeaning(item1.meaning) || item1.word;
+        const m2 = cleanViMeaning(item2.meaning) || item2.word;
 
-        ex.question = `[Mạo từ & Phủ định (Random)]: Hoàn thành câu trả lời phủ định: "Ist das ${qIndefinite} ${item1.word}?" → "Nein, das ist ___ ${item1.word}. Das ist ___ ${item2.word}." (Điền 2 từ mạo từ cách nhau bởi dấu phẩy):`;
+        ex.question = `[Mạo từ & Phủ định (Random)]: Hoàn thành câu trả lời phủ định: "Ist das ${qIndefinite} ${item1.word}?" → "Nein, das ist ___ ${item1.word}. Das ist ___ ${item2.word}." (Điền 2 mạo từ cách nhau bởi dấu phẩy):`;
         ex.correct_answer = `${negWord}, ${indWord}`;
-        ex.explanation = `'${item1.word}' mang giống ${item1.article} nên phủ định dùng '${negWord}'; '${item2.word}' mang giống ${item2.article} nên dùng '${indWord}'.`;
-        extra.translation = `Ist das ${qIndefinite} ${item1.word}? → Nein, das ist ${negWord} ${item1.word}. Das ist ${indWord} ${item2.word}. = Đây có phải là ${item1.meaning} không? → Không, đó không phải là ${item1.meaning}. Đó là một ${item2.meaning}.`;
+        ex.explanation = `'${item1.word}' mang giống ${item1.article} nên phủ định dùng '${negWord}'; '${item2.word}' mang giống ${item2.article} nên dùng mạo từ bất định '${indWord}'.`;
+        extra.translation = `Đây có phải là ${m1} không? – Không, đó không phải là ${m1}. Đó là một ${m2}. (Ist das ${qIndefinite} ${item1.word}? – Nein, das ist ${negWord} ${item1.word}. Das ist ${indWord} ${item2.word}.)`;
+        extra.multi_slot_hint_type = 'article_pair';
         ex.extra_data = JSON.stringify(extra);
         ex.translation = extra.translation;
         return finalize(ex);
     }
 
-    // 4. Xử lý câu hỏi Sở hữu với Mạo từ xác định (dynamic_possessive_article)
+    // 4. Xử lý câu hỏi Mạo từ Xác định & Sở hữu (dynamic_possessive_article - Bài 2)
     if (extra.dynamic_possessive_article) {
-        const allowedCategories = ['Đồ dùng lớp học', 'Nội thất & Đồ đạc'];
-        const excludedWords = ['Hausaufgabe', 'Tafel', 'Landkarte', 'Whiteboard', 'verstehen', 'können'];
+        const cleanViMeaning = (m) => String(m || '').replace(/\s*\([^)]*\)/g, '').split('/')[0].trim();
+        const allowedCategories = ['Đồ dùng lớp học'];
+        const excludedWords = ['Hausaufgabe', 'Papier', 'Tafel', 'Landkarte', 'Whiteboard', 'verstehen', 'können', 'erklären'];
         const db = (typeof GERMAN_LEXIKON_DB !== 'undefined' && GERMAN_LEXIKON_DB.length > 0)
-            ? GERMAN_LEXIKON_DB.filter(x => 
-                allowedCategories.includes(x.category) && 
+            ? GERMAN_LEXIKON_DB.filter(x =>
+                allowedCategories.includes(x.category) &&
                 !excludedWords.includes(x.word) &&
                 (x.gender === 'der' || x.gender === 'die' || x.gender === 'das')
               )
             : [
+                { word: "Füller", article: "der", gender: "der", meaning: "bút mực" },
                 { word: "Kuli", article: "der", gender: "der", meaning: "bút bi" },
-                { word: "Handy", article: "das", gender: "das", meaning: "điện thoại" },
-                { word: "Brille", article: "die", gender: "die", meaning: "kính mắt" },
+                { word: "Bleistift", article: "der", gender: "der", meaning: "bút chì" },
+                { word: "Radiergummi", article: "der", gender: "der", meaning: "cục tẩy" },
+                { word: "Handy", article: "das", gender: "das", meaning: "điện thoại di động" },
+                { word: "Brille", article: "die", gender: "die", meaning: "cái kính mắt" },
                 { word: "Buch", article: "das", gender: "das", meaning: "quyển sách" },
-                { word: "Tasche", article: "die", gender: "die", meaning: "túi xách" },
-                { word: "Füller", article: "der", gender: "der", meaning: "bút mực" }
+                { word: "Wörterbuch", article: "das", gender: "das", meaning: "quyển từ điển" },
+                { word: "Mäppchen", article: "das", gender: "das", meaning: "hộp bút" },
+                { word: "Tasche", article: "die", gender: "die", meaning: "túi xách" }
             ];
         const names = ["Anna", "David", "Marc", "Frau Schiller", "Herr Nguyen", "Sophie", "Peter"];
         const chosenItem = db[Math.floor(Math.random() * db.length)];
@@ -1918,41 +1929,63 @@ function generateNewNumberData(ex, fallbackIndex = null, usedNumbers = null) {
 
         const indWord = chosenItem.gender === 'die' ? 'eine' : 'ein';
         const defWord = chosenItem.article; // der / die / das
+        const m = cleanViMeaning(chosenItem.meaning) || chosenItem.word;
 
-        ex.question = `[Mạo từ Sở Hữu (Random)]: Hoàn thành câu xác nhận đồ vật của ${chosenName}: "Ist das ___ ${chosenItem.word}?" → "Ja, das ist ___ ${chosenItem.word} von ${personName}." (Điền 2 từ mạo từ cách nhau bởi dấu phẩy):`;
+        ex.question = `[Mạo từ Xác Định & Sở Hữu (Random)]: Hoàn thành câu xác nhận đồ vật của ${chosenName}: "Ist das ___ ${chosenItem.word}?" → "Ja, das ist ___ ${chosenItem.word} von ${personName}." (Điền 2 mạo từ cách nhau bởi dấu phẩy):`;
         ex.correct_answer = `${indWord}, ${defWord}`;
-        ex.explanation = `'${chosenItem.word}' (${chosenItem.meaning}) mang giống ${defWord} → Mạo từ bất định là '${indWord}' và mạo từ xác định sở hữu là '${defWord} ${chosenItem.word} von ${personName}'.`;
-        extra.translation = `Ist das ${indWord} ${chosenItem.word}? → Ja, das ist ${defWord} ${chosenItem.word} von ${personName}. = Đây có phải là ${chosenItem.meaning} không? → Vâng, đó là ${chosenItem.meaning} của ${chosenName}.`;
+        ex.explanation = `'${chosenItem.word}' (${m}) mang giống ${defWord} → Mạo từ bất định là '${indWord}', và khi có cụm sở hữu 'von + Tên riêng' ta dùng mạo từ xác định '${defWord}' (${defWord} ${chosenItem.word} von ${personName}).`;
+        extra.translation = `Đây có phải là ${m} không? – Vâng, đó là ${m} của ${chosenName}. (Ist das ${indWord} ${chosenItem.word}? – Ja, das ist ${defWord} ${chosenItem.word} von ${personName}.)`;
+        extra.multi_slot_hint_type = 'article_pair';
         ex.extra_data = JSON.stringify(extra);
         ex.translation = extra.translation;
         return finalize(ex);
     }
 
-    // 5. Xử lý câu hỏi Số nhiều danh từ (dynamic_plural_quiz)
+    // 5. Xử lý câu hỏi Số nhiều danh từ (dynamic_plural_quiz - Bài 2)
     if (extra.dynamic_plural_quiz) {
-        const allowedCategories = ['Đồ dùng lớp học', 'Nội thất & Đồ đạc', 'Nhà ở & Phòng ốc'];
-        const excludedWords = ['Hausaufgabe', 'verstehen', 'können'];
+        const cleanViMeaning = (m) => String(m || '').replace(/\s*\([^)]*\)/g, '').split('/')[0].trim();
+        const allowedCategories = ['Đồ dùng lớp học'];
+        const excludedWords = ['Hausaufgabe', 'Papier', 'verstehen', 'können', 'erklären'];
+        const fallbackPluralPool = [
+            { word: "Handy", article: "das", plural: "die Handys", rule: "Từ mượn thêm đuôi -s (không biến y thành ie).", meaning: "chiếc điện thoại di động" },
+            { word: "Kuli", article: "der", plural: "die Kulis", rule: "Thêm đuôi -s (die Kulis).", meaning: "cây bút bi" },
+            { word: "Mäppchen", article: "das", plural: "die Mäppchen", rule: "Đuôi -chen giữ nguyên dạng ở số nhiều.", meaning: "hộp bút" },
+            { word: "Landkarte", article: "die", plural: "die Landkarten", rule: "Tận cùng bằng -e thêm -n.", meaning: "tấm bản đồ" },
+            { word: "Bleistift", article: "der", plural: "die Bleistifte", rule: "Thêm đuôi -e.", meaning: "cây bút chì" },
+            { word: "Radiergummi", article: "der", plural: "die Radiergummis", rule: "Thêm đuôi -s.", meaning: "cục tẩy" },
+            { word: "Tafel", article: "die", plural: "die Tafeln", rule: "Danh từ giống cái đuôi -el thêm -n.", meaning: "cái bảng đen" },
+            { word: "Tisch", article: "der", plural: "die Tische", rule: "Thêm đuôi -e.", meaning: "cái bàn" },
+            { word: "Stuhl", article: "der", plural: "die Stühle", rule: "Biến âm u → ü và thêm -e.", meaning: "cái ghế" },
+            { word: "Brille", article: "die", plural: "die Brillen", rule: "Tận cùng bằng -e thêm -n.", meaning: "cái kính mắt" },
+            { word: "Tasche", article: "die", plural: "die Taschen", rule: "Tận cùng bằng -e thêm -n.", meaning: "chiếc túi xách" },
+            { word: "Buch", article: "das", plural: "die Bücher", rule: "Biến âm u → ü và thêm -er.", meaning: "quyển sách" },
+            { word: "Heft", article: "das", plural: "die Hefte", rule: "Thêm đuôi -e.", meaning: "quyển vở" },
+            { word: "Wörterbuch", article: "das", plural: "die Wörterbücher", rule: "Số nhiều theo từ gốc Buch (biến âm u → ü và thêm -er).", meaning: "quyển từ điển" },
+            { word: "Füller", article: "der", plural: "die Füller", rule: "Đuôi -er giữ nguyên ở số nhiều.", meaning: "cây bút mực" },
+            { word: "Becher", article: "der", plural: "die Becher", rule: "Đuôi -er giữ nguyên ở số nhiều.", meaning: "cái cốc" },
+            { word: "Whiteboard", article: "das", plural: "die Whiteboards", rule: "Từ mượn thêm đuôi -s.", meaning: "tấm bảng trắng" }
+        ];
         const db = (typeof GERMAN_LEXIKON_DB !== 'undefined' && GERMAN_LEXIKON_DB.length > 0)
-            ? GERMAN_LEXIKON_DB.filter(x => 
-                allowedCategories.includes(x.category) && 
+            ? GERMAN_LEXIKON_DB.filter(x =>
+                allowedCategories.includes(x.category) &&
                 !excludedWords.includes(x.word) &&
                 x.gender !== 'verb' && x.plural && x.plural.startsWith('die ')
               )
-            : [
-                { word: "Tisch", article: "der", plural: "die Tische", rule: "Thêm -e", meaning: "chiếc bàn" },
-                { word: "Stuhl", article: "der", plural: "die Stühle", rule: "Biến âm u -> ü và thêm -e", meaning: "chiếc ghế" },
-                { word: "Brille", article: "die", plural: "die Brillen", rule: "Thêm -n", meaning: "kính mắt" },
-                { word: "Buch", article: "das", plural: "die Bücher", rule: "Biến âm u -> ü và thêm -er", meaning: "quyển sách" },
-                { word: "Heft", article: "das", plural: "die Hefte", rule: "Thêm -e", meaning: "quyển vở" },
-                { word: "Wörterbuch", article: "das", plural: "die Wörterbücher", rule: "Số nhiều theo Buch (die Wörterbücher)", meaning: "cuốn từ điển" },
-                { word: "Handy", article: "das", plural: "die Handys", rule: "Thêm -s", meaning: "điện thoại" }
-            ];
-        const chosenItem = db[Math.floor(Math.random() * db.length)];
+            : fallbackPluralPool;
+        const pool = db.length > 0 ? db : fallbackPluralPool;
+        const prevWordMatch = (ex.question || '').match(/'(?:der|die|das)\s+([^']+)'/);
+        const prevWord = prevWordMatch ? prevWordMatch[1].trim() : '';
+        let chosenItem = pool[Math.floor(Math.random() * pool.length)];
+        for (let attempt = 0; attempt < 20 && pool.length > 1 && chosenItem.word === prevWord; attempt++) {
+            chosenItem = pool[Math.floor(Math.random() * pool.length)];
+        }
+        const m = cleanViMeaning(chosenItem.meaning) || chosenItem.word;
 
         ex.question = `[Số Nhiều Danh Từ (Random)]: Hãy viết dạng số nhiều (kèm mạo từ 'die') của danh từ '${chosenItem.article} ${chosenItem.word}':`;
         ex.correct_answer = chosenItem.plural;
-        ex.explanation = `'${chosenItem.article} ${chosenItem.word}' khi chuyển sang số nhiều là '${chosenItem.plural}'. ${chosenItem.rule || ''}`;
-        extra.translation = `${chosenItem.article} ${chosenItem.word} (${chosenItem.meaning || ''}) → ${chosenItem.plural} (những ${chosenItem.meaning || chosenItem.word})`;
+        ex.explanation = `'${chosenItem.article} ${chosenItem.word}' khi chuyển sang số nhiều là '${chosenItem.plural}'. ${chosenItem.rule || ''}`.trim();
+        extra.translation = `Những ${m}: ${chosenItem.plural}.`;
+        extra.strict_umlaut = /[äöüÄÖÜ]/.test(chosenItem.plural);
         ex.extra_data = JSON.stringify(extra);
         ex.translation = extra.translation;
         return finalize(ex);
@@ -3148,12 +3181,86 @@ function randomizeAllNumberExercises(exercisesList) {
     });
 }
 
+/**
+ * Chấm điểm tổ hợp đồng nghĩa tiếng Việt linh hoạt cho Bài 2 (Câu 21–24: Dịch Đức -> Việt)
+ */
+function evaluateLesson2DVTranslation(userAnswer, qNum) {
+    if (!userAnswer || typeof userAnswer !== 'string') return false;
+    let s = userAnswer
+        .toLowerCase()
+        .normalize('NFC')
+        .replace(/[.,!?;:"'„“”«»‘`’–—\-\(\)\[\]\{\}\/\\~]+/g, ' ')
+        .replace(/\b1\b/g, 'một')
+        .replace(/\s+/g, ' ')
+        .trim();
+    if (!s) return false;
+
+    if (qNum === 21) {
+        // Wie heißt das auf Deutsch?
+        const subj = '(?:cái này|cái đó|cái kia|điều này|điều đó|thứ này|thứ đó|từ này|từ đó|vật này|vật đó|đồ vật này|nó|đây|đó)';
+        const lang = '(?:(?:trong|bằng|ở)\\s+)?tiếng đức';
+        const verbAsk = '(?:được\\s+)?(?:gọi là gì|tên là gì|là gì|nói là gì|nói như thế nào|nói thế nào|đọc là gì|đọc như thế nào|đọc thế nào|nghĩa là gì)';
+        const tail = '(?:\\s+(?:vậy|thế|nhỉ|hả|ạ))?';
+        const re1 = new RegExp(`^${subj}\\s+${lang}\\s+${verbAsk}${tail}$`, 'i');
+        const re2 = new RegExp(`^${lang}\\s+(?:thì\\s+)?${subj}\\s+${verbAsk}${tail}$`, 'i');
+        const re3 = new RegExp(`^${subj}\\s+${verbAsk}\\s+${lang}${tail}$`, 'i');
+        const re4 = new RegExp(`^${subj}\\s+(?:được\\s+)?(?:gọi|tên|nói|đọc)\\s+${lang}\\s+(?:là gì|như thế nào|thế nào)${tail}$`, 'i');
+        return re1.test(s) || re2.test(s) || re3.test(s) || re4.test(s);
+    }
+
+    if (qNum === 22) {
+        // Das verstehe ich nicht. Können Sie das bitte wiederholen?
+        const me = '(?:tôi|em|mình|con|tớ)';
+        const obj = '(?:(?:điều|cái|câu|từ|chỗ|phần)\\s+(?:đó|này|ấy)|nó)';
+        const c1a = `${me}\\s+(?:không|chưa)\\s+hiểu(?:\\s+được)?(?:\\s+${obj})?(?:\\s+ạ)?`;
+        const c1b = `${obj}\\s+(?:thì\\s+)?${me}\\s+(?:không|chưa)\\s+hiểu(?:\\s+được)?(?:\\s+ạ)?`;
+        const you = '(?:ngài|bạn|thầy|cô|anh|chị|ông|bà|bác|quý vị)';
+        const politePre = '(?:(?:xin|làm ơn|vui lòng)\\s+)?';
+        const modalMid = '(?:\\s+có\\s+thể)?(?:\\s+(?:vui lòng|làm ơn))?';
+        const repVerb = '(?:nhắc|lặp|nói|đọc)\\s+lại';
+        const repObj = `(?:\\s+${obj}|\\s+một\\s+lần\\s+nữa)?`;
+        const helpMe = `(?:\\s+(?:vui lòng|làm ơn))?(?:\\s+(?:giúp|hộ|cho)(?:\\s+${me})?)?`;
+        const qEnd = '(?:\\s+(?:được\\s+không|không|nhé|nha|chứ))?(?:\\s+ạ)?';
+        const re = new RegExp(`^(?:${c1a}|${c1b})\\s+${politePre}${you}${modalMid}\\s+${repVerb}${repObj}${helpMe}${qEnd}$`, 'i');
+        // Đảm bảo có từ chỉ câu hỏi/nhờ vả lịch sự ở vế 2 (có thể / vui lòng / làm ơn / không / nhé / giúp)
+        const hasRequestMarker = /\b(có thể|vui lòng|làm ơn|không|nhé|giúp|hộ)\b/i.test(s);
+        return hasRequestMarker && re.test(s);
+    }
+
+    if (qNum === 23) {
+        // Das ist kein Heft, das ist ein Wörterbuch.
+        const subj1 = '(?:đó|đây|kia|cái đó|cái này|cái kia|nó)';
+        const neg = 'không\\s+phải(?:\\s+là)?';
+        const heft = '(?:một\\s+)?(?:(?:quyển|cuốn|cái)\\s+)?(?:vở|tập|sổ)';
+        const conn2 = '(?:mà\\s+(?:(?:đó|đây|kia|cái đó|cái này|nó)\\s+)?là|(?:mà\\s+|nhưng\\s+)?(?:đó|đây|kia|cái đó|cái này|cái kia|nó)\\s+là)';
+        const dict = '(?:một\\s+)?(?:(?:quyển|cuốn|cái)\\s+)?từ\\s+điển';
+        const re = new RegExp(`^${subj1}\\s+${neg}\\s+${heft}\\s+${conn2}\\s+${dict}(?:\\s+ạ)?$`, 'i');
+        return re.test(s);
+    }
+
+    if (qNum === 24) {
+        // Ist das ein Handy? – Ja, das ist das Handy von David.
+        const qSubj = '(?:đây|đó|kia|cái này|cái đó|cái kia|nó)';
+        const handyQ = '(?:một\\s+)?(?:(?:cái|chiếc)\\s+)?điện\\s+thoại(?:\\s+di\\s+động)?';
+        const qForm1 = `${qSubj}\\s+có\\s+phải(?:\\s+là)?\\s+${handyQ}\\s+(?:không|phải không|đúng không|à|hả)(?:\\s+ạ)?`;
+        const qForm2 = `${qSubj}\\s+là\\s+${handyQ}\\s+(?:phải không|đúng không|à|hả|chứ)(?:\\s+ạ)?`;
+        const yes = '(?:dạ\\s+vâng|vâng|dạ|đúng\\s+rồi|đúng\\s+vậy|đúng\\s+thế|đúng|phải\\s+rồi|phải|ừ|ờ|có)(?:\\s+ạ)?';
+        const aSubj = '(?:đó|đây|kia|nó|cái đó|cái này)\\s+là';
+        const handyA = '(?:(?:chiếc|cái)\\s+)?điện\\s+thoại(?:\\s+di\\s+động)?\\s+của\\s+(?:bạn\\s+|anh\\s+)?david(?:\\s+ạ)?';
+        const re = new RegExp(`^(?:${qForm1}|${qForm2})\\s+${yes}\\s+${aSubj}\\s+${handyA}$`, 'i');
+        return re.test(s);
+    }
+
+    return false;
+}
+
 if (typeof window !== 'undefined') {
     window.ensureQuestionNumber = ensureQuestionNumber;
     window.numberToGerman = numberToGerman;
     window.priceToGerman = priceToGerman;
     window.getRandomInt = getRandomInt;
     window.checkGermanAnswerEquivalence = checkGermanAnswerEquivalence;
+    window.evaluateLesson2DVTranslation = evaluateLesson2DVTranslation;
     window.evaluateLesson8Translation = evaluateLesson8Translation;
     window.evaluateLesson8VDTranslation = evaluateLesson8VDTranslation;
     window.evaluateLesson11DVTranslation = evaluateLesson11DVTranslation;

@@ -378,7 +378,7 @@
     <!-- JAVASCRIPT XỬ LÝ TƯƠNG TÁC, PHÁT ÂM & KẾT NỐI API PYTHON   -->
     <!-- ========================================================= -->
     <script src="/static/js/audio_tts.js?v=20261208_v6"></script>
-    <script src="/static/js/number_trainer.js?v=20261209_v1"></script>
+    <script src="/static/js/number_trainer.js?v=20261209_v2"></script>
     <script src="/static/js/city_map_svg.js?v=20261116_v4"></script>
     <script src="/static/js/perfekt_svg.js?v=20261116_v4"></script>
     <script src="/static/js/essen_svg.js?v=20261116_v4"></script>
@@ -1798,6 +1798,31 @@
                     ))
                 );
                 if (hasOutdatedB1P2) {
+                    clearActiveLessonSession(lId);
+                    activeSession = null;
+                }
+            }
+            if (activeSession && (lId === 16 || (currentLesson && currentLesson.title && /bài 2\b/i.test(currentLesson.title)))) {
+                const savedArrB2 = activeSession.allRenderExercises || [];
+                const hasOutdatedB2 = savedArrB2.length !== 50 || savedArrB2.some(ex =>
+                    (ex && ex.question && (
+                        ex.question.includes('an die Tafel ___') ||
+                        ex.question.includes('Câu 20 [Mạo từ & Phủ định') ||
+                        ex.question.includes('Câu 44 [Sắp xếp') ||
+                        ex.question.includes('Câu 45 [Sắp xếp') ||
+                        ex.question.includes('[Mạo từ Sở Hữu (Random)]') ||
+                        ex.question.includes('Điền 2 từ mạo từ') ||
+                        ex.question.includes('cây bút bi (Kuli) trên bàn') ||
+                        ex.question.includes('Ja, das ist eine Brille.') ||
+                        ex.question.includes('Ja, das ist ein Kuli.')
+                    )) ||
+                    (ex && ex.correct_answer && (
+                        ex.correct_answer.includes('Kannst du das bitte buchstabieren') ||
+                        ex.correct_answer.includes('Tische, Stühle / Tische und Stühle / Stühle, Tische')
+                    )) ||
+                    (ex && ex.explanation && ex.explanation.includes('Auf dem Tisch haben wir auch eine Landkarte und drei Stühle'))
+                );
+                if (hasOutdatedB2) {
                     clearActiveLessonSession(lId);
                     activeSession = null;
                 }
@@ -3398,14 +3423,35 @@
                     `;
                 } else {
                     const isMultiSlot = (ex.exercise_type === 'dien_tao_cau') || 
-                                        (Boolean(ex.question) && (ex.question.includes('[1]') || ex.question.includes('ngăn cách bởi dấu /') || ex.question.includes('cách nhau bởi dấu /') || ex.question.includes('ngăn cách bởi dấu phẩy') || ex.question.includes('cách nhau bởi dấu phẩy') || /điền\s+[2-9]\s+từ/i.test(ex.question)));
-                    const isCommaPairNum = Boolean((extra && extra.dynamic_mode === 'pair_num_to_de') || (ex.question && /(?:ngăn cách bởi dấu phẩy|cách nhau bởi dấu phẩy)/i.test(ex.question)));
+                                        (Boolean(ex.question) && (ex.question.includes('[1]') || ex.question.includes('ngăn cách bởi dấu /') || ex.question.includes('cách nhau bởi dấu /') || ex.question.includes('ngăn cách bởi dấu phẩy') || ex.question.includes('cách nhau bởi dấu phẩy') || /điền\s+[2-9]\s+(?:từ|mạo từ|danh từ)/i.test(ex.question)));
+                    const isPairNumToDe = Boolean(extra && extra.dynamic_mode === 'pair_num_to_de');
+                    const isPluralPairSlot = Boolean((extra && extra.multi_slot_hint_type === 'plural_pair') || (ex.question && /điền\s+2\s+danh\s+từ\s+số\s+nhiều/i.test(ex.question)));
+                    const isArticlePairSlot = Boolean((extra && (extra.multi_slot_hint_type === 'article_pair' || extra.dynamic_article_quiz || extra.dynamic_possessive_article)) || (ex.question && /điền\s+2\s+(?:từ\s+)?mạo\s+từ/i.test(ex.question)));
+                    const isGenericCommaSlot = Boolean(!isPairNumToDe && !isPluralPairSlot && !isArticlePairSlot && ex.question && /(?:ngăn cách bởi dấu phẩy|cách nhau bởi dấu phẩy)/i.test(ex.question));
                     const isDeToVi = (ex && (ex.exercise_type === 'dich_nghia_dv' || ex.exercise_type === 'dich_cau_dv' || ex.exercise_type === 'dich')) &&
                                      (ex.question && /(?:sang tiếng việt|đức\s*→\s*việt|dịch câu sau sang tiếng việt)/i.test(ex.question));
                     const isDictation13Input = Boolean((isLesson14 || (extra && extra.dictation_mode)) && ex.exercise_type === 'nghe_dien');
                     const cleanAns = isDone 
                         ? (ex._userAnswer || (isMultiSlot ? String(ex.correct_answer || '').trim() : String(ex.correct_answer || '').split('/')[0].trim())) 
                         : (ex._userAnswer || '');
+                    const multiSlotPlaceholder = isPairNumToDe
+                        ? 'Viết 2 số bằng chữ tiếng Đức, ngăn cách bằng dấu phẩy...'
+                        : isPluralPairSlot
+                            ? 'Điền 2 danh từ số nhiều theo thứ tự nghe được, ngăn cách bằng dấu phẩy...'
+                            : isArticlePairSlot
+                                ? 'Điền 2 mạo từ theo thứ tự chỗ trống, ngăn cách bằng dấu phẩy...'
+                                : isGenericCommaSlot
+                                    ? 'Điền các từ theo thứ tự, ngăn cách bằng dấu phẩy...'
+                                    : 'Điền từ vào các chỗ trống theo thứ tự, ngăn cách bằng dấu /...';
+                    const multiSlotGuideText = isPairNumToDe
+                        ? 'Viết 2 số bằng chữ tiếng Đức, ngăn cách bằng dấu phẩy (ví dụ: einundzwanzig, dreißig)'
+                        : isPluralPairSlot
+                            ? 'Điền 2 danh từ số nhiều theo đúng thứ tự nghe được, ngăn cách bằng dấu phẩy (ví dụ: Bücher, Hefte)'
+                            : isArticlePairSlot
+                                ? 'Điền 2 mạo từ theo đúng thứ tự chỗ trống, ngăn cách bằng dấu phẩy (ví dụ: kein, ein)'
+                                : isGenericCommaSlot
+                                    ? 'Điền các từ vào chỗ trống theo đúng thứ tự, ngăn cách bằng dấu phẩy'
+                                    : 'Điền từ vào các chỗ trống theo thứ tự, ngăn cách bằng dấu /';
                     const placeholderText = isDictation13Input
                         ? 'Gõ lại trọn vẹn câu tiếng Đức bạn nghe được... (nhấn Enter để kiểm tra và chuyển câu)'
                         : (ex && ex.exercise_type === 'nghe_gia_tien')
@@ -3433,14 +3479,14 @@
                                                                     : (ex && (ex.exercise_type === 'viet_lai_cau_tong_hop' || ex.exercise_type === 'viet_lai_cau_modal_imperativ'))
                                                                         ? 'Nhập câu viết lại hoàn chỉnh... (nhấn Enter để kiểm tra)'
                                                                         : (isMultiSlot 
-                                                        ? (isCommaPairNum ? 'Viết 2 số bằng chữ tiếng Đức, ngăn cách bằng dấu phẩy...' : 'Điền từ vào các chỗ trống theo thứ tự, ngăn cách bằng dấu /...') 
+                                                        ? multiSlotPlaceholder 
                                                         : (isDeToVi 
                                                             ? 'Nhập bản dịch tiếng Việt của bạn... (nhấn Enter để kiểm tra và chuyển câu)' 
                                                             : 'Nhập đáp án tiếng Đức của bạn... (nhấn Enter để kiểm tra và chuyển câu)'));
                     const multiSlotHintHtml = (isMultiSlot || (ex && ex.exercise_type === 'dien_tao_cau'))
                         ? `<div class="text-xs font-semibold text-slate-500 flex items-center gap-1.5 mt-2.5">
                                <span class="text-indigo-600 font-bold">👉 Hướng dẫn:</span>
-                               <span>${isCommaPairNum ? 'Viết 2 số bằng chữ tiếng Đức, ngăn cách bằng dấu phẩy (ví dụ: einundzwanzig, dreißig)' : 'Điền từ vào các chỗ trống theo thứ tự, ngăn cách bằng dấu /'}</span>
+                               <span>${multiSlotGuideText}</span>
                            </div>`
                         : '';
                     inputHtml = isDictation13Input ? `
@@ -3489,11 +3535,12 @@
                     ? `<span data-ex-exp-badge="${i}" class="text-emerald-700 font-extrabold flex items-center gap-1">⚡ +${ex.exp_reward} EXP <span class="text-[11px] px-1.5 py-0.2 rounded bg-emerald-100 text-emerald-800 font-bold">(Đã nhận)</span></span>`
                     : `<span data-ex-exp-badge="${i}" class="text-amber-600 font-extrabold">⚡ +${ex.exp_reward} EXP</span>`;
 
+                const isLesson2StaticCap = Boolean(currentLesson && (String(currentLesson.id) === '16' || /bài 2\b/i.test(currentLesson.title || '')));
                 const capWarningStaticHtml = (ex && ex._capWarning) ? `
                     <div class="mt-2 p-3 rounded-xl bg-amber-50 border border-amber-300 text-amber-900 text-xs leading-relaxed flex items-start gap-2 shadow-xs">
-                        <span class="text-base leading-none">⚠️</span>
+                        <span class="text-base leading-none">${isLesson2StaticCap ? '💡' : '⚠️'}</span>
                         <div>
-                            <span class="font-extrabold text-amber-950">Tuy nhiên cần chú ý:</span> ${ex._capWarningText || 'Danh từ tiếng Đức bắt buộc phải viết hoa chữ cái đầu (VD: die Jacke, der Schnee).'}
+                            <span class="font-extrabold text-amber-950">${isLesson2StaticCap ? 'Lưu ý chính tả:' : 'Tuy nhiên cần chú ý:'}</span> ${ex._capWarningText || 'Danh từ tiếng Đức bắt buộc phải viết hoa chữ cái đầu (VD: die Jacke, der Schnee).'}
                         </div>
                     </div>
                 ` : '';
@@ -4686,7 +4733,7 @@
                                     ex.question.includes('cách nhau bởi dấu /') || 
                                     ex.question.includes('ngăn cách bởi dấu phẩy') || 
                                     ex.question.includes('cách nhau bởi dấu phẩy') || 
-                                    /điền\s+[2-9]\s+từ/i.test(ex.question)
+                                    /điền\s+[2-9]\s+(?:từ|mạo từ|danh từ)/i.test(ex.question)
                                 ));
 
             let isCorrect = false;
@@ -5023,6 +5070,9 @@
                         if (extra && Array.isArray(extra.accepted_answers)) {
                             candidates.push(...extra.accepted_answers);
                         }
+                        if (extra && Array.isArray(extra.silent_accepted_answers)) {
+                            candidates.push(...extra.silent_accepted_answers);
+                        }
                         const rawUser = String(userAnswer || '').trim();
                         let uParts = [];
                         if (rawUser.includes('/')) {
@@ -5119,6 +5169,15 @@
                     const l9DVMatch = isLesson9 && (ex.question || '').match(/Câu\s+(3[5-9]|4[0-2]|7[3-8])\b/i);
                     const l9VDMatch = isLesson9 && (ex.question || '').match(/Câu\s+(2[7-9]|3[0-4]|6[7-9]|7[0-2])\b/i);
 
+                    const isLesson2Ex = Boolean(
+                        (ex && String(ex.lesson_id) === '16') ||
+                        (typeof currentLesson !== 'undefined' && currentLesson && (
+                            String(currentLesson.id) === '16' ||
+                            (currentLesson.title && /bài 2\b/i.test(currentLesson.title))
+                        ))
+                    );
+                    const l2DVMatch = isLesson2Ex && (ex.question || '').match(/Câu\s+(2[1-4])\b/i);
+
                     // Ưu tiên chấm theo Rubric Bài 8 CHỈ KHI đang làm Bài 8
                     const isLesson8 = Boolean(
                         (ex && (String(ex.lesson_id) === '22')) ||
@@ -5192,6 +5251,8 @@
                         isCorrect = res.isCorrect;
                         ex._vdHint = res.hint;
                     } else if (l8DVMatch && typeof evaluateLesson8DVTranslation === 'function' && evaluateLesson8DVTranslation(userAnswer, parseInt(l8DVMatch[1], 10))) {
+                        isCorrect = true;
+                    } else if (l2DVMatch && typeof evaluateLesson2DVTranslation === 'function' && evaluateLesson2DVTranslation(userAnswer, parseInt(l2DVMatch[1], 10))) {
                         isCorrect = true;
                     } else {
                         const candidates = [ex.correct_answer];
@@ -5314,6 +5375,17 @@
                                 isCorrect = false;
                                 ex._vdHint = extra.case_note || `Chú ý viết hoa chính xác trong tiếng Đức: "${expectedTrim}".`;
                             }
+                        }
+                    }
+                }
+
+                // Kiểm tra nghiêm ngặt dấu biến âm Umlaut (ä, ö, ü) cho các bài chuyển đổi số nhiều / từ vựng có strict_umlaut
+                if (extra && extra.strict_umlaut && typeof userAnswer === 'string') {
+                    const stripUmlautToPlain = (s) => normalizeAnswer(s).replace(/ä/g, 'a').replace(/ö/g, 'o').replace(/ü/g, 'u');
+                    const expectedAnsStr = String(ex.correct_answer || '').split('/')[0].trim();
+                    if (!isCorrect && /[äöüÄÖÜ]/.test(expectedAnsStr)) {
+                        if (stripUmlautToPlain(userAnswer) === stripUmlautToPlain(expectedAnsStr)) {
+                            ex._vdHint = `Chú ý dấu biến âm Umlaut (ä, ö, ü): đáp án đúng bắt buộc có dấu Umlaut ("${expectedAnsStr}"). Bạn có thể bấm phím ä, ö, ü trên thanh công cụ!`;
                         }
                     }
                 }
@@ -5478,11 +5550,20 @@
                         ))
                     )
                 );
-                const isLesson1P1DeToVi = Boolean(ex && ex.exercise_type === 'dich' && ex.question && /(?:sang tiếng việt|đức\s*→\s*việt)/i.test(ex.question));
+                const isLesson2ExCap = Boolean(
+                    ex && (
+                        String(ex.lesson_id) === '16' ||
+                        (typeof currentLesson !== 'undefined' && currentLesson && (
+                            String(currentLesson.id) === '16' || /bài 2\b/i.test(currentLesson.title || '')
+                        ))
+                    )
+                );
+                const isGenericDeToViCap = Boolean(ex && ex.exercise_type === 'dich' && ex.question && /(?:sang tiếng việt|đức\s*→\s*việt)/i.test(ex.question));
                 const isLesson1P1Numeric = Boolean(extra && (extra.dynamic_mode === 'de_to_num' || extra.dynamic_mode === 'listen_num'));
-                const isLesson1P1GermanInput = isLesson1P1ExCap && !isMultipleChoice && !isLesson1P1DeToVi && !isLesson1P1Numeric && ['dien_khuyet', 'dich', 'nghe', 'sap_xep', 'viet'].includes(ex.exercise_type);
+                const isLesson1P1GermanInput = isLesson1P1ExCap && !isMultipleChoice && !isGenericDeToViCap && !isLesson1P1Numeric && ['dien_khuyet', 'dich', 'nghe', 'sap_xep', 'viet'].includes(ex.exercise_type);
+                const isLesson2GermanInput = isLesson2ExCap && !isMultipleChoice && !isGenericDeToViCap && ['dien_khuyet', 'dich', 'nghe', 'sap_xep', 'viet'].includes(ex.exercise_type);
                 const isLesson14GermanInput = isLesson14ExCap && !isMultipleChoice && ['dien_khuyet', 'dich_nghia_vd', 'dien_tao_cau', 'dich_cau_vd', 'sap_xep_cau', 'tim_loi_sai', 'nghe_dien', 'viet_lai_dong_tu_tach'].includes(ex.exercise_type);
-                if ((isDictation13Cap || isLesson14GermanInput || isLesson1P1GermanInput) && typeof userAnswer === 'string') {
+                if ((isDictation13Cap || isLesson14GermanInput || isLesson1P1GermanInput || isLesson2GermanInput) && typeof userAnswer === 'string') {
                     const stripPunct = (w) => String(w || '').replace(/^[.,!?;:"'„“”«»()\/]+|[.,!?;:"'„“”«»()\/]+$/g, '');
                     let targetSentence = (extra && extra.full_sentence) ? String(extra.full_sentence) : String(ex.correct_answer || '');
                     const extraPool = [
@@ -5490,7 +5571,7 @@
                         ...(extra && Array.isArray(extra.accepted_answers) ? extra.accepted_answers : []),
                         ...(extra && Array.isArray(extra.silent_accepted_answers) ? extra.silent_accepted_answers : [])
                     ].filter(Boolean);
-                    if ((isLesson14GermanInput || isLesson1P1GermanInput) && extraPool.length > 0) {
+                    if ((isLesson14GermanInput || isLesson1P1GermanInput || isLesson2GermanInput) && extraPool.length > 0) {
                         const uCleanCap = String(userAnswer || '').replace(/[,;/]+/g, ' ').trim();
                         const flatPool = [];
                         extraPool.forEach(c => {
@@ -5500,37 +5581,58 @@
                                 flatPool.push(String(c));
                             }
                         });
+                        const deGCap = (s) => normalizeAnswer(s).replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss');
                         const matchedCand = flatPool.find(c => {
                             if (!c) return false;
                             const cClean = String(c).replace(/[,;/]+/g, ' ').trim();
-                            return normalizeAnswer(uCleanCap) === normalizeAnswer(cClean);
+                            return normalizeAnswer(uCleanCap) === normalizeAnswer(cClean) || deGCap(uCleanCap) === deGCap(cClean);
                         });
                         if (matchedCand) targetSentence = String(matchedCand);
+                        else targetSentence = String(flatPool[0] || targetSentence);
                     }
                     const correctWords = targetSentence.replace(/[\/,]+/g, ' ').trim().split(/\s+/).map(stripPunct).filter(Boolean);
                     const userWords = String(userAnswer || '').replace(/[\/,;]+/g, ' ').trim().split(/\s+/).map(stripPunct).filter(Boolean);
+                    const deGWord = (s) => normalizeAnswer(s).replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss');
                     const capMismatches = [];
                     correctWords.forEach((cw, wIdx) => {
                         if (/^[A-ZÄÖÜ]/.test(cw)) {
-                            const uw = (userWords[wIdx] && normalizeAnswer(userWords[wIdx]) === normalizeAnswer(cw))
+                            const uw = (userWords[wIdx] && deGWord(userWords[wIdx]) === deGWord(cw))
                                 ? userWords[wIdx]
-                                : userWords.find(w => normalizeAnswer(w) === normalizeAnswer(cw));
+                                : userWords.find(w => deGWord(w) === deGWord(cw));
                             if (uw && !/^[A-ZÄÖÜ]/.test(uw) && !capMismatches.includes(cw)) {
                                 capMismatches.push(cw);
                             }
                         }
                     });
+                    const displaySample = String(targetSentence || ex.correct_answer || '').split('/')[0].trim();
+                    const usedDigraphForUmlaut = Boolean(extra && extra.strict_umlaut && /[äöüÄÖÜ]/.test(displaySample) && !/[äöüÄÖÜ]/.test(userAnswer));
                     if (capMismatches.length > 0) {
                         ex._capWarning = true;
-                        const displaySample = String(ex.correct_answer || '').split('/')[0].trim();
-                        ex._capWarningText = isLesson1P1GermanInput
-                            ? `✓ Đúng từ vựng, nhưng lưu ý viết hoa chuẩn tiếng Đức: <b>"${displaySample}"</b> (cần viết hoa: <b>${capMismatches.join(', ')}</b>).`
-                            : `Trong tiếng Đức, chữ cái đầu câu, tên riêng và mọi danh từ đều bắt buộc phải viết hoa (cần viết hoa: <b>${capMismatches.join(', ')}</b> • Mẫu chuẩn: <b>${ex.correct_answer}</b>).`;
+                        ex._capWarningText = isLesson2GermanInput
+                            ? `Trong tiếng Đức, luôn viết hoa danh từ, đầu câu và đại từ lịch sự "Sie" (cần viết hoa: <b>${capMismatches.join(', ')}</b> • Mẫu chuẩn: <b>"${displaySample}"</b>).`
+                            : (isLesson1P1GermanInput
+                                ? `✓ Đúng từ vựng, nhưng lưu ý viết hoa chuẩn tiếng Đức: <b>"${displaySample}"</b> (cần viết hoa: <b>${capMismatches.join(', ')}</b>).`
+                                : `Trong tiếng Đức, chữ cái đầu câu, tên riêng và mọi danh từ đều bắt buộc phải viết hoa (cần viết hoa: <b>${capMismatches.join(', ')}</b> • Mẫu chuẩn: <b>${ex.correct_answer}</b>).`);
+                        const capTitle = isLesson2GermanInput
+                            ? 'Lưu ý chính tả:'
+                            : (isLesson1P1GermanInput ? 'Lưu ý viết hoa:' : 'Tuy nhiên cần chú ý:');
+                        const capIcon = isLesson2GermanInput ? '💡' : '⚠️';
                         capitalizationWarningHtml = `
                             <div class="mt-2 p-3 rounded-xl bg-amber-50 border border-amber-300 text-amber-900 text-xs leading-relaxed flex items-start gap-2 shadow-xs">
-                                <span class="text-base leading-none">⚠️</span>
+                                <span class="text-base leading-none">${capIcon}</span>
                                 <div>
-                                    <span class="font-extrabold text-amber-950">${isLesson1P1GermanInput ? 'Lưu ý viết hoa:' : 'Tuy nhiên cần chú ý:'}</span> ${ex._capWarningText}
+                                    <span class="font-extrabold text-amber-950">${capTitle}</span> ${ex._capWarningText}
+                                </div>
+                            </div>
+                        `;
+                    } else if (usedDigraphForUmlaut) {
+                        ex._capWarning = true;
+                        ex._capWarningText = `Bạn có thể bấm trực tiếp phím <b>ä, ö, ü</b> trên thanh công cụ bên trên ô nhập để viết chuẩn dấu tiếng Đức: <b>"${displaySample}"</b>.`;
+                        capitalizationWarningHtml = `
+                            <div class="mt-2 p-3 rounded-xl bg-amber-50 border border-amber-300 text-amber-900 text-xs leading-relaxed flex items-start gap-2 shadow-xs">
+                                <span class="text-base leading-none">💡</span>
+                                <div>
+                                    <span class="font-extrabold text-amber-950">Mẹo gõ dấu Umlaut:</span> ${ex._capWarningText}
                                 </div>
                             </div>
                         `;
@@ -5581,17 +5683,26 @@
                 const isDichDeToViCard = Boolean(ex && ex.exercise_type === 'dich' && ex.question && /(?:sang tiếng việt|đức\s*→\s*việt)/i.test(ex.question));
                 if ((isTranslation || isLesson13QuestionWrite) && ex.correct_answer && !capitalizationWarningHtml && !hasSampleInTransBox) {
                     const normUser = normalizeAnswer(userAnswer);
-                    const normSample = normalizeAnswer(ex.correct_answer);
+                    const cleanPrimarySample = String(ex.correct_answer).split('/')[0].trim();
+                    const normSample = normalizeAnswer(cleanPrimarySample);
                     if (normUser !== normSample) {
-                        const altNote = isLesson13QuestionWrite ? 'cách hỏi của bạn cũng đúng' : 'cách dịch của bạn cũng đúng';
-                        sampleSublineHtml = `
-                            <div class="text-xs text-emerald-800 font-medium pt-0.5">
-                                <span>💡 Đáp án mẫu: <b>${ex.correct_answer}</b> <i>(${altNote})</i></span>
-                            </div>
-                        `;
+                        if (isDichDeToViCard && translationHtml) {
+                            sampleSublineHtml = `
+                                <div class="text-xs text-emerald-800 font-medium pt-0.5">
+                                    <span>💡 <i>Cách dịch tiếng Việt của bạn cũng hoàn toàn chính xác!</i></span>
+                                </div>
+                            `;
+                        } else {
+                            const altNote = isLesson13QuestionWrite ? 'cách hỏi của bạn cũng đúng' : 'cách dịch của bạn cũng đúng';
+                            sampleSublineHtml = `
+                                <div class="text-xs text-emerald-800 font-medium pt-0.5">
+                                    <span>💡 Đáp án mẫu: <b>${cleanPrimarySample}</b> <i>(${altNote})</i></span>
+                                </div>
+                            `;
+                        }
                     }
                 }
-                const effectiveTranslationHtml = (isDichDeToViCard && sampleSublineHtml) ? '' : translationHtml;
+                const effectiveTranslationHtml = translationHtml;
 
                 let fullSentenceHtml = '';
                 if ((ex.exercise_type === 'nghe_dien' || ex.exercise_type === 'nghe') && extra && extra.full_sentence) {
@@ -5936,12 +6047,21 @@
                     } else {
                         if (isMultiSlot) {
                             const rawUser = String(userAnswer || '').trim();
-                            const isCommaPairErr = Boolean((extra && extra.dynamic_mode === 'pair_num_to_de') || (ex.question && /(?:ngăn cách bởi dấu phẩy|cách nhau bởi dấu phẩy)/i.test(ex.question)));
+                            const isPairNumErr = Boolean(extra && extra.dynamic_mode === 'pair_num_to_de');
+                            const isPluralPairErr = Boolean((extra && extra.multi_slot_hint_type === 'plural_pair') || (ex.question && /điền\s+2\s+danh\s+từ\s+số\s+nhiều/i.test(ex.question)));
+                            const isArticlePairErr = Boolean((extra && (extra.multi_slot_hint_type === 'article_pair' || extra.dynamic_article_quiz || extra.dynamic_possessive_article)) || (ex.question && /điền\s+2\s+(?:từ\s+)?mạo\s+từ/i.test(ex.question)));
+                            const isGenericCommaErr = Boolean(!isPairNumErr && !isPluralPairErr && !isArticlePairErr && ex.question && /(?:ngăn cách bởi dấu phẩy|cách nhau bởi dấu phẩy)/i.test(ex.question));
                             const uPartsCount = rawUser.includes('/') ? rawUser.split('/').filter(p => p.trim()).length : (rawUser.includes(',') || rawUser.includes(';')) ? rawUser.split(/[,;]/).filter(p => p.trim()).length : rawUser.split(/\s+/).filter(Boolean).length;
                             if (uPartsCount < 2) {
-                                wrongTitle = isCommaPairErr
+                                wrongTitle = isPairNumErr
                                     ? "❌ Chưa chính xác (bạn cần điền đủ cả 2 số bằng chữ, ngăn cách bởi dấu phẩy)."
-                                    : "❌ Chưa chính xác (bạn cần điền đủ cả 2 từ ngăn cách bởi dấu /).";
+                                    : isPluralPairErr
+                                        ? "❌ Chưa chính xác (bạn cần điền đủ cả 2 danh từ số nhiều theo đúng thứ tự nghe được, ngăn cách bởi dấu phẩy)."
+                                        : isArticlePairErr
+                                            ? "❌ Chưa chính xác (bạn cần điền đủ cả 2 mạo từ theo đúng thứ tự chỗ trống, ngăn cách bởi dấu phẩy)."
+                                            : isGenericCommaErr
+                                                ? "❌ Chưa chính xác (bạn cần điền đủ các từ theo thứ tự, ngăn cách bởi dấu phẩy)."
+                                                : "❌ Chưa chính xác (bạn cần điền đủ cả 2 từ ngăn cách bởi dấu /).";
                             }
                         }
                         if (ex.exercise_type === 'hoi_thoai_sap_xep' && Array.isArray(extra.lines)) {

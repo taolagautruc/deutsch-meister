@@ -246,7 +246,7 @@ def build_b2_grammar_html():
                     <ul class="text-xs text-slate-700 space-y-2">
                         <li><b>heißen</b> (gọi là / tên là): <button onclick="speakGerman('Wie heißt das auf Deutsch?')" class="text-indigo-600 hover:underline">🔊 <i>Wie heißt das auf Deutsch?</i></button></li>
                         <li><b>verstehen</b> (hiểu): <button onclick="speakGerman('Das verstehe ich nicht.')" class="text-indigo-600 hover:underline">🔊 <i>Das verstehe ich nicht.</i></button> (Đảo tân ngữ lên đầu, động từ ở vị trí 2).</li>
-                        <li><b>können</b> (khuyết thiếu - có thể): <button onclick="speakGerman('Können Sie das bitte wiederholen?')" class="text-indigo-600 hover:underline">🔊 <i>Können Sie das bitte ...?</i></button> (Đẩy động từ chính về cuối câu ở dạng nguyên mẫu).</li>
+                        <li><b>können</b> (khuyết thiếu - có thể): <button onclick="speakGerman('Können Sie das bitte wiederholen?')" class="text-indigo-600 hover:underline">🔊 <i>Können Sie das bitte wiederholen?</i></button> (Đẩy động từ chính về cuối câu ở dạng nguyên mẫu).</li>
                         <li><b>erklären</b> (giải thích): <button onclick="speakGerman('Können Sie das bitte erklären?')" class="text-indigo-600 hover:underline">🔊 <i>Können Sie das bitte erklären?</i></button></li>
                         <li><b>wiederholen</b> (nhắc lại): <button onclick="speakGerman('Können Sie das bitte wiederholen?')" class="text-indigo-600 hover:underline">🔊 <i>Können Sie das bitte wiederholen?</i></button></li>
                         <li><b>buchstabieren</b> (đánh vần): <button onclick="speakGerman('Können Sie das bitte buchstabieren?')" class="text-indigo-600 hover:underline">🔊 <i>Können Sie das bitte buchstabieren?</i></button></li>
@@ -473,61 +473,61 @@ def seed_lesson_2():
         "Anna: Nein, Frau Schiller, das ist kein Heft. Das ist ein Wörterbuch.\n"
         "David: Entschuldigung, wie bitte? Das verstehe ich nicht. Können Sie das bitte anschreiben?\n"
         "Frau Schiller: Ja, natürlich: W - Ö - R - T - E - R - B - U - C - H. Das ist ein Wörterbuch. "
-        "Auf dem Tisch haben wir auch eine Landkarte und drei Stühle."
+        "Im Kursraum haben wir auch eine Landkarte und drei Stühle."
     )
 
 
     EXERCISE_TRANSLATIONS = {
-    "1": "Mọi danh từ có hậu tố '-ung' đều mang giống cái (die).",
-    "2": "Các danh từ có đuôi '-heit', '-keit' luôn mang giống cái (die).",
-    "3": "Ngoại lệ đuôi '-ent': der Moment (giống đực).",
+    "1": "Mọi danh từ tạo thành bằng hậu tố '-ung' đều mang giống cái (die).",
+    "2": "Các danh từ có đuôi '-heit', '-keit', '-schaft' luôn mang giống cái (die).",
+    "3": "Ngoại lệ đuôi '-ment': der Moment (giống đực, nghĩa là khoảnh khắc).",
     "4": "Ngoại lệ đuôi '-nis': die Erlaubnis (giống cái).",
     "5": "Hậu tố giảm nhẹ '-chen', '-lein' luôn mang giống trung (das).",
-    "6": "Tên các tháng trong năm (Januar, Mai...) luôn mang giống đực (der).",
+    "6": "Tên các tháng trong năm (Januar, Mai...) và các mùa (Sommer, Winter...) luôn mang giống đực (der).",
     "7": "Giống của danh từ ghép (das Wörterbuch) được quyết định bởi từ đứng cuối cùng (das Buch).",
     "8": "Ở dạng số nhiều, không có mạo từ bất định (Nullartikel).",
     "9": "'Cái này tiếng Đức gọi là gì?' = 'Wie heißt das auf Deutsch?'.",
     "10": "Để phủ định danh từ số nhiều, ta dùng 'keine'.",
-    "11": "Đây có phải là một chiếc kính mắt không? (Ist das eine Brille?)",
-    "12": "Đây có phải là một chiếc bút bi không? (Ist das ein Kuli?)",
+    "11": "Đây có phải là một chiếc kính mắt không? – Vâng, đó là chiếc kính mắt của Anna. (Ist das eine Brille? – Ja, das ist die Brille von Anna.)",
+    "12": "Đây có phải là một cây bút bi không? – Vâng, đó là cây bút bi của Marc. (Ist das ein Kuli? – Ja, das ist der Kuli von Marc.)",
     "13": "Đó không phải là một chiếc bàn, đó là một chiếc ghế. (Das ist kein Tisch, das ist ein Stuhl.)",
     "14": "Đó có phải là một tấm bản đồ không? – Không, đó không phải là bản đồ. (Ist das eine Landkarte? – Nein, das ist keine Landkarte.)",
-    "15": "Tôi không hiểu điều đó. (Das verstehe ich nicht.)",
+    "15": "Tôi không hiểu điều đó. Ngài có thể vui lòng nhắc lại được không? (Das verstehe ich nicht. Können Sie das bitte wiederholen?)",
     "16": "Ngài có thể vui lòng đánh vần từ đó được không? (Können Sie das Wort bitte buchstabieren?)",
     "17": "Ngài có thể vui lòng viết từ đó lên bảng được không? (Können Sie das Wort bitte anschreiben?)",
     "18": "Trong phòng học có một chiếc bàn và bốn chiếc ghế. (Im Kursraum gibt es einen Tisch und vier Stühle.)",
     "19": "Trên bàn có nhiều quyển sách. (Auf dem Tisch liegen viele Bücher.)",
-    "20": "Không, đó không phải là một cái kính. Đó là một cái bàn. (Nein, das ist keine Brille. Das ist ein Tisch.)",
+    "20": "Tôi không hiểu điều đó. Ngài có thể vui lòng giải thích được không? (Das verstehe ich nicht. Können Sie das bitte erklären?)",
     "21": "Cái này tiếng Đức gọi là gì? (Wie heißt das auf Deutsch?)",
-    "22": "Tôi không hiểu điều đó. Ngài có thể nhắc lại được không? (Das verstehe ich nicht. Können Sie das bitte wiederholen?)",
-    "23": "Đó không phải là quyển vở, đó là cuốn từ điển. (Das ist kein Heft, das ist ein Wörterbuch.)",
-    "24": "Đây có phải là điện thoại không? – Đúng, đó là điện thoại của David. (Ist das ein Handy? – Ja, das ist das Handy von David.)",
-    "25": "Xin lỗi, ngài nói gì cơ ạ? (Entschuldigung, wie bitte?)",
-    "26": "Ngài có thể vui lòng đánh vần điều đó được không? (Können Sie das bitte buchstabieren?)",
-    "27": "Ngài có thể vui lòng viết từ đó lên bảng được không? (Können Sie das bitte anschreiben?)",
+    "22": "Tôi không hiểu điều đó. Ngài có thể vui lòng nhắc lại được không? (Das verstehe ich nicht. Können Sie das bitte wiederholen?)",
+    "23": "Đó không phải là quyển vở, đó là một cuốn từ điển. (Das ist kein Heft, das ist ein Wörterbuch.)",
+    "24": "Đây có phải là điện thoại không? – Vâng, đó là điện thoại của David. (Ist das ein Handy? – Ja, das ist das Handy von David.)",
+    "25": "Xin lỗi, Ngài nói sao cơ ạ? (Entschuldigung, wie bitte?)",
+    "26": "Ngài có thể vui lòng đánh vần từ đó được không? (Können Sie das Wort bitte buchstabieren?)",
+    "27": "Ngài có thể vui lòng viết từ đó lên bảng được không? (Können Sie das Wort bitte anschreiben?)",
     "28": "Không, đó không phải là kính mắt. Đó là một tấm bản đồ. (Nein, das ist keine Brille. Das ist eine Landkarte.)",
     "29": "Đó là chiếc bút bi của Anna. (Das ist der Kuli von Anna.)",
     "30": "Không, đó không phải là kính mắt. Đó là một tấm bản đồ. (Nein, das ist keine Brille. Das ist eine Landkarte.)",
     "31": "Cái này tiếng Đức gọi là gì? (Wie heißt das auf Deutsch?)",
     "32": "Ngài có thể vui lòng nhắc lại được không? (Können Sie das bitte wiederholen?)",
-    "33": "Trong phòng học có bàn và ghế. (Im Kursraum gibt es Tische und Stühle.)",
-    "34": "Quyển vở, cuốn từ điển và tấm bản đồ. (Das Heft, das Wörterbuch und die Landkarte.)",
-    "35": "Cái này tiếng Đức gọi là gì? (Wie heißt das auf Deutsch?)",
+    "33": "Trong phòng học có nhiều bàn và ghế. (Im Kursraum gibt es viele Tische und Stühle.)",
+    "34": "Đó là cuốn từ điển của bà Schiller. (Das ist das Wörterbuch von Frau Schiller.)",
+    "35": "Trong lớp học tiếng Đức chúng tôi có một bảng đen và một bảng trắng. (Im Deutschkurs haben wir eine Tafel und ein Whiteboard.)",
     "36": "Tôi không hiểu điều đó. Ngài có thể vui lòng nhắc lại được không? (Das verstehe ich nicht. Können Sie das bitte wiederholen?)",
-    "37": "Ngài có thể vui lòng đánh vần điều đó được không? (Können Sie das bitte buchstabieren?)",
+    "37": "Ngài có thể vui lòng đánh vần từ đó được không? (Können Sie das bitte buchstabieren?)",
     "38": "Không, đó không phải là kính mắt. Đó là một tấm bản đồ. (Nein, das ist keine Brille. Das ist eine Landkarte.)",
-    "39": "Vâng, đó là cuốn từ điển của bà Schiller. (Ja, das ist das Wörterbuch von Frau Schiller.)",
-    "40": "Hội thoại lớp học:\nCô Schiller: Chào buổi sáng cả lớp! Cái này trong tiếng Đức gọi là gì, Marc?\nMarc: Đó là một cây bút bi ạ.\nCô Schiller: Rất tốt! Đó là cây bút bi của Anna. Và Anna, đó có phải là một quyển vở không?\nAnna: Thưa cô Schiller, không phải, đó không phải là quyển vở. Đó là một cuốn từ điển ạ.\nDavid: Xin lỗi cô, em nghe chưa rõ? Em không hiểu điều đó. Cô có thể viết từ đó lên bảng được không ạ?\nCô Schiller: Được chứ, tất nhiên rồi: W - Ö - R - T - E - R - B - U - C - H. Đó là một cuốn từ điển. Trên bàn chúng ta cũng có một tấm bản đồ và ba chiếc ghế.",
-    "41": "Hội thoại lớp học:\nCô Schiller: Chào buổi sáng cả lớp! Cái này trong tiếng Đức gọi là gì, Marc?\nMarc: Đó là một cây bút bi ạ.\nCô Schiller: Rất tốt! Đó là cây bút bi của Anna. Và Anna, đó có phải là một quyển vở không?\nAnna: Thưa cô Schiller, không phải, đó không phải là quyển vở. Đó là một cuốn từ điển ạ.\nDavid: Xin lỗi cô, em nghe chưa rõ? Em không hiểu điều đó. Cô có thể viết từ đó lên bảng được không ạ?\nCô Schiller: Được chứ, tất nhiên rồi: W - Ö - R - T - E - R - B - U - C - H. Đó là một cuốn từ điển. Trên bàn chúng ta cũng có một tấm bản đồ và ba chiếc ghế.",
-    "42": "Hội thoại lớp học:\nCô Schiller: Chào buổi sáng cả lớp! Cái này trong tiếng Đức gọi là gì, Marc?\nMarc: Đó là một cây bút bi ạ.\nCô Schiller: Rất tốt! Đó là cây bút bi của Anna. Và Anna, đó có phải là một quyển vở không?\nAnna: Thưa cô Schiller, không phải, đó không phải là quyển vở. Đó là một cuốn từ điển ạ.\nDavid: Xin lỗi cô, em nghe chưa rõ? Em không hiểu điều đó. Cô có thể viết từ đó lên bảng được không ạ?\nCô Schiller: Được chứ, tất nhiên rồi: W - Ö - R - T - E - R - B - U - C - H. Đó là một cuốn từ điển. Trên bàn chúng ta cũng có một tấm bản đồ và ba chiếc ghế.",
-    "43": "Hội thoại lớp học:\nCô Schiller: Chào buổi sáng cả lớp! Cái này trong tiếng Đức gọi là gì, Marc?\nMarc: Đó là một cây bút bi ạ.\nCô Schiller: Rất tốt! Đó là cây bút bi của Anna. Và Anna, đó có phải là một quyển vở không?\nAnna: Thưa cô Schiller, không phải, đó không phải là quyển vở. Đó là một cuốn từ điển ạ.\nDavid: Xin lỗi cô, em nghe chưa rõ? Em không hiểu điều đó. Cô có thể viết từ đó lên bảng được không ạ?\nCô Schiller: Được chứ, tất nhiên rồi: W - Ö - R - T - E - R - B - U - C - H. Đó là một cuốn từ điển. Trên bàn chúng ta cũng có một tấm bản đồ và ba chiếc ghế.",
-    "44": "Ngài có thể vui lòng nhắc lại được không? (Können Sie das bitte wiederholen?)",
-    "45": "Ngài có thể vui lòng đánh vần điều đó được không? (Können Sie das bitte buchstabieren?)",
-    "46": "Những quyển sách: die Bücher.",
-    "47": "Những chiếc bàn: die Tische.",
-    "48": "Vâng, đó là điện thoại của Anna. (Ja, das ist das Handy von Anna.)",
-    "49": "Những chiếc ghế: die Stühle.",
-    "50": "Không, đó không phải là cái cốc. Đó là một quyển vở. (Nein, das ist kein Becher. Das ist ein Heft.)"
+    "39": "Vâng, đó là chiếc túi xách của Anna. (Ja, das ist die Tasche von Anna.)",
+    "40": "Hội thoại lớp học:\nCô Schiller: Chào buổi sáng cả lớp! Cái này trong tiếng Đức gọi là gì, Marc?\nMarc: Đó là một cây bút bi ạ.\nCô Schiller: Rất tốt! Đó là cây bút bi của Anna. Và Anna, đó có phải là một quyển vở không?\nAnna: Thưa cô Schiller, không phải, đó không phải là quyển vở. Đó là một cuốn từ điển ạ.\nDavid: Xin lỗi cô, em nghe chưa rõ? Em không hiểu điều đó. Cô có thể viết từ đó lên bảng được không ạ?\nCô Schiller: Được chứ, tất nhiên rồi: W - Ö - R - T - E - R - B - U - C - H. Đó là một cuốn từ điển. Trong phòng học chúng ta cũng có một tấm bản đồ và ba chiếc ghế.",
+    "41": "Hội thoại lớp học:\nCô Schiller: Chào buổi sáng cả lớp! Cái này trong tiếng Đức gọi là gì, Marc?\nMarc: Đó là một cây bút bi ạ.\nCô Schiller: Rất tốt! Đó là cây bút bi của Anna. Và Anna, đó có phải là một quyển vở không?\nAnna: Thưa cô Schiller, không phải, đó không phải là quyển vở. Đó là một cuốn từ điển ạ.\nDavid: Xin lỗi cô, em nghe chưa rõ? Em không hiểu điều đó. Cô có thể viết từ đó lên bảng được không ạ?\nCô Schiller: Được chứ, tất nhiên rồi: W - Ö - R - T - E - R - B - U - C - H. Đó là một cuốn từ điển. Trong phòng học chúng ta cũng có một tấm bản đồ và ba chiếc ghế.",
+    "42": "Hội thoại lớp học:\nCô Schiller: Chào buổi sáng cả lớp! Cái này trong tiếng Đức gọi là gì, Marc?\nMarc: Đó là một cây bút bi ạ.\nCô Schiller: Rất tốt! Đó là cây bút bi của Anna. Và Anna, đó có phải là một quyển vở không?\nAnna: Thưa cô Schiller, không phải, đó không phải là quyển vở. Đó là một cuốn từ điển ạ.\nDavid: Xin lỗi cô, em nghe chưa rõ? Em không hiểu điều đó. Cô có thể viết từ đó lên bảng được không ạ?\nCô Schiller: Được chứ, tất nhiên rồi: W - Ö - R - T - E - R - B - U - C - H. Đó là một cuốn từ điển. Trong phòng học chúng ta cũng có một tấm bản đồ và ba chiếc ghế.",
+    "43": "Hội thoại lớp học:\nCô Schiller: Chào buổi sáng cả lớp! Cái này trong tiếng Đức gọi là gì, Marc?\nMarc: Đó là một cây bút bi ạ.\nCô Schiller: Rất tốt! Đó là cây bút bi của Anna. Và Anna, đó có phải là một quyển vở không?\nAnna: Thưa cô Schiller, không phải, đó không phải là quyển vở. Đó là một cuốn từ điển ạ.\nDavid: Xin lỗi cô, em nghe chưa rõ? Em không hiểu điều đó. Cô có thể viết từ đó lên bảng được không ạ?\nCô Schiller: Được chứ, tất nhiên rồi: W - Ö - R - T - E - R - B - U - C - H. Đó là một cuốn từ điển. Trong phòng học chúng ta cũng có một tấm bản đồ và ba chiếc ghế.",
+    "44": "Cái này trong tiếng Đức là gì? (Was ist das auf Deutsch?)",
+    "45": "Ngài có thể vui lòng nhắc lại chậm một chút được không? (Können Sie das bitte langsam wiederholen?)",
+    "46": "Những cuốn từ điển: die Wörterbücher.",
+    "47": "Những tấm bảng đen: die Tafeln.",
+    "48": "Đây có phải là bút mực không? – Vâng, đó là cây bút mực của Marc. (Ist das ein Füller? – Ja, das ist der Füller von Marc.)",
+    "49": "Những chiếc điện thoại di động: die Handys.",
+    "50": "Đây có phải là cái cốc không? – Không, đó không phải là cái cốc. Đó là một quyển vở. (Ist das ein Becher? – Nein, das ist kein Becher. Das ist ein Heft.)"
 }
 
     exercises = [
@@ -539,7 +539,7 @@ def seed_lesson_2():
             "Câu 1 [Quy tắc hậu tố]: Mọi danh từ có hậu tố '-ung' (như Kleidung, Wohnung, Übung) luôn mang giống gì?",
             json.dumps(["die (Femininum)", "der (Maskulinum)", "das (Neutrum)", "Tùy thuộc vào ngữ cảnh"]),
             "die (Femininum)",
-            "Tất cả danh từ tận cùng bằng -ung đều mang giống cái (die) 100%.", 10, None
+            "Tất cả danh từ tạo thành bằng hậu tố -ung đều mang giống cái (die) 100%.", 10, None
         ),
         (
             lesson_id, "trac_nghiem",
@@ -610,27 +610,27 @@ def seed_lesson_2():
         # ---------------------------------------------------------------------
         (
             lesson_id, "dien_khuyet",
-            "Câu 11: Điền mạo từ bất định thích hợp: 'Ist das ___ Brille? – Ja, das ist eine Brille.'",
+            "Câu 11: Điền mạo từ bất định thích hợp: 'Ist das ___ Brille? – Ja, das ist die Brille von Anna.'",
             None, "eine",
-            "'die Brille' là giống cái nên mạo từ bất định là 'eine'.", 10, None
+            "'die Brille' là giống cái nên mạo từ bất định là 'eine' (vế sau xác định chủ sở hữu 'von Anna' nên dùng 'die Brille').", 10, None
         ),
         (
             lesson_id, "dien_khuyet",
-            "Câu 12: Điền mạo từ bất định thích hợp: 'Ist das ___ Kuli? – Ja, das ist ein Kuli.'",
+            "Câu 12: Điền mạo từ bất định thích hợp: 'Ist das ___ Kuli? – Ja, das ist der Kuli von Marc.'",
             None, "ein",
-            "'der Kuli' là giống đực nên mạo từ bất định là 'ein'.", 10, None
+            "'der Kuli' là giống đực nên mạo từ bất định là 'ein' (vế sau xác định chủ sở hữu 'von Marc' nên dùng 'der Kuli').", 10, None
         ),
         (
             lesson_id, "dien_khuyet",
-            "Câu 13: Điền mạo từ thích hợp: 'Das ist kein Tisch, das ist ___ Stuhl.'",
+            "Câu 13: Điền mạo từ bất định thích hợp: 'Das ist kein Tisch, das ist ___ Stuhl.'",
             None, "ein",
-            "'der Stuhl' là giống đực nên dùng 'ein Stuhl'.", 10, None
+            "'der Stuhl' là giống đực nên mạo từ bất định dùng 'ein' (ein Stuhl).", 10, None
         ),
         (
             lesson_id, "dien_khuyet",
-            "Câu 14: Điền từ phủ định: 'Ist das eine Landkarte? – Nein, das ist ___ Landkarte.'",
+            "Câu 14: Điền mạo từ phủ định thích hợp: 'Ist das eine Landkarte? – Nein, das ist ___ Landkarte.'",
             None, "keine",
-            "'die Landkarte' là giống cái nên phủ định bằng 'keine'.", 10, None
+            "'die Landkarte' là giống cái nên mạo từ phủ định ở Nominativ là 'keine'.", 10, None
         ),
         (
             lesson_id, "dien_khuyet",
@@ -646,28 +646,30 @@ def seed_lesson_2():
         ),
         (
             lesson_id, "dien_khuyet",
-            "Câu 17: Điền động từ thích hợp: 'Können Sie das Wort bitte an die Tafel ___?' (viết lên bảng)",
+            "Câu 17: Điền động từ thích hợp: 'Können Sie das Wort bitte ___?' (viết lên bảng)",
             None, "anschreiben",
-            "Động từ 'anschreiben' (viết lên bảng) đứng ở cuối câu sau 'Können Sie...'.", 15, None
+            "Động từ 'anschreiben' bản thân đã mang nghĩa 'viết lên bảng' và đứng ở cuối câu ở dạng nguyên mẫu sau 'Können Sie...'.", 15, None
         ),
         (
             lesson_id, "dien_khuyet",
             "Câu 18: Điền dạng số nhiều của 'der Stuhl': 'Im Kursraum gibt es einen Tisch und vier ___.'",
             None, "Stühle",
-            "Số nhiều của 'der Stuhl' là 'die Stühle' (biến âm u -> ü và thêm -e).", 15, None
+            "Số nhiều của 'der Stuhl' là 'die Stühle' (biến âm u → ü và thêm -e).", 15,
+            json.dumps({"strict_umlaut": True}, ensure_ascii=False)
         ),
         (
             lesson_id, "dien_khuyet",
             "Câu 19: Điền dạng số nhiều của 'das Buch': 'Auf dem Tisch liegen viele ___.'",
             None, "Bücher",
-            "Số nhiều của 'das Buch' là 'die Bücher' (biến âm u -> ü và thêm -er).", 15, None
+            "Số nhiều của 'das Buch' là 'die Bücher' (biến âm u → ü và thêm -er).", 15,
+            json.dumps({"strict_umlaut": True}, ensure_ascii=False)
         ),
         (
             lesson_id, "dien_khuyet",
-            "Câu 20 [Mạo từ & Phủ định (Random)]: Hoàn thành câu trả lời phủ định: \"Ist das eine Tasche?\" → \"Nein, das ist ___ Tasche. Das ist ___ Bleistift.\" (Điền 2 từ mạo từ cách nhau bởi dấu phẩy):",
-            None, "keine, ein",
-            "'Tasche' mang giống die nên phủ định là 'keine'; 'Bleistift' mang giống der nên dùng 'ein'.", 20,
-            json.dumps({"dynamic_article_quiz": True})
+            "Câu 20 [Điền động từ lớp học]: Điền động từ thích hợp (giải thích): 'Das verstehe ich nicht. Können Sie das bitte ___?'",
+            None, "erklären",
+            "Động từ 'erklären' (giải thích) đứng ở cuối câu ở dạng nguyên mẫu sau động từ khuyết thiếu 'Können'.", 20,
+            json.dumps({"strict_umlaut": True}, ensure_ascii=False)
         ),
 
         # ---------------------------------------------------------------------
@@ -676,50 +678,114 @@ def seed_lesson_2():
         (
             lesson_id, "dich",
             "Câu 21 [Dịch Đức → Việt]: Hãy dịch câu giao tiếp sau sang tiếng Việt: 'Wie heißt das auf Deutsch?'",
-            None, "Cái này tiếng Đức gọi là gì? / Cái này gọi là gì trong tiếng Đức? / Cái này tiếng Đức là gì? / Trong tiếng Đức cái này gọi là gì? / Cái này đọc là gì trong tiếng Đức?",
-            "'Wie heißt das auf Deutsch?' = Cái này tiếng Đức gọi là gì? (hoặc Trong tiếng Đức cái này tên là gì?).", 15, None
+            None, "Cái này tiếng Đức gọi là gì?",
+            "'Wie heißt das auf Deutsch?' = Cái này tiếng Đức gọi là gì? (hoặc Cái này trong tiếng Đức là gì?).", 15, None
         ),
         (
             lesson_id, "dich",
             "Câu 22 [Dịch Đức → Việt]: Hãy dịch câu giao tiếp sau sang tiếng Việt: 'Das verstehe ich nicht. Können Sie das bitte wiederholen?'",
-            None, "Tôi không hiểu điều đó. Ngài có thể vui lòng lặp lại được không? / Tôi không hiểu. Ngài có thể nhắc lại được không? / Tôi không hiểu, bạn có thể nhắc lại được không? / Tôi không hiểu điều này. Bạn có thể nhắc lại được không? / Tôi không hiểu. Ngài có thể lặp lại được không? / Tôi không hiểu, ngài có thể lặp lại được không?",
-            "'Das verstehe ich nicht' = Tôi không hiểu điều đó; 'Können Sie das bitte wiederholen?' = Ngài có thể vui lòng nhắc lại được không?", 20, None
+            None, "Tôi không hiểu điều đó. Ngài có thể vui lòng nhắc lại được không?",
+            "'Das verstehe ich nicht.' = Tôi không hiểu điều đó; 'Können Sie das bitte wiederholen?' = Ngài có thể vui lòng nhắc lại được không?", 20, None
         ),
         (
             lesson_id, "dich",
             "Câu 23 [Dịch Đức → Việt]: Hãy dịch câu sau sang tiếng Việt: 'Das ist kein Heft, das ist ein Wörterbuch.'",
-            None, "Đó không phải là quyển vở, đó là một quyển từ điển. / Đây không phải là quyển vở, đây là một quyển từ điển. / Đó không phải là vở, đó là từ điển. / Đó không phải quyển vở, đó là một cuốn từ điển. / Kia không phải quyển vở, kia là cuốn từ điển.",
-            "'kein Heft' = không phải quyển vở; 'ein Wörterbuch' = một quyển từ điển.", 15, None
+            None, "Đó không phải là quyển vở, đó là một cuốn từ điển.",
+            "'kein Heft' = không phải là quyển vở; 'ein Wörterbuch' = một cuốn từ điển.", 15, None
         ),
         (
             lesson_id, "dich",
             "Câu 24 [Dịch Đức → Việt]: Hãy dịch câu sau sang tiếng Việt: 'Ist das ein Handy? – Ja, das ist das Handy von David.'",
-            None, "Đây có phải là điện thoại không? – Đúng, đó là điện thoại của David. / Đây là điện thoại phải không? – Vâng, đó là điện thoại của David. / Đây có phải là điện thoại không? – Vâng, đó là điện thoại của David. / Đây có phải điện thoại không? – Đúng, đó là điện thoại của David.",
-            "'das Handy von David' = điện thoại của David.", 15, None
+            None, "Đây có phải là điện thoại không? – Vâng, đó là điện thoại của David.",
+            "'Ist das ein Handy?' = Đây có phải là điện thoại không?; 'das Handy von David' = điện thoại của David.", 15, None
         ),
         (
             lesson_id, "dich",
             "Câu 25 [Dịch Việt → Đức]: Dịch câu lịch sự khi nghe không rõ sang tiếng Đức: 'Xin lỗi, Ngài nói sao cơ ạ?'",
-            None, "Entschuldigung, wie bitte? / Wie bitte? / Entschuldigung, wie bitte / Entschuldigen Sie, wie bitte?",
-            "'Entschuldigung, wie bitte?' là câu hỏi lịch sự khi chưa nghe rõ lời đối phương.", 15, None
+            None, "Entschuldigung, wie bitte?",
+            "'Entschuldigung, wie bitte?' (hoặc 'Entschuldigen Sie, wie bitte?') là câu hỏi lịch sự khi chưa nghe rõ lời đối phương.", 15,
+            json.dumps({
+                "silent_accepted_answers": [
+                    "Entschuldigen Sie, wie bitte?",
+                    "Wie bitte?",
+                    "Verzeihung, wie bitte?",
+                    "Entschuldigung, was haben Sie gesagt?",
+                    "Verzeihung, was haben Sie gesagt?"
+                ]
+            }, ensure_ascii=False)
         ),
         (
             lesson_id, "dich",
             "Câu 26 [Dịch Việt → Đức]: Dịch câu sau sang tiếng Đức: 'Ngài có thể vui lòng đánh vần từ đó được không?'",
-            None, "Können Sie das bitte buchstabieren? / Können Sie das Wort bitte buchstabieren? / Können Sie das bitte buchstabieren / Kannst du das bitte buchstabieren?",
-            "Cấu trúc nhờ vả: 'Können Sie das bitte buchstabieren?'.", 20, None
+            None, "Können Sie das Wort bitte buchstabieren? / Können Sie das bitte buchstabieren?",
+            "Cấu trúc nhờ vả lịch sự ngôi 'Sie': 'Können Sie das Wort bitte buchstabieren?' (hoặc 'Können Sie das bitte buchstabieren?').", 20,
+            json.dumps({
+                "silent_accepted_answers": [
+                    "Können Sie bitte das Wort buchstabieren?",
+                    "Können Sie bitte das buchstabieren?",
+                    "Können Sie das Wort buchstabieren, bitte?",
+                    "Können Sie das buchstabieren, bitte?",
+                    "Könnten Sie das Wort bitte buchstabieren?",
+                    "Könnten Sie das bitte buchstabieren?",
+                    "Könnten Sie bitte das Wort buchstabieren?",
+                    "Könnten Sie bitte das buchstabieren?",
+                    "Könnten Sie das Wort buchstabieren, bitte?",
+                    "Könnten Sie das buchstabieren, bitte?"
+                ]
+            }, ensure_ascii=False)
         ),
         (
             lesson_id, "dich",
             "Câu 27 [Dịch Việt → Đức]: Dịch câu sau sang tiếng Đức: 'Ngài có thể vui lòng viết từ đó lên bảng được không?'",
-            None, "Können Sie das bitte anschreiben? / Können Sie das bitte an die Tafel schreiben? / Können Sie das bitte anschreiben / Kannst du das bitte anschreiben?",
-            "'anschreiben' = viết lên bảng. Câu hỏi: 'Können Sie das bitte anschreiben?'.", 20, None
+            None, "Können Sie das Wort bitte anschreiben? / Können Sie das bitte an die Tafel schreiben?",
+            "'anschreiben' (hoặc 'an die Tafel schreiben') = viết lên bảng. Câu hỏi lịch sự ngôi 'Sie': 'Können Sie das Wort bitte anschreiben?'.", 20,
+            json.dumps({
+                "silent_accepted_answers": [
+                    "Können Sie das bitte anschreiben?",
+                    "Können Sie bitte das Wort anschreiben?",
+                    "Können Sie bitte das anschreiben?",
+                    "Können Sie das Wort anschreiben, bitte?",
+                    "Können Sie das anschreiben, bitte?",
+                    "Können Sie das Wort bitte an die Tafel schreiben?",
+                    "Können Sie bitte das Wort an die Tafel schreiben?",
+                    "Können Sie bitte das an die Tafel schreiben?",
+                    "Können Sie das Wort an die Tafel schreiben, bitte?",
+                    "Können Sie das an die Tafel schreiben, bitte?",
+                    "Könnten Sie das Wort bitte anschreiben?",
+                    "Könnten Sie das bitte anschreiben?",
+                    "Könnten Sie bitte das Wort anschreiben?",
+                    "Könnten Sie bitte das anschreiben?",
+                    "Könnten Sie das Wort anschreiben, bitte?",
+                    "Könnten Sie das anschreiben, bitte?",
+                    "Könnten Sie das Wort bitte an die Tafel schreiben?",
+                    "Könnten Sie das bitte an die Tafel schreiben?",
+                    "Könnten Sie bitte das Wort an die Tafel schreiben?",
+                    "Könnten Sie bitte das an die Tafel schreiben?",
+                    "Könnten Sie das Wort an die Tafel schreiben, bitte?",
+                    "Könnten Sie das an die Tafel schreiben, bitte?"
+                ]
+            }, ensure_ascii=False)
         ),
         (
             lesson_id, "dich",
             "Câu 28 [Dịch Việt → Đức]: Dịch câu sau sang tiếng Đức: 'Không, đó không phải là kính mắt. Đó là một tấm bản đồ.'",
-            None, "Nein, das ist keine Brille. Das ist eine Landkarte. / Nein, das ist keine Brille, das ist eine Landkarte. / Nein, das ist keine Brille. Es ist eine Landkarte.",
-            "'keine Brille' (phủ định die) và 'eine Landkarte' (bất định die).", 20, None
+            None, "Nein, das ist keine Brille. Das ist eine Landkarte.",
+            "'keine Brille' (phủ định giống cái die) và 'eine Landkarte' (mạo từ bất định giống cái die).", 20,
+            json.dumps({
+                "silent_accepted_answers": [
+                    "Nein, das ist keine Brille, das ist eine Landkarte.",
+                    "Nein, das ist keine Brille, sondern eine Landkarte.",
+                    "Nein, es ist keine Brille. Es ist eine Landkarte.",
+                    "Nein, das ist keine Brille. Es ist eine Landkarte.",
+                    "Nein, es ist keine Brille. Das ist eine Landkarte.",
+                    "Nein, es ist keine Brille, sondern eine Landkarte.",
+                    "Nein, das ist keine Brille. Das ist eine Karte.",
+                    "Nein, das ist keine Brille, das ist eine Karte.",
+                    "Nein, das ist keine Brille, sondern eine Karte.",
+                    "Nein, es ist keine Brille. Es ist eine Karte.",
+                    "Nein, das ist keine Brille. Es ist eine Karte."
+                ]
+            }, ensure_ascii=False)
         ),
 
         # ---------------------------------------------------------------------
@@ -734,7 +800,7 @@ def seed_lesson_2():
         ),
         (
             lesson_id, "nghe",
-            "Câu 30 [Luyện Nghe]: Nghe câu phủ định và điền cụm mạo từ + danh từ: 'Nein, das ist ___.'",
+            "Câu 30 [Luyện Nghe]: Nghe câu phủ định và điền cụm mạo từ + danh từ: 'Nein, das ist ___. Das ist eine Landkarte.'",
             None, "keine Brille",
             "Âm thanh phát: 'Nein, das ist keine Brille. Das ist eine Landkarte.' (Không, đó không phải là kính mắt. Đó là một tấm bản đồ.) → Cần điền 'keine Brille'.", 15,
             json.dumps({"audio_text": "Nein, das ist keine Brille. Das ist eine Landkarte.", "translation": "Không, đó không phải là kính mắt. Đó là một tấm bản đồ."}, ensure_ascii=False)
@@ -742,30 +808,43 @@ def seed_lesson_2():
         (
             lesson_id, "nghe",
             "Câu 31 [Luyện Nghe]: Nghe câu hỏi lớp học và chép lại hoàn chỉnh bằng tiếng Đức:",
-            None, "Wie heißt das auf Deutsch? / Wie heißt das auf Deutsch",
+            None, "Wie heißt das auf Deutsch?",
             "Âm thanh phát câu hỏi: 'Wie heißt das auf Deutsch?' (Cái này tiếng Đức gọi là gì?)", 20,
             json.dumps({"audio_text": "Wie heißt das auf Deutsch?", "translation": "Cái này tiếng Đức gọi là gì?"}, ensure_ascii=False)
         ),
         (
             lesson_id, "nghe",
             "Câu 32 [Luyện Nghe]: Nghe câu nhờ vả và điền động từ ở cuối câu: 'Können Sie das bitte ___?'",
-            None, "wiederholen / bitte wiederholen",
+            None, "wiederholen",
             "Âm thanh phát: 'Können Sie das bitte wiederholen?' (Ngài có thể vui lòng nhắc lại được không?) → Động từ là 'wiederholen'.", 15,
-            json.dumps({"audio_text": "Können Sie das bitte wiederholen?", "translation": "Ngài có thể vui lòng nhắc lại được không?"}, ensure_ascii=False)
+            json.dumps({
+                "audio_text": "Können Sie das bitte wiederholen?",
+                "translation": "Ngài có thể vui lòng nhắc lại được không?",
+                "silent_accepted_answers": ["bitte wiederholen"]
+            }, ensure_ascii=False)
         ),
         (
             lesson_id, "nghe",
             "Câu 33 [Luyện Nghe số nhiều]: Nghe câu miêu tả phòng học và điền 2 danh từ số nhiều: 'Im Kursraum gibt es viele ___ und ___.' (cách nhau bởi dấu phẩy):",
-            None, "Tische, Stühle / Tische und Stühle / Stühle, Tische",
-            "Âm thanh phát: 'Im Kursraum gibt es viele Tische und Stühle.' (Trong phòng học có nhiều bàn và ghế.) → Điền 'Tische, Stühle'.", 20,
-            json.dumps({"audio_text": "Im Kursraum gibt es viele Tische und Stühle.", "translation": "Trong phòng học có nhiều bàn và ghế."}, ensure_ascii=False)
+            None, "Tische, Stühle",
+            "Âm thanh phát: 'Im Kursraum gibt es viele Tische und Stühle.' (Trong phòng học có nhiều bàn và ghế.) → Điền đúng thứ tự nghe được: 'Tische, Stühle'.", 20,
+            json.dumps({
+                "audio_text": "Im Kursraum gibt es viele Tische und Stühle.",
+                "translation": "Trong phòng học có nhiều bàn và ghế.",
+                "multi_slot_hint_type": "plural_pair",
+                "strict_umlaut": True
+            }, ensure_ascii=False)
         ),
         (
             lesson_id, "nghe",
             "Câu 34 [Luyện Nghe sở hữu]: Nghe câu sau và điền cụm từ: 'Das ist ___ von Frau Schiller.'",
             None, "das Wörterbuch",
             "Âm thanh phát: 'Das ist das Wörterbuch von Frau Schiller.' (Đó là cuốn từ điển của bà Schiller.) → Điền 'das Wörterbuch'.", 15,
-            json.dumps({"audio_text": "Das ist das Wörterbuch von Frau Schiller.", "translation": "Đó là cuốn từ điển của bà Schiller."}, ensure_ascii=False)
+            json.dumps({
+                "audio_text": "Das ist das Wörterbuch von Frau Schiller.",
+                "translation": "Đó là cuốn từ điển của bà Schiller.",
+                "strict_umlaut": True
+            }, ensure_ascii=False)
         ),
 
         # ---------------------------------------------------------------------
@@ -773,38 +852,62 @@ def seed_lesson_2():
         # ---------------------------------------------------------------------
         (
             lesson_id, "sap_xep",
-            "Câu 35 [Sắp xếp từ thành câu]: Sắp xếp câu hỏi kinh điển trong lớp học: 'Cái này tiếng Đức gọi là gì?': [heißt / Deutsch / Wie / auf / das / ?]",
-            None, "Wie heißt das auf Deutsch?",
-            "Cấu trúc hỏi từ vựng trong tiếng Đức: Wie + heißt + das + auf Deutsch?", 20,
-            json.dumps({"audio_text": "Wie heißt das auf Deutsch?", "translation": "Cái này tiếng Đức gọi là gì?"}, ensure_ascii=False)
+            "Câu 35 [Sắp xếp từ thành câu]: Sắp xếp các từ sau thành câu có nghĩa 'Trong lớp học tiếng Đức chúng tôi có một bảng đen và một bảng trắng.': [eine Tafel / haben / Im Deutschkurs / wir / und / ein Whiteboard / .]",
+            None, "Im Deutschkurs haben wir eine Tafel und ein Whiteboard.",
+            "Trạng ngữ nơi chốn 'Im Deutschkurs' đứng đầu câu → động từ 'haben' đứng vị trí số 2 → chủ ngữ 'wir' đứng ngay sau động từ.", 20,
+            json.dumps({
+                "audio_text": "Im Deutschkurs haben wir eine Tafel und ein Whiteboard.",
+                "translation": "Trong lớp học tiếng Đức chúng tôi có một bảng đen và một bảng trắng.",
+                "silent_accepted_answers": ["Im Deutschkurs haben wir ein Whiteboard und eine Tafel."]
+            }, ensure_ascii=False)
         ),
         (
             lesson_id, "sap_xep",
             "Câu 36 [Sắp xếp từ thành câu]: Sắp xếp câu giao tiếp: 'Tôi không hiểu điều đó. Ngài nhắc lại được không?': [verstehe / Das / ich / nicht / . / bitte / Können / wiederholen / das / Sie / ?]",
             None, "Das verstehe ich nicht. Können Sie das bitte wiederholen?",
             "Mệnh đề 1: Das verstehe ich nicht. Mệnh đề 2: Động từ khuyết thiếu Können đảo lên đầu câu hỏi Ja/Nein: Können Sie das bitte wiederholen?", 20,
-            json.dumps({"audio_text": "Das verstehe ich nicht. Können Sie das bitte wiederholen?", "translation": "Tôi không hiểu điều đó. Ngài có thể vui lòng nhắc lại được không?"}, ensure_ascii=False)
+            json.dumps({
+                "audio_text": "Das verstehe ich nicht. Können Sie das bitte wiederholen?",
+                "translation": "Tôi không hiểu điều đó. Ngài có thể vui lòng nhắc lại được không?",
+                "silent_accepted_answers": [
+                    "Das verstehe ich nicht. Können Sie bitte das wiederholen?",
+                    "Das verstehe ich nicht. Können Sie das wiederholen, bitte?"
+                ]
+            }, ensure_ascii=False)
         ),
         (
             lesson_id, "sap_xep",
             "Câu 37 [Sắp xếp từ thành câu]: Sắp xếp câu nhờ giáo viên đánh vần từ vựng: [Sie / buchstabieren / bitte / Können / das / ?]",
             None, "Können Sie das bitte buchstabieren?",
             "Câu hỏi lịch sự dùng động từ khuyết thiếu können: Können đứng vị trí 1, chủ ngữ Sie vị trí 2, bitte ở giữa, động từ buchstabieren nguyên thể ở cuối.", 20,
-            json.dumps({"audio_text": "Können Sie das bitte buchstabieren?", "translation": "Ngài có thể vui lòng đánh vần từ đó được không?"}, ensure_ascii=False)
+            json.dumps({
+                "audio_text": "Können Sie das bitte buchstabieren?",
+                "translation": "Ngài có thể vui lòng đánh vần từ đó được không?",
+                "silent_accepted_answers": [
+                    "Können Sie bitte das buchstabieren?",
+                    "Können Sie das buchstabieren, bitte?"
+                ]
+            }, ensure_ascii=False)
         ),
         (
             lesson_id, "sap_xep",
-            "Câu 38 [Sắp xếp từ thành câu]: Sắp xếp câu phủ định mạo từ và khẳng định: [keine / Brille / Nein / das / ist / . / eine / Das / Landkarte / ist / .]",
+            "Câu 38 [Sắp xếp từ thành câu]: Sắp xếp các từ sau thành câu có nghĩa 'Không, đó không phải là kính mắt. Đó là một tấm bản đồ.': [keine / Brille / Nein, / das / ist / . / eine / Das / Landkarte / ist / .]",
             None, "Nein, das ist keine Brille. Das ist eine Landkarte.",
             "Nein, das ist keine Brille (die Brille dùng keine). Das ist eine Landkarte (die Landkarte dùng eine).", 20,
-            json.dumps({"audio_text": "Nein, das ist keine Brille. Das ist eine Landkarte.", "translation": "Không, đó không phải là kính mắt. Đó là một tấm bản đồ."}, ensure_ascii=False)
+            json.dumps({
+                "audio_text": "Nein, das ist keine Brille. Das ist eine Landkarte.",
+                "translation": "Không, đó không phải là kính mắt. Đó là một tấm bản đồ."
+            }, ensure_ascii=False)
         ),
         (
             lesson_id, "sap_xep",
-            "Câu 39 [Sắp xếp từ thành câu]: Sắp xếp câu xác nhận sở hữu từ điển của bà Schiller: [das Wörterbuch / ist / Ja / Frau Schiller / von / das / .]",
-            None, "Ja, das ist das Wörterbuch von Frau Schiller.",
-            "Ja, das ist das Wörterbuch (giống trung das) von Frau Schiller (cụm sở hữu von + tên người).", 20,
-            json.dumps({"audio_text": "Ja, das ist das Wörterbuch von Frau Schiller.", "translation": "Vâng, đó là cuốn từ điển của bà Schiller."}, ensure_ascii=False)
+            "Câu 39 [Sắp xếp từ thành câu]: Sắp xếp các từ sau thành câu có nghĩa 'Vâng, đó là chiếc túi xách của Anna.': [Ja, / ist / von / die Tasche / das / Anna / .]",
+            None, "Ja, das ist die Tasche von Anna.",
+            "'die Tasche' mang giống cái (die); khi có cụm sở hữu 'von Anna' ta dùng mạo từ xác định 'die': 'Ja, das ist die Tasche von Anna.'", 20,
+            json.dumps({
+                "audio_text": "Ja, das ist die Tasche von Anna.",
+                "translation": "Vâng, đó là chiếc túi xách của Anna."
+            }, ensure_ascii=False)
         ),
 
         # ---------------------------------------------------------------------
@@ -812,16 +915,16 @@ def seed_lesson_2():
         # ---------------------------------------------------------------------
         (
             lesson_id, "doc",
-            "Câu 40 [Đọc hiểu 1]: Dựa vào đoạn hội thoại lớp học, cây bút bi (Kuli) trên bàn là của ai?",
+            "Câu 40 [Đọc hiểu 1]: Dựa vào đoạn hội thoại lớp học, cây bút bi (Kuli) là của ai?",
             json.dumps([
                 "Của bạn Anna",
+                "Của cô giáo Schiller",
                 "Của bạn Marc",
-                "Của bạn David",
-                "Của cô giáo Frau Schiller"
-            ]),
+                "Của bạn David"
+            ], ensure_ascii=False),
             "Của bạn Anna",
-            "Cô giáo Frau Schiller xác nhận: 'Sehr gut! Das ist der Kuli von Anna.'", 20,
-            json.dumps({"passage": passage_doc})
+            "Cô giáo Schiller xác nhận: 'Sehr gut! Das ist der Kuli von Anna.'", 20,
+            json.dumps({"passage": passage_doc}, ensure_ascii=False)
         ),
         (
             lesson_id, "doc",
@@ -831,10 +934,10 @@ def seed_lesson_2():
                 "Một quyển vở",
                 "Một chiếc kính mắt",
                 "Một tờ giấy"
-            ]),
+            ], ensure_ascii=False),
             "Một quyển từ điển",
             "Anna trả lời: 'Nein, Frau Schiller, das ist kein Heft. Das ist ein Wörterbuch.'", 20,
-            json.dumps({"passage": passage_doc})
+            json.dumps({"passage": passage_doc}, ensure_ascii=False)
         ),
         (
             lesson_id, "doc",
@@ -844,23 +947,23 @@ def seed_lesson_2():
                 "Nói lại thật nhanh",
                 "Cho bạn ấy mượn từ điển",
                 "Đọc dịch sang tiếng Anh"
-            ]),
+            ], ensure_ascii=False),
             "Viết từ đó lên bảng",
             "David nói: 'Das verstehe ich nicht. Können Sie das bitte anschreiben?'", 20,
-            json.dumps({"passage": passage_doc})
+            json.dumps({"passage": passage_doc}, ensure_ascii=False)
         ),
         (
             lesson_id, "doc",
-            "Câu 43 [Đọc hiểu 4]: Trong lớp học, ngoài bàn và từ điển thì còn có những đồ vật gì nữa?",
+            "Câu 43 [Đọc hiểu 4]: Theo câu cuối của cô Schiller, trong phòng học còn có những đồ vật gì nữa?",
             json.dumps([
                 "Một tấm bản đồ và ba cái ghế",
                 "Một chiếc điện thoại và hai quyển vở",
                 "Bốn chiếc cốc và một cái bánh mì",
                 "Không có thêm đồ vật nào"
-            ]),
+            ], ensure_ascii=False),
             "Một tấm bản đồ và ba cái ghế",
-            "Cô giáo nói: 'Auf dem Tisch haben wir auch eine Landkarte und drei Stühle.'", 20,
-            json.dumps({"passage": passage_doc})
+            "Cô giáo Schiller nói: 'Im Kursraum haben wir auch eine Landkarte und drei Stühle.'", 20,
+            json.dumps({"passage": passage_doc}, ensure_ascii=False)
         ),
 
         # ---------------------------------------------------------------------
@@ -868,48 +971,65 @@ def seed_lesson_2():
         # ---------------------------------------------------------------------
         (
             lesson_id, "viet",
-            "Câu 44 [Sắp xếp khung câu Satzklammer]: Sắp xếp các từ sau thành câu nhờ vả hoàn chỉnh: 'bitte / Sie / Können / das / wiederholen / ?'",
-            None, "Können Sie das bitte wiederholen? / Können Sie das bitte wiederholen / Können Sie das wiederholen, bitte? / Können Sie das wiederholen bitte / Können Sie bitte das wiederholen? / Können Sie bitte wiederholen? / Können Sie wiederholen bitte? / Können Sie wiederholen bitte",
-            "Cấu trúc khung câu: Động từ khuyết thiếu 'Können' ở đầu câu hỏi + Sie + das bitte + động từ nguyên mẫu 'wiederholen' ở cuối câu.", 25, None
+            "Câu 44 [Viết câu giao tiếp lớp học]: Hãy viết câu hỏi bằng tiếng Đức: 'Cái này trong tiếng Đức là gì?' (dùng 'Was ist ...')",
+            None, "Was ist das auf Deutsch?",
+            "Mẫu câu hỏi nghĩa từ vựng tiếng Đức: 'Was ist das auf Deutsch?' (tương đương 'Wie heißt das auf Deutsch?').", 25,
+            json.dumps({
+                "silent_accepted_answers": ["Wie heißt das auf Deutsch?"]
+            }, ensure_ascii=False)
         ),
         (
             lesson_id, "viet",
-            "Câu 45 [Sắp xếp khung câu Satzklammer]: Sắp xếp các từ sau thành câu hoàn chỉnh: 'buchstabieren / bitte / das / Sie / Können / ?'",
-            None, "Können Sie das bitte buchstabieren? / Können Sie das bitte buchstabieren / Können Sie das buchstabieren, bitte? / Können Sie das buchstabieren bitte / Können Sie bitte das buchstabieren? / Können Sie bitte buchstabieren? / Können Sie buchstabieren bitte? / Können Sie buchstabieren bitte",
-            "Cấu trúc khung câu: Động từ khuyết thiếu 'Können' ở đầu câu hỏi + Sie + das bitte + động từ nguyên mẫu 'buchstabieren' ở cuối câu.", 25, None
+            "Câu 45 [Viết câu khung Satzklammer]: Hãy viết câu nhờ vả lịch sự bằng tiếng Đức: 'Ngài có thể vui lòng nhắc lại chậm một chút được không?' (gợi ý: chậm = langsam)",
+            None, "Können Sie das bitte langsam wiederholen?",
+            "Khung câu hỏi với động từ khuyết thiếu 'Können': Können (vị trí 1) + Sie + das bitte langsam + wiederholen (nguyên mẫu ở cuối câu).", 25,
+            json.dumps({
+                "silent_accepted_answers": [
+                    "Können Sie bitte das langsam wiederholen?",
+                    "Können Sie das langsam wiederholen, bitte?",
+                    "Können Sie das bitte etwas langsamer wiederholen?",
+                    "Können Sie bitte etwas langsamer wiederholen?",
+                    "Können Sie das bitte langsamer wiederholen?",
+                    "Könnten Sie das bitte langsam wiederholen?",
+                    "Könnten Sie bitte das langsam wiederholen?",
+                    "Könnten Sie das langsam wiederholen, bitte?",
+                    "Könnten Sie das bitte etwas langsamer wiederholen?"
+                ]
+            }, ensure_ascii=False)
         ),
         (
             lesson_id, "viet",
-            "Câu 46 [Chuyển đổi số nhiều]: Hãy viết dạng số nhiều (kèm mạo từ 'die') của danh từ 'das Buch':",
-            None, "die Bücher / Bücher",
-            "'das Buch' chuyển sang số nhiều là 'die Bücher' (biến âm u -> ü và thêm -er).", 25, None
+            "Câu 46 [Chuyển đổi số nhiều]: Hãy viết dạng số nhiều (kèm mạo từ 'die') của danh từ 'das Wörterbuch':",
+            None, "die Wörterbücher",
+            "'das Wörterbuch' chuyển sang số nhiều theo từ gốc 'das Buch' → 'die Wörterbücher' (biến âm u → ü và thêm -er).", 25,
+            json.dumps({"strict_umlaut": True}, ensure_ascii=False)
         ),
         (
             lesson_id, "viet",
-            "Câu 47 [Chuyển đổi số nhiều]: Hãy viết dạng số nhiều (kèm mạo từ 'die') của danh từ 'der Tisch':",
-            None, "die Tische / Tische",
-            "'der Tisch' chuyển sang số nhiều là 'die Tische' (thêm đuôi -e).", 25, None
+            "Câu 47 [Chuyển đổi số nhiều]: Hãy viết dạng số nhiều (kèm mạo từ 'die') của danh từ 'die Tafel':",
+            None, "die Tafeln",
+            "'die Tafel' kết thúc bằng đuôi '-el' (giống cái) nên khi chuyển sang số nhiều thêm đuôi '-n': 'die Tafeln'.", 25, None
         ),
         (
             lesson_id, "viet",
-            "Câu 48 [Mạo từ Sở Hữu (Random)]: Hoàn thành câu xác nhận đồ vật của David: \"Ist das ___ Handy?\" → \"Ja, das ist ___ Handy von David.\" (Điền 2 từ mạo từ cách nhau bởi dấu phẩy):",
-            None, "ein, das",
-            "'Handy' mang giống das → Mạo từ bất định là 'ein' và mạo từ sở hữu là 'das Handy von David'.", 25,
-            json.dumps({"dynamic_possessive_article": True})
+            "Câu 48 [Mạo từ Xác Định & Sở Hữu (Random)]: Hoàn thành câu xác nhận đồ vật của Marc: \"Ist das ___ Füller?\" → \"Ja, das ist ___ Füller von Marc.\" (Điền 2 mạo từ cách nhau bởi dấu phẩy):",
+            None, "ein, der",
+            "'Füller' mang giống der → Mạo từ bất định là 'ein', và khi có cụm sở hữu 'von + Tên riêng' ta dùng mạo từ xác định 'der' (der Füller von Marc).", 25,
+            json.dumps({"dynamic_possessive_article": True, "multi_slot_hint_type": "article_pair"}, ensure_ascii=False)
         ),
         (
             lesson_id, "viet",
-            "Câu 49 [Số Nhiều Danh Từ (Random)]: Hãy viết dạng số nhiều (kèm mạo từ 'die') của danh từ 'der Stuhl':",
-            None, "die Stühle / Stühle",
-            "'der Stuhl' khi chuyển sang số nhiều là 'die Stühle' (biến âm u -> ü và thêm -e).", 25,
-            json.dumps({"dynamic_plural_quiz": True})
+            "Câu 49 [Số Nhiều Danh Từ (Random)]: Hãy viết dạng số nhiều (kèm mạo từ 'die') của danh từ 'das Handy':",
+            None, "die Handys",
+            "'das Handy' là từ mượn nên khi chuyển sang số nhiều thêm đuôi '-s': 'die Handys'.", 25,
+            json.dumps({"dynamic_plural_quiz": True}, ensure_ascii=False)
         ),
         (
             lesson_id, "viet",
-            "Câu 50 [Mạo từ & Phủ định (Random)]: Hoàn thành câu trả lời phủ định: \"Ist das ein Becher?\" → \"Nein, das ist ___ Becher. Das ist ___ Heft.\" (Điền 2 từ mạo từ cách nhau bởi dấu phẩy):",
+            "Câu 50 [Mạo từ & Phủ định (Random)]: Hoàn thành câu trả lời phủ định: \"Ist das ein Becher?\" → \"Nein, das ist ___ Becher. Das ist ___ Heft.\" (Điền 2 mạo từ cách nhau bởi dấu phẩy):",
             None, "kein, ein",
-            "'Becher' là giống đực der nên phủ định là 'kein'; 'Heft' là giống trung das nên dùng 'ein'.", 30,
-            json.dumps({"dynamic_article_quiz": True})
+            "'Becher' mang giống der nên phủ định dùng 'kein'; 'Heft' mang giống das nên dùng mạo từ bất định 'ein'.", 30,
+            json.dumps({"dynamic_article_quiz": True, "multi_slot_hint_type": "article_pair"}, ensure_ascii=False)
         )
     ]
 
