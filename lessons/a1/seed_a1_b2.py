@@ -8,38 +8,11 @@ if BASE_DIR not in sys.path:
 
 from database import get_connection
 
-def seed_lesson_2():
-    conn = get_connection()
-    cursor = conn.cursor()
-
-    # Đảm bảo bảng exercises có cột extra_data
-    cursor.execute("PRAGMA table_info(exercises);")
-    columns = [col["name"] for col in cursor.fetchall()]
-    if "extra_data" not in columns:
-        cursor.execute("ALTER TABLE exercises ADD COLUMN extra_data TEXT;")
-
-    cursor.execute("SELECT id FROM levels WHERE code = 'A1';")
-    level_a1 = cursor.fetchone()
-    if not level_a1:
-        print("❌ Hãy chạy database.py trước!")
-        return
-    a1_id = level_a1["id"]
-
-    cursor.execute("SELECT id FROM lessons WHERE level_id = ? AND title LIKE 'Bài 2%';", (a1_id,))
-    existing_lesson = cursor.fetchone()
-    lesson_id = existing_lesson["id"] if existing_lesson else 16
-
-    # Xóa dữ liệu cũ của Bài 2 để cập nhật sạch sẽ
-    cursor.execute("DELETE FROM vocabularies WHERE lesson_id = ?;", (lesson_id,))
-    cursor.execute("DELETE FROM exercises WHERE lesson_id = ?;", (lesson_id,))
-    cursor.execute("DELETE FROM lessons WHERE id = ?;", (lesson_id,))
-
-    lesson_title = 'Bài 2: "Sprache im Kurs - Động Từ và Giống (der, die, das & Mạo Từ)"'
-
+def build_b2_grammar_html():
     # =========================================================================
     # NỘI DUNG LÝ THUYẾT CHI TIẾT (6 HỌC PHẦN CHUẨN ĐẶC TẢ - KHÔNG LINK YOUTUBE)
     # =========================================================================
-    grammar_html = """
+    return """
     <div class="space-y-8 text-slate-700 leading-relaxed">
         <!-- BANNER TỔNG QUAN BÀI 2 DEUTSCHMEISTER -->
         <div class="p-6 sm:p-8 rounded-3xl bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 text-white shadow-xl border border-slate-800 relative overflow-hidden">
@@ -146,23 +119,23 @@ def seed_lesson_2():
                         <span class="px-3 py-1 rounded-lg bg-blue-600 text-white font-black text-xs">der (Maskulinum)</span>
                     </div>
                     <div class="space-y-2 text-xs">
-                        <p class="font-bold text-blue-900">🔹 Hậu tố luôn mang giống đực:</p>
+                        <p class="font-bold text-blue-900">🔹 Hậu tố thường mang giống đực:</p>
                         <ul class="list-disc list-inside text-slate-700 space-y-1">
-                            <li><b>-ant</b>: <i>der Praktikant</i> (thực tập sinh)</li>
-                            <li><b>-ent</b>: <i>der Student</i> (nam sinh viên)</li>
+                            <li><b>-ant</b> (thường chỉ người/vật nam): <i>der Praktikant</i> (thực tập sinh) <span class="text-rose-700 font-bold">(⚠️ Ngoại lệ: <i>das Restaurant</i>)</span></li>
+                            <li><b>-ent</b> (chỉ người nam giới; phân biệt với đuôi <i>-ment</i> giống trung): <i>der Student</i> (nam sinh viên)</li>
                             <li><b>-ich</b>: <i>der Teppich</i> (tấm thảm)</li>
-                            <li><b>-ismus</b>: <i>der Tourismus, der Optimismus</i></li>
-                            <li><b>-ist</b>: <i>der Polizist, der Journalist</i></li>
+                            <li><b>-ismus (100%)</b>: <i>der Tourismus, der Optimismus</i></li>
+                            <li><b>-ist</b> (chỉ nghề nghiệp/người nam giới): <i>der Polizist, der Journalist</i></li>
                             <li><b>-ast</b>: <i>der Kontrast, der Palast</i></li>
                             <li><b>-ling</b>: <i>der Zwilling, der Schmetterling</i></li>
                         </ul>
-                        <p class="font-bold text-blue-900 pt-2">🔹 Nhóm ý nghĩa luôn mang giống đực:</p>
+                        <p class="font-bold text-blue-900 pt-2">🔹 Nhóm ý nghĩa thường mang giống đực:</p>
                         <ul class="list-disc list-inside text-slate-700 space-y-1">
                             <li>12 Tháng trong năm (<i>der Januar, der Juni...</i>)</li>
                             <li>7 Thứ trong tuần (<i>der Montag, der Sonntag...</i>)</li>
                             <li>4 Mùa (<i>der Sommer, der Winter, der Frühling, der Herbst</i>)</li>
                             <li>4 Hướng (<i>der Norden, der Süden, der Osten, der Westen</i>)</li>
-                            <li>Hiện tượng mưa, gió, sương, bão (<i>der Wind, der Regen, der Schnee, der Nebel, der Sturm</i>)</li>
+                            <li>Đa số hiện tượng thời tiết: mưa, gió, sương, bão (<i>der Wind, der Regen, der Schnee, der Nebel, der Sturm</i>)</li>
                             <li>Nghề nghiệp nam giới (<i>der Koch, der Lehrer, der Arzt</i>)</li>
                         </ul>
                     </div>
@@ -174,17 +147,17 @@ def seed_lesson_2():
                         <span class="px-3 py-1 rounded-lg bg-rose-600 text-white font-black text-xs">die (Femininum)</span>
                     </div>
                     <div class="space-y-2 text-xs">
-                        <p class="font-bold text-rose-900">🔸 Hậu tố luôn mang giống cái (100%):</p>
+                        <p class="font-bold text-rose-900">🔸 Hậu tố đặc trưng giống cái:</p>
                         <ul class="list-disc list-inside text-slate-700 space-y-1">
-                            <li><b>-heit</b>: <i>die Krankheit, die Freiheit</i></li>
-                            <li><b>-keit</b>: <i>die Möglichkeit, die Pünktlichkeit</i></li>
-                            <li><b>-schaft</b>: <i>die Freundschaft, die Mannschaft</i></li>
-                            <li><b>-ung</b>: <i>die Kleidung, die Wohnung, die Übung</i></li>
-                            <li><b>-ie</b>: <i>die Allergie, die Energie</i></li>
+                            <li><b>-heit (100%)</b>: <i>die Krankheit, die Freiheit</i></li>
+                            <li><b>-keit (100%)</b>: <i>die Möglichkeit, die Pünktlichkeit</i></li>
+                            <li><b>-schaft (100%)</b>: <i>die Freundschaft, die Mannschaft</i></li>
+                            <li><b>-ung (100%)</b>: <i>die Kleidung, die Wohnung, die Übung</i></li>
+                            <li><b>-ie</b>: <i>die Allergie, die Energie</i> <span class="text-rose-700 font-bold">(⚠️ Ngoại lệ: <i>das Knie</i>)</span></li>
                             <li><b>-anz / -enz</b>: <i>die Distanz, die Konferenz</i></li>
-                            <li><b>-in</b>: <i>die Sekretärin, die Lehrerin, die Studentin</i></li>
+                            <li><b>-in</b> (chỉ nghề nghiệp/người nữ giới): <i>die Sekretärin, die Lehrerin, die Studentin</i></li>
                         </ul>
-                        <p class="font-bold text-rose-900 pt-2">🔸 Nhóm ý nghĩa luôn mang giống cái:</p>
+                        <p class="font-bold text-rose-900 pt-2">🔸 Nhóm ý nghĩa thường mang giống cái:</p>
                         <ul class="list-disc list-inside text-slate-700 space-y-1">
                             <li>Đa số loài cây (<i>die Tanne, die Eiche</i>)</li>
                             <li>Đa số loài hoa (<i>die Rose, die Tulpe, die Orchidee</i>)</li>
@@ -198,22 +171,20 @@ def seed_lesson_2():
                         <span class="px-3 py-1 rounded-lg bg-emerald-600 text-white font-black text-xs">das (Neutrum)</span>
                     </div>
                     <div class="space-y-2 text-xs">
-                        <p class="font-bold text-emerald-900">🟢 Hậu tố luôn mang giống trung:</p>
+                        <p class="font-bold text-emerald-900">🟢 Hậu tố thường mang giống trung:</p>
                         <ul class="list-disc list-inside text-slate-700 space-y-1">
-                            <li><b>-ment</b>: <i>das Dokument, das Medikament</i></li>
-                            <li class="text-rose-700 font-bold">⚠️ Ngoại lệ: <i>der Moment</i> (khoảnh khắc)!</li>
+                            <li><b>-ment</b>: <i>das Dokument, das Medikament</i> <span class="text-rose-700 font-bold">(⚠️ Ngoại lệ: <i>der Moment</i>)</span></li>
                             <li><b>-um</b>: <i>das Studium, das Museum, das Zentrum, das Präteritum</i></li>
                             <li><b>-tum</b>: <i>das Eigentum, das Wachstum</i> <span class="text-rose-700 font-bold">(⚠️ Ngoại lệ: <i>der Reichtum, der Irrtum</i>)</span></li>
                             <li><b>-chen / -lein</b> (thu nhỏ 100%): <i>das Mäppchen, das Brötchen, das Mädchen</i></li>
                             <li><b>-ma / -em</b>: <i>das Thema, das Klima, das System, das Problem</i> <span class="text-rose-700 font-bold">(⚠️ Ngoại lệ: <i>die Firma</i>)</span></li>
-                            <li><b>-nis</b>: <i>das Ergebnis, das Zeugnis</i></li>
-                            <li class="text-rose-700 font-bold">⚠️ Ngoại lệ: <i>die Erlaubnis</i> (sự cho phép)!</li>
+                            <li><b>-nis</b>: <i>das Ergebnis, das Zeugnis</i> <span class="text-rose-700 font-bold">(đa số giống trung, nhưng có nhiều ngoại lệ giống cái như <i>die Erlaubnis, die Kenntnis</i>)</span></li>
                         </ul>
-                        <p class="font-bold text-emerald-900 pt-2">🟢 Nhóm cấu tạo luôn mang giống trung:</p>
+                        <p class="font-bold text-emerald-900 pt-2">🟢 Nhóm cấu tạo &amp; ý nghĩa thường mang giống trung:</p>
                         <ul class="list-disc list-inside text-slate-700 space-y-1">
                             <li>Động từ nguyên mẫu viết hoa (<i>das Essen, das Lesen</i>)</li>
-                            <li>Tính từ hóa danh từ (<i>das Gute, das Neue</i>)</li>
-                            <li>Kim loại (<i>das Gold, das Silber, das Eisen</i>)</li>
+                            <li>Tính từ hóa danh từ chỉ khái niệm trừu tượng (<i>das Gute, das Neue</i>)</li>
+                            <li>Đa số kim loại (<i>das Gold, das Silber, das Eisen</i>; ngoại lệ: <i>der Stahl</i>)</li>
                         </ul>
                     </div>
                 </div>
@@ -231,32 +202,32 @@ def seed_lesson_2():
                 <table class="w-full text-left text-xs sm:text-sm border-collapse">
                     <thead>
                         <tr class="bg-slate-100 text-slate-700 border-b border-slate-200 font-bold">
-                            <th class="p-3">Giống</th>
-                            <th class="p-3">Số ít (Singular)</th>
-                            <th class="p-3">Số nhiều (Plural)</th>
-                            <th class="p-3">Nghĩa tiếng Việt</th>
+                            <th class="p-3 whitespace-nowrap">Giống</th>
+                            <th class="p-3 min-w-[145px] whitespace-nowrap">Số ít (Singular)</th>
+                            <th class="p-3 min-w-[155px] whitespace-nowrap">Số nhiều (Plural)</th>
+                            <th class="p-3 min-w-[125px]">Nghĩa tiếng Việt</th>
                             <th class="p-3">Quy tắc biến đổi số nhiều</th>
                         </tr>
                     </thead>
                     <tbody class="divide-y divide-slate-100">
-                        <tr class="hover:bg-slate-50"><td class="p-3 font-bold text-blue-600">der</td><td class="p-3 font-bold"><button onclick="speakGerman('der Tisch')" class="text-indigo-600 hover:underline">🔊 der Tisch</button></td><td class="p-3 text-indigo-600 font-semibold"><button onclick="speakGerman('die Tische')" class="hover:underline">🔊 die Tische</button></td><td class="p-3">cái bàn</td><td class="p-3 text-slate-500">Thêm đuôi -e</td></tr>
-                        <tr class="hover:bg-slate-50"><td class="p-3 font-bold text-blue-600">der</td><td class="p-3 font-bold"><button onclick="speakGerman('der Stuhl')" class="text-indigo-600 hover:underline">🔊 der Stuhl</button></td><td class="p-3 text-indigo-600 font-semibold"><button onclick="speakGerman('die Stühle')" class="hover:underline">🔊 die Stühle</button></td><td class="p-3">cái ghế</td><td class="p-3 text-slate-500">Biến âm u → ü + đuôi -e</td></tr>
-                        <tr class="hover:bg-slate-50"><td class="p-3 font-bold text-blue-600">der</td><td class="p-3 font-bold"><button onclick="speakGerman('der Füller')" class="text-indigo-600 hover:underline">🔊 der Füller</button></td><td class="p-3 text-indigo-600 font-semibold"><button onclick="speakGerman('die Füller')" class="hover:underline">🔊 die Füller</button></td><td class="p-3">bút máy / bút mực</td><td class="p-3 text-slate-500">Đuôi -er giữ nguyên dạng</td></tr>
-                        <tr class="hover:bg-slate-50"><td class="p-3 font-bold text-blue-600">der</td><td class="p-3 font-bold"><button onclick="speakGerman('der Kuli')" class="text-indigo-600 hover:underline">🔊 der Kuli</button></td><td class="p-3 text-indigo-600 font-semibold"><button onclick="speakGerman('die Kulis')" class="hover:underline">🔊 die Kulis</button></td><td class="p-3">bút bi</td><td class="p-3 text-slate-500">Thêm đuôi -s</td></tr>
-                        <tr class="hover:bg-slate-50"><td class="p-3 font-bold text-blue-600">der</td><td class="p-3 font-bold"><button onclick="speakGerman('der Bleistift')" class="text-indigo-600 hover:underline">🔊 der Bleistift</button></td><td class="p-3 text-indigo-600 font-semibold"><button onclick="speakGerman('die Bleistifte')" class="hover:underline">🔊 die Bleistifte</button></td><td class="p-3">bút chì</td><td class="p-3 text-slate-500">Thêm đuôi -e</td></tr>
-                        <tr class="hover:bg-slate-50"><td class="p-3 font-bold text-blue-600">der</td><td class="p-3 font-bold"><button onclick="speakGerman('der Radiergummi')" class="text-indigo-600 hover:underline">🔊 der Radiergummi</button></td><td class="p-3 text-indigo-600 font-semibold"><button onclick="speakGerman('die Radiergummis')" class="hover:underline">🔊 die Radiergummis</button></td><td class="p-3">cục tẩy / gôm</td><td class="p-3 text-slate-500">Thêm đuôi -s</td></tr>
-                        <tr class="hover:bg-slate-50"><td class="p-3 font-bold text-blue-600">der</td><td class="p-3 font-bold"><button onclick="speakGerman('der Becher')" class="text-indigo-600 hover:underline">🔊 der Becher</button></td><td class="p-3 text-indigo-600 font-semibold"><button onclick="speakGerman('die Becher')" class="hover:underline">🔊 die Becher</button></td><td class="p-3">cái cốc / ly</td><td class="p-3 text-slate-500">Đuôi -er giữ nguyên dạng</td></tr>
-                        <tr class="hover:bg-slate-50"><td class="p-3 font-bold text-rose-600">die</td><td class="p-3 font-bold"><button onclick="speakGerman('die Tafel')" class="text-indigo-600 hover:underline">🔊 die Tafel</button></td><td class="p-3 text-indigo-600 font-semibold"><button onclick="speakGerman('die Tafeln')" class="hover:underline">🔊 die Tafeln</button></td><td class="p-3">cái bảng đen</td><td class="p-3 text-slate-500">Đuôi -el thêm -n</td></tr>
-                        <tr class="hover:bg-slate-50"><td class="p-3 font-bold text-rose-600">die</td><td class="p-3 font-bold"><button onclick="speakGerman('die Brille')" class="text-indigo-600 hover:underline">🔊 die Brille</button></td><td class="p-3 text-indigo-600 font-semibold"><button onclick="speakGerman('die Brillen')" class="hover:underline">🔊 die Brillen</button></td><td class="p-3">cái kính mắt</td><td class="p-3 text-slate-500">Đuôi -e thêm -n</td></tr>
-                        <tr class="hover:bg-slate-50"><td class="p-3 font-bold text-rose-600">die</td><td class="p-3 font-bold"><button onclick="speakGerman('die Tasche')" class="text-indigo-600 hover:underline">🔊 die Tasche</button></td><td class="p-3 text-indigo-600 font-semibold"><button onclick="speakGerman('die Taschen')" class="hover:underline">🔊 die Taschen</button></td><td class="p-3">túi xách / cặp sách</td><td class="p-3 text-slate-500">Đuôi -e thêm -n</td></tr>
-                        <tr class="hover:bg-slate-50"><td class="p-3 font-bold text-rose-600">die</td><td class="p-3 font-bold"><button onclick="speakGerman('die Landkarte')" class="text-indigo-600 hover:underline">🔊 die Landkarte</button></td><td class="p-3 text-indigo-600 font-semibold"><button onclick="speakGerman('die Landkarten')" class="hover:underline">🔊 die Landkarten</button></td><td class="p-3">bản đồ</td><td class="p-3 text-slate-500">Lấy giống theo die Karte, thêm -n</td></tr>
-                        <tr class="hover:bg-slate-50"><td class="p-3 font-bold text-emerald-600">das</td><td class="p-3 font-bold"><button onclick="speakGerman('das Papier')" class="text-indigo-600 hover:underline">🔊 das Papier</button></td><td class="p-3 text-slate-500 font-semibold">kein Plural<br><span class="text-xs text-slate-400 font-normal">(die Papiere = giấy tờ, hồ sơ)</span></td><td class="p-3">giấy (chất liệu)</td><td class="p-3 text-slate-500">Danh từ chất liệu (không đếm được; một tờ giấy: ein Blatt Papier / các tờ giấy: die Blätter; die Papiere = giấy tờ, hồ sơ)</td></tr>
-                        <tr class="hover:bg-slate-50"><td class="p-3 font-bold text-emerald-600">das</td><td class="p-3 font-bold"><button onclick="speakGerman('das Heft')" class="text-indigo-600 hover:underline">🔊 das Heft</button></td><td class="p-3 text-indigo-600 font-semibold"><button onclick="speakGerman('die Hefte')" class="hover:underline">🔊 die Hefte</button></td><td class="p-3">quyển vở</td><td class="p-3 text-slate-500">Thêm đuôi -e</td></tr>
-                        <tr class="hover:bg-slate-50"><td class="p-3 font-bold text-emerald-600">das</td><td class="p-3 font-bold"><button onclick="speakGerman('das Buch')" class="text-indigo-600 hover:underline">🔊 das Buch</button></td><td class="p-3 text-indigo-600 font-semibold"><button onclick="speakGerman('die Bücher')" class="hover:underline">🔊 die Bücher</button></td><td class="p-3">quyển sách</td><td class="p-3 text-slate-500">Biến âm u → ü + đuôi -er</td></tr>
-                        <tr class="hover:bg-slate-50"><td class="p-3 font-bold text-emerald-600">das</td><td class="p-3 font-bold"><button onclick="speakGerman('das Wörterbuch')" class="text-indigo-600 hover:underline">🔊 das Wörterbuch</button></td><td class="p-3 text-indigo-600 font-semibold"><button onclick="speakGerman('die Wörterbücher')" class="hover:underline">🔊 die Wörterbücher</button></td><td class="p-3">quyển từ điển</td><td class="p-3 text-slate-500">Ghép (Wörter + Buch) → số nhiều theo Buch</td></tr>
-                        <tr class="hover:bg-slate-50"><td class="p-3 font-bold text-emerald-600">das</td><td class="p-3 font-bold"><button onclick="speakGerman('das Handy')" class="text-indigo-600 hover:underline">🔊 das Handy</button></td><td class="p-3 text-indigo-600 font-semibold"><button onclick="speakGerman('die Handys')" class="hover:underline">🔊 die Handys</button></td><td class="p-3">điện thoại di động</td><td class="p-3 text-slate-500">Từ mượn thêm đuôi -s</td></tr>
-                        <tr class="hover:bg-slate-50"><td class="p-3 font-bold text-emerald-600">das</td><td class="p-3 font-bold"><button onclick="speakGerman('das Whiteboard')" class="text-indigo-600 hover:underline">🔊 das Whiteboard</button></td><td class="p-3 text-indigo-600 font-semibold"><button onclick="speakGerman('die Whiteboards')" class="hover:underline">🔊 die Whiteboards</button></td><td class="p-3">bảng trắng</td><td class="p-3 text-slate-500">Từ mượn thêm đuôi -s</td></tr>
-                        <tr class="hover:bg-slate-50"><td class="p-3 font-bold text-emerald-600">das</td><td class="p-3 font-bold"><button onclick="speakGerman('das Mäppchen')" class="text-indigo-600 hover:underline">🔊 das Mäppchen</button></td><td class="p-3 text-indigo-600 font-semibold"><button onclick="speakGerman('die Mäppchen')" class="hover:underline">🔊 die Mäppchen</button></td><td class="p-3">hộp bút / túi đựng bút</td><td class="p-3 text-slate-500">Đuôi -chen luôn giống das, số nhiều giữ nguyên dạng</td></tr>
+                        <tr class="hover:bg-slate-50"><td class="p-3 font-bold text-blue-600 whitespace-nowrap">der</td><td class="p-3 font-bold min-w-[145px]"><button onclick="speakGerman('der Tisch')" class="inline-flex items-start gap-1.5 text-left whitespace-nowrap text-indigo-600 hover:underline"><span class="shrink-0 mt-0.5">🔊</span><span>der Tisch</span></button></td><td class="p-3 text-indigo-600 font-semibold min-w-[155px]"><button onclick="speakGerman('die Tische')" class="inline-flex items-start gap-1.5 text-left whitespace-nowrap hover:underline"><span class="shrink-0 mt-0.5">🔊</span><span>die Tische</span></button></td><td class="p-3 min-w-[125px]">cái bàn</td><td class="p-3 text-slate-500">Thêm đuôi -e</td></tr>
+                        <tr class="hover:bg-slate-50"><td class="p-3 font-bold text-blue-600 whitespace-nowrap">der</td><td class="p-3 font-bold min-w-[145px]"><button onclick="speakGerman('der Stuhl')" class="inline-flex items-start gap-1.5 text-left whitespace-nowrap text-indigo-600 hover:underline"><span class="shrink-0 mt-0.5">🔊</span><span>der Stuhl</span></button></td><td class="p-3 text-indigo-600 font-semibold min-w-[155px]"><button onclick="speakGerman('die Stühle')" class="inline-flex items-start gap-1.5 text-left whitespace-nowrap hover:underline"><span class="shrink-0 mt-0.5">🔊</span><span>die Stühle</span></button></td><td class="p-3 min-w-[125px]">cái ghế</td><td class="p-3 text-slate-500">Biến âm u → ü + đuôi -e</td></tr>
+                        <tr class="hover:bg-slate-50"><td class="p-3 font-bold text-blue-600 whitespace-nowrap">der</td><td class="p-3 font-bold min-w-[145px]"><button onclick="speakGerman('der Füller')" class="inline-flex items-start gap-1.5 text-left whitespace-nowrap text-indigo-600 hover:underline"><span class="shrink-0 mt-0.5">🔊</span><span>der Füller</span></button></td><td class="p-3 text-indigo-600 font-semibold min-w-[155px]"><button onclick="speakGerman('die Füller')" class="inline-flex items-start gap-1.5 text-left whitespace-nowrap hover:underline"><span class="shrink-0 mt-0.5">🔊</span><span>die Füller</span></button></td><td class="p-3 min-w-[125px]">bút máy / bút mực</td><td class="p-3 text-slate-500">Đuôi -er giữ nguyên dạng</td></tr>
+                        <tr class="hover:bg-slate-50"><td class="p-3 font-bold text-blue-600 whitespace-nowrap">der</td><td class="p-3 font-bold min-w-[145px]"><button onclick="speakGerman('der Kuli')" class="inline-flex items-start gap-1.5 text-left whitespace-nowrap text-indigo-600 hover:underline"><span class="shrink-0 mt-0.5">🔊</span><span>der Kuli</span></button></td><td class="p-3 text-indigo-600 font-semibold min-w-[155px]"><button onclick="speakGerman('die Kulis')" class="inline-flex items-start gap-1.5 text-left whitespace-nowrap hover:underline"><span class="shrink-0 mt-0.5">🔊</span><span>die Kulis</span></button></td><td class="p-3 min-w-[125px]">bút bi</td><td class="p-3 text-slate-500">Thêm đuôi -s</td></tr>
+                        <tr class="hover:bg-slate-50"><td class="p-3 font-bold text-blue-600 whitespace-nowrap">der</td><td class="p-3 font-bold min-w-[145px]"><button onclick="speakGerman('der Bleistift')" class="inline-flex items-start gap-1.5 text-left whitespace-nowrap text-indigo-600 hover:underline"><span class="shrink-0 mt-0.5">🔊</span><span>der Bleistift</span></button></td><td class="p-3 text-indigo-600 font-semibold min-w-[155px]"><button onclick="speakGerman('die Bleistifte')" class="inline-flex items-start gap-1.5 text-left whitespace-nowrap hover:underline"><span class="shrink-0 mt-0.5">🔊</span><span>die Bleistifte</span></button></td><td class="p-3 min-w-[125px]">bút chì</td><td class="p-3 text-slate-500">Thêm đuôi -e</td></tr>
+                        <tr class="hover:bg-slate-50"><td class="p-3 font-bold text-blue-600 whitespace-nowrap">der</td><td class="p-3 font-bold min-w-[145px]"><button onclick="speakGerman('der Radiergummi')" class="inline-flex items-start gap-1.5 text-left whitespace-nowrap text-indigo-600 hover:underline"><span class="shrink-0 mt-0.5">🔊</span><span>der Radiergummi</span></button></td><td class="p-3 text-indigo-600 font-semibold min-w-[155px]"><button onclick="speakGerman('die Radiergummis')" class="inline-flex items-start gap-1.5 text-left whitespace-nowrap hover:underline"><span class="shrink-0 mt-0.5">🔊</span><span>die Radiergummis</span></button></td><td class="p-3 min-w-[125px]">cục tẩy / gôm</td><td class="p-3 text-slate-500">Thêm đuôi -s</td></tr>
+                        <tr class="hover:bg-slate-50"><td class="p-3 font-bold text-blue-600 whitespace-nowrap">der</td><td class="p-3 font-bold min-w-[145px]"><button onclick="speakGerman('der Becher')" class="inline-flex items-start gap-1.5 text-left whitespace-nowrap text-indigo-600 hover:underline"><span class="shrink-0 mt-0.5">🔊</span><span>der Becher</span></button></td><td class="p-3 text-indigo-600 font-semibold min-w-[155px]"><button onclick="speakGerman('die Becher')" class="inline-flex items-start gap-1.5 text-left whitespace-nowrap hover:underline"><span class="shrink-0 mt-0.5">🔊</span><span>die Becher</span></button></td><td class="p-3 min-w-[125px]">cái cốc / ly</td><td class="p-3 text-slate-500">Đuôi -er giữ nguyên dạng</td></tr>
+                        <tr class="hover:bg-slate-50"><td class="p-3 font-bold text-rose-600 whitespace-nowrap">die</td><td class="p-3 font-bold min-w-[145px]"><button onclick="speakGerman('die Tafel')" class="inline-flex items-start gap-1.5 text-left whitespace-nowrap text-indigo-600 hover:underline"><span class="shrink-0 mt-0.5">🔊</span><span>die Tafel</span></button></td><td class="p-3 text-indigo-600 font-semibold min-w-[155px]"><button onclick="speakGerman('die Tafeln')" class="inline-flex items-start gap-1.5 text-left whitespace-nowrap hover:underline"><span class="shrink-0 mt-0.5">🔊</span><span>die Tafeln</span></button></td><td class="p-3 min-w-[125px]">cái bảng đen</td><td class="p-3 text-slate-500">Đuôi -el thêm -n</td></tr>
+                        <tr class="hover:bg-slate-50"><td class="p-3 font-bold text-rose-600 whitespace-nowrap">die</td><td class="p-3 font-bold min-w-[145px]"><button onclick="speakGerman('die Brille')" class="inline-flex items-start gap-1.5 text-left whitespace-nowrap text-indigo-600 hover:underline"><span class="shrink-0 mt-0.5">🔊</span><span>die Brille</span></button></td><td class="p-3 text-indigo-600 font-semibold min-w-[155px]"><button onclick="speakGerman('die Brillen')" class="inline-flex items-start gap-1.5 text-left whitespace-nowrap hover:underline"><span class="shrink-0 mt-0.5">🔊</span><span>die Brillen</span></button></td><td class="p-3 min-w-[125px]">cái kính mắt</td><td class="p-3 text-slate-500">Đuôi -e thêm -n</td></tr>
+                        <tr class="hover:bg-slate-50"><td class="p-3 font-bold text-rose-600 whitespace-nowrap">die</td><td class="p-3 font-bold min-w-[145px]"><button onclick="speakGerman('die Tasche')" class="inline-flex items-start gap-1.5 text-left whitespace-nowrap text-indigo-600 hover:underline"><span class="shrink-0 mt-0.5">🔊</span><span>die Tasche</span></button></td><td class="p-3 text-indigo-600 font-semibold min-w-[155px]"><button onclick="speakGerman('die Taschen')" class="inline-flex items-start gap-1.5 text-left whitespace-nowrap hover:underline"><span class="shrink-0 mt-0.5">🔊</span><span>die Taschen</span></button></td><td class="p-3 min-w-[125px]">túi xách / cặp sách</td><td class="p-3 text-slate-500">Đuôi -e thêm -n</td></tr>
+                        <tr class="hover:bg-slate-50"><td class="p-3 font-bold text-rose-600 whitespace-nowrap">die</td><td class="p-3 font-bold min-w-[145px]"><button onclick="speakGerman('die Landkarte')" class="inline-flex items-start gap-1.5 text-left whitespace-nowrap text-indigo-600 hover:underline"><span class="shrink-0 mt-0.5">🔊</span><span>die Landkarte</span></button></td><td class="p-3 text-indigo-600 font-semibold min-w-[155px]"><button onclick="speakGerman('die Landkarten')" class="inline-flex items-start gap-1.5 text-left whitespace-nowrap hover:underline"><span class="shrink-0 mt-0.5">🔊</span><span>die Landkarten</span></button></td><td class="p-3 min-w-[125px]">bản đồ</td><td class="p-3 text-slate-500">Lấy giống theo die Karte, thêm -n</td></tr>
+                        <tr class="hover:bg-slate-50"><td class="p-3 font-bold text-emerald-600 whitespace-nowrap">das</td><td class="p-3 font-bold min-w-[145px]"><button onclick="speakGerman('das Papier')" class="inline-flex items-start gap-1.5 text-left whitespace-nowrap text-indigo-600 hover:underline"><span class="shrink-0 mt-0.5">🔊</span><span>das Papier</span></button></td><td class="p-3 text-slate-500 font-semibold min-w-[155px]">kein Plural<br><span class="text-xs text-slate-400 font-normal">(die Papiere = giấy tờ, hồ sơ)</span></td><td class="p-3 min-w-[125px]">giấy (chất liệu)</td><td class="p-3 text-slate-500">Danh từ chất liệu (không đếm được; một tờ giấy: ein Blatt Papier / các tờ giấy: die Blätter; die Papiere = giấy tờ, hồ sơ)</td></tr>
+                        <tr class="hover:bg-slate-50"><td class="p-3 font-bold text-emerald-600 whitespace-nowrap">das</td><td class="p-3 font-bold min-w-[145px]"><button onclick="speakGerman('das Heft')" class="inline-flex items-start gap-1.5 text-left whitespace-nowrap text-indigo-600 hover:underline"><span class="shrink-0 mt-0.5">🔊</span><span>das Heft</span></button></td><td class="p-3 text-indigo-600 font-semibold min-w-[155px]"><button onclick="speakGerman('die Hefte')" class="inline-flex items-start gap-1.5 text-left whitespace-nowrap hover:underline"><span class="shrink-0 mt-0.5">🔊</span><span>die Hefte</span></button></td><td class="p-3 min-w-[125px]">quyển vở</td><td class="p-3 text-slate-500">Thêm đuôi -e</td></tr>
+                        <tr class="hover:bg-slate-50"><td class="p-3 font-bold text-emerald-600 whitespace-nowrap">das</td><td class="p-3 font-bold min-w-[145px]"><button onclick="speakGerman('das Buch')" class="inline-flex items-start gap-1.5 text-left whitespace-nowrap text-indigo-600 hover:underline"><span class="shrink-0 mt-0.5">🔊</span><span>das Buch</span></button></td><td class="p-3 text-indigo-600 font-semibold min-w-[155px]"><button onclick="speakGerman('die Bücher')" class="inline-flex items-start gap-1.5 text-left whitespace-nowrap hover:underline"><span class="shrink-0 mt-0.5">🔊</span><span>die Bücher</span></button></td><td class="p-3 min-w-[125px]">quyển sách</td><td class="p-3 text-slate-500">Biến âm u → ü + đuôi -er</td></tr>
+                        <tr class="hover:bg-slate-50"><td class="p-3 font-bold text-emerald-600 whitespace-nowrap">das</td><td class="p-3 font-bold min-w-[145px]"><button onclick="speakGerman('das Wörterbuch')" class="inline-flex items-start gap-1.5 text-left whitespace-nowrap text-indigo-600 hover:underline"><span class="shrink-0 mt-0.5">🔊</span><span>das Wörterbuch</span></button></td><td class="p-3 text-indigo-600 font-semibold min-w-[155px]"><button onclick="speakGerman('die Wörterbücher')" class="inline-flex items-start gap-1.5 text-left whitespace-nowrap hover:underline"><span class="shrink-0 mt-0.5">🔊</span><span>die Wörterbücher</span></button></td><td class="p-3 min-w-[125px]">quyển từ điển</td><td class="p-3 text-slate-500">Ghép (Wörter + Buch) → số nhiều theo Buch</td></tr>
+                        <tr class="hover:bg-slate-50"><td class="p-3 font-bold text-emerald-600 whitespace-nowrap">das</td><td class="p-3 font-bold min-w-[145px]"><button onclick="speakGerman('das Handy')" class="inline-flex items-start gap-1.5 text-left whitespace-nowrap text-indigo-600 hover:underline"><span class="shrink-0 mt-0.5">🔊</span><span>das Handy</span></button></td><td class="p-3 text-indigo-600 font-semibold min-w-[155px]"><button onclick="speakGerman('die Handys')" class="inline-flex items-start gap-1.5 text-left whitespace-nowrap hover:underline"><span class="shrink-0 mt-0.5">🔊</span><span>die Handys</span></button></td><td class="p-3 min-w-[125px]">điện thoại di động</td><td class="p-3 text-slate-500">Từ mượn thêm đuôi -s</td></tr>
+                        <tr class="hover:bg-slate-50"><td class="p-3 font-bold text-emerald-600 whitespace-nowrap">das</td><td class="p-3 font-bold min-w-[145px]"><button onclick="speakGerman('das Whiteboard')" class="inline-flex items-start gap-1.5 text-left whitespace-nowrap text-indigo-600 hover:underline"><span class="shrink-0 mt-0.5">🔊</span><span>das Whiteboard</span></button></td><td class="p-3 text-indigo-600 font-semibold min-w-[155px]"><button onclick="speakGerman('die Whiteboards')" class="inline-flex items-start gap-1.5 text-left whitespace-nowrap hover:underline"><span class="shrink-0 mt-0.5">🔊</span><span>die Whiteboards</span></button></td><td class="p-3 min-w-[125px]">bảng trắng</td><td class="p-3 text-slate-500">Từ mượn thêm đuôi -s</td></tr>
+                        <tr class="hover:bg-slate-50"><td class="p-3 font-bold text-emerald-600 whitespace-nowrap">das</td><td class="p-3 font-bold min-w-[145px]"><button onclick="speakGerman('das Mäppchen')" class="inline-flex items-start gap-1.5 text-left whitespace-nowrap text-indigo-600 hover:underline"><span class="shrink-0 mt-0.5">🔊</span><span>das Mäppchen</span></button></td><td class="p-3 text-indigo-600 font-semibold min-w-[155px]"><button onclick="speakGerman('die Mäppchen')" class="inline-flex items-start gap-1.5 text-left whitespace-nowrap hover:underline"><span class="shrink-0 mt-0.5">🔊</span><span>die Mäppchen</span></button></td><td class="p-3 min-w-[125px]">hộp bút / túi đựng bút</td><td class="p-3 text-slate-500">Đuôi -chen luôn giống das, số nhiều giữ nguyên dạng</td></tr>
                     </tbody>
                 </table>
             </div>
@@ -285,14 +256,32 @@ def seed_lesson_2():
 
                 <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200 space-y-2">
                     <h5 class="font-bold text-amber-950 text-sm">🔹 6 Mẫu câu giao tiếp chuẩn:</h5>
-                    <ol class="list-decimal list-inside text-xs text-slate-700 space-y-1.5 font-medium">
-                        <li><button onclick="speakGerman('Wie heißt das auf Deutsch?')" class="text-indigo-600 font-bold hover:underline">🔊 <b>Wie heißt das auf Deutsch?</b></button> → Cái này tiếng Đức gọi là gì?</li>
-                        <li><button onclick="speakGerman('Was ist das auf Deutsch?')" class="text-indigo-600 font-bold hover:underline">🔊 <b>Was ist das auf Deutsch?</b></button> → Cái này trong tiếng Đức là gì?</li>
-                        <li><button onclick="speakGerman('Entschuldigung, wie bitte?')" class="text-indigo-600 font-bold hover:underline">🔊 <b>Entschuldigung, wie bitte?</b></button> → Xin lỗi, Ngài nói sao cơ ạ?</li>
-                        <li><button onclick="speakGerman('Das verstehe ich nicht. Können Sie das bitte wiederholen?')" class="text-indigo-600 font-bold hover:underline">🔊 <b>Das verstehe ich nicht. Können Sie das bitte wiederholen?</b></button> → Tôi không hiểu. Ngài lặp lại được không?</li>
-                        <li><button onclick="speakGerman('Das verstehe ich nicht. Können Sie das bitte buchstabieren?')" class="text-indigo-600 font-bold hover:underline">🔊 <b>Das verstehe ich nicht. Können Sie das bitte buchstabieren?</b></button> → Tôi không hiểu. Ngài đánh vần giúp tôi được không?</li>
-                        <li><button onclick="speakGerman('Das verstehe ich nicht. Können Sie das bitte anschreiben?')" class="text-indigo-600 font-bold hover:underline">🔊 <b>Das verstehe ich nicht. Können Sie das bitte anschreiben?</b></button> → Tôi không hiểu. Ngài viết lên bảng giúp tôi được không?</li>
-                    </ol>
+                    <div class="text-xs text-slate-700 space-y-2 font-medium">
+                        <div class="flex items-start gap-2">
+                            <span class="font-bold text-amber-900 shrink-0">1.</span>
+                            <div class="flex-1 text-left"><button onclick="speakGerman('Wie heißt das auf Deutsch?')" class="inline text-left text-indigo-600 font-bold hover:underline">🔊 <b>Wie heißt das auf Deutsch?</b></button> → Cái này tiếng Đức gọi là gì?</div>
+                        </div>
+                        <div class="flex items-start gap-2">
+                            <span class="font-bold text-amber-900 shrink-0">2.</span>
+                            <div class="flex-1 text-left"><button onclick="speakGerman('Was ist das auf Deutsch?')" class="inline text-left text-indigo-600 font-bold hover:underline">🔊 <b>Was ist das auf Deutsch?</b></button> → Cái này trong tiếng Đức là gì?</div>
+                        </div>
+                        <div class="flex items-start gap-2">
+                            <span class="font-bold text-amber-900 shrink-0">3.</span>
+                            <div class="flex-1 text-left"><button onclick="speakGerman('Entschuldigung, wie bitte?')" class="inline text-left text-indigo-600 font-bold hover:underline">🔊 <b>Entschuldigung, wie bitte?</b></button> → Xin lỗi, Ngài nói sao cơ ạ?</div>
+                        </div>
+                        <div class="flex items-start gap-2">
+                            <span class="font-bold text-amber-900 shrink-0">4.</span>
+                            <div class="flex-1 text-left"><button onclick="speakGerman('Das verstehe ich nicht. Können Sie das bitte wiederholen?')" class="inline text-left text-indigo-600 font-bold hover:underline">🔊 <b>Das verstehe ich nicht. Können Sie das bitte wiederholen?</b></button> → Tôi không hiểu. Ngài lặp lại được không?</div>
+                        </div>
+                        <div class="flex items-start gap-2">
+                            <span class="font-bold text-amber-900 shrink-0">5.</span>
+                            <div class="flex-1 text-left"><button onclick="speakGerman('Das verstehe ich nicht. Können Sie das bitte buchstabieren?')" class="inline text-left text-indigo-600 font-bold hover:underline">🔊 <b>Das verstehe ich nicht. Können Sie das bitte buchstabieren?</b></button> → Tôi không hiểu. Ngài đánh vần giúp tôi được không?</div>
+                        </div>
+                        <div class="flex items-start gap-2">
+                            <span class="font-bold text-amber-900 shrink-0">6.</span>
+                            <div class="flex-1 text-left"><button onclick="speakGerman('Das verstehe ich nicht. Können Sie das bitte anschreiben?')" class="inline text-left text-indigo-600 font-bold hover:underline">🔊 <b>Das verstehe ich nicht. Können Sie das bitte anschreiben?</b></button> → Tôi không hiểu. Ngài viết lên bảng giúp tôi được không?</div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -384,15 +373,8 @@ def seed_lesson_2():
     </div>
     """
 
-    cursor.execute("""
-        INSERT INTO lessons (id, level_id, title, grammar_content)
-        VALUES (?, ?, ?, ?);
-    """, (lesson_id, a1_id, lesson_title, grammar_html))
-
-    # =========================================================================
-    # NẠP TỪ VỰNG BÀI 2 (36 TỪ CHUẨN ĐỒ DÙNG LỚP HỌC, ĐỘNG TỪ & HẬU TỐ)
-    # =========================================================================
-    vocabularies = [
+def build_b2_vocabs(lesson_id):
+    return [
         (lesson_id, "Tisch", "der", "cái bàn (Pl: die Tische)", "Ist das ein Tisch? – Ja, das ist der Tisch im Kursraum. (Đây có phải là cái bàn không? – Vâng, đó là cái bàn trong phòng học.)"),
         (lesson_id, "Stuhl", "der", "cái ghế (Pl: die Stühle)", "Das ist kein Tisch, das ist ein Stuhl. (Đó không phải là cái bàn, đó là một cái ghế.)"),
         (lesson_id, "Füller", "der", "bút mực / bút máy (Pl: die Füller)", "Ist das ein Füller? – Ja, das ist der Füller von Marc. (Đây có phải bút mực không? – Vâng, đó là bút mực của Marc.)"),
@@ -411,12 +393,13 @@ def seed_lesson_2():
         (lesson_id, "Handy", "das", "điện thoại di động (Pl: die Handys)", "Ist das ein Handy? – Ja, das ist das Handy von David. (Đây có phải là điện thoại không? – Vâng, đó là điện thoại của David.)"),
         (lesson_id, "Whiteboard", "das", "bảng trắng (Pl: die Whiteboards)", "Im Deutschkurs haben wir eine Tafel und ein Whiteboard. (Trong lớp học tiếng Đức, chúng tôi có một bảng đen và một bảng trắng.)"),
         (lesson_id, "Mäppchen", "das", "hộp bút / túi đựng bút (-chen) (Pl: die Mäppchen)", "Ist das dein Mäppchen? – Ja, im Mäppchen sind ein Kuli und ein Bleistift. (Đây là hộp bút của bạn à? – Vâng, trong hộp bút có một cây bút bi và một cây bút chì.)"),
-        (lesson_id, "verstehen", "Verb", "hiểu, nắm bắt được", "Das verstehe ich nicht. Können Sie das bitte erklären? (Tôi không hiểu điều đó. Ngài có thể vui lòng giải thích được không?)"),
-        (lesson_id, "wiederholen", "Verb", "lặp lại, nhắc lại", "Das verstehe ich nicht. Können Sie das bitte wiederholen? (Tôi không hiểu điều đó. Ngài có thể vui lòng nhắc lại được không?)"),
-        (lesson_id, "buchstabieren", "Verb", "đánh vần", "Das verstehe ich nicht. Können Sie das bitte buchstabieren? (Tôi không hiểu điều đó. Ngài có thể vui lòng đánh vần từ đó được không?)"),
-        (lesson_id, "anschreiben", "Verb", "viết lên bảng", "Das verstehe ich nicht. Können Sie das bitte anschreiben? (Tôi không hiểu điều đó. Ngài có thể vui lòng viết lên bảng được không?)"),
-        (lesson_id, "können", "Verb", "có thể (nhờ vả / khả năng)", "Können Sie das bitte langsam wiederholen? (Ngài có thể vui lòng nhắc lại chậm một chút được không?)"),
-        (lesson_id, "heißen", "Verb", "tên là, gọi là", "Wie heißt das auf Deutsch? (Cái này tiếng Đức gọi là gì?)"),
+        (lesson_id, "verstehen", "Động từ", "hiểu, nắm bắt được", "Das verstehe ich nicht. Können Sie das bitte erklären? (Tôi không hiểu điều đó. Ngài có thể vui lòng giải thích được không?)"),
+        (lesson_id, "erklären", "Động từ", "giải thích", "Können Sie das bitte erklären? (Ngài có thể vui lòng giải thích điều đó được không?)"),
+        (lesson_id, "wiederholen", "Động từ", "lặp lại, nhắc lại", "Das verstehe ich nicht. Können Sie das bitte wiederholen? (Tôi không hiểu điều đó. Ngài có thể vui lòng nhắc lại được không?)"),
+        (lesson_id, "buchstabieren", "Động từ", "đánh vần", "Das verstehe ich nicht. Können Sie das bitte buchstabieren? (Tôi không hiểu điều đó. Ngài có thể vui lòng đánh vần từ đó được không?)"),
+        (lesson_id, "anschreiben", "Động từ", "viết lên bảng", "Das verstehe ich nicht. Können Sie das bitte anschreiben? (Tôi không hiểu điều đó. Ngài có thể vui lòng viết lên bảng được không?)"),
+        (lesson_id, "können", "Động từ", "có thể (nhờ vả / khả năng)", "Können Sie das bitte langsam wiederholen? (Ngài có thể vui lòng nhắc lại chậm một chút được không?)"),
+        (lesson_id, "heißen", "Động từ", "tên là, gọi là", "Wie heißt das auf Deutsch? (Cái này tiếng Đức gọi là gì?)"),
         (lesson_id, "Praktikant", "der", "nam thực tập sinh (-ant) (Pl: die Praktikanten)", "Er ist Praktikant bei der Post. (Anh ấy là thực tập sinh ở bưu điện.)"),
         (lesson_id, "Student", "der", "nam sinh viên (-ent) (Pl: die Studenten)", "David ist Student aus den USA. (David là sinh viên đến từ Mỹ.)"),
         (lesson_id, "Teppich", "der", "tấm thảm (-ich) (Pl: die Teppiche)", "Ist das ein Teppich? – Ja, der Teppich ist sehr schön. (Đây có phải tấm thảm không? – Vâng, tấm thảm rất đẹp.)"),
@@ -428,8 +411,52 @@ def seed_lesson_2():
         (lesson_id, "Dokument", "das", "tài liệu (-ment) (Pl: die Dokumente)", "Ist das ein Dokument? – Ja, das ist das Dokument von Herrn Nguyen. (Đây có phải tài liệu không? – Vâng, đó là tài liệu của ông Nguyễn.)"),
         (lesson_id, "Moment", "der", "khoảnh khắc, giây lát (NGOẠI LỆ -ment) (Pl: die Momente)", "Einen Moment, bitte! Ich schreibe das Wort an. (Làm ơn đợi một lát! Tôi đang viết từ đó lên bảng.)"),
         (lesson_id, "Ergebnis", "das", "kết quả (-nis) (Pl: die Ergebnisse)", "Das Ergebnis im Deutschkurs ist super. (Kết quả trong khóa học tiếng Đức rất tuyệt vời.)"),
-        (lesson_id, "Erlaubnis", "die", "sự cho phép (NGOẠI LỆ -nis) (Pl: die Erlaubnisse)", "Hast du die Erlaubnis von der Lehrerin? (Bạn đã có sự cho phép của cô giáo chưa?)")
+        (lesson_id, "Erlaubnis", "die", "sự cho phép (NGOẠI LỆ -nis) (Pl: die Erlaubnisse (hiếm dùng))", "Hast du die Erlaubnis von der Lehrerin? (Bạn đã có sự cho phép của cô giáo chưa?)")
     ]
+
+
+def seed_lesson_2():
+    conn = get_connection()
+    cursor = conn.cursor()
+
+    # Đảm bảo bảng exercises có cột extra_data
+    cursor.execute("PRAGMA table_info(exercises);")
+    columns = [col["name"] for col in cursor.fetchall()]
+    if "extra_data" not in columns:
+        cursor.execute("ALTER TABLE exercises ADD COLUMN extra_data TEXT;")
+
+    cursor.execute("SELECT id FROM levels WHERE code = 'A1';")
+    level_a1 = cursor.fetchone()
+    if not level_a1:
+        print("❌ Hãy chạy database.py trước!")
+        return
+    a1_id = level_a1["id"]
+
+    cursor.execute("SELECT id FROM lessons WHERE level_id = ? AND title LIKE 'Bài 2%';", (a1_id,))
+    existing_lesson = cursor.fetchone()
+    fixed_lesson_id = existing_lesson["id"] if existing_lesson else None
+    lesson_id = fixed_lesson_id if fixed_lesson_id else 16
+
+    lesson_title = 'Bài 2: "Sprache im Kurs - Động Từ và Giống (der, die, das & Mạo Từ)"'
+    grammar_html = build_b2_grammar_html()
+
+    if fixed_lesson_id:
+        cursor.execute("DELETE FROM vocabularies WHERE lesson_id = ?;", (fixed_lesson_id,))
+        cursor.execute("DELETE FROM exercises WHERE lesson_id = ?;", (fixed_lesson_id,))
+        cursor.execute(
+            "UPDATE lessons SET level_id = ?, title = ?, grammar_content = ? WHERE id = ?;",
+            (a1_id, lesson_title, grammar_html, fixed_lesson_id),
+        )
+    else:
+        cursor.execute("""
+            INSERT INTO lessons (id, level_id, title, grammar_content)
+            VALUES (?, ?, ?, ?);
+        """, (lesson_id, a1_id, lesson_title, grammar_html))
+
+    # =========================================================================
+    # NẠP TỪ VỰNG BÀI 2 (37 TỪ CHUẨN ĐỒ DÙNG LỚP HỌC, ĐỘNG TỪ & HẬU TỐ)
+    # =========================================================================
+    vocabularies = build_b2_vocabs(lesson_id)
 
     cursor.executemany("""
         INSERT INTO vocabularies (lesson_id, german_word, article, vietnamese_meaning, example_sentence)

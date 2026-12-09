@@ -217,6 +217,45 @@ def ensure_db_initialized():
         if need_reseed_b2:
             from lessons.a1.seed_a1_b2 import seed_lesson_2
             seed_lesson_2()
+        elif row_b2:
+            b2_id = row_b2["id"]
+            cursor.execute("SELECT grammar_content FROM lessons WHERE id = ?;", (b2_id,))
+            b2_row = cursor.fetchone()
+            b2_gc = (b2_row["grammar_content"] or "") if b2_row else ""
+            if (
+                b2_row
+                and (
+                    'Hậu tố luôn mang giống đực:' in b2_gc
+                    or 'Hậu tố luôn mang giống cái (100%):' in b2_gc
+                    or 'Hậu tố luôn mang giống trung:' in b2_gc
+                    or 'Nhóm cấu tạo luôn mang giống trung:' in b2_gc
+                    or 'min-w-[125px]' not in b2_gc
+                )
+            ):
+                from lessons.a1.seed_a1_b2 import build_b2_grammar_html
+                cursor.execute("UPDATE lessons SET grammar_content = ? WHERE id = ?;", (build_b2_grammar_html(), b2_id))
+                conn.commit()
+            cursor.execute(
+                """
+                SELECT COUNT(*) as cnt FROM vocabularies
+                WHERE lesson_id = ? AND (
+                    article = 'Verb'
+                    OR (german_word = 'Erlaubnis' AND vietnamese_meaning NOT LIKE '%hiếm dùng%')
+                );
+                """,
+                (b2_id,),
+            )
+            has_old_b2_vocab = cursor.fetchone()["cnt"] > 0
+            cursor.execute("SELECT COUNT(*) as cnt FROM vocabularies WHERE lesson_id = ? AND german_word = 'erklären';", (b2_id,))
+            has_erklaeren = cursor.fetchone()["cnt"] > 0
+            if has_old_b2_vocab or not has_erklaeren:
+                from lessons.a1.seed_a1_b2 import build_b2_vocabs
+                cursor.execute("DELETE FROM vocabularies WHERE lesson_id = ?;", (b2_id,))
+                cursor.executemany(
+                    "INSERT INTO vocabularies (lesson_id, german_word, article, vietnamese_meaning, example_sentence) VALUES (?, ?, ?, ?, ?);",
+                    build_b2_vocabs(b2_id),
+                )
+                conn.commit()
 
         cursor.execute("SELECT id FROM lessons WHERE title LIKE 'Bài 3%' LIMIT 1;")
         row_b3 = cursor.fetchone()
