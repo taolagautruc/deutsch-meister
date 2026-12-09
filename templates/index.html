@@ -207,6 +207,8 @@
                                 <button data-filter="der" onclick="filterVocab('der')" class="vocab-filter-btn px-2.5 py-1 rounded-lg bg-blue-50 text-blue-700 border border-blue-200 hover:bg-blue-100 transition cursor-pointer">der (Giống đực)</button>
                                 <button data-filter="die" onclick="filterVocab('die')" class="vocab-filter-btn px-2.5 py-1 rounded-lg bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100 transition cursor-pointer">die (Giống cái)</button>
                                 <button data-filter="das" onclick="filterVocab('das')" class="vocab-filter-btn px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100 transition cursor-pointer">das (Giống trung)</button>
+                                <button id="vocab-filter-diepl-btn" data-filter="die_pl" onclick="filterVocab('die_pl')" style="display:none" class="vocab-filter-btn px-2.5 py-1 rounded-lg bg-amber-50 text-amber-700 border border-amber-200 hover:bg-amber-100 transition cursor-pointer">die (Số nhiều)</button>
+                                <button id="vocab-filter-noart-btn" data-filter="no_article" onclick="filterVocab('no_article')" style="display:none" class="vocab-filter-btn px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 border border-slate-300 hover:bg-slate-200 transition cursor-pointer">Không mạo từ (-)</button>
                                 <button id="vocab-filter-nursg-btn" data-filter="nur_sg" onclick="filterVocab('nur_sg')" style="display:none" class="vocab-filter-btn px-2.5 py-1 rounded-lg bg-amber-50 text-amber-700 border border-amber-200 hover:bg-amber-100 transition cursor-pointer">nur Sg.</button>
                                 <button id="vocab-filter-nurpl-btn" data-filter="nur_pl" onclick="filterVocab('nur_pl')" style="display:none" class="vocab-filter-btn px-2.5 py-1 rounded-lg bg-teal-50 text-teal-700 border border-teal-200 hover:bg-teal-100 transition cursor-pointer">nur Pl.</button>
                                 <button id="vocab-filter-extra-btn" data-filter="verb" onclick="filterVocab('verb')" class="vocab-filter-btn px-2.5 py-1 rounded-lg bg-purple-50 text-purple-700 border border-purple-200 hover:bg-purple-100 transition cursor-pointer">Verb (Động từ)</button>
@@ -1492,21 +1494,29 @@
             const isLesson16Vocab = Boolean(currentLesson && (currentLesson.id === 30 || (currentLesson.title && /bài 16\b/i.test(currentLesson.title))));
             const isLesson17Vocab = Boolean(currentLesson && (currentLesson.id === 31 || (currentLesson.title && /bài 17\b/i.test(currentLesson.title))));
             const isLesson18Vocab = Boolean(currentLesson && (currentLesson.id === 32 || (currentLesson.title && /bài 18\b/i.test(currentLesson.title))));
+            const isPluralDieVocab = (v) => Boolean(v && (
+                v.article === 'die (Pl.)' ||
+                v.article === 'die (Plural)' ||
+                (v.article === 'die' && (v.german_word || '').includes('Alpen'))
+            ));
+            const isNoArticleVocab = (v) => Boolean(v && (v.article === '-' || v.article === '—'));
             const derCount = currentLesson.vocabularies.filter(v => v.article === 'der').length;
-            const dieCount = currentLesson.vocabularies.filter(v => v.article === 'die' || v.article === 'die (Plural)' || (v.german_word && v.german_word.includes('Alpen'))).length;
+            const dieCount = currentLesson.vocabularies.filter(v => v.article === 'die' && !isPluralDieVocab(v)).length;
             const dasCount = currentLesson.vocabularies.filter(v => v.article === 'das').length;
+            const diePlCount = currentLesson.vocabularies.filter(isPluralDieVocab).length;
+            const noArtCount = currentLesson.vocabularies.filter(isNoArticleVocab).length;
             const nurSgCount = currentLesson.vocabularies.filter(v => (v.plural && /nur\s+Sg\.?/i.test(v.plural)) || (v.vietnamese_meaning || '').includes('nur Sg.')).length;
             const nurPlCount = currentLesson.vocabularies.filter(v => (v.plural && /nur\s+Pl\.?/i.test(v.plural)) || (v.vietnamese_meaning || '').includes('nur Pl.')).length;
 
             document.querySelectorAll('.vocab-filter-btn').forEach(btn => {
                 const f = btn.getAttribute('data-filter');
                 if (f === 'der' || f === 'die' || f === 'das') {
-                    if (isLesson13Vocab || isLesson14Vocab || isLesson15Vocab || isLesson16Vocab || isLesson17Vocab || isLesson18Vocab) {
-                        const c = f === 'der' ? derCount : (f === 'die' ? dieCount : dasCount);
-                        btn.style.display = c > 0 ? 'inline-block' : 'none';
-                    } else {
-                        btn.style.display = 'inline-block';
-                    }
+                    const c = f === 'der' ? derCount : (f === 'die' ? dieCount : dasCount);
+                    btn.style.display = c > 0 ? 'inline-block' : 'none';
+                } else if (f === 'die_pl') {
+                    btn.style.display = diePlCount > 0 ? 'inline-block' : 'none';
+                } else if (f === 'no_article') {
+                    btn.style.display = noArtCount > 0 ? 'inline-block' : 'none';
                 } else if (f === 'nur_sg') {
                     btn.style.display = ((isLesson13Vocab || isLesson14Vocab || isLesson15Vocab || isLesson16Vocab || isLesson17Vocab || isLesson18Vocab) && nurSgCount > 0) ? 'inline-block' : 'none';
                 } else if (f === 'nur_pl') {
@@ -1520,8 +1530,8 @@
             const hasAdjs = currentLesson.vocabularies.some(v => v.article === 'Adj.' || v.article === 'Adjektiv' || v.article === 'Tính từ');
             const isMiscVocab = (v) => Boolean(
                 v && v.article &&
-                !['der', 'die', 'die (Plural)', 'das', 'Verb', 'Modalverb', 'Động từ', 'Adj.', 'Adjektiv', 'Tính từ'].includes(v.article) &&
-                !(v.german_word && v.german_word.includes('Alpen'))
+                !['der', 'die', 'die (Pl.)', 'die (Plural)', 'das', '-', '—', 'Verb', 'Modalverb', 'Động từ', 'Adj.', 'Adjektiv', 'Tính từ'].includes(v.article) &&
+                !isPluralDieVocab(v)
             );
             const hasMisc = currentLesson.vocabularies.some(isMiscVocab);
 
@@ -1553,14 +1563,16 @@
             const list = currentLesson.vocabularies.filter(v => {
                 if (currentVocabFilter === 'all') return true;
                 if (currentVocabFilter === 'der') return v.article === 'der';
-                if (currentVocabFilter === 'die') return v.article === 'die' || v.article === 'die (Plural)' || (v.german_word && v.german_word.includes('Alpen'));
+                if (currentVocabFilter === 'die') return v.article === 'die' && !isPluralDieVocab(v);
                 if (currentVocabFilter === 'das') return v.article === 'das';
+                if (currentVocabFilter === 'die_pl') return isPluralDieVocab(v);
+                if (currentVocabFilter === 'no_article') return isNoArticleVocab(v);
                 if (currentVocabFilter === 'nur_sg') return Boolean((v.plural && /nur\s+Sg\.?/i.test(v.plural)) || (v.vietnamese_meaning || '').includes('nur Sg.'));
                 if (currentVocabFilter === 'nur_pl') return Boolean((v.plural && /nur\s+Pl\.?/i.test(v.plural)) || (v.vietnamese_meaning || '').includes('nur Pl.'));
                 if (currentVocabFilter === 'verb') return v.article === 'Verb' || v.article === 'Modalverb' || v.article === 'Động từ';
                 if (currentVocabFilter === 'adj') return v.article === 'Adj.' || v.article === 'Adjektiv' || v.article === 'Tính từ';
                 if (currentVocabFilter === 'misc') return isMiscVocab(v);
-                if (currentVocabFilter === 'other') return v.article !== 'der' && v.article !== 'die' && v.article !== 'das';
+                if (currentVocabFilter === 'other') return !['der', 'die', 'das'].includes(v.article) && !isPluralDieVocab(v) && !isNoArticleVocab(v);
                 return true;
             });
 
@@ -1570,12 +1582,18 @@
                 if (v.article === 'der') {
                     cardStyle = "bg-blue-50/50 border-blue-200";
                     badgeStyle = "bg-blue-600 text-white";
+                } else if (isPluralDieVocab(v)) {
+                    cardStyle = "bg-amber-50/50 border-amber-200";
+                    badgeStyle = "bg-amber-600 text-white";
                 } else if (v.article === 'die') {
                     cardStyle = "bg-rose-50/50 border-rose-200";
                     badgeStyle = "bg-rose-600 text-white";
                 } else if (v.article === 'das') {
                     cardStyle = "bg-emerald-50/50 border-emerald-200";
                     badgeStyle = "bg-emerald-600 text-white";
+                } else if (isNoArticleVocab(v)) {
+                    cardStyle = "bg-slate-50/80 border-slate-200";
+                    badgeStyle = "bg-slate-600 text-white";
                 } else if (v.article === 'Verb' || v.article === 'Modalverb' || v.article === 'Động từ') {
                     cardStyle = "bg-purple-50/50 border-purple-200";
                     badgeStyle = "bg-purple-600 text-white";
@@ -1584,10 +1602,10 @@
                     badgeStyle = "bg-amber-600 text-white";
                 }
 
-                const cleanWord = (v.german_word || '').replace(new RegExp(`^${v.article}\\s+`, 'i'), '').trim();
+                const cleanWord = (v.german_word || '').replace(/^(?:der|die|das)\s+/i, '').trim();
                 const fullWord = (v.article === 'der' || v.article === 'die' || v.article === 'das')
                     ? `${v.article} ${cleanWord}`
-                    : (v.german_word || '');
+                    : (isPluralDieVocab(v) ? `die ${cleanWord}` : (v.german_word || ''));
                 const safeSpeak = fullWord.replace(/'/g, "\\'");
                 const rawEx = v.example_sentence || '';
                 let exampleBlockHtml = '';
@@ -1645,7 +1663,7 @@
                     <div class="p-4 rounded-2xl border ${cardStyle} flex flex-col justify-between space-y-3">
                         <div>
                             <div class="flex items-center justify-between">
-                                <span class="px-2.5 py-0.5 rounded-lg text-xs font-extrabold ${badgeStyle}">${(v.article === 'die' && (v.german_word || '').includes('Alpen')) ? 'Plural (Số nhiều)' : (v.article || 'Từ')}</span>
+                                <span class="px-2.5 py-0.5 rounded-lg text-xs font-extrabold ${badgeStyle}">${(v.article === 'die' && (v.german_word || '').includes('Alpen')) ? 'die (Pl.)' : (isNoArticleVocab(v) ? '-' : (v.article || 'Từ'))}</span>
                                 <button onclick="speakGerman('${safeSpeak}')" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-white hover:bg-indigo-50 text-indigo-600 border border-slate-200 shadow-sm shrink-0 whitespace-nowrap cursor-pointer">
                                     🔊 Phát âm
                                 </button>
@@ -1668,7 +1686,8 @@
                         f === 'die' ? 'bg-rose-600 text-white' :
                         f === 'das' ? 'bg-emerald-600 text-white' :
                         f === 'verb' ? 'bg-purple-600 text-white' :
-                        (f === 'adj' || f === 'misc') ? 'bg-amber-600 text-white' :
+                        f === 'no_article' ? 'bg-slate-700 text-white' :
+                        (f === 'die_pl' || f === 'adj' || f === 'misc') ? 'bg-amber-600 text-white' :
                         'bg-indigo-600 text-white'
                     );
                 } else {
@@ -1677,7 +1696,8 @@
                         f === 'die' ? 'bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100' :
                         f === 'das' ? 'bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100' :
                         f === 'verb' ? 'bg-purple-50 text-purple-700 border border-purple-200 hover:bg-purple-100' :
-                        (f === 'adj' || f === 'misc') ? 'bg-amber-50 text-amber-700 border border-amber-200 hover:bg-amber-100' :
+                        f === 'no_article' ? 'bg-slate-100 text-slate-700 border border-slate-300 hover:bg-slate-200' :
+                        (f === 'die_pl' || f === 'adj' || f === 'misc') ? 'bg-amber-50 text-amber-700 border border-amber-200 hover:bg-amber-100' :
                         'bg-slate-100 text-slate-700 hover:bg-slate-200'
                     );
                 }

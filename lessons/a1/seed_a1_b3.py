@@ -8,38 +8,9 @@ if BASE_DIR not in sys.path:
 
 from database import get_connection
 
-def seed_lesson_3():
-    conn = get_connection()
-    cursor = conn.cursor()
 
-    # Đảm bảo bảng exercises có cột extra_data
-    cursor.execute("PRAGMA table_info(exercises);")
-    columns = [col["name"] for col in cursor.fetchall()]
-    if "extra_data" not in columns:
-        cursor.execute("ALTER TABLE exercises ADD COLUMN extra_data TEXT;")
-
-    cursor.execute("SELECT id FROM levels WHERE code = 'A1';")
-    level_a1 = cursor.fetchone()
-    if not level_a1:
-        print("❌ Hãy chạy database.py trước!")
-        return
-    a1_id = level_a1["id"]
-
-    cursor.execute("SELECT id FROM lessons WHERE level_id = ? AND title LIKE 'Bài 3%';", (a1_id,))
-    existing_lesson = cursor.fetchone()
-    lesson_id = existing_lesson["id"] if existing_lesson else 17
-
-    # Xóa dữ liệu cũ của Bài 3 để cập nhật sạch sẽ
-    cursor.execute("DELETE FROM vocabularies WHERE lesson_id = ?;", (lesson_id,))
-    cursor.execute("DELETE FROM exercises WHERE lesson_id = ?;", (lesson_id,))
-    cursor.execute("DELETE FROM lessons WHERE id = ?;", (lesson_id,))
-
-    lesson_title = 'Bài 3: "Städte – Länder – Sprachen: Địa Danh, Phương Hướng & Thì Quá Khứ Đơn (Präteritum)"'
-
-    # =========================================================================
-    # NỘI DUNG LÝ THUYẾT CHI TIẾT (7 HỌC PHẦN CHUẨN ĐẶC TẢ - KHÔNG LINK YOUTUBE)
-    # =========================================================================
-    grammar_html = """
+def build_b3_grammar_html():
+    return """
     <div class="space-y-8 text-slate-700 leading-relaxed">
         <!-- BANNER TỔNG QUAN BÀI 3 DEUTSCHMEISTER -->
         <div class="p-6 sm:p-8 rounded-3xl bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 text-white shadow-xl border border-slate-800 relative overflow-hidden">
@@ -220,7 +191,7 @@ def seed_lesson_3():
                 <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200 text-xs text-slate-700 space-y-1.5">
                     <p class="font-bold text-amber-900">💡 Ghi chú Ngữ pháp về Tên Ngôn ngữ & Động từ sprechen:</p>
                     <p>• Hầu hết tên ngôn ngữ đều kết thúc bằng hậu tố <b>-isch</b> (đọc là <code>[ɪʃ]</code>).</p>
-                    <p>• Động từ đi kèm ngôn ngữ là <b>sprechen</b> (nói) — biến âm <code>e -> i</code> ở ngôi <code>du</code> và <code>er/sie/es</code>: <i>ich spreche, <b>du sprichst</b>, <b>er spricht</b>, wir sprechen, ihr sprecht, sie/Sie sprechen</i>.</p>
+                    <p>• Động từ đi kèm ngôn ngữ là <b>sprechen</b> (nói) — biến âm <code>e → i</code> ở ngôi <code>du</code> và <code>er/sie/es</code>: <i>ich spreche, <b>du sprichst</b>, <b>er spricht</b>, wir sprechen, ihr sprecht, sie/Sie sprechen</i>.</p>
                 </div>
             </div>
 
@@ -298,7 +269,7 @@ def seed_lesson_3():
                 <div class="p-4 rounded-2xl bg-indigo-50 border border-indigo-200 text-xs text-indigo-950 space-y-1">
                     <p class="font-bold text-indigo-900">🔥 Mẹo Vàng Ghi Nhớ:</p>
                     <p>• Mọi quốc gia tận cùng bằng hậu tố <b>-ei</b> (<i>die Türkei, die Slowakei, die Mongolei</i>) luôn luôn mang giống cái (<b>die</b>).</p>
-                    <p>• Thụy Sỹ (<b>die Schweiz</b>) có 3 ngôn ngữ chính trong bài: <i>Deutsch, Französisch, Italienisch</i>.</p>
+                    <p>• Thụy Sỹ (<b>die Schweiz</b>) có 3 ngôn ngữ chính trong bài: <i>Deutsch, Französisch, Italienisch</i> (thực tế còn ngôn ngữ chính thức thứ 4 là <i>Rätoromanisch</i>).</p>
                     <p>• Với <b>der Iran</b>, ngôn ngữ chính thức là <b>Persisch</b> (tiếng Ba Tư), không phải "Iranisch".</p>
                 </div>
             </div>
@@ -394,26 +365,26 @@ def seed_lesson_3():
             <div class="p-5 rounded-2xl bg-slate-900 text-white space-y-3 text-xs">
                 <p class="text-amber-400 font-bold text-sm">💬 Ba Mẫu Câu Hỏi – Đáp Kinh Điển Về Địa Danh:</p>
                 <div class="space-y-2 text-slate-300">
-                    <div class="flex items-baseline justify-between border-b border-slate-800 pb-2">
+                    <div class="flex items-baseline justify-between gap-2 border-b border-slate-800 pb-2">
                         <div>
                             <b class="text-white">1. Hỏi tên công trình:</b> <i>Was ist das?</i>
                             <span class="block text-slate-400">→ Trả lời: <b>Das ist die Akropolis. / Das ist das Brandenburger Tor.</b> (giữ nguyên mạo từ ở Nominativ).</span>
                         </div>
-                        <button onclick="speakGerman('Was ist das? Das ist die Akropolis.')" class="text-amber-400 font-bold">🔊</button>
+                        <button onclick="speakGerman('Was ist das? Das ist die Akropolis. Das ist das Brandenburger Tor.')" class="text-amber-400 font-bold shrink-0 cursor-pointer">🔊</button>
                     </div>
-                    <div class="flex items-baseline justify-between border-b border-slate-800 pb-2">
+                    <div class="flex items-baseline justify-between gap-2 border-b border-slate-800 pb-2">
                         <div>
                             <b class="text-white">2. Hỏi vị trí thành phố (kèm tiểu từ ngữ khí 'denn'):</b> <i>Wo ist denn das?</i>
                             <span class="block text-slate-400">→ Trả lời: <b>Das ist in Athen. / Das ist in Paris.</b> (Tiểu từ <i>denn</i> thể hiện sự tò mò, thân thiện: "Thế nó ở đâu vậy?").</span>
                         </div>
-                        <button onclick="speakGerman('Wo ist denn das? Das ist in Athen.')" class="text-amber-400 font-bold">🔊</button>
+                        <button onclick="speakGerman('Wo ist denn das? Das ist in Athen. Das ist in Paris.')" class="text-amber-400 font-bold shrink-0 cursor-pointer">🔊</button>
                     </div>
-                    <div class="flex items-baseline justify-between">
+                    <div class="flex items-baseline justify-between gap-2">
                         <div>
                             <b class="text-white">3. Hỏi quốc gia:</b> <i>In welchem Land ist das?</i>
                             <span class="block text-slate-400">→ Trả lời: <b>Athen ist in Griechenland. / Wien ist in Österreich.</b></span>
                         </div>
-                        <button onclick="speakGerman('In welchem Land ist das? Athen ist in Griechenland.')" class="text-amber-400 font-bold">🔊</button>
+                        <button onclick="speakGerman('In welchem Land ist das? Athen ist in Griechenland. Wien ist in Österreich.')" class="text-amber-400 font-bold shrink-0 cursor-pointer">🔊</button>
                     </div>
                 </div>
             </div>
@@ -432,7 +403,7 @@ def seed_lesson_3():
             <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200 text-xs text-slate-700 space-y-2">
                 <p class="font-bold text-amber-900">⚠️ 3 Quy Tắc Vàng Về Phương Hướng Trong Tiếng Đức:</p>
                 <p>1. <b>Mọi danh từ chỉ phương hướng đều mang giống đực (der)</b>: <i>der Norden, der Süden, der Osten, der Westen</i>. Khi nói <i>"ở phía..."</i> dùng <b>im (= in dem)</b> + Danh từ phương hướng + <b>von</b>.</p>
-                <p>2. <b>Khi chuyển sang Tính từ/Trạng từ chỉ hướng (-lich)</b>: Thêm hậu tố <b>-lich</b>, viết thường và thêm <b>Umlaut (¨)</b>: <i>Norden → <b>nördlich</b></i>, <i>Süden → <b>südlich</b></i>, <i>Osten → <b>östlich</b></i>, <i>Westen → <b>westlich</b></i> (không Umlaut). Khi dùng tính từ <b>tuyệt đối KHÔNG có "im"</b>!</p>
+                <p>2. <b>Khi chuyển sang Tính từ/Trạng từ chỉ hướng (-lich)</b>: Bỏ đuôi <b>-en</b>, thêm hậu tố <b>-lich</b>, viết thường và thêm <b>Umlaut (¨)</b> ở <i>Norden / Osten</i>: <i>Norden → <b>nördlich</b></i>, <i>Süden → <b>südlich</b></i>, <i>Osten → <b>östlich</b></i>, <i>Westen → <b>westlich</b></i> (không Umlaut). Khi dùng tính từ <b>tuyệt đối KHÔNG có "im"</b>!</p>
                 <p>3. <b>Thứ tự ghép 4 hướng phụ (Đông Bắc, Đông Nam...)</b>: Ngược lại với tiếng Việt, <b>tiếng Đức đặt Bắc (Nord-) / Nam (Süd-) lên trước</b>, sau đó mới ghép với Đông (-osten) / Tây (-westen): <i>Đông Bắc = <b>der Nordosten / nordöstlich</b></i>.</p>
             </div>
 
@@ -461,7 +432,7 @@ def seed_lesson_3():
                             <td class="p-3 font-bold text-blue-700">der Süden</td>
                             <td class="p-3 font-semibold text-indigo-700">im Süden von</td>
                             <td class="p-3 font-semibold text-purple-700">südlich von</td>
-                            <td class="p-3">Long An liegt <b>im Süden von</b> Vietnam (<b>südwestlich von</b> Ho-Chi-Minh-Stadt).</td>
+                            <td class="p-3">Ho-Chi-Minh-Stadt liegt <b>im Süden von</b> Vietnam (<b>südlich von</b> Nha Trang).</td>
                         </tr>
                         <tr class="hover:bg-slate-50 transition">
                             <td class="p-3 font-bold text-slate-900">Đông (East)</td>
@@ -475,14 +446,14 @@ def seed_lesson_3():
                             <td class="p-3 font-bold text-blue-700">der Westen</td>
                             <td class="p-3 font-semibold text-indigo-700">im Westen von</td>
                             <td class="p-3 font-semibold text-purple-700">westlich von</td>
-                            <td class="p-3">Köln liegt <b>im Westen von</b> Deutschland (<b>westlich von</b> Frankfurt).</td>
+                            <td class="p-3">Aachen liegt <b>im Westen von</b> Deutschland (<b>westlich von</b> Köln).</td>
                         </tr>
                         <tr class="hover:bg-slate-50 transition">
                             <td class="p-3 font-bold text-slate-900">Đông Bắc (Northeast)</td>
                             <td class="p-3 font-bold text-blue-700">der Nordosten</td>
                             <td class="p-3 font-semibold text-indigo-700">im Nordosten von</td>
                             <td class="p-3 font-semibold text-purple-700">nordöstlich von</td>
-                            <td class="p-3">Hai Phong liegt <b>im Nordosten von</b> Vietnam (<b>nordöstlich von</b> Hanoi).</td>
+                            <td class="p-3">Lang Son liegt <b>im Nordosten von</b> Vietnam (<b>nordöstlich von</b> Hanoi).</td>
                         </tr>
                         <tr class="hover:bg-slate-50 transition">
                             <td class="p-3 font-bold text-slate-900">Đông Nam (Southeast)</td>
@@ -518,17 +489,17 @@ def seed_lesson_3():
 
             <!-- Hai cách trả lời câu hỏi Wo liegt...? -->
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-                <div class="p-4 rounded-2xl bg-indigo-50 border border-indigo-200 space-y-1.5">
-                    <span class="px-2.5 py-1 rounded-md bg-indigo-600 text-white font-bold">Cách 1: Dùng Cụm Danh Từ (im ... von) — Nằm BÊN TRONG</span>
-                    <p class="text-slate-800 font-semibold mt-2">Công thức: <code>[Địa điểm A] + liegt + im [Danh từ hướng] + von + [Địa điểm B].</code></p>
+                <div class="p-4 rounded-2xl bg-indigo-50 border border-indigo-200 space-y-2">
+                    <div class="inline-block px-3 py-1.5 rounded-lg bg-indigo-600 text-white font-bold leading-snug pt-1.5">Cách 1: Dùng Cụm Danh Từ (im ... von) — Nằm BÊN TRONG</div>
+                    <p class="text-slate-800 font-semibold">Công thức: <code>[Địa điểm A] + liegt + im [Danh từ hướng] + von + [Địa điểm B].</code></p>
                     <p class="text-slate-700 italic">Ý nghĩa: Địa điểm A nằm <b>bên trong</b> địa điểm B, ở phía...</p>
                     <p class="text-slate-600 italic">👉 "Hamburg liegt <b>im Norden von</b> Deutschland." <span class="text-indigo-700 font-medium">(Hamburg nằm ở miền Bắc nước Đức — nằm trong nước Đức)</span></p>
                     <p class="text-slate-600 italic">👉 "Hai Phong liegt <b>im Nordosten von</b> Vietnam." <span class="text-indigo-700 font-medium">(Hải Phòng nằm ở phía Đông Bắc Việt Nam)</span></p>
                 </div>
 
-                <div class="p-4 rounded-2xl bg-purple-50 border border-purple-200 space-y-1.5">
-                    <span class="px-2.5 py-1 rounded-md bg-purple-600 text-white font-bold">Cách 2: Dùng Tính Từ (-lich von) — Nằm BÊN NGOÀI</span>
-                    <p class="text-slate-800 font-semibold mt-2">Công thức: <code>[Địa điểm A] + liegt + [Tính từ -lich] + von + [Địa điểm B].</code></p>
+                <div class="p-4 rounded-2xl bg-purple-50 border border-purple-200 space-y-2">
+                    <div class="inline-block px-3 py-1.5 rounded-lg bg-purple-600 text-white font-bold leading-snug pt-1.5">Cách 2: Dùng Tính Từ (-lich von) — Nằm BÊN NGOÀI</div>
+                    <p class="text-slate-800 font-semibold">Công thức: <code>[Địa điểm A] + liegt + [Tính từ -lich] + von + [Địa điểm B].</code></p>
                     <p class="text-slate-700 italic">Ý nghĩa: Địa điểm A nằm <b>bên ngoài</b> địa điểm B, về phía...</p>
                     <p class="text-slate-600 italic">👉 "Hamburg liegt <b>nördlich von</b> Berlin." <span class="text-purple-700 font-medium">(Hamburg nằm về phía Bắc của Berlin — nằm ngoài Berlin)</span></p>
                     <p class="text-slate-600 italic">👉 "Österreich liegt <b>südlich von</b> Deutschland." <span class="text-purple-700 font-medium">(Nước Áo nằm về phía Nam của nước Đức — nằm ngoài Đức)</span></p>
@@ -548,21 +519,24 @@ def seed_lesson_3():
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
                 <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
-                    <span class="px-2.5 py-1 rounded-md bg-blue-100 text-blue-800 font-bold">1. Câu Trần Thuật (Aussagesatz)</span>
-                    <p class="font-bold text-slate-900">S + V (Pos 2) + O...</p>
+                    <div class="inline-block px-3 py-1.5 rounded-lg bg-blue-100 text-blue-800 font-bold leading-snug pt-1.5">1. Câu Trần Thuật (Aussagesatz)</div>
+                    <div>
+                        <p class="font-bold text-slate-900">S + V (Pos 2) + O...</p>
+                        <p class="text-[11px] text-slate-500 italic">(Hoặc Trạng ngữ (Pos 1) + V (Pos 2) + S...)</p>
+                    </div>
                     <p class="text-slate-600">Động từ chia luôn đứng ở <b>Vị trí thứ 2</b>:</p>
                     <p class="italic text-indigo-700 font-semibold">"Ich (1) <b>komme</b> (2) aus Vietnam (3)."</p>
                 </div>
 
                 <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
-                    <span class="px-2.5 py-1 rounded-md bg-amber-100 text-amber-800 font-bold">2. Câu Hỏi W-Frage</span>
+                    <div class="inline-block px-3 py-1.5 rounded-lg bg-amber-100 text-amber-800 font-bold leading-snug pt-1.5">2. Câu Hỏi W-Frage</div>
                     <p class="font-bold text-slate-900">W-Wort (1) + V (Pos 2) + S (3)...?</p>
                     <p class="text-slate-600">Từ để hỏi đứng số 1, động từ giữ <b>Vị trí thứ 2</b>:</p>
                     <p class="italic text-amber-800 font-semibold">"Woher (1) <b>kommen</b> (2) Sie (3)?"</p>
                 </div>
 
                 <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
-                    <span class="px-2.5 py-1 rounded-md bg-emerald-100 text-emerald-800 font-bold">3. Câu Hỏi Ja/Nein-Frage</span>
+                    <div class="inline-block px-3 py-1.5 rounded-lg bg-emerald-100 text-emerald-800 font-bold leading-snug pt-1.5">3. Câu Hỏi Ja/Nein-Frage</div>
                     <p class="font-bold text-slate-900">V (Pos 1) + S (2) + O...?</p>
                     <p class="text-slate-600">Đẩy động từ chia lên thẳng <b>Vị trí số 1</b>:</p>
                     <p class="italic text-emerald-800 font-semibold">"<b>Kommen</b> (1) Sie (2) aus Vietnam?"</p>
@@ -588,7 +562,7 @@ def seed_lesson_3():
                         <tr class="hover:bg-slate-50 transition">
                             <td class="p-3 font-black text-indigo-700">Wo</td>
                             <td class="p-3 font-semibold">Ở đâu? (Vị trí tĩnh)</td>
-                            <td class="p-3">Hỏi nơi ở: <i>Wo wohnen Sie? – Ich wohne in Hai Phong. / Wo liegt Hanoi?</i></td>
+                            <td class="p-3">Hỏi nơi ở / vị trí: <i>Wo wohnen Sie? – Ich wohne in Hai Phong. / Wo liegt Hanoi?</i></td>
                         </tr>
                         <tr class="hover:bg-slate-50 transition">
                             <td class="p-3 font-black text-indigo-700">Woher</td>
@@ -607,7 +581,7 @@ def seed_lesson_3():
                         </tr>
                         <tr class="hover:bg-slate-50 transition">
                             <td class="p-3 font-black text-indigo-700">Wie</td>
-                            <td class="p-3 font-semibold">Như thế nào? / Bao nhiêu?</td>
+                            <td class="p-3 font-semibold">Như thế nào? <span class="block text-[11px] font-normal text-slate-500">(ghép: Wie viel = Bao nhiêu? / Wie alt = Bao nhiêu tuổi?)</span></td>
                             <td class="p-3">Hỏi tên, sức khỏe, số điện thoại: <i>Wie heißen Sie? / Wie geht es dir? / Wie ist Ihre Telefonnummer? / Wie bitte?</i></td>
                         </tr>
                         <tr class="hover:bg-slate-50 transition">
@@ -621,7 +595,7 @@ def seed_lesson_3():
                             <td class="p-3">Hỏi lý do: <i>Warum lernst du Deutsch? – Für das Studium in Deutschland.</i></td>
                         </tr>
                         <tr class="hover:bg-slate-50 transition">
-                            <td class="p-3 font-black text-indigo-700">In welchem / Welche</td>
+                            <td class="p-3 font-black text-indigo-700">Welch- (Welche / In welchem...)</td>
                             <td class="p-3 font-semibold">... nào?</td>
                             <td class="p-3">Hỏi lựa chọn: <i>In welchem Land ist das? / Welche Sprache sprichst du?</i></td>
                         </tr>
@@ -739,11 +713,11 @@ def seed_lesson_3():
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
                 <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200 space-y-1.5">
                     <p class="font-bold text-amber-900">⏰ Dấu hiệu nhận biết thì Quá khứ (Präteritum):</p>
-                    <p>• <b>gestern</b>: hôm qua (<i>Gestern waren wir in Haiphong.</i>)</p>
+                    <p>• <b>gestern</b>: hôm qua (<i>Gestern waren wir in Hai Phong.</i>)</p>
                     <p>• <b>vorgestern</b>: hôm kia</p>
                     <p>• <b>früher</b>: trước đây, ngày xưa</p>
                     <p>• <b>letzte Woche / letztes Jahr</b>: tuần trước / năm ngoái</p>
-                    <p>• <b>schon (mal)</b> (đi với war/wart): đã từng (hỏi trải nghiệm quá khứ: <i>Warst du schon [mal] in Hanoi?</i>)</p>
+                    <p>• <b>schon (mal)</b> (đi với <i>sein</i> ở Präteritum: <i>war/warst/waren/wart</i>): đã từng (hỏi trải nghiệm quá khứ: <i>Warst du schon [mal] in Hanoi?</i>)</p>
                 </div>
 
                 <div class="p-4 rounded-2xl bg-indigo-50 border border-indigo-200 space-y-1.5">
@@ -784,20 +758,20 @@ def seed_lesson_3():
             <!-- Bưu thiếp Hải Phòng -->
             <div class="p-6 rounded-3xl bg-gradient-to-br from-amber-50 to-orange-50 border border-amber-200 text-slate-800 space-y-3 relative shadow-xs">
                 <div class="flex items-center justify-between flex-wrap gap-2">
-                    <span class="px-3 py-1 rounded-full bg-amber-200 text-amber-900 font-bold text-xs">✉️ Bưu Thiếp Du Lịch Hải Phòng Gửi Anna</span>
-                    <button onclick="speakGerman('Liebe Anna, gestern waren Paula und ich in Haiphong. Ich war im Big-C-Supermarkt und Paula war im Theater. Wart ihr schon auf dem Cat-Bi-Markt? Der Cat-Bi-Markt war sehr interessant. Hier sind ein paar Fotos. Es war super! Heute sind wir in Do Son am Meer. Viele Grüße, Paula und Peter')" class="px-3 py-1.5 rounded-xl bg-amber-600 text-white font-bold text-xs hover:bg-amber-700 transition flex items-center gap-1.5 cursor-pointer">
+                    <span class="inline-block leading-snug px-3 py-1 rounded-full bg-amber-200 text-amber-900 font-bold text-xs">✉️ Bưu Thiếp Du Lịch Hải Phòng Gửi Anna & Marc</span>
+                    <button onclick="speakGerman('Liebe Anna, lieber Marc, gestern waren Paula und ich in Hai Phong. Ich war im Big-C-Supermarkt und Paula war im Theater. Wart ihr schon auf dem Cat-Bi-Markt? Der Cat-Bi-Markt war sehr interessant. Hier sind ein paar Fotos. Es war super! Heute sind wir in Do Son am Meer. Viele Grüße, Paula und Peter')" class="px-3 py-1.5 rounded-xl bg-amber-600 text-white font-bold text-xs hover:bg-amber-700 transition flex items-center gap-1.5 cursor-pointer">
                         🔊 Nghe toàn bộ bức thư
                     </button>
                 </div>
 
                 <div class="p-5 rounded-2xl bg-white/90 border border-amber-200/80 font-serif text-xs leading-relaxed space-y-2 text-slate-900">
-                    <p class="font-bold text-amber-950 text-sm">Liebe Anna,</p>
+                    <p class="font-bold text-amber-950 text-sm">Liebe Anna, lieber Marc,</p>
                     <p>
-                        gestern waren Paula und ich in Haiphong. Ich war im Big-C-Supermarkt und Paula war im Theater. Wart ihr schon auf dem Cat-Bi-Markt? Der Cat-Bi-Markt war sehr interessant. Hier sind ein paar Fotos. Es war super! Heute sind wir in Do Son am Meer.
+                        gestern waren Paula und ich in Hai Phong. Ich war im Big-C-Supermarkt und Paula war im Theater. Wart ihr schon auf dem Cat-Bi-Markt? Der Cat-Bi-Markt war sehr interessant. Hier sind ein paar Fotos. Es war super! Heute sind wir in Do Son am Meer.
                     </p>
                     <p class="pt-2">Viele Grüße<br>Paula und Peter</p>
                     <p class="text-xs text-amber-900/80 italic pt-2 border-t border-amber-200/80 font-sans">
-                        (Dịch nghĩa: Anna thân mến, hôm qua Paula và mình đã ở Hải Phòng. Mình đã ở siêu thị Big C còn Paula đã ở trong nhà hát. Các bạn đã từng đến chợ Cát Bi chưa? Chợ Cát Bi rất thú vị. Đây là một vài bức ảnh. Tuyệt vời lắm! Hôm nay chúng mình đang ở biển tại Đồ Sơn. Nhiều lời chào thân ái, Paula và Peter.)
+                        (Dịch nghĩa: Anna và Marc thân mến, hôm qua Paula và mình đã ở Hải Phòng. Mình đã ở siêu thị Big C còn Paula đã ở trong nhà hát. Các bạn đã từng đến chợ Cát Bi chưa? Chợ Cát Bi rất thú vị. Đây là một vài bức ảnh. Tuyệt vời lắm! Hôm nay chúng mình đang ở biển tại Đồ Sơn. Nhiều lời chào thân ái, Paula và Peter.)
                     </p>
                 </div>
 
@@ -830,41 +804,35 @@ def seed_lesson_3():
                 <div class="p-4 rounded-2xl bg-white/10 border border-white/10 space-y-2">
                     <p class="text-emerald-400 font-bold">2. Quá khứ Präteritum & Cấu trúc câu:</p>
                     <p>• Động từ <b>sein</b> ở Quá khứ: <i>ich war, du warst, er/sie/es war, wir waren, ihr wart, sie/Sie waren</i>.</p>
-                    <p>• Động từ <b>haben</b> ở Quá khứ: <i>ich hatte, du hattest, er hatte, wir hatten, ihr hattet, sie hatten</i>.</p>
-                    <p>• Đảo ngữ: <i>Gestern waren wir in Haiphong.</i> (Động từ luôn đứng vị trí 2 trong câu trần thuật).</p>
+                    <p>• Động từ <b>haben</b> ở Quá khứ: <i>ich hatte, du hattest, er/sie/es hatte, wir hatten, ihr hattet, sie/Sie hatten</i>.</p>
+                    <p>• Đảo ngữ: <i>Gestern waren wir in Hai Phong.</i> (Động từ luôn đứng vị trí 2 trong câu trần thuật).</p>
                 </div>
             </div>
         </div>
     </div>
     """
 
-    cursor.execute("""
-        INSERT INTO lessons (id, level_id, title, grammar_content)
-        VALUES (?, ?, ?, ?);
-    """, (lesson_id, a1_id, lesson_title, grammar_html))
 
-    # =========================================================================
-    # NẠP TỪ VỰNG BÀI 3 (35+ TỪ VỰNG CHUẨN ĐẶC TẢ)
-    # =========================================================================
-    vocabularies = [
-        (lesson_id, "Deutschland", "—", "nước Đức (không dùng mạo từ)", "Ich komme aus Deutschland und spreche Deutsch. (Tôi đến từ nước Đức và nói tiếng Đức.)"),
-        (lesson_id, "Österreich", "—", "nước Áo (không dùng mạo từ)", "Wien liegt in Österreich. Man spricht dort Deutsch. (Viên nằm ở nước Áo. Người ta nói tiếng Đức ở đó.)"),
-        (lesson_id, "Italien", "—", "nước Ý (không dùng mạo từ)", "Pisa liegt in Italien. Man spricht dort Italienisch. (Pisa nằm ở nước Ý. Người ta nói tiếng Ý ở đó.)"),
-        (lesson_id, "Spanien", "—", "Tây Ban Nha (không dùng mạo từ)", "Carlos kommt aus Spanien und spricht Spanisch. (Carlos đến từ Tây Ban Nha và nói tiếng Tây Ban Nha.)"),
-        (lesson_id, "Griechenland", "—", "Hy Lạp (không dùng mạo từ)", "Athen liegt in Griechenland. Man spricht dort Griechisch. (Athen nằm ở Hy Lạp. Người ta nói tiếng Hy Lạp ở đó.)"),
-        (lesson_id, "Frankreich", "—", "nước Pháp (không dùng mạo từ)", "Der Eiffelturm ist in Frankreich. Wir sprechen Französisch. (Tháp Eiffel ở nước Pháp. Chúng tôi nói tiếng Pháp.)"),
-        (lesson_id, "England", "—", "nước Anh (England, không dùng mạo từ) — Ghi chú: Vương quốc Anh = Großbritannien / das Vereinigte Königreich", "Der Big Ben ist in England. Sprichst du Englisch? (Tháp Big Ben ở nước Anh. Bạn có nói tiếng Anh không?)"),
-        (lesson_id, "Polen", "—", "Ba Lan (không dùng mạo từ)", "Mein Freund kommt aus Polen und spricht Polnisch. (Bạn tôi đến từ Ba Lan và nói tiếng Ba Lan.)"),
-        (lesson_id, "Tschechien", "—", "Cộng hòa Séc (không dùng mạo từ)", "Prag liegt in Tschechien. Dort spricht man Tschechisch. (Praha nằm ở Cộng hòa Séc. Ở đó người ta nói tiếng Séc.)"),
-        (lesson_id, "Russland", "—", "nước Nga (không dùng mạo từ)", "Moskau ist in Russland. Anna spricht Russisch. (Moskva ở nước Nga. Anna nói tiếng Nga.)"),
-        (lesson_id, "China", "—", "Trung Quốc (không dùng mạo từ)", "Frau Wang kommt aus China und spricht Chinesisch. (Bà Wang đến từ Trung Quốc và nói tiếng Trung.)"),
-        (lesson_id, "Vietnam", "—", "Việt Nam (không dùng mạo từ)", "Ich komme aus Vietnam und spreche Vietnamesisch. (Tôi đến từ Việt Nam và nói tiếng Việt.)"),
+def build_b3_vocabs(lesson_id):
+    return [
+        (lesson_id, "Deutschland", "-", "nước Đức (không dùng mạo từ)", "Ich komme aus Deutschland und spreche Deutsch. (Tôi đến từ nước Đức và nói tiếng Đức.)"),
+        (lesson_id, "Österreich", "-", "nước Áo (không dùng mạo từ)", "Wien liegt in Österreich. Man spricht dort Deutsch. (Viên nằm ở nước Áo. Người ta nói tiếng Đức ở đó.)"),
+        (lesson_id, "Italien", "-", "nước Ý (không dùng mạo từ)", "Pisa liegt in Italien. Man spricht dort Italienisch. (Pisa nằm ở nước Ý. Người ta nói tiếng Ý ở đó.)"),
+        (lesson_id, "Spanien", "-", "Tây Ban Nha (không dùng mạo từ)", "Carlos kommt aus Spanien und spricht Spanisch. (Carlos đến từ Tây Ban Nha và nói tiếng Tây Ban Nha.)"),
+        (lesson_id, "Griechenland", "-", "Hy Lạp (không dùng mạo từ)", "Athen liegt in Griechenland. Man spricht dort Griechisch. (Athen nằm ở Hy Lạp. Người ta nói tiếng Hy Lạp ở đó.)"),
+        (lesson_id, "Frankreich", "-", "nước Pháp (không dùng mạo từ)", "Der Eiffelturm ist in Frankreich. Wir sprechen Französisch. (Tháp Eiffel ở nước Pháp. Chúng tôi nói tiếng Pháp.)"),
+        (lesson_id, "England", "-", "nước Anh (England, không dùng mạo từ) — Ghi chú: Vương quốc Anh = Großbritannien / das Vereinigte Königreich", "Der Big Ben ist in England. Sprichst du Englisch? (Tháp Big Ben ở nước Anh. Bạn có nói tiếng Anh không?)"),
+        (lesson_id, "Polen", "-", "Ba Lan (không dùng mạo từ)", "Mein Freund kommt aus Polen und spricht Polnisch. (Bạn tôi đến từ Ba Lan và nói tiếng Ba Lan.)"),
+        (lesson_id, "Tschechien", "-", "Cộng hòa Séc (không dùng mạo từ)", "Prag liegt in Tschechien. Dort spricht man Tschechisch. (Praha nằm ở Cộng hòa Séc. Ở đó người ta nói tiếng Séc.)"),
+        (lesson_id, "Russland", "-", "nước Nga (không dùng mạo từ)", "Moskau ist in Russland. Anna spricht Russisch. (Moskva ở nước Nga. Anna nói tiếng Nga.)"),
+        (lesson_id, "China", "-", "Trung Quốc (không dùng mạo từ)", "Frau Wang kommt aus China und spricht Chinesisch. (Bà Wang đến từ Trung Quốc và nói tiếng Trung.)"),
+        (lesson_id, "Vietnam", "-", "Việt Nam (không dùng mạo từ)", "Ich komme aus Vietnam und spreche Vietnamesisch. (Tôi đến từ Việt Nam và nói tiếng Việt.)"),
         (lesson_id, "Schweiz", "die", "Thụy Sỹ (aus der / in der Schweiz) (Pl: kein Plural)", "Meine Tante wohnt in der Schweiz. Dort spricht man Deutsch, Französisch und Italienisch. (Dì tôi sống ở Thụy Sỹ. Ở đó người ta nói tiếng Đức, tiếng Pháp và tiếng Ý.)"),
         (lesson_id, "Türkei", "die", "Thổ Nhĩ Kỳ (aus der / in der Türkei) (Pl: kein Plural)", "Er kommt aus der Türkei und spricht Türkisch. (Anh ấy đến từ Thổ Nhĩ Kỳ và nói tiếng Thổ Nhĩ Kỳ.)"),
         (lesson_id, "Slowakei", "die", "Slovakia (aus der / in der Slowakei) (Pl: kein Plural)", "Bratislava liegt in der Slowakei. Man spricht dort Slowakisch. (Bratislava nằm ở Slovakia. Người ta nói tiếng Slovak ở đó.)"),
         (lesson_id, "Iran", "der", "Iran (aus dem / im Iran) (Pl: kein Plural)", "Mein Kollege kommt aus dem Iran. Er spricht Persisch. (Đồng nghiệp của tôi đến từ Iran. Anh ấy nói tiếng Ba Tư.)"),
-        (lesson_id, "USA", "die", "Hợp chủng quốc Hoa Kỳ - Mỹ (aus den / in den USA) (Pl: nur Plural (chỉ có số nhiều); ghi chú: die USA sind...)", "Die Lehrerin kommt aus den USA. (Cô giáo đến từ nước Mỹ.)"),
-        (lesson_id, "Niederlande", "die", "Hà Lan (aus den / in den Niederlanden) (Pl: nur Plural (chỉ có số nhiều); ghi chú: die Niederlande sind...)", "Amsterdam ist in den Niederlanden. (Amsterdam nằm ở Hà Lan.)"),
+        (lesson_id, "USA", "die (Pl.)", "Hợp chủng quốc Hoa Kỳ - Mỹ (aus den / in den USA) (Pl: nur Plural (chỉ có số nhiều, vd: die USA sind...))", "Die Lehrerin kommt aus den USA. (Cô giáo đến từ nước Mỹ.)"),
+        (lesson_id, "Niederlande", "die (Pl.)", "Hà Lan (aus den / in den Niederlanden) (Pl: nur Plural (chỉ có số nhiều, vd: die Niederlande sind...))", "Amsterdam ist in den Niederlanden. (Amsterdam nằm ở Hà Lan.)"),
         (lesson_id, "Sehenswürdigkeit", "die", "danh lam thắng cảnh, điểm tham quan (Pl: die Sehenswürdigkeiten)", "Der Eiffelturm ist eine berühmte Sehenswürdigkeit in Europa. (Tháp Eiffel là một danh lam thắng cảnh nổi tiếng ở châu Âu.)"),
         (lesson_id, "Akropolis", "die", "Thành cổ Akropolis (ở Athen, Griechenland) (Pl: kein Plural)", "Was ist das? – Das ist die Akropolis. Sie liegt in Athen. (Đây là gì? – Đó là thành cổ Akropolis. Nó nằm ở Athen.)"),
         (lesson_id, "Big Ben", "der", "Tháp đồng hồ Big Ben (ở London, England) (Pl: kein Plural)", "Wo ist der Big Ben? – Er ist in London, England. (Tháp Big Ben ở đâu? – Nó ở Luân Đôn, nước Anh.)"),
@@ -874,22 +842,66 @@ def seed_lesson_3():
         (lesson_id, "Brandenburger Tor", "das", "Cổng Brandenburg (ở Berlin, Deutschland) (Pl: kein Plural)", "Das Brandenburger Tor ist in Berlin, Deutschland. (Cổng Brandenburg nằm ở Berlin, nước Đức.)"),
         (lesson_id, "Rote Platz", "der", "Quảng trường Đỏ (ở Moskau, Russland) (Pl: kein Plural)", "Der Rote Platz ist in Moskau. Moskau liegt in Russland. (Quảng trường Đỏ nằm ở Moskva. Moskva nằm ở nước Nga.)"),
         (lesson_id, "Norden", "der", "phía Bắc, miền Bắc (im Norden von + (nằm trong) / nördlich von + (nằm ngoài, phía bắc của)) (Pl: kein Plural)", "Hanoi liegt im Norden von Vietnam. (Hà Nội nằm ở miền Bắc Việt Nam.)"),
-        (lesson_id, "Süden", "der", "phía Nam, miền Nam (im Süden von + (nằm trong) / südlich von + (nằm ngoài, phía nam của)) (Pl: kein Plural)", "Long An liegt im Süden von Vietnam. (Long An nằm ở miền Nam Việt Nam.)"),
+        (lesson_id, "Süden", "der", "phía Nam, miền Nam (im Süden von + (nằm trong) / südlich von + (nằm ngoài, phía nam của)) (Pl: kein Plural)", "Ho-Chi-Minh-Stadt liegt im Süden von Vietnam. (Thành phố Hồ Chí Minh nằm ở miền Nam Việt Nam.)"),
         (lesson_id, "Osten", "der", "phía Đông, miền Đông (im Osten von + (nằm trong) / östlich von + (nằm ngoài, phía đông của)) (Pl: kein Plural)", "Berlin liegt im Osten von Deutschland. (Berlin nằm ở phía Đông nước Đức.)"),
-        (lesson_id, "Westen", "der", "phía Tây, miền Tây (im Westen von + (nằm trong) / westlich von + (nằm ngoài, phía tây của)) (Pl: kein Plural)", "Köln liegt im Westen von Deutschland. (Köln nằm ở phía Tây nước Đức.)"),
+        (lesson_id, "Westen", "der", "phía Tây, miền Tây (im Westen von + (nằm trong) / westlich von + (nằm ngoài, phía tây của)) (Pl: kein Plural)", "Aachen liegt im Westen von Deutschland. (Aachen nằm ở phía Tây nước Đức.)"),
         (lesson_id, "Nordosten", "der", "phía Đông Bắc (im Nordosten von + (nằm trong) / nordöstlich von + (nằm ngoài, phía đông bắc của)) (Pl: kein Plural)", "Hai Phong liegt im Nordosten von Vietnam. (Hải Phòng nằm ở phía Đông Bắc Việt Nam.)"),
-        (lesson_id, "Mitte", "die", "miền Trung, trung tâm (in der Mitte von) (Pl: kein Plural; ghi chú: Plural selten)", "Da Nang liegt in der Mitte von Vietnam. (Đà Nẵng nằm ở miền Trung Việt Nam.)"),
+        (lesson_id, "Mitte", "die", "miền Trung, trung tâm (in der Mitte von) (Pl: kein Plural (rất hiếm dùng số nhiều))", "Da Nang liegt in der Mitte von Vietnam. (Đà Nẵng nằm ở miền Trung Việt Nam.)"),
         (lesson_id, "Landkarte", "die", "bản đồ địa lý (Pl: die Landkarten)", "Wir sehen die Städte auf der Landkarte. (Chúng tôi thấy các thành phố trên bản đồ.)"),
         (lesson_id, "Supermarkt", "der", "siêu thị (im Supermarkt) (Pl: die Supermärkte)", "Ich war gestern im Big-C-Supermarkt. (Hôm qua tôi đã ở siêu thị Big C.)"),
-        (lesson_id, "Theater", "das", "nhà hát (im Theater) (Pl: die Theater)", "Paula war im Theater in Haiphong. (Paula đã ở nhà hát tại Hải Phòng.)"),
+        (lesson_id, "Theater", "das", "nhà hát (im Theater) (Pl: die Theater)", "Paula war im Theater in Hai Phong. (Paula đã ở nhà hát tại Hải Phòng.)"),
         (lesson_id, "Markt", "der", "chợ (auf dem Markt) (Pl: die Märkte)", "Wart ihr schon auf dem Cat-Bi-Markt? (Các bạn đã từng đi chợ Cát Bi chưa?)"),
         (lesson_id, "Meer", "das", "biển (am Meer) (Pl: die Meere)", "Heute sind wir in Do Son am Meer. (Hôm nay chúng tôi đang ở biển tại Đồ Sơn.)"),
         (lesson_id, "Hausaufgabe", "die", "bài tập về nhà (Pl: die Hausaufgaben)", "Er macht Hausaufgaben. (Anh ấy đang làm bài tập về nhà.)"),
-        (lesson_id, "sprechen", "Verb", "nói (ngôn ngữ)", "Ich spreche Vietnamesisch und ein bisschen Deutsch. (Tôi nói tiếng Việt và một chút tiếng Đức.)"),
-        (lesson_id, "liegen", "Verb", "nằm ở, tọa lạc ở", "Hanoi liegt im Norden von Vietnam. (Hà Nội nằm ở miền Bắc Việt Nam.)"),
-        (lesson_id, "sein", "Verb", "thì, là, ở (quá khứ: war / waren)", "Gestern waren wir in Haiphong. (Hôm qua chúng tôi đã ở Hải Phòng.)"),
-        (lesson_id, "haben", "Verb", "có (quá khứ: hatte / hatten)", "Wir hatten viel Spaß in Berlin. (Chúng tôi đã có rất nhiều niềm vui ở Berlin.)")
+        (lesson_id, "sprechen", "Động từ", "nói (ngôn ngữ)", "Ich spreche Vietnamesisch und ein bisschen Deutsch. (Tôi nói tiếng Việt và một chút tiếng Đức.)"),
+        (lesson_id, "liegen", "Động từ", "nằm ở, tọa lạc ở", "Hanoi liegt im Norden von Vietnam. (Hà Nội nằm ở miền Bắc Việt Nam.)"),
+        (lesson_id, "sein", "Động từ", "thì, là, ở (quá khứ: war / waren)", "Gestern waren wir in Hai Phong. (Hôm qua chúng tôi đã ở Hải Phòng.)"),
+        (lesson_id, "haben", "Động từ", "có (quá khứ: hatte / hatten)", "Wir hatten viel Spaß in Berlin. (Chúng tôi đã có rất nhiều niềm vui ở Berlin.)")
     ]
+
+
+def seed_lesson_3():
+    conn = get_connection()
+    cursor = conn.cursor()
+
+    # Đảm bảo bảng exercises có cột extra_data
+    cursor.execute("PRAGMA table_info(exercises);")
+    columns = [col["name"] for col in cursor.fetchall()]
+    if "extra_data" not in columns:
+        cursor.execute("ALTER TABLE exercises ADD COLUMN extra_data TEXT;")
+
+    cursor.execute("SELECT id FROM levels WHERE code = 'A1';")
+    level_a1 = cursor.fetchone()
+    if not level_a1:
+        print("❌ Hãy chạy database.py trước!")
+        return
+    a1_id = level_a1["id"]
+
+    cursor.execute("SELECT id FROM lessons WHERE level_id = ? AND title LIKE 'Bài 3%';", (a1_id,))
+    existing_lesson = cursor.fetchone()
+    fixed_lesson_id = existing_lesson["id"] if existing_lesson else None
+    lesson_id = fixed_lesson_id if fixed_lesson_id else 17
+
+    lesson_title = 'Bài 3: "Städte – Länder – Sprachen: Địa Danh, Phương Hướng & Thì Quá Khứ Đơn (Präteritum)"'
+    grammar_html = build_b3_grammar_html()
+
+    if fixed_lesson_id:
+        cursor.execute("DELETE FROM vocabularies WHERE lesson_id = ?;", (fixed_lesson_id,))
+        cursor.execute("DELETE FROM exercises WHERE lesson_id = ?;", (fixed_lesson_id,))
+        cursor.execute(
+            "UPDATE lessons SET level_id = ?, title = ?, grammar_content = ? WHERE id = ?;",
+            (a1_id, lesson_title, grammar_html, fixed_lesson_id),
+        )
+    else:
+        cursor.execute("""
+            INSERT INTO lessons (id, level_id, title, grammar_content)
+            VALUES (?, ?, ?, ?);
+        """, (lesson_id, a1_id, lesson_title, grammar_html))
+
+    # =========================================================================
+    # NẠP TỪ VỰNG BÀI 3 (42 TỪ VỰNG CHUẨN ĐẶC TẢ)
+    # =========================================================================
+    vocabularies = build_b3_vocabs(lesson_id)
 
     cursor.executemany("""
         INSERT INTO vocabularies (lesson_id, german_word, article, vietnamese_meaning, example_sentence)

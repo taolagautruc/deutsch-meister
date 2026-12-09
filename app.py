@@ -291,6 +291,44 @@ def ensure_db_initialized():
         if need_reseed_b3:
             from lessons.a1.seed_a1_b3 import seed_lesson_3
             seed_lesson_3()
+        elif row_b3:
+            b3_id = row_b3["id"]
+            cursor.execute("SELECT grammar_content FROM lessons WHERE id = ?;", (b3_id,))
+            b3_row = cursor.fetchone()
+            b3_gc = (b3_row["grammar_content"] or "") if b3_row else ""
+            if (
+                b3_row
+                and (
+                    'westlich von</b> Frankfurt' in b3_gc
+                    or 'Lang Son liegt' not in b3_gc
+                    or 'Rätoromanisch' not in b3_gc
+                    or 'Liebe Anna, lieber Marc,' not in b3_gc
+                    or 'er/sie/es hatte, wir hatten, ihr hattet, sie/Sie hatten' not in b3_gc
+                )
+            ):
+                from lessons.a1.seed_a1_b3 import build_b3_grammar_html
+                cursor.execute("UPDATE lessons SET grammar_content = ? WHERE id = ?;", (build_b3_grammar_html(), b3_id))
+                conn.commit()
+            cursor.execute(
+                """
+                SELECT COUNT(*) as cnt FROM vocabularies
+                WHERE lesson_id = ? AND (
+                    article = 'Verb'
+                    OR article = '—'
+                    OR (german_word IN ('USA', 'Niederlande') AND article != 'die (Pl.)')
+                    OR (german_word = 'Mitte' AND vietnamese_meaning LIKE '%Plural selten%')
+                );
+                """,
+                (b3_id,),
+            )
+            if cursor.fetchone()["cnt"] > 0:
+                from lessons.a1.seed_a1_b3 import build_b3_vocabs
+                cursor.execute("DELETE FROM vocabularies WHERE lesson_id = ?;", (b3_id,))
+                cursor.executemany(
+                    "INSERT INTO vocabularies (lesson_id, german_word, article, vietnamese_meaning, example_sentence) VALUES (?, ?, ?, ?, ?);",
+                    build_b3_vocabs(b3_id),
+                )
+                conn.commit()
 
         cursor.execute("SELECT id FROM lessons WHERE title LIKE 'Bài 4%' LIMIT 1;")
         row_b4 = cursor.fetchone()
