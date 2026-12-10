@@ -8,38 +8,9 @@ if BASE_DIR not in sys.path:
 
 from database import get_connection
 
-def seed_lesson_4():
-    conn = get_connection()
-    cursor = conn.cursor()
 
-    # Đảm bảo bảng exercises có cột extra_data
-    cursor.execute("PRAGMA table_info(exercises);")
-    columns = [col["name"] for col in cursor.fetchall()]
-    if "extra_data" not in columns:
-        cursor.execute("ALTER TABLE exercises ADD COLUMN extra_data TEXT;")
-
-    cursor.execute("SELECT id FROM levels WHERE code = 'A1';")
-    level_a1 = cursor.fetchone()
-    if not level_a1:
-        print("❌ Hãy chạy database.py trước!")
-        return
-    a1_id = level_a1["id"]
-
-    cursor.execute("SELECT id FROM lessons WHERE level_id = ? AND title LIKE 'Bài 4%';", (a1_id,))
-    existing_lesson = cursor.fetchone()
-    lesson_id = existing_lesson["id"] if existing_lesson else 18
-
-    # Xóa dữ liệu cũ của Bài 4 để cập nhật sạch sẽ
-    cursor.execute("DELETE FROM vocabularies WHERE lesson_id = ?;", (lesson_id,))
-    cursor.execute("DELETE FROM exercises WHERE lesson_id = ?;", (lesson_id,))
-    cursor.execute("DELETE FROM lessons WHERE id = ?;", (lesson_id,))
-
-    lesson_title = 'Bài 4: "Menschen und Häuser - Nhà Ở, Cách 1 Nominativ / Cách 4 Akkusativ & Mạo Từ Sở Hữu"'
-
-    # =========================================================================
-    # NỘI DUNG LÝ THUYẾT CHI TIẾT (7 HỌC PHẦN CHUẨN ĐẶC TẢ - KHÔNG LINK YOUTUBE)
-    # =========================================================================
-    grammar_html = """
+def build_b4_grammar_html():
+    return """
     <div class="space-y-8 text-slate-700 leading-relaxed">
         <!-- BANNER TỔNG QUAN BÀI 4 DEUTSCHMEISTER -->
         <div class="p-6 sm:p-8 rounded-3xl bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 text-white shadow-xl border border-slate-800 relative overflow-hidden">
@@ -56,7 +27,7 @@ def seed_lesson_4():
                     Menschen und Häuser • Nhà Ở, Cách 1 (Nominativ) vs. Cách 4 (Akkusativ) & Mạo Từ Sở Hữu
                 </h3>
                 <p class="text-slate-300 text-xs sm:text-sm leading-relaxed max-w-4xl">
-                    <b>Mục tiêu bài học:</b> Làm chủ toàn diện danh từ không gian sống (nhà ở, các phòng <i>-zimmer</i>, đồ nội thất và 9 cặp tính từ đối lập); thấu hiểu bản chất ngữ pháp của <b>Cách 1 (Nominativ - Chủ ngữ)</b> và <b>Cách 4 (Akkusativ - Tân ngữ trực tiếp)</b>; nắm vững <i>Quy luật Vàng</i>: 90% mạo từ giữ nguyên, chỉ duy nhất giống đực (<b>der</b>) đổi sang đuôi <b>-en</b> (<i>den, einen, keinen</i>); làm chủ hệ thống <b>Mạo từ sở hữu (Possessivartikel)</b> theo 9 ngôi nhân xưng và quy tắc lược bỏ chữ <i>e</i> của ngôi <i>ihr → eure / euren</i>; giải mã ngữ pháp bức thư kinh điển của Julia gửi Claudia và tự tin miêu tả trọn vẹn ngôi nhà của bạn.
+                    <b>Mục tiêu bài học:</b> Làm chủ toàn diện danh từ không gian sống (nhà ở, các phòng <i>-zimmer</i>, đồ nội thất và 9 cặp tính từ đối lập); thấu hiểu bản chất ngữ pháp của <b>Cách 1 (Nominativ - Chủ ngữ)</b> và <b>Cách 4 (Akkusativ - Tân ngữ trực tiếp)</b>; nắm vững <i>Quy luật Vàng</i>: 3/4 nhóm giống (giống cái <b>die</b>, giống trung <b>das</b> và số nhiều) giữ nguyên, chỉ duy nhất giống đực (<b>der</b>) đổi sang đuôi <b>-en</b> (<i>den, einen, keinen</i>); làm chủ hệ thống <b>Mạo từ sở hữu (Possessivartikel)</b> theo 9 ngôi nhân xưng và quy tắc lược bỏ chữ <i>e</i> của ngôi <i>ihr → eure / euren</i>; giải mã ngữ pháp bức thư kinh điển của Julia gửi Claudia và tự tin miêu tả trọn vẹn ngôi nhà của bạn.
                 </p>
             </div>
         </div>
@@ -142,7 +113,7 @@ def seed_lesson_4():
                     </div>
                     <ul class="space-y-2 text-slate-800">
                         <li class="flex items-start justify-between gap-1">
-                            <div><b>das Haus</b> <span class="text-slate-500 text-xs">(Pl: die Häuser)</span><br><span class="text-xs text-slate-600">Ngôi nhà (biến âm au→äu + er)</span></div>
+                            <div><b>das Haus</b> <span class="text-slate-500 text-xs">(Pl: die Häuser)</span><br><span class="text-xs text-slate-600">Ngôi nhà (biến âm au → äu + -er)</span></div>
                             <button onclick="speakGerman('das Haus')" class="p-1 rounded bg-emerald-100 hover:bg-emerald-200 text-xs cursor-pointer">🔊</button>
                         </li>
                         <li class="flex items-start justify-between gap-1">
@@ -311,11 +282,16 @@ def seed_lesson_4():
 
             <!-- Khung bức thư nguyên văn -->
             <div class="p-5 rounded-2xl bg-amber-50/60 border border-amber-200 space-y-3 font-serif">
-                <div class="text-amber-900 font-bold text-sm uppercase tracking-wider font-sans">✉️ Bức Thư Nguyên Văn (Văn Bản Chuẩn Trên Bảng):</div>
+                <div class="flex items-center justify-between flex-wrap gap-2 font-sans">
+                    <div class="text-amber-900 font-bold text-sm uppercase tracking-wider">✉️ Bức Thư Nguyên Văn (Văn Bản Chuẩn Trên Bảng):</div>
+                    <button onclick="speakGerman('Liebe Claudia, wir haben ein Haus. Unser Haus ist sehr alt und hat 5 Zimmer. Oben gibt es einen Balkon. Das Wohnzimmer ist groß, aber ich finde die Küche zu klein. Das Haus hat einen Flur. Er ist lang und dunkel. Wir haben auch einen Garten. Ich finde den Garten sehr schön. Viele Grüße, Julia')" class="px-3 py-1.5 rounded-xl bg-amber-600 text-white font-bold text-xs hover:bg-amber-700 transition flex items-center gap-1.5 cursor-pointer shrink-0">
+                        🔊 Nghe toàn bộ bức thư
+                    </button>
+                </div>
                 <div class="text-slate-800 text-sm sm:text-base leading-relaxed pl-2 border-l-4 border-amber-400">
                     <p><i>Liebe Claudia,</i></p>
                     <p class="pt-1.5">
-                        <i>Wir haben <b>ein</b> Haus. Unser Haus ist sehr alt und hat 5 Zimmer. Oben gibt es <b>einen</b> Balkon. Das Wohnzimmer ist groß, aber ich finde <b>die</b> Küche <b>zu klein</b>. Das Haus hat <b>einen</b> Flur. Er ist lang und dunkel. Wir haben auch <b>einen</b> Garten. Ich finde <b>den</b> Garten sehr schön.</i>
+                        <i>wir haben <b>ein</b> Haus. Unser Haus ist sehr alt und hat 5 Zimmer. Oben gibt es <b>einen</b> Balkon. Das Wohnzimmer ist groß, aber ich finde <b>die</b> Küche <b>zu klein</b>. Das Haus hat <b>einen</b> Flur. Er ist lang und dunkel. Wir haben auch <b>einen</b> Garten. Ich finde <b>den</b> Garten sehr schön.</i>
                     </p>
                     <p class="pt-2"><i>Viele Grüße<br>Julia</i></p>
                 </div>
@@ -341,8 +317,8 @@ def seed_lesson_4():
                         <span class="pl-5 text-slate-600 block"><i>"...aber ich finde <b>die</b> Küche <b>zu klein</b>."</i> → Căn bếp là giống cái xác định (<i>die Küche</i>), giữ nguyên ở Akkusativ. Phó từ <b>zu + tính từ</b> (<i>zu klein, zu teuer, zu laut</i>) mang sắc thái phàn nàn: "quá mức mong muốn".</span>
                     </li>
                     <li>
-                        <b>Đại từ nhân xưng thay thế danh từ theo giống (Er / Sie / Es):</b><br>
-                        <span class="pl-5 text-slate-600 block"><i>"Das Haus hat <b>einen Flur</b>. <b>Er</b> ist lang und dunkel."</i> → Đại từ <b>Er</b> ở câu sau thay thế trực tiếp cho danh từ giống đực <i>der Flur</i> (trong tiếng Đức: <i>der → Er, die → Sie, das → Es</i>).</span>
+                        <b>Đại từ nhân xưng thay thế danh từ theo giống (er / sie / es):</b><br>
+                        <span class="pl-5 text-slate-600 block"><i>"Das Haus hat <b>einen Flur</b>. <b>Er</b> ist lang und dunkel."</i> → Đại từ <b>Er</b> ở câu sau thay thế trực tiếp cho danh từ giống đực <i>der Flur</i> (trong tiếng Đức: <i>der → er, die → sie, das → es</i>).</span>
                     </li>
                     <li>
                         <b>Sự biến đổi kinh điển: "einen Garten" (lần 1) → "den Garten" (lần 2):</b><br>
@@ -356,7 +332,7 @@ def seed_lesson_4():
         <div class="p-6 rounded-3xl bg-white border border-slate-200 shadow-sm space-y-5">
             <div class="flex items-center gap-3">
                 <span class="w-8 h-8 rounded-xl bg-teal-100 text-teal-700 flex items-center justify-center font-bold text-sm">4</span>
-                <h4 class="text-lg font-bold text-slate-900">Bảng Ma Trận Toàn Diện: Mạo Từ Sở Hữu Theo 9 Ngôi Nhân Xưng</h4>
+                <h4 class="text-lg font-bold text-slate-900">Bảng Ma Trận Toàn Diện: Mạo Từ Sở Hữu Theo 9 Ngôi Nhân Xưng (Cách 1 – Nominativ)</h4>
             </div>
 
             <p class="text-xs sm:text-sm text-slate-600">
@@ -500,7 +476,7 @@ def seed_lesson_4():
                             <td class="p-3 font-bold">der Stuhl</td>
                             <td class="p-3 text-slate-500">die Stühle</td>
                             <td class="p-3 font-mono font-bold text-rose-700">einen Stuhl / den Stuhl</td>
-                            <td class="p-3">Cái ghế (biến âm u→ü + e)</td>
+                            <td class="p-3">Cái ghế (biến âm u → ü + -e)</td>
                         </tr>
                         <tr class="bg-blue-50/20">
                             <td class="p-3 font-bold text-blue-700">🔵 Đực</td>
@@ -514,7 +490,7 @@ def seed_lesson_4():
                             <td class="p-3 font-bold">der Teppich</td>
                             <td class="p-3 text-slate-500">die Teppiche</td>
                             <td class="p-3 font-mono font-bold text-rose-700">einen Teppich / den Teppich</td>
-                            <td class="p-3">Tấm thảm (đuôi -ich là der)</td>
+                            <td class="p-3">Tấm thảm (đuôi -ich thường là der)</td>
                         </tr>
                         <tr class="bg-blue-50/20">
                             <td class="p-3 font-bold text-blue-700">🔵 Đực</td>
@@ -527,35 +503,35 @@ def seed_lesson_4():
                             <td class="p-3 font-bold text-rose-700">🔴 Cái</td>
                             <td class="p-3 font-bold">die Lampe</td>
                             <td class="p-3 text-slate-500">die Lampen</td>
-                            <td class="p-3 font-mono font-bold text-slate-700">eine Lampe</td>
+                            <td class="p-3 font-mono font-bold text-slate-700">eine Lampe / die Lampe</td>
                             <td class="p-3">Cây đèn</td>
                         </tr>
                         <tr class="bg-rose-50/20">
                             <td class="p-3 font-bold text-rose-700">🔴 Cái</td>
                             <td class="p-3 font-bold">die Spüle</td>
                             <td class="p-3 text-slate-500">die Spülen</td>
-                            <td class="p-3 font-mono font-bold text-slate-700">eine Spüle</td>
+                            <td class="p-3 font-mono font-bold text-slate-700">eine Spüle / die Spüle</td>
                             <td class="p-3">Bồn rửa bát</td>
                         </tr>
                         <tr class="bg-emerald-50/20">
                             <td class="p-3 font-bold text-emerald-700">🟢 Trung</td>
                             <td class="p-3 font-bold">das Bett</td>
                             <td class="p-3 text-slate-500">die Betten</td>
-                            <td class="p-3 font-mono font-bold text-slate-700">ein Bett</td>
+                            <td class="p-3 font-mono font-bold text-slate-700">ein Bett / das Bett</td>
                             <td class="p-3">Chiếc giường</td>
                         </tr>
                         <tr class="bg-emerald-50/20">
                             <td class="p-3 font-bold text-emerald-700">🟢 Trung</td>
                             <td class="p-3 font-bold">das Regal / Bücherregal</td>
                             <td class="p-3 text-slate-500">die Regale / die Bücherregale</td>
-                            <td class="p-3 font-mono font-bold text-slate-700">ein Regal / ein Bücherregal</td>
+                            <td class="p-3 font-mono font-bold text-slate-700">ein Regal / das Regal • ein Bücherregal / das Bücherregal</td>
                             <td class="p-3">Cái giá / Kệ sách</td>
                         </tr>
                         <tr class="bg-emerald-50/20">
                             <td class="p-3 font-bold text-emerald-700">🟢 Trung</td>
                             <td class="p-3 font-bold">das Sofa</td>
                             <td class="p-3 text-slate-500">die Sofas</td>
-                            <td class="p-3 font-mono font-bold text-slate-700">ein Sofa</td>
+                            <td class="p-3 font-mono font-bold text-slate-700">ein Sofa / das Sofa</td>
                             <td class="p-3">Ghế sofa</td>
                         </tr>
                         <tr class="bg-purple-50/20">
@@ -563,7 +539,7 @@ def seed_lesson_4():
                             <td class="p-3 font-bold">die Möbel</td>
                             <td class="p-3 text-slate-500">die Möbel (Pl.)</td>
                             <td class="p-3 font-mono font-bold text-slate-700">Möbel / die Möbel</td>
-                            <td class="p-3">Đồ nội thất (luôn dùng số nhiều)</td>
+                            <td class="p-3">Đồ nội thất (thường chỉ dùng ở số nhiều; 1 món đồ = das Möbelstück)</td>
                         </tr>
                     </tbody>
                 </table>
@@ -659,15 +635,9 @@ def seed_lesson_4():
     </div>
     """
 
-    cursor.execute("""
-        INSERT INTO lessons (id, level_id, title, grammar_content)
-        VALUES (?, ?, ?, ?);
-    """, (lesson_id, a1_id, lesson_title, grammar_html))
 
-    # =========================================================================
-    # DANH SÁCH TỪ VỰNG BÀI 4 (48 TỪ VỰNG CHUẨN ĐẶC TẢ)
-    # =========================================================================
-    vocabularies = [
+def build_b4_vocabs(lesson_id):
+    return [
         (lesson_id, "Garten", "der", "khu vườn (Pl: die Gärten)", "Wir haben einen Garten. Ich finde den Garten sehr schön. (Chúng tôi có một khu vườn. Tôi thấy khu vườn rất đẹp.)"),
         (lesson_id, "Balkon", "der", "ban công (Pl: die Balkone)", "Oben gibt es einen Balkon. (Ở phía trên có một ban công.)"),
         (lesson_id, "Flur", "der", "hành lang (Pl: die Flure)", "Das Haus hat einen Flur. Er ist lang und dunkel. (Ngôi nhà có một hành lang. Nó dài và tối.)"),
@@ -697,31 +667,81 @@ def seed_lesson_4():
         (lesson_id, "Spiegel", "der", "cái gương (Pl: die Spiegel)", "Im Bad gibt es einen Spiegel. (Trong phòng tắm có một cái gương.)"),
         (lesson_id, "Fernseher", "der", "chiếc tivi (Pl: die Fernseher)", "Das Wohnzimmer hat einen Fernseher. (Phòng khách có một chiếc tivi.)"),
         (lesson_id, "Lampe", "die", "cây đèn (Pl: die Lampen)", "Ich kaufe eine Lampe. (Tôi mua một cây đèn.)"),
-        (lesson_id, "Spüle", "die", "bồn rửa bát (Pl: die Spülen)", "Die Küche hat một bồn rửa bát/eine Spüle... (Phòng bếp có một bồn rửa bát.)") if False else (lesson_id, "Spüle", "die", "bồn rửa bát (Pl: die Spülen)", "Die Küche hat eine Spüle. (Phòng bếp có một bồn rửa bát.)"),
+        (lesson_id, "Spüle", "die", "bồn rửa bát (Pl: die Spülen)", "Die Küche hat eine Spüle. (Phòng bếp có một bồn rửa bát.)"),
         (lesson_id, "Bett", "das", "chiếc giường (Pl: die Betten)", "Mein Schlafzimmer hat ein Bett. (Phòng ngủ của tôi có một chiếc giường.)"),
         (lesson_id, "Regal", "das", "cái kệ / giá (Pl: die Regale)", "Wir haben ein Regal. (Chúng tôi có một cái kệ.)"),
         (lesson_id, "Bücherregal", "das", "kệ sách / giá sách (Pl: die Bücherregale)", "Das Wohnzimmer hat ein Bücherregal. (Phòng khách có một chiếc kệ sách.)"),
         (lesson_id, "Sofa", "das", "ghế sofa (Pl: die Sofas)", "Ich finde das Sofa ein bisschen altmodisch. (Tôi thấy chiếc ghế sofa hơi lỗi thời một chút.)"),
-        (lesson_id, "Möbel", "die (Pl.)", "đồ nội thất (luôn dùng số nhiều: die Möbel)", "Die Möbel sind neu. (Đồ nội thất thì mới.)"),
-        (lesson_id, "hell", "Adj.", "sáng sủa", "Mein Arbeitszimmer ist hell. (Phòng làm việc của tôi sáng sủa.)"),
-        (lesson_id, "dunkel", "Adj.", "tối tăm", "Der Flur ist dunkel. (Hành lang thì tối tăm.)"),
-        (lesson_id, "groß", "Adj.", "to, lớn, rộng", "Das Wohnzimmer ist groß. (Phòng khách thì rộng lớn.)"),
-        (lesson_id, "klein", "Adj.", "nhỏ, hẹp", "Die Küche ist zu klein. (Căn bếp thì quá nhỏ.)"),
-        (lesson_id, "ruhig", "Adj.", "yên tĩnh, thanh bình", "Mein Zimmer ist sehr ruhig. (Phòng của tôi rất yên tĩnh.)"),
-        (lesson_id, "laut", "Adj.", "ồn ào, ầm ĩ", "Die Straße ist sehr laut. (Con đường thì rất ồn ào.)"),
-        (lesson_id, "lang", "Adj.", "dài", "Der Flur ist lang und dunkel. (Hành lang thì dài và tối.)"),
-        (lesson_id, "kurz", "Adj.", "ngắn", "Der Weg ist kurz. (Quãng đường thì ngắn.)"),
-        (lesson_id, "neu", "Adj.", "mới", "Die Möbel sind neu. (Đồ nội thất thì mới.)"),
-        (lesson_id, "alt", "Adj.", "cũ, lâu năm, già", "Unser Haus ist sehr alt. (Ngôi nhà của chúng tôi rất cũ.)"),
-        (lesson_id, "billig", "Adj.", "rẻ", "Das Zimmer hier ist billig. (Căn phòng ở đây thì rẻ.)"),
-        (lesson_id, "teuer", "Adj.", "đắt đỏ", "Die Wohnung ist teuer. (Căn hộ thì đắt đỏ.)"),
-        (lesson_id, "schön", "Adj.", "đẹp", "Ich finde den Garten schön. (Tôi thấy khu vườn đẹp.)"),
-        (lesson_id, "hässlich", "Adj.", "xấu xí", "Der alte Schrank ist hässlich. (Chiếc tủ cũ thì xấu xí.)"),
-        (lesson_id, "modern", "Adj.", "hiện đại", "Das Wohnzimmer ist modern. (Phòng khách thì hiện đại.)"),
-        (lesson_id, "altmodisch", "Adj.", "lỗi thời, kiểu cũ", "Ich finde das Sofa ein bisschen altmodisch. (Tôi thấy chiếc ghế sofa hơi lỗi thời một chút.)"),
-        (lesson_id, "gemütlich", "Adj.", "ấm cúng, thoải mái", "Mein Schlafzimmer ist gemütlich. (Phòng ngủ của tôi thì ấm cúng.)"),
-        (lesson_id, "ungemütlich", "Adj.", "không ấm cúng, khó chịu", "Der Flur ist dunkel und ungemütlich. (Hành lang tối và không ấm cúng.)")
+        (lesson_id, "Möbel", "die (Pl.)", "đồ nội thất (thường chỉ dùng ở số nhiều; 1 món đồ = das Möbelstück)", "Die Möbel sind neu. (Đồ nội thất thì mới.)"),
+        (lesson_id, "hell", "Tính từ", "sáng sủa", "Mein Arbeitszimmer ist hell. (Phòng làm việc của tôi sáng sủa.)"),
+        (lesson_id, "dunkel", "Tính từ", "tối tăm", "Der Flur ist dunkel. (Hành lang thì tối tăm.)"),
+        (lesson_id, "groß", "Tính từ", "to, lớn, rộng", "Das Wohnzimmer ist groß. (Phòng khách thì rộng lớn.)"),
+        (lesson_id, "klein", "Tính từ", "nhỏ, hẹp", "Die Küche ist zu klein. (Căn bếp thì quá nhỏ.)"),
+        (lesson_id, "ruhig", "Tính từ", "yên tĩnh, thanh bình", "Mein Zimmer ist sehr ruhig. (Phòng của tôi rất yên tĩnh.)"),
+        (lesson_id, "leise", "Tính từ", "nhỏ tiếng, êm ái", "Die Musik ist sehr leise. (Âm nhạc rất nhỏ tiếng / êm dịu.)"),
+        (lesson_id, "laut", "Tính từ", "ồn ào, ầm ĩ", "Die Straße ist sehr laut. (Con đường thì rất ồn ào.)"),
+        (lesson_id, "lang", "Tính từ", "dài", "Der Flur ist lang und dunkel. (Hành lang thì dài và tối.)"),
+        (lesson_id, "kurz", "Tính từ", "ngắn", "Der Weg ist kurz. (Quãng đường thì ngắn.)"),
+        (lesson_id, "neu", "Tính từ", "mới", "Die Möbel sind neu. (Đồ nội thất thì mới.)"),
+        (lesson_id, "alt", "Tính từ", "cũ, lâu năm, già", "Unser Haus ist sehr alt. (Ngôi nhà của chúng tôi rất cũ.)"),
+        (lesson_id, "billig", "Tính từ", "rẻ", "Das Zimmer hier ist billig. (Căn phòng ở đây thì rẻ.)"),
+        (lesson_id, "günstig", "Tính từ", "giá phải chăng, hợp lý", "Die Wohnung ist hell und günstig. (Căn hộ vừa sáng sủa vừa có giá phải chăng.)"),
+        (lesson_id, "teuer", "Tính từ", "đắt đỏ", "Die Wohnung ist teuer. (Căn hộ thì đắt đỏ.)"),
+        (lesson_id, "schön", "Tính từ", "đẹp", "Ich finde den Garten schön. (Tôi thấy khu vườn đẹp.)"),
+        (lesson_id, "hässlich", "Tính từ", "xấu xí", "Der alte Schrank ist hässlich. (Chiếc tủ cũ thì xấu xí.)"),
+        (lesson_id, "modern", "Tính từ", "hiện đại", "Das Wohnzimmer ist modern. (Phòng khách thì hiện đại.)"),
+        (lesson_id, "altmodisch", "Tính từ", "lỗi thời, kiểu cũ", "Ich finde das Sofa ein bisschen altmodisch. (Tôi thấy chiếc ghế sofa hơi lỗi thời một chút.)"),
+        (lesson_id, "gemütlich", "Tính từ", "ấm cúng, thoải mái", "Mein Schlafzimmer ist gemütlich. (Phòng ngủ của tôi thì ấm cúng.)"),
+        (lesson_id, "ungemütlich", "Tính từ", "không ấm cúng, khó chịu", "Der Flur ist dunkel und ungemütlich. (Hành lang tối và không ấm cúng.)"),
+        (lesson_id, "finden", "Động từ", "thấy, nhận thấy (+ Akkusativ)", "Ich finde den Garten sehr schön. (Tôi thấy khu vườn rất đẹp.)"),
+        (lesson_id, "brauchen", "Động từ", "cần (+ Akkusativ)", "Ich brauche einen Tisch và/und... -> Ich brauche einen Tisch und einen Stuhl. (Tôi cần một cái bàn và một cái ghế.)") if False else (lesson_id, "brauchen", "Động từ", "cần (+ Akkusativ)", "Ich brauche einen Tisch und einen Stuhl. (Tôi cần một cái bàn và một cái ghế.)"),
+        (lesson_id, "suchen", "Động từ", "tìm kiếm (+ Akkusativ)", "Wir suchen eine Wohnung in Berlin. (Chúng tôi đang tìm một căn hộ ở Berlin.)"),
+        (lesson_id, "kaufen", "Động từ", "mua (+ Akkusativ)", "Er kauft einen Schrank und eine Lampe. (Anh ấy mua một chiếc tủ và một cây đèn.)")
     ]
+
+
+def seed_lesson_4():
+    conn = get_connection()
+    cursor = conn.cursor()
+
+    # Đảm bảo bảng exercises có cột extra_data
+    cursor.execute("PRAGMA table_info(exercises);")
+    columns = [col["name"] for col in cursor.fetchall()]
+    if "extra_data" not in columns:
+        cursor.execute("ALTER TABLE exercises ADD COLUMN extra_data TEXT;")
+
+    cursor.execute("SELECT id FROM levels WHERE code = 'A1';")
+    level_a1 = cursor.fetchone()
+    if not level_a1:
+        print("❌ Hãy chạy database.py trước!")
+        return
+    a1_id = level_a1["id"]
+
+    cursor.execute("SELECT id FROM lessons WHERE level_id = ? AND title LIKE 'Bài 4%';", (a1_id,))
+    existing_lesson = cursor.fetchone()
+    fixed_lesson_id = existing_lesson["id"] if existing_lesson else None
+    lesson_id = fixed_lesson_id if fixed_lesson_id else 18
+
+    lesson_title = 'Bài 4: "Menschen und Häuser - Nhà Ở, Cách 1 Nominativ / Cách 4 Akkusativ & Mạo Từ Sở Hữu"'
+    grammar_html = build_b4_grammar_html()
+
+    if fixed_lesson_id:
+        cursor.execute("DELETE FROM vocabularies WHERE lesson_id = ?;", (fixed_lesson_id,))
+        cursor.execute("DELETE FROM exercises WHERE lesson_id = ?;", (fixed_lesson_id,))
+        cursor.execute(
+            "UPDATE lessons SET level_id = ?, title = ?, grammar_content = ? WHERE id = ?;",
+            (a1_id, lesson_title, grammar_html, fixed_lesson_id),
+        )
+    else:
+        cursor.execute("""
+            INSERT INTO lessons (id, level_id, title, grammar_content)
+            VALUES (?, ?, ?, ?);
+        """, (lesson_id, a1_id, lesson_title, grammar_html))
+
+    # =========================================================================
+    # DANH SÁCH TỪ VỰNG BÀI 4 (59 TỪ VỰNG CHUẨN ĐẶC TẢ)
+    # =========================================================================
+    vocabularies = build_b4_vocabs(lesson_id)
 
     cursor.executemany("""
         INSERT INTO vocabularies (lesson_id, german_word, article, vietnamese_meaning, example_sentence)

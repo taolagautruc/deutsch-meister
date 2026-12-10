@@ -211,7 +211,8 @@
                                 <button id="vocab-filter-noart-btn" data-filter="no_article" onclick="filterVocab('no_article')" style="display:none" class="vocab-filter-btn px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 border border-slate-300 hover:bg-slate-200 transition cursor-pointer">Không mạo từ (-)</button>
                                 <button id="vocab-filter-nursg-btn" data-filter="nur_sg" onclick="filterVocab('nur_sg')" style="display:none" class="vocab-filter-btn px-2.5 py-1 rounded-lg bg-amber-50 text-amber-700 border border-amber-200 hover:bg-amber-100 transition cursor-pointer">nur Sg.</button>
                                 <button id="vocab-filter-nurpl-btn" data-filter="nur_pl" onclick="filterVocab('nur_pl')" style="display:none" class="vocab-filter-btn px-2.5 py-1 rounded-lg bg-teal-50 text-teal-700 border border-teal-200 hover:bg-teal-100 transition cursor-pointer">nur Pl.</button>
-                                <button id="vocab-filter-extra-btn" data-filter="verb" onclick="filterVocab('verb')" class="vocab-filter-btn px-2.5 py-1 rounded-lg bg-purple-50 text-purple-700 border border-purple-200 hover:bg-purple-100 transition cursor-pointer">Verb (Động từ)</button>
+                                <button id="vocab-filter-extra-btn" data-filter="verb" onclick="filterVocab('verb')" style="display:none" class="vocab-filter-btn px-2.5 py-1 rounded-lg bg-purple-50 text-purple-700 border border-purple-200 hover:bg-purple-100 transition cursor-pointer">Động từ</button>
+                                <button id="vocab-filter-adj-btn" data-filter="adj" onclick="filterVocab('adj')" style="display:none" class="vocab-filter-btn px-2.5 py-1 rounded-lg bg-amber-50 text-amber-700 border border-amber-200 hover:bg-amber-100 transition cursor-pointer">Tính từ</button>
                                 <button id="vocab-filter-misc-btn" data-filter="misc" onclick="filterVocab('misc')" style="display:none" class="vocab-filter-btn px-2.5 py-1 rounded-lg bg-amber-50 text-amber-700 border border-amber-200 hover:bg-amber-100 transition cursor-pointer">Giới từ &amp; Trạng từ</button>
                             </div>
                         </div>
@@ -1525,6 +1526,7 @@
             });
 
             const extraBtn = document.getElementById('vocab-filter-extra-btn');
+            const adjBtn = document.getElementById('vocab-filter-adj-btn');
             const miscBtn = document.getElementById('vocab-filter-misc-btn');
             const hasVerbs = currentLesson.vocabularies.some(v => v.article === 'Verb' || v.article === 'Modalverb' || v.article === 'Động từ');
             const hasAdjs = currentLesson.vocabularies.some(v => v.article === 'Adj.' || v.article === 'Adjektiv' || v.article === 'Tính từ');
@@ -1536,28 +1538,16 @@
             const hasMisc = currentLesson.vocabularies.some(isMiscVocab);
 
             if (extraBtn) {
-                if (hasAdjs && !hasVerbs) {
-                    extraBtn.innerText = 'Adj. (Tính từ)';
-                    extraBtn.setAttribute('data-filter', 'adj');
-                    extraBtn.onclick = () => filterVocab('adj');
-                    extraBtn.style.display = 'inline-block';
-                } else if (hasVerbs && !hasAdjs) {
-                    extraBtn.innerText = 'Verb (Động từ)';
-                    extraBtn.setAttribute('data-filter', 'verb');
-                    extraBtn.onclick = () => filterVocab('verb');
-                    extraBtn.style.display = 'inline-block';
-                } else if (hasVerbs && hasAdjs) {
-                    extraBtn.innerText = 'Verb / Adj.';
-                    extraBtn.setAttribute('data-filter', 'other');
-                    extraBtn.onclick = () => filterVocab('other');
-                    extraBtn.style.display = 'inline-block';
-                } else {
-                    extraBtn.style.display = 'none';
-                }
+                extraBtn.innerText = 'Động từ';
+                extraBtn.setAttribute('data-filter', 'verb');
+                extraBtn.onclick = () => filterVocab('verb');
+                extraBtn.style.display = hasVerbs ? 'inline-block' : 'none';
+            }
+            if (adjBtn) {
+                adjBtn.style.display = hasAdjs ? 'inline-block' : 'none';
             }
             if (miscBtn) {
-                const showMisc = hasMisc && !(hasVerbs && hasAdjs);
-                miscBtn.style.display = showMisc ? 'inline-block' : 'none';
+                miscBtn.style.display = hasMisc ? 'inline-block' : 'none';
             }
 
             const list = currentLesson.vocabularies.filter(v => {

@@ -363,6 +363,46 @@ def ensure_db_initialized():
         if need_reseed_b4:
             from lessons.a1.seed_a1_b4 import seed_lesson_4
             seed_lesson_4()
+        elif row_b4:
+            b4_id = row_b4["id"]
+            cursor.execute("SELECT grammar_content FROM lessons WHERE id = ?;", (b4_id,))
+            b4_row = cursor.fetchone()
+            b4_gc = (b4_row["grammar_content"] or "") if b4_row else ""
+            if (
+                b4_row
+                and (
+                    '90% mạo từ giữ nguyên' in b4_gc
+                    or '<i>Wir haben <b>ein</b> Haus.' in b4_gc
+                    or 'thay thế danh từ theo giống (Er / Sie / Es)' in b4_gc
+                    or 'Nghe toàn bộ bức thư' not in b4_gc
+                    or '(Cách 1 – Nominativ)' not in b4_gc
+                    or 'das Möbelstück' not in b4_gc
+                )
+            ):
+                from lessons.a1.seed_a1_b4 import build_b4_grammar_html
+                cursor.execute("UPDATE lessons SET grammar_content = ? WHERE id = ?;", (build_b4_grammar_html(), b4_id))
+                conn.commit()
+            cursor.execute(
+                """
+                SELECT COUNT(*) as cnt FROM vocabularies
+                WHERE lesson_id = ? AND (
+                    article = 'Adj.'
+                    OR (german_word = 'Möbel' AND vietnamese_meaning NOT LIKE '%das Möbelstück%')
+                );
+                """,
+                (b4_id,),
+            )
+            has_old_b4_vocab = cursor.fetchone()["cnt"] > 0
+            cursor.execute("SELECT COUNT(*) as cnt FROM vocabularies WHERE lesson_id = ? AND german_word IN ('leise', 'günstig', 'finden', 'brauchen', 'suchen', 'kaufen');", (b4_id,))
+            has_new_b4_vocab = cursor.fetchone()["cnt"] == 6
+            if has_old_b4_vocab or not has_new_b4_vocab:
+                from lessons.a1.seed_a1_b4 import build_b4_vocabs
+                cursor.execute("DELETE FROM vocabularies WHERE lesson_id = ?;", (b4_id,))
+                cursor.executemany(
+                    "INSERT INTO vocabularies (lesson_id, german_word, article, vietnamese_meaning, example_sentence) VALUES (?, ?, ?, ?, ?);",
+                    build_b4_vocabs(b4_id),
+                )
+                conn.commit()
 
         cursor.execute("SELECT COUNT(*) as cnt FROM lessons WHERE title LIKE 'Bài 5%';")
         has_b5 = cursor.fetchone()["cnt"] > 0
