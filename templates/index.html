@@ -380,7 +380,7 @@
     <!-- JAVASCRIPT XỬ LÝ TƯƠNG TÁC, PHÁT ÂM & KẾT NỐI API PYTHON   -->
     <!-- ========================================================= -->
     <script src="/static/js/audio_tts.js?v=20261208_v6"></script>
-    <script src="/static/js/number_trainer.js?v=20261209_v2"></script>
+    <script src="/static/js/number_trainer.js?v=20261210_v1"></script>
     <script src="/static/js/city_map_svg.js?v=20261116_v4"></script>
     <script src="/static/js/perfekt_svg.js?v=20261116_v4"></script>
     <script src="/static/js/essen_svg.js?v=20261116_v4"></script>
@@ -1843,6 +1843,31 @@
                     (ex && ex.explanation && ex.explanation.includes('Auf dem Tisch haben wir auch eine Landkarte und drei Stühle'))
                 );
                 if (hasOutdatedB2) {
+                    clearActiveLessonSession(lId);
+                    activeSession = null;
+                }
+            }
+            if (activeSession && (lId === 17 || (currentLesson && currentLesson.title && /bài 3\b/i.test(currentLesson.title)))) {
+                const savedArrB3 = activeSession.allRenderExercises || [];
+                const hasOutdatedB3 = savedArrB3.length !== 50 || savedArrB3.some(ex =>
+                    (ex && ex.question && (
+                        ex.question.includes('Hai Phong liegt ___ von Vietnam') ||
+                        ex.question.includes('Long An liegt') ||
+                        ex.question.includes('cho chủ ngữ trong ngoặc') ||
+                        ex.question.includes('Hãy chuyển câu trần thuật sang câu hỏi tương ứng:') ||
+                        ex.question.includes('Köln liegt im Westen von Deutschland.') ||
+                        ex.question.includes('Carlos, woher ___ du?') ||
+                        ex.question.includes('Meine Tante kommt aus ___ Schweiz')
+                    )) ||
+                    (ex && ex.correct_answer && (
+                        ex.correct_answer.includes('westlich / im Westen') ||
+                        ex.correct_answer.includes('Köln liegt im Westen von Deutschland.') ||
+                        ex.correct_answer.includes('Đà Nẵng liegt') ||
+                        ex.correct_answer.includes('Ist sie eine Lehrerin?') ||
+                        ex.correct_answer.includes('Hai Phong liegt nordöstlich von Vietnam')
+                    ))
+                );
+                if (hasOutdatedB3) {
                     clearActiveLessonSession(lId);
                     activeSession = null;
                 }
@@ -3447,7 +3472,8 @@
                     const isPairNumToDe = Boolean(extra && extra.dynamic_mode === 'pair_num_to_de');
                     const isPluralPairSlot = Boolean((extra && extra.multi_slot_hint_type === 'plural_pair') || (ex.question && /điền\s+2\s+danh\s+từ\s+số\s+nhiều/i.test(ex.question)));
                     const isArticlePairSlot = Boolean((extra && (extra.multi_slot_hint_type === 'article_pair' || extra.dynamic_article_quiz || extra.dynamic_possessive_article)) || (ex.question && /điền\s+2\s+(?:từ\s+)?mạo\s+từ/i.test(ex.question)));
-                    const isGenericCommaSlot = Boolean(!isPairNumToDe && !isPluralPairSlot && !isArticlePairSlot && ex.question && /(?:ngăn cách bởi dấu phẩy|cách nhau bởi dấu phẩy)/i.test(ex.question));
+                    const isVerbPairSlot = Boolean(extra && extra.multi_slot_hint_type === 'verb_pair');
+                    const isGenericCommaSlot = Boolean(!isPairNumToDe && !isPluralPairSlot && !isArticlePairSlot && !isVerbPairSlot && ex.question && /(?:ngăn cách bởi dấu phẩy|cách nhau bởi dấu phẩy)/i.test(ex.question));
                     const isDeToVi = (ex && (ex.exercise_type === 'dich_nghia_dv' || ex.exercise_type === 'dich_cau_dv' || ex.exercise_type === 'dich')) &&
                                      (ex.question && /(?:sang tiếng việt|đức\s*→\s*việt|dịch câu sau sang tiếng việt)/i.test(ex.question));
                     const isDictation13Input = Boolean((isLesson14 || (extra && extra.dictation_mode)) && ex.exercise_type === 'nghe_dien');
@@ -3460,18 +3486,22 @@
                             ? 'Điền 2 danh từ số nhiều theo thứ tự nghe được, ngăn cách bằng dấu phẩy...'
                             : isArticlePairSlot
                                 ? 'Điền 2 mạo từ theo thứ tự chỗ trống, ngăn cách bằng dấu phẩy...'
-                                : isGenericCommaSlot
-                                    ? 'Điền các từ theo thứ tự, ngăn cách bằng dấu phẩy...'
-                                    : 'Điền từ vào các chỗ trống theo thứ tự, ngăn cách bằng dấu /...';
+                                : isVerbPairSlot
+                                    ? 'Điền 2 dạng chia động từ theo thứ tự chỗ trống, ngăn cách bằng dấu phẩy...'
+                                    : isGenericCommaSlot
+                                        ? 'Điền các từ theo thứ tự, ngăn cách bằng dấu phẩy...'
+                                        : 'Điền từ vào các chỗ trống theo thứ tự, ngăn cách bằng dấu /...';
                     const multiSlotGuideText = isPairNumToDe
                         ? 'Viết 2 số bằng chữ tiếng Đức, ngăn cách bằng dấu phẩy (ví dụ: einundzwanzig, dreißig)'
                         : isPluralPairSlot
                             ? 'Điền 2 danh từ số nhiều theo đúng thứ tự nghe được, ngăn cách bằng dấu phẩy (ví dụ: Bücher, Hefte)'
                             : isArticlePairSlot
                                 ? 'Điền 2 mạo từ theo đúng thứ tự chỗ trống, ngăn cách bằng dấu phẩy (ví dụ: kein, ein)'
-                                : isGenericCommaSlot
-                                    ? 'Điền các từ vào chỗ trống theo đúng thứ tự, ngăn cách bằng dấu phẩy'
-                                    : 'Điền từ vào các chỗ trống theo thứ tự, ngăn cách bằng dấu /';
+                                : isVerbPairSlot
+                                    ? 'Điền 2 dạng chia động từ theo đúng thứ tự chỗ trống, ngăn cách bằng dấu phẩy (ví dụ: Sprichst, spreche)'
+                                    : isGenericCommaSlot
+                                        ? 'Điền các từ vào chỗ trống theo đúng thứ tự, ngăn cách bằng dấu phẩy'
+                                        : 'Điền từ vào các chỗ trống theo thứ tự, ngăn cách bằng dấu /';
                     const placeholderText = isDictation13Input
                         ? 'Gõ lại trọn vẹn câu tiếng Đức bạn nghe được... (nhấn Enter để kiểm tra và chuyển câu)'
                         : (ex && ex.exercise_type === 'nghe_gia_tien')
@@ -3555,7 +3585,7 @@
                     ? `<span data-ex-exp-badge="${i}" class="text-emerald-700 font-extrabold flex items-center gap-1">⚡ +${ex.exp_reward} EXP <span class="text-[11px] px-1.5 py-0.2 rounded bg-emerald-100 text-emerald-800 font-bold">(Đã nhận)</span></span>`
                     : `<span data-ex-exp-badge="${i}" class="text-amber-600 font-extrabold">⚡ +${ex.exp_reward} EXP</span>`;
 
-                const isLesson2StaticCap = Boolean(currentLesson && (String(currentLesson.id) === '16' || /bài 2\b/i.test(currentLesson.title || '')));
+                const isLesson2StaticCap = Boolean(currentLesson && (String(currentLesson.id) === '16' || String(currentLesson.id) === '17' || /bài (?:2|3)\b/i.test(currentLesson.title || '')));
                 const capWarningStaticHtml = (ex && ex._capWarning) ? `
                     <div class="mt-2 p-3 rounded-xl bg-amber-50 border border-amber-300 text-amber-900 text-xs leading-relaxed flex items-start gap-2 shadow-xs">
                         <span class="text-base leading-none">${isLesson2StaticCap ? '💡' : '⚠️'}</span>
@@ -5197,6 +5227,14 @@
                         ))
                     );
                     const l2DVMatch = isLesson2Ex && (ex.question || '').match(/Câu\s+(2[1-4])\b/i);
+                    const isLesson3Ex = Boolean(
+                        (ex && String(ex.lesson_id) === '17') ||
+                        (typeof currentLesson !== 'undefined' && currentLesson && (
+                            String(currentLesson.id) === '17' ||
+                            (currentLesson.title && /bài 3\b/i.test(currentLesson.title))
+                        ))
+                    );
+                    const l3DVMatch = isLesson3Ex && (ex.question || '').match(/Câu\s+(23|28)\b/i);
 
                     // Ưu tiên chấm theo Rubric Bài 8 CHỈ KHI đang làm Bài 8
                     const isLesson8 = Boolean(
@@ -5273,6 +5311,8 @@
                     } else if (l8DVMatch && typeof evaluateLesson8DVTranslation === 'function' && evaluateLesson8DVTranslation(userAnswer, parseInt(l8DVMatch[1], 10))) {
                         isCorrect = true;
                     } else if (l2DVMatch && typeof evaluateLesson2DVTranslation === 'function' && evaluateLesson2DVTranslation(userAnswer, parseInt(l2DVMatch[1], 10))) {
+                        isCorrect = true;
+                    } else if (l3DVMatch && typeof evaluateLesson3DVTranslation === 'function' && evaluateLesson3DVTranslation(userAnswer, parseInt(l3DVMatch[1], 10))) {
                         isCorrect = true;
                     } else {
                         const candidates = [ex.correct_answer];
@@ -5474,13 +5514,13 @@
                         btnLabel = "🔄 Đổi danh thắng khác";
                     } else if (extra.dynamic_praeteritum_quiz) {
                         promptMsg = "🎯 Tuyệt vời! Bạn muốn rèn thêm chia động từ ở quá khứ Präteritum?";
-                        btnLabel = "🔄 Đổi câu quá khứ khác";
+                        btnLabel = "🔄 Đổi câu Präteritum khác";
                     } else if (extra.dynamic_country_language_quiz) {
                         promptMsg = "🎯 Chuẩn xác! Bạn muốn rèn thêm quốc gia & ngôn ngữ?";
                         btnLabel = "🔄 Đổi quốc gia khác";
                     } else if (extra.dynamic_question_transform) {
                         promptMsg = "🎯 Xuất sắc! Bạn muốn rèn thêm chuyển đổi câu hỏi?";
-                        btnLabel = "🔄 Đổi câu khác để luyện chuyển đổi";
+                        btnLabel = "🔄 Đổi câu chuyển đổi khác";
                     } else if (extra.dynamic_price) {
                         promptMsg = "🎯 Chuẩn xác! Bạn muốn rèn thêm phản xạ giá tiền Euro?";
                         btnLabel = "🔄 Đổi số tiền khác để luyện tiếp";
@@ -5578,10 +5618,18 @@
                         ))
                     )
                 );
+                const isLesson3ExCap = Boolean(
+                    ex && (
+                        String(ex.lesson_id) === '17' ||
+                        (typeof currentLesson !== 'undefined' && currentLesson && (
+                            String(currentLesson.id) === '17' || /bài 3\b/i.test(currentLesson.title || '')
+                        ))
+                    )
+                );
                 const isGenericDeToViCap = Boolean(ex && ex.exercise_type === 'dich' && ex.question && /(?:sang tiếng việt|đức\s*→\s*việt)/i.test(ex.question));
                 const isLesson1P1Numeric = Boolean(extra && (extra.dynamic_mode === 'de_to_num' || extra.dynamic_mode === 'listen_num'));
                 const isLesson1P1GermanInput = isLesson1P1ExCap && !isMultipleChoice && !isGenericDeToViCap && !isLesson1P1Numeric && ['dien_khuyet', 'dich', 'nghe', 'sap_xep', 'viet'].includes(ex.exercise_type);
-                const isLesson2GermanInput = isLesson2ExCap && !isMultipleChoice && !isGenericDeToViCap && ['dien_khuyet', 'dich', 'nghe', 'sap_xep', 'viet'].includes(ex.exercise_type);
+                const isLesson2GermanInput = (isLesson2ExCap || isLesson3ExCap) && !isMultipleChoice && !isGenericDeToViCap && ['dien_khuyet', 'dich', 'nghe', 'sap_xep', 'viet'].includes(ex.exercise_type);
                 const isLesson14GermanInput = isLesson14ExCap && !isMultipleChoice && ['dien_khuyet', 'dich_nghia_vd', 'dien_tao_cau', 'dich_cau_vd', 'sap_xep_cau', 'tim_loi_sai', 'nghe_dien', 'viet_lai_dong_tu_tach'].includes(ex.exercise_type);
                 if ((isDictation13Cap || isLesson14GermanInput || isLesson1P1GermanInput || isLesson2GermanInput) && typeof userAnswer === 'string') {
                     const stripPunct = (w) => String(w || '').replace(/^[.,!?;:"'„“”«»()\/]+|[.,!?;:"'„“”«»()\/]+$/g, '');
@@ -5629,7 +5677,7 @@
                     if (capMismatches.length > 0) {
                         ex._capWarning = true;
                         ex._capWarningText = isLesson2GermanInput
-                            ? `Trong tiếng Đức, luôn viết hoa danh từ, đầu câu và đại từ lịch sự "Sie" (cần viết hoa: <b>${capMismatches.join(', ')}</b> • Mẫu chuẩn: <b>"${displaySample}"</b>).`
+                            ? `Trong tiếng Đức, luôn viết hoa đầu câu, danh từ và đại từ lịch sự "Sie" (cần viết hoa: <b>${capMismatches.join(', ')}</b> • Mẫu chuẩn: <b>"${displaySample}"</b>).`
                             : (isLesson1P1GermanInput
                                 ? `✓ Đúng từ vựng, nhưng lưu ý viết hoa chuẩn tiếng Đức: <b>"${displaySample}"</b> (cần viết hoa: <b>${capMismatches.join(', ')}</b>).`
                                 : `Trong tiếng Đức, chữ cái đầu câu, tên riêng và mọi danh từ đều bắt buộc phải viết hoa (cần viết hoa: <b>${capMismatches.join(', ')}</b> • Mẫu chuẩn: <b>${ex.correct_answer}</b>).`);
@@ -6070,7 +6118,8 @@
                             const isPairNumErr = Boolean(extra && extra.dynamic_mode === 'pair_num_to_de');
                             const isPluralPairErr = Boolean((extra && extra.multi_slot_hint_type === 'plural_pair') || (ex.question && /điền\s+2\s+danh\s+từ\s+số\s+nhiều/i.test(ex.question)));
                             const isArticlePairErr = Boolean((extra && (extra.multi_slot_hint_type === 'article_pair' || extra.dynamic_article_quiz || extra.dynamic_possessive_article)) || (ex.question && /điền\s+2\s+(?:từ\s+)?mạo\s+từ/i.test(ex.question)));
-                            const isGenericCommaErr = Boolean(!isPairNumErr && !isPluralPairErr && !isArticlePairErr && ex.question && /(?:ngăn cách bởi dấu phẩy|cách nhau bởi dấu phẩy)/i.test(ex.question));
+                            const isVerbPairErr = Boolean(extra && extra.multi_slot_hint_type === 'verb_pair');
+                            const isGenericCommaErr = Boolean(!isPairNumErr && !isPluralPairErr && !isArticlePairErr && !isVerbPairErr && ex.question && /(?:ngăn cách bởi dấu phẩy|cách nhau bởi dấu phẩy)/i.test(ex.question));
                             const uPartsCount = rawUser.includes('/') ? rawUser.split('/').filter(p => p.trim()).length : (rawUser.includes(',') || rawUser.includes(';')) ? rawUser.split(/[,;]/).filter(p => p.trim()).length : rawUser.split(/\s+/).filter(Boolean).length;
                             if (uPartsCount < 2) {
                                 wrongTitle = isPairNumErr
@@ -6079,9 +6128,11 @@
                                         ? "❌ Chưa chính xác (bạn cần điền đủ cả 2 danh từ số nhiều theo đúng thứ tự nghe được, ngăn cách bởi dấu phẩy)."
                                         : isArticlePairErr
                                             ? "❌ Chưa chính xác (bạn cần điền đủ cả 2 mạo từ theo đúng thứ tự chỗ trống, ngăn cách bởi dấu phẩy)."
-                                            : isGenericCommaErr
-                                                ? "❌ Chưa chính xác (bạn cần điền đủ các từ theo thứ tự, ngăn cách bởi dấu phẩy)."
-                                                : "❌ Chưa chính xác (bạn cần điền đủ cả 2 từ ngăn cách bởi dấu /).";
+                                            : isVerbPairErr
+                                                ? "❌ Chưa chính xác (bạn cần điền đủ cả 2 dạng chia động từ theo đúng thứ tự chỗ trống, ngăn cách bởi dấu phẩy)."
+                                                : isGenericCommaErr
+                                                    ? "❌ Chưa chính xác (bạn cần điền đủ các từ theo thứ tự, ngăn cách bởi dấu phẩy)."
+                                                    : "❌ Chưa chính xác (bạn cần điền đủ cả 2 từ ngăn cách bởi dấu /).";
                             }
                         }
                         if (ex.exercise_type === 'hoi_thoai_sap_xep' && Array.isArray(extra.lines)) {
@@ -6471,7 +6522,7 @@
                     currentLesson.allRenderExercises = (currentLesson.exercises || []).map(ex => ({ ...ex }));
 
                     if (typeof randomizeAllNumberExercises === 'function') {
-                        randomizeAllNumberExercises(currentLesson.allRenderExercises);
+                        randomizeAllNumberExercises(currentLesson.allRenderExercises, true);
                     }
                     if ((lId === 28 || (currentLesson && /bài 14\b/i.test(currentLesson.title || ''))) && typeof randomizeLesson14Exercises === 'function') {
                         randomizeLesson14Exercises(currentLesson.allRenderExercises);

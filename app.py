@@ -288,6 +288,25 @@ def ensure_db_initialized():
             cursor.execute("SELECT COUNT(*) as cnt FROM vocabularies WHERE lesson_id = ? AND german_word = 'USA' AND vietnamese_meaning LIKE '%nur Plural%';", (b3_id,))
             if cursor.fetchone()["cnt"] == 0:
                 need_reseed_b3 = True
+            cursor.execute(
+                """
+                SELECT COUNT(*) as cnt FROM exercises
+                WHERE lesson_id = ? AND (
+                    question LIKE '%Hai Phong liegt ___ von Vietnam%'
+                    OR question LIKE '%Long An liegt%'
+                    OR question LIKE '%cho chủ ngữ trong ngoặc%'
+                    OR question LIKE '%Hãy chuyển câu trần thuật sang câu hỏi tương ứng:%'
+                    OR question LIKE '%Köln liegt im Westen von Deutschland.%'
+                    OR correct_answer LIKE '%westlich / im Westen%'
+                    OR correct_answer LIKE '%Đà Nẵng liegt%'
+                    OR correct_answer LIKE '%Ist sie eine Lehrerin?%'
+                    OR correct_answer LIKE '%Hai Phong liegt nordöstlich von Vietnam%'
+                );
+                """,
+                (b3_id,),
+            )
+            if cursor.fetchone()["cnt"] > 0:
+                need_reseed_b3 = True
         if need_reseed_b3:
             from lessons.a1.seed_a1_b3 import seed_lesson_3
             seed_lesson_3()

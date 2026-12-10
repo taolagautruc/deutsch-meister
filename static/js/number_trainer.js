@@ -1994,138 +1994,138 @@ function generateNewNumberData(ex, fallbackIndex = null, usedNumbers = null) {
     // 6. Xử lý câu hỏi Phương hướng & Bản đồ (dynamic_direction_quiz - Bài 3)
     if (extra.dynamic_direction_quiz) {
         const cities = [
-            { city: "Hanoi", country: "Vietnam", noun: "im Norden", adj: "nördlich", vi: "miền Bắc", isCenter: false },
-            { city: "Hai Phong", country: "Vietnam", noun: "im Nordosten", adj: "nordöstlich", vi: "phía Đông Bắc", isCenter: false },
-            { city: "Da Nang", country: "Vietnam", noun: "in der Mitte", adj: "in der Mitte", vi: "miền Trung", isCenter: true },
-            { city: "Long An", country: "Vietnam", noun: "im Süden", adj: "südlich", vi: "miền Nam", isCenter: false },
-            { city: "Dien Bien", country: "Vietnam", noun: "im Nordwesten", adj: "nordwestlich", vi: "phía Tây Bắc", isCenter: false },
-            { city: "Can Tho", country: "Vietnam", noun: "im Südwesten", adj: "südwestlich", vi: "phía Tây Nam", isCenter: false },
-            { city: "Berlin", country: "Deutschland", noun: "im Osten", adj: "östlich", vi: "phía Đông", isCenter: false },
-            { city: "München", country: "Deutschland", noun: "im Süden", adj: "südlich", vi: "phía Nam", isCenter: false },
-            { city: "Hamburg", country: "Deutschland", noun: "im Norden", adj: "nördlich", vi: "phía Bắc", isCenter: false },
-            { city: "Köln", country: "Deutschland", noun: "im Westen", adj: "westlich", vi: "phía Tây", isCenter: false },
-            { city: "Frankfurt", country: "Deutschland", noun: "im Westen", adj: "westlich", vi: "phía Tây", isCenter: false },
-            { city: "Dresden", country: "Deutschland", noun: "im Südosten", adj: "südöstlich", vi: "phía Đông Nam", isCenter: false }
+            { city: "Hanoi", country: "Vietnam", noun: "im Norden", vi: "miền Bắc" },
+            { city: "Lang Son", country: "Vietnam", noun: "im Nordosten", vi: "phía Đông Bắc" },
+            { city: "Da Nang", country: "Vietnam", noun: "in der Mitte", vi: "miền Trung" },
+            { city: "Ho-Chi-Minh-Stadt", country: "Vietnam", noun: "im Süden", vi: "miền Nam" },
+            { city: "Dien Bien", country: "Vietnam", noun: "im Nordwesten", vi: "phía Tây Bắc" },
+            { city: "Can Tho", country: "Vietnam", noun: "im Südwesten", vi: "phía Tây Nam" },
+            { city: "Berlin", country: "Deutschland", noun: "im Osten", vi: "phía Đông" },
+            { city: "München", country: "Deutschland", noun: "im Süden", vi: "phía Nam" },
+            { city: "Hamburg", country: "Deutschland", noun: "im Norden", vi: "phía Bắc" },
+            { city: "Aachen", country: "Deutschland", noun: "im Westen", vi: "phía Tây" },
+            { city: "Dresden", country: "Deutschland", noun: "im Südosten", vi: "phía Đông Nam" }
         ];
-        const chosen = cities[Math.floor(Math.random() * cities.length)];
-        const useAdj = !chosen.isCenter && (Math.random() > 0.5);
+        const pairsAdj = [
+            { a: "Österreich", b: "Deutschland", adj: "südlich", viA: "Nước Áo", viB: "nước Đức", viDir: "phía Nam" },
+            { a: "Hamburg", b: "Berlin", adj: "nördlich", viA: "Hamburg", viB: "Berlin", viDir: "phía Bắc" },
+            { a: "München", b: "Nürnberg", adj: "südlich", viA: "München", viB: "Nürnberg", viDir: "phía Nam" },
+            { a: "Aachen", b: "Köln", adj: "westlich", viA: "Aachen", viB: "Köln", viDir: "phía Tây" },
+            { a: "Lang Son", b: "Hanoi", adj: "nordöstlich", viA: "Lạng Sơn", viB: "Hà Nội", viDir: "phía Đông Bắc" },
+            { a: "Dresden", b: "Leipzig", adj: "südöstlich", viA: "Dresden", viB: "Leipzig", viDir: "phía Đông Nam" },
+            { a: "Dien Bien", b: "Hanoi", adj: "nordwestlich", viA: "Điện Biên", viB: "Hà Nội", viDir: "phía Tây Bắc" },
+            { a: "Can Tho", b: "Ho-Chi-Minh-Stadt", adj: "südwestlich", viA: "Cần Thơ", viB: "TP. Hồ Chí Minh", viDir: "phía Tây Nam" }
+        ];
+        const useAdj = Math.random() > 0.5;
 
         if (useAdj) {
-            const pairsAdj = [
-                { a: "Hai Phong", b: "Hanoi", adj: "östlich", viA: "Hải Phòng", viB: "Hà Nội", viDir: "phía Đông" },
-                { a: "Hanoi", b: "Hue", adj: "nördlich", viA: "Hà Nội", viB: "Huế", viDir: "phía Bắc" },
-                { a: "Long An", b: "Ho-Chi-Minh-Stadt", adj: "südwestlich", viA: "Long An", viB: "TP. Hồ Chí Minh", viDir: "phía Tây Nam" },
-                { a: "Österreich", b: "Deutschland", adj: "südlich", viA: "Nước Áo", viB: "nước Đức", viDir: "phía Nam" },
-                { a: "Hamburg", b: "Hannover", adj: "nördlich", viA: "Hamburg", viB: "Hannover", viDir: "phía Bắc" },
-                { a: "München", b: "Nürnberg", adj: "südlich", viA: "München", viB: "Nürnberg", viDir: "phía Nam" },
-                { a: "Köln", b: "Frankfurt", adj: "nordwestlich", viA: "Köln", viB: "Frankfurt", viDir: "phía Tây Bắc" },
-                { a: "Dresden", b: "Leipzig", adj: "östlich", viA: "Dresden", viB: "Leipzig", viDir: "phía Đông" }
-            ];
             const pair = pairsAdj[Math.floor(Math.random() * pairsAdj.length)];
-            ex.question = `[Phương hướng Tính từ -lich (Random)]: Hãy dịch câu sau sang tiếng Đức (dùng TÍNH TỪ chỉ phương hướng -lich): '${pair.viA} nằm ở ${pair.viDir} của ${pair.viB}.'`;
-            const alts = [
-                `${pair.a} liegt ${pair.adj} von ${pair.b}.`,
-                `${pair.a} liegt ${pair.adj} von ${pair.b}`
-            ];
-            if (pair.a === "Hai Phong") {
-                alts.push(`Haiphong liegt ${pair.adj} von ${pair.b}.`);
-                alts.push(`Hai Phong liegt ${pair.adj} von Ha Noi.`);
-            } else if (pair.a === "Hanoi") {
-                alts.push(`Ha Noi liegt ${pair.adj} von ${pair.b}.`);
-            }
-            ex.correct_answer = alts.join(" / ");
-            ex.explanation = `Dùng tính từ chỉ phương hướng (-lich) so sánh 2 địa điểm riêng biệt: '${pair.a} liegt ${pair.adj} von ${pair.b}' (${pair.viA} nằm ở ${pair.viDir} của ${pair.viB}). Tuyệt đối không dùng 'im' trước tính từ.`;
-            extra.translation = `${pair.viA} nằm ở ${pair.viDir} của ${pair.viB}.`;
+            ex.question = `[Phương hướng Tính từ -lich (Random)]: Hãy dịch câu sau sang tiếng Đức (nằm BÊN NGOÀI, dùng TÍNH TỪ -lich): '${pair.viA} nằm ở ${pair.viDir} của ${pair.viB}.'`;
+            ex.correct_answer = `${pair.a} liegt ${pair.adj} von ${pair.b}.`;
+            extra.silent_accepted_answers = [`${pair.a} ist ${pair.adj} von ${pair.b}.`];
+            ex.explanation = `${pair.viA} nằm BÊN NGOÀI ${pair.viB} nên dùng tính từ chỉ phương hướng '${pair.adj} von' (không có 'im').`;
+            extra.translation = `${pair.viA} nằm ở ${pair.viDir} của ${pair.viB}. (${pair.a} liegt ${pair.adj} von ${pair.b}.)`;
         } else {
+            const chosen = cities[Math.floor(Math.random() * cities.length)];
             const countryVi = chosen.country === "Vietnam" ? "Việt Nam" : "nước Đức";
-            ex.question = `[Phương hướng Cụm Danh từ (Random)]: Hãy dịch câu sau sang tiếng Đức (dùng CỤM DANH TỪ chỉ phương hướng 'im ... von'): '${chosen.city} nằm ở ${chosen.vi} của ${countryVi}.'`;
-            const nounAlts = [
-                `${chosen.city} liegt ${chosen.noun} von ${chosen.country}.`,
-                `${chosen.city} liegt ${chosen.noun} von ${chosen.country}`
-            ];
-            if (chosen.city === "Hanoi") {
-                nounAlts.push(`Ha Noi liegt ${chosen.noun} von ${chosen.country}.`);
-            } else if (chosen.city === "Hai Phong") {
-                nounAlts.push(`Haiphong liegt ${chosen.noun} von ${chosen.country}.`);
-                nounAlts.push(`Hai Phong liegt ${chosen.noun} von Viet Nam.`);
-            } else if (chosen.city === "Da Nang") {
-                nounAlts.push(`Đà Nẵng liegt ${chosen.noun} von ${chosen.country}.`);
-                nounAlts.push(`Da Nang liegt ${chosen.noun} von Viet Nam.`);
-            }
-            ex.correct_answer = nounAlts.join(" / ");
-            ex.explanation = `'${chosen.city}' nằm ở ${chosen.vi} của ${chosen.country} → Cụm giới từ là '${chosen.city} liegt ${chosen.noun} von ${chosen.country}' (nằm bên trong lãnh thổ).`;
-            extra.translation = `${chosen.city} nằm ở ${chosen.vi} của ${countryVi}.`;
+            ex.question = `[Phương hướng Cụm Danh từ (Random)]: Hãy dịch câu sau sang tiếng Đức (nằm BÊN TRONG, dùng CỤM DANH TỪ 'im/in der ... von'): '${chosen.city} nằm ở ${chosen.vi} của ${countryVi}.'`;
+            ex.correct_answer = `${chosen.city} liegt ${chosen.noun} von ${chosen.country}.`;
+            extra.silent_accepted_answers = [`${chosen.city} ist ${chosen.noun} von ${chosen.country}.`];
+            if (chosen.city === "Hanoi") extra.silent_accepted_answers.push(`Ha Noi liegt ${chosen.noun} von ${chosen.country}.`);
+            ex.explanation = `Vì '${chosen.city}' nằm BÊN TRONG ${countryVi}, ta dùng cụm danh từ '${chosen.noun} von ${chosen.country}'.`;
+            extra.translation = `${chosen.city} nằm ở ${chosen.vi} của ${countryVi}. (${chosen.city} liegt ${chosen.noun} von ${chosen.country}.)`;
         }
         ex.extra_data = JSON.stringify(extra);
         ex.translation = extra.translation;
         return finalize(ex);
     }
 
-    // 7. Xử lý câu hỏi Ngữ pháp Quá khứ Präteritum & Giới từ (dynamic_landmark_quiz - Bài 3)
+    // 7. Xử lý câu hỏi 7 Danh thắng Châu Âu (dynamic_landmark_quiz - Bài 3 Câu 10)
     if (extra.dynamic_landmark_quiz) {
-        const grammarItems = [
+        if (extra.has_curated_default && !ex._retrying && !ex._fromRetake) {
+            return finalize(ex);
+        }
+        const landmarkItems = [
             {
-                q: "Chọn dạng quá khứ (Präteritum) đúng của động từ 'sein' cho chủ ngữ 'Paula und ich': \"Gestern ___ Paula und ich in Haiphong.\"",
-                ans: "waren",
-                options: ["waren", "war", "warst", "wart"],
-                expl: "'Paula und ich' tương đương ngôi 'wir' (chúng tôi) → dạng quá khứ của 'sein' là 'waren'.",
-                vi: "Hôm qua Paula và tôi đã ở Hải Phòng."
+                q: "Công trình 'die Akropolis' (Thành cổ Akropolis) nằm ở thành phố và quốc gia nào?",
+                ans: "Athen, Griechenland",
+                options: ["Athen, Griechenland", "Rom, Italien", "Wien, Österreich", "Paris, Frankreich"],
+                expl: "'die Akropolis' (Thành cổ Akropolis) nằm ở thủ đô Athen, Hy Lạp (Griechenland).",
+                vi: "Thành cổ Akropolis nằm ở Athen, Hy Lạp. (Die Akropolis liegt in Athen, Griechenland.)"
             },
             {
-                q: "Chọn dạng quá khứ (Präteritum) đúng của động từ 'sein' cho ngôi 'du': \"___ du schon einmal in Deutschland?\"",
-                ans: "Warst",
-                options: ["Warst", "Wart", "War", "Waren"],
-                expl: "Ngôi 'du' đi với quá khứ của 'sein' là 'warst' (đảo lên đầu câu viết hoa thành 'Warst').",
-                vi: "Bạn đã từng ở Đức lần nào chưa?"
+                q: "Tháp đồng hồ 'der Big Ben' nằm ở thành phố và quốc gia nào?",
+                ans: "London, England",
+                options: ["London, England", "Berlin, Deutschland", "Paris, Frankreich", "Pisa, Italien"],
+                expl: "'der Big Ben' tọa lạc tại thủ đô London, nước Anh (England).",
+                vi: "Tháp Big Ben ở London, nước Anh. (Der Big Ben ist in London, England.)"
             },
             {
-                q: "Chọn dạng quá khứ (Präteritum) đúng của động từ 'sein' cho ngôi 'ihr': \"Gestern ___ ihr im Theater, oder?\"",
-                ans: "wart",
-                options: ["wart", "warst", "waren", "war"],
-                expl: "Ngôi 'ihr' đi với quá khứ của 'sein' chia là 'wart'.",
-                vi: "Hôm qua các bạn đã ở rạp hát, đúng không?"
+                q: "Công trình biểu tượng 'der Eiffelturm' nằm ở thành phố và quốc gia nào?",
+                ans: "Paris, Frankreich",
+                options: ["Paris, Frankreich", "Wien, Österreich", "London, England", "Moskau, Russland"],
+                expl: "'der Eiffelturm' (Tháp Eiffel) nằm ở Paris, nước Pháp (Frankreich).",
+                vi: "Tháp Eiffel ở Paris, nước Pháp. (Der Eiffelturm ist in Paris, Frankreich.)"
             },
             {
-                q: "Điền mạo từ thích hợp ở Dativ đi sau giới từ 'aus' cho quốc gia giống cái 'die Schweiz': \"Frau Müller kommt aus ___ Schweiz.\"",
-                ans: "der",
-                options: ["der", "die", "den", "dem"],
-                expl: "'die Schweiz' là quốc gia có mạo từ giống cái, sau giới từ 'aus' (Dativ) mạo từ 'die' chuyển thành 'der' → 'aus der Schweiz'.",
-                vi: "Bà Müller đến từ Thụy Sỹ."
+                q: "'der Schiefe Turm' (Tháp nghiêng nổi tiếng) nằm ở thành phố và quốc gia nào?",
+                ans: "Pisa, Italien",
+                options: ["Pisa, Italien", "Athen, Griechenland", "Berlin, Deutschland", "Paris, Frankreich"],
+                expl: "'der Schiefe Turm von Pisa' (Tháp nghiêng Pisa) nằm ở Pisa, nước Ý (Italien).",
+                vi: "Tháp nghiêng Pisa ở Pisa, nước Ý. (Der Schiefe Turm von Pisa ist in Pisa, Italien.)"
             },
             {
-                q: "Điền mạo từ thích hợp ở Dativ đi sau giới từ 'in' cho quốc gia giống đực 'der Iran': \"Herr Meier wohnt in ___ Iran.\"",
-                ans: "dem",
-                options: ["dem", "der", "den", "das"],
-                expl: "'der Iran' là quốc gia giống đực, sau giới từ 'in' (Dativ) mạo từ 'der' chuyển thành 'dem' (hoặc viết tắt là 'im').",
-                vi: "Ông Meier sống ở Iran."
+                q: "Công viên giải trí 'der Prater' nằm ở thành phố và quốc gia nào?",
+                ans: "Wien, Österreich",
+                options: ["Wien, Österreich", "Berlin, Deutschland", "London, England", "Moskau, Russland"],
+                expl: "'der Prater' là công viên giải trí nổi tiếng ở thủ đô Wien, nước Áo (Österreich).",
+                vi: "Công viên Prater ở Viên, nước Áo. (Der Prater ist in Wien, Österreich.)"
             },
             {
-                q: "Điền mạo từ thích hợp ở Dativ đi sau giới từ 'in' cho quốc gia số nhiều 'die USA': \"David lebt in ___ USA.\"",
-                ans: "den",
-                options: ["den", "der", "die", "dem"],
-                expl: "'die USA' là danh từ số nhiều, sau giới từ 'in' (Dativ số nhiều) mạo từ đổi thành 'den' → 'in den USA'.",
-                vi: "David sống ở Mỹ."
+                q: "Danh thắng 'das Brandenburger Tor' (Cổng Brandenburg) nằm ở đâu?",
+                ans: "Berlin, Deutschland",
+                options: ["Berlin, Deutschland", "Wien, Österreich", "Moskau, Russland", "Pisa, Italien"],
+                expl: "'das Brandenburger Tor' nằm tại thủ đô Berlin, nước Đức (Deutschland).",
+                vi: "Cổng Brandenburg ở Berlin, nước Đức. (Das Brandenburger Tor ist in Berlin, Deutschland.)"
             },
             {
-                q: "Đâu là câu hỏi Có/Không (Ja/Nein-Frage) có trật tự từ ĐÚNG ngữ pháp tiếng Đức?",
-                ans: "Wohnen Sie in Hai Phong?",
-                options: ["Wohnen Sie in Hai Phong?", "Sie wohnen in Hai Phong?", "Wo wohnen Sie in Hai Phong?", "In Hai Phong wohnen Sie?"],
-                expl: "Trong câu hỏi Có/Không (Ja/Nein-Frage), động từ bắt buộc phải đảo lên vị trí đầu câu (vị trí 1).",
-                vi: "Ngài sống ở Hải Phòng phải không?"
+                q: "'der Rote Platz' (Quảng trường Đỏ) nằm ở thành phố và quốc gia nào?",
+                ans: "Moskau, Russland",
+                options: ["Moskau, Russland", "Berlin, Deutschland", "Athen, Griechenland", "Wien, Österreich"],
+                expl: "'der Rote Platz' (Quảng trường Đỏ) nằm ở thủ đô Moskau, nước Nga (Russland).",
+                vi: "Quảng trường Đỏ ở Moskva, nước Nga. (Der Rote Platz ist in Moskau, Russland.)"
             },
             {
-                q: "Khi miêu tả vị trí bằng TÍNH TỪ phương hướng (-lich), câu nào sau đây ĐÚNG ngữ pháp?",
-                ans: "Köln liegt westlich von Deutschland.",
-                options: ["Köln liegt westlich von Deutschland.", "Köln liegt im westlich von Deutschland.", "Köln liegt am westlich von Deutschland.", "Köln liegt westlichen von Deutschland."],
-                expl: "Tính từ phương hướng có đuôi '-lich' đứng độc lập sau 'liegt' và tuyệt đối KHÔNG có giới từ 'im' phía trước.",
-                vi: "Köln nằm ở phía Tây của nước Đức."
+                q: "Danh thắng '___ Brandenburger Tor' ở Berlin mang mạo từ giống nào ở Nominativ?",
+                ans: "das (Giống trung - theo das Tor)",
+                options: ["das (Giống trung - theo das Tor)", "der (Giống đực)", "die (Giống cái)", "Không có mạo từ"],
+                expl: "Theo quy tắc danh từ ghép, 'das Brandenburger Tor' lấy giống trung 'das' theo từ gốc 'das Tor' (cái cổng).",
+                vi: "Cổng Brandenburg: das Brandenburger Tor."
+            },
+            {
+                q: "Hai danh thắng '___ Eiffelturm' và '___ Big Ben' cùng mang mạo từ nào ở Nominativ?",
+                ans: "der (Giống đực - theo der Turm)",
+                options: ["der (Giống đực - theo der Turm)", "die (Giống cái)", "das (Giống trung)", "die (Số nhiều)"],
+                expl: "'der Eiffelturm' và 'der Big Ben' đều mang giống đực 'der' (theo từ chỉ tháp 'der Turm').",
+                vi: "Tháp Eiffel (der Eiffelturm) và Tháp Big Ben (der Big Ben)."
+            },
+            {
+                q: "Danh thắng '___ Akropolis' tại Athen mang mạo từ nào ở Nominativ?",
+                ans: "die (Giống cái)",
+                options: ["die (Giống cái)", "der (Giống đực)", "das (Giống trung)", "Không có mạo từ"],
+                expl: "Thành cổ Akropolis trong tiếng Đức mang giống cái: 'die Akropolis'.",
+                vi: "Thành cổ Akropolis: die Akropolis."
             }
         ];
 
-        const chosen = grammarItems[Math.floor(Math.random() * grammarItems.length)];
+        const prevQ = ex.question || '';
+        let chosen = landmarkItems[Math.floor(Math.random() * landmarkItems.length)];
+        for (let attempt = 0; attempt < 20 && prevQ.includes(chosen.ans) && landmarkItems.length > 1; attempt++) {
+            chosen = landmarkItems[Math.floor(Math.random() * landmarkItems.length)];
+        }
         const shuffled = [...chosen.options].sort(() => Math.random() - 0.5);
 
-        ex.question = `[Ngữ pháp Trọng tâm (Random)]: ${chosen.q}`;
+        ex.question = `[Dynamic Danh thắng Châu Âu]: ${chosen.q}`;
         ex.correct_answer = chosen.ans;
         ex.options = shuffled;
         ex.options_json = JSON.stringify(shuffled);
@@ -2136,50 +2136,96 @@ function generateNewNumberData(ex, fallbackIndex = null, usedNumbers = null) {
         return finalize(ex);
     }
 
-    // 8. Xử lý câu hỏi Chia 'sein' ở Thì Präteritum (dynamic_praeteritum_quiz - Bài 3)
+    // 8. Xử lý câu hỏi Chia 'sein' & 'haben' ở Thì Präteritum (dynamic_praeteritum_quiz - Bài 3 Câu 20)
     if (extra.dynamic_praeteritum_quiz) {
-        const subjects = [
-            { label: "ich", pronoun: "ich", form: "war", vi: "tôi" },
-            { label: "du", pronoun: "du", form: "warst", vi: "bạn" },
-            { label: "er (anh ấy)", pronoun: "er", form: "war", vi: "anh ấy" },
-            { label: "sie (cô ấy)", pronoun: "sie", form: "war", vi: "cô ấy" },
-            { label: "wir", pronoun: "wir", form: "waren", vi: "chúng tôi" },
-            { label: "ihr", pronoun: "ihr", form: "wart", vi: "các bạn" },
-            { label: "Sie (Ngài)", pronoun: "Sie", form: "waren", vi: "Ngài" },
-            { label: "Paula und ich", pronoun: "Paula und ich", form: "waren", vi: "Paula và tôi" },
-            { label: "du und Peter (ihr)", pronoun: "du und Peter", form: "wart", vi: "bạn và Peter" },
-            { label: "Paula", pronoun: "Paula", form: "war", vi: "Paula" },
-            { label: "Der Cat-Bi-Markt", pronoun: "Der Cat-Bi-Markt", form: "war", vi: "Chợ Cát Bi" }
-        ];
-        const times = [
-            { de: "Gestern", vi: "Hôm qua" },
-            { de: "Vorgestern", vi: "Hôm kia" },
-            { de: "Letzte Woche", vi: "Tuần trước" },
-            { de: "Früher", vi: "Trước đây" }
-        ];
-        const places = [
-            { de: "in Haiphong", vi: "ở Hải Phòng" },
-            { de: "in Hanoi", vi: "ở Hà Nội" },
-            { de: "im Big-C-Supermarkt", vi: "ở siêu thị Big C" },
-            { de: "im Theater", vi: "ở nhà hát" },
-            { de: "auf dem Cat-Bi-Markt", vi: "ở chợ Cát Bi" },
-            { de: "in Do Son am Meer", vi: "ở biển tại Đồ Sơn" },
-            { de: "in Wien", vi: "ở Viên" },
-            { de: "in Athen", vi: "ở Athens" }
+        if (extra.has_curated_default && !ex._retrying && !ex._fromRetake) {
+            return finalize(ex);
+        }
+        const praeteritumPool = [
+            {
+                verb: "haben",
+                tpl: "'___ du gestern Zeit? (haben)'",
+                ans: "Hattest",
+                expl: "Động từ 'haben' ở thì Präteritum cho ngôi 'du' chia là 'hattest' (đứng đầu câu hỏi Ja/Nein nên viết hoa 'Hattest').",
+                vi: "Hôm qua bạn có thời gian không? (Hattest du gestern Zeit?)"
+            },
+            {
+                verb: "haben",
+                tpl: "'Ich ___ gestern leider keine Zeit. (haben)'",
+                ans: "hatte",
+                expl: "Động từ 'haben' ở thì Präteritum cho ngôi 'ich' chia là 'hatte'.",
+                vi: "Hôm qua tiếc là tôi không có thời gian. (Ich hatte gestern leider keine Zeit.)"
+            },
+            {
+                verb: "haben",
+                tpl: "'Paula ___ viel Spaß im Theater. (haben)'",
+                ans: "hatte",
+                expl: "Chủ ngữ 'Paula' (= sie) đi với quá khứ Präteritum của 'haben' là 'hatte'.",
+                vi: "Paula đã có nhiều niềm vui ở nhà hát. (Paula hatte viel Spaß im Theater.)"
+            },
+            {
+                verb: "haben",
+                tpl: "'Wir ___ letzte Woche gutes Wetter in Hai Phong. (haben)'",
+                ans: "hatten",
+                expl: "Chủ ngữ 'wir' đi với quá khứ Präteritum của 'haben' là 'hatten'.",
+                vi: "Tuần trước chúng tôi có thời tiết đẹp ở Hải Phòng. (Wir hatten letzte Woche gutes Wetter in Hai Phong.)"
+            },
+            {
+                verb: "haben",
+                tpl: "'___ ihr viel Spaß auf dem Cat-Bi-Markt? (haben)'",
+                ans: "Hattet",
+                expl: "Chủ ngữ 'ihr' đi với quá khứ Präteritum của 'haben' là 'hattet' (viết hoa đầu câu: 'Hattet').",
+                vi: "Các bạn có vui ở chợ Cát Bi không? (Hattet ihr viel Spaß auf dem Cat-Bi-Markt?)"
+            },
+            {
+                verb: "haben",
+                tpl: "'Herr und Frau Müller ___ früher ein Haus in Wien. (haben)'",
+                ans: "hatten",
+                expl: "'Herr und Frau Müller' (số nhiều = sie) chia với 'haben' ở Präteritum là 'hatten'.",
+                vi: "Ông bà Müller trước đây từng có một ngôi nhà ở Viên. (Herr und Frau Müller hatten früher ein Haus in Wien.)"
+            },
+            {
+                verb: "sein",
+                tpl: "'Gestern ___ Paula in Hai Phong. (sein)'",
+                ans: "war",
+                expl: "Chủ ngữ 'Paula' (= sie) đi với quá khứ Präteritum của 'sein' là 'war'.",
+                vi: "Hôm qua Paula đã ở Hải Phòng. (Gestern war Paula in Hai Phong.)"
+            },
+            {
+                verb: "sein",
+                tpl: "'___ du schon einmal in der Schweiz? (sein)'",
+                ans: "Warst",
+                expl: "Chủ ngữ 'du' đi với quá khứ Präteritum của 'sein' là 'warst' (đứng đầu câu viết hoa 'Warst').",
+                vi: "Bạn đã từng đến Thụy Sỹ bao giờ chưa? (Warst du schon einmal in der Schweiz?)"
+            },
+            {
+                verb: "sein",
+                tpl: "'Letzte Woche ___ wir in Do Son am Meer. (sein)'",
+                ans: "waren",
+                expl: "Chủ ngữ 'wir' đi với quá khứ Präteritum của 'sein' là 'waren'.",
+                vi: "Tuần trước chúng tôi đã ở biển tại Đồ Sơn. (Letzte Woche waren wir in Do Son am Meer.)"
+            },
+            {
+                verb: "sein",
+                tpl: "'Wo ___ ihr vorgestern? (sein)'",
+                ans: "wart",
+                expl: "Chủ ngữ 'ihr' đi với quá khứ Präteritum của 'sein' là 'wart'.",
+                vi: "Hôm kia các bạn đã ở đâu? (Wo wart ihr vorgestern?)"
+            }
         ];
 
-        const chosenSub = subjects[Math.floor(Math.random() * subjects.length)];
-        const chosenTime = times[Math.floor(Math.random() * times.length)];
-        const chosenPlace = places[Math.floor(Math.random() * places.length)];
+        const prevQ = ex.question || '';
+        let chosen = praeteritumPool[Math.floor(Math.random() * praeteritumPool.length)];
+        for (let attempt = 0; attempt < 20 && prevQ.includes(chosen.tpl) && praeteritumPool.length > 1; attempt++) {
+            chosen = praeteritumPool[Math.floor(Math.random() * praeteritumPool.length)];
+        }
 
-        ex.question = `[Chia 'sein' ở Thì Präteritum (Random)]: Điền dạng quá khứ đúng của động từ 'sein' cho chủ ngữ '${chosenSub.label}': "${chosenTime.de} ___ ${chosenSub.pronoun} ${chosenPlace.de}."`;
-        ex.correct_answer = chosenSub.form;
-        ex.explanation = `Chủ ngữ '${chosenSub.pronoun}' đi với thì Quá khứ đơn (Präteritum) của 'sein' là '${chosenSub.form}'. (${chosenTime.de} ${chosenSub.form} ${chosenSub.pronoun} ${chosenPlace.de}).`;
-        extra.translation = `${chosenTime.vi}, ${chosenSub.vi} đã ${chosenPlace.vi}.`;
-        const forms = ["war", "warst", "waren", "wart"];
-        const shuffledOpts = [...forms].sort(() => Math.random() - 0.5);
-        ex.options = shuffledOpts;
-        ex.options_json = JSON.stringify(shuffledOpts);
+        delete ex.options;
+        ex.options_json = null;
+        ex.question = `[Dynamic Präteritum (sein / haben)]: Điền dạng quá khứ Präteritum của động từ trong ngoặc: ${chosen.tpl}`;
+        ex.correct_answer = chosen.ans;
+        ex.explanation = chosen.expl;
+        extra.translation = chosen.vi;
         ex.extra_data = JSON.stringify(extra);
         ex.translation = extra.translation;
         return finalize(ex);
@@ -2231,83 +2277,104 @@ function generateNewNumberData(ex, fallbackIndex = null, usedNumbers = null) {
         return finalize(ex);
     }
 
-    // 10. Xử lý câu hỏi Chuyển đổi Câu hỏi W-Frage & Ja/Nein-Frage (dynamic_question_transform - Bài 3)
+    // 10. Xử lý câu hỏi Chuyển đổi Câu hỏi W-Frage & Ja/Nein-Frage (dynamic_question_transform - Bài 3 Câu 50)
     if (extra.dynamic_question_transform) {
+        if (extra.has_curated_default && !ex._retrying && !ex._fromRetake) {
+            return finalize(ex);
+        }
         const sentencePool = [
             {
-                statement: "Ich heiße Anna.",
-                wQuestion: "Wie heißen Sie?",
-                wAlt: "Wie heißt du?",
-                jnQuestion: "Heißen Sie Anna?",
-                jnAlt: "Heißt du Anna?",
-                meaning: "Tôi tên là Anna.",
-                wMeaning: "Ngài tên là gì? (hoặc: Bạn tên là gì?)",
-                jnMeaning: "Ngài tên là Anna phải không? (hoặc: Bạn tên là Anna phải không?)"
+                statement: "Die Akropolis ist in Athen.",
+                wTarget: "hỏi vị trí địa điểm",
+                wQuestion: "Wo ist die Akropolis?",
+                wSilent: ["Wo ist denn die Akropolis?", "Wo liegt die Akropolis?", "Wo liegt denn die Akropolis?"],
+                jnQuestion: "Ist die Akropolis in Athen?",
+                jnSilent: ["Liegt die Akropolis in Athen?"],
+                wExpl: "Đặt từ để hỏi địa điểm 'Wo' ở vị trí 1, động từ 'ist' (hoặc 'liegt') ở vị trí 2, chủ ngữ 'die Akropolis' ở vị trí 3.",
+                jnExpl: "Đảo động từ 'ist' lên đầu câu để tạo câu hỏi Có/Không: 'Ist die Akropolis in Athen?'.",
+                wMeaning: "Thành cổ Akropolis nằm ở đâu? (Wo ist die Akropolis?)",
+                jnMeaning: "Thành cổ Akropolis ở Athen phải không? (Ist die Akropolis in Athen?)"
             },
             {
-                statement: "Ich wohne in Hai Phong.",
-                wQuestion: "Wo wohnen Sie?",
-                wAlt: "Wo wohnst du?",
-                jnQuestion: "Wohnen Sie in Hai Phong?",
-                jnAlt: "Wohnst du in Hai Phong?",
-                meaning: "Tôi sống ở Hải Phòng.",
-                wMeaning: "Ngài sống ở đâu? (hoặc: Bạn sống ở đâu?)",
-                jnMeaning: "Ngài sống ở Hải Phòng phải không?"
+                statement: "Der Eiffelturm steht in Paris.",
+                wTarget: "hỏi vị trí địa điểm",
+                wQuestion: "Wo steht der Eiffelturm?",
+                wSilent: ["Wo ist der Eiffelturm?", "Wo liegt der Eiffelturm?", "Wo steht denn der Eiffelturm?"],
+                jnQuestion: "Steht der Eiffelturm in Paris?",
+                jnSilent: ["Ist der Eiffelturm in Paris?"],
+                wExpl: "Dùng từ để hỏi vị trí 'Wo' (vị trí 1) + động từ 'steht' (vị trí 2) + chủ ngữ 'der Eiffelturm'.",
+                jnExpl: "Đảo động từ 'steht' lên vị trí 1 để tạo Ja/Nein-Frage: 'Steht der Eiffelturm in Paris?'.",
+                wMeaning: "Tháp Eiffel tọa lạc ở đâu? (Wo steht der Eiffelturm?)",
+                jnMeaning: "Tháp Eiffel ở Paris phải không? (Steht der Eiffelturm in Paris?)"
             },
             {
-                statement: "Er macht die Hausaufgaben.",
-                wQuestion: "Was macht er?",
-                wAlt: "Was macht er?",
-                jnQuestion: "Macht er die Hausaufgaben?",
-                jnAlt: "Macht er die Hausaufgaben?",
-                meaning: "Anh ấy làm bài tập về nhà.",
-                wMeaning: "Anh ấy đang làm gì?",
-                jnMeaning: "Anh ấy đang làm bài tập về nhà phải không?"
+                statement: "Man spricht Deutsch in Österreich.",
+                wTarget: "hỏi ngôn ngữ với 'Welche Sprache'",
+                wQuestion: "Welche Sprache spricht man in Österreich?",
+                wSilent: ["Was spricht man in Österreich?"],
+                jnQuestion: "Spricht man Deutsch in Österreich?",
+                jnSilent: ["Spricht man in Österreich Deutsch?"],
+                wExpl: "Đặt cụm từ để hỏi 'Welche Sprache' ở vị trí 1 + động từ 'spricht' ở vị trí 2 + chủ ngữ 'man'.",
+                jnExpl: "Đảo động từ 'spricht' lên đầu câu: 'Spricht man Deutsch in Österreich?'.",
+                wMeaning: "Ở Áo người ta nói ngôn ngữ nào? (Welche Sprache spricht man in Österreich?)",
+                jnMeaning: "Ở Áo người ta nói tiếng Đức phải không? (Spricht man Deutsch in Österreich?)"
             },
             {
-                statement: "Sie ist Lehrerin.",
-                wQuestion: "Wer ist sie?",
-                wAlt: "Was ist sie von Beruf?",
-                jnQuestion: "Ist sie Lehrerin?",
-                jnAlt: "Ist sie Lehrerin?",
-                meaning: "Cô ấy là giáo viên.",
-                wMeaning: "Cô ấy là ai? (hoặc: Cô ấy làm nghề gì?)",
-                jnMeaning: "Cô ấy là giáo viên phải không?"
+                statement: "Frau Müller kommt aus der Schweiz.",
+                wTarget: "hỏi quê quán / xuất xứ",
+                wQuestion: "Woher kommt Frau Müller?",
+                wSilent: ["Woher kommt sie?"],
+                jnQuestion: "Kommt Frau Müller aus der Schweiz?",
+                jnSilent: ["Kommt sie aus der Schweiz?"],
+                wExpl: "Hỏi nguồn gốc/quê quán với 'Woher' (vị trí 1) + động từ 'kommt' (vị trí 2) + chủ ngữ 'Frau Müller'.",
+                jnExpl: "Đảo động từ 'kommt' lên vị trí 1: 'Kommt Frau Müller aus der Schweiz?'.",
+                wMeaning: "Bà Müller đến từ đâu? (Woher kommt Frau Müller?)",
+                jnMeaning: "Bà Müller đến từ Thụy Sỹ phải không? (Kommt Frau Müller aus der Schweiz?)"
             },
             {
-                statement: "Carlos kommt aus Wien.",
-                wQuestion: "Woher kommt Carlos?",
-                wAlt: "Woher kommt er?",
-                jnQuestion: "Kommt Carlos aus Wien?",
-                jnAlt: "Kommt er aus Wien?",
-                meaning: "Carlos đến từ Viên.",
-                wMeaning: "Carlos đến từ đâu?",
-                jnMeaning: "Carlos đến từ Viên phải không?"
+                statement: "Der Cat-Bi-Markt war sehr interessant.",
+                wTarget: "hỏi nhận xét với 'Wie'",
+                wQuestion: "Wie war der Cat-Bi-Markt?",
+                wSilent: [],
+                jnQuestion: "War der Cat-Bi-Markt sehr interessant?",
+                jnSilent: ["War der Cat-Bi-Markt interessant?"],
+                wExpl: "Dùng từ để hỏi 'Wie' (Như thế nào?) ở vị trí 1 + động từ quá khứ 'war' (vị trí 2).",
+                jnExpl: "Đảo động từ quá khứ 'war' lên vị trí 1: 'War der Cat-Bi-Markt sehr interessant?'.",
+                wMeaning: "Chợ Cát Bi như thế nào? (Wie war der Cat-Bi-Markt?)",
+                jnMeaning: "Chợ Cát Bi đã rất thú vị phải không? (War der Cat-Bi-Markt sehr interessant?)"
             },
             {
                 statement: "Hanoi liegt im Norden von Vietnam.",
+                wTarget: "hỏi vị trí địa điểm",
                 wQuestion: "Wo liegt Hanoi?",
-                wAlt: "Wo liegt Hanoi?",
+                wSilent: ["Wo ist Hanoi?", "Wo liegt denn Hanoi?"],
                 jnQuestion: "Liegt Hanoi im Norden von Vietnam?",
-                jnAlt: "Liegt Hanoi im Norden von Vietnam?",
-                meaning: "Hà Nội nằm ở miền Bắc Việt Nam.",
-                wMeaning: "Hà Nội nằm ở đâu?",
-                jnMeaning: "Hà Nội nằm ở miền Bắc Việt Nam phải không?"
+                jnSilent: ["Ist Hanoi im Norden von Vietnam?"],
+                wExpl: "Dùng từ để hỏi vị trí 'Wo' (vị trí 1) + động từ 'liegt' (vị trí 2) + 'Hanoi'.",
+                jnExpl: "Đảo động từ 'liegt' lên vị trí 1: 'Liegt Hanoi im Norden von Vietnam?'.",
+                wMeaning: "Hà Nội nằm ở đâu? (Wo liegt Hanoi?)",
+                jnMeaning: "Hà Nội nằm ở miền Bắc Việt Nam phải không? (Liegt Hanoi im Norden von Vietnam?)"
             }
         ];
 
-        const chosen = sentencePool[Math.floor(Math.random() * sentencePool.length)];
+        const prevQ = ex.question || '';
+        let chosen = sentencePool[Math.floor(Math.random() * sentencePool.length)];
+        for (let attempt = 0; attempt < 20 && prevQ.includes(chosen.statement) && sentencePool.length > 1; attempt++) {
+            chosen = sentencePool[Math.floor(Math.random() * sentencePool.length)];
+        }
         const askW = Math.random() > 0.5;
 
         if (askW) {
-            ex.question = `[Chuyển sang W-Frage (Random)]: Hãy chuyển câu trần thuật "${chosen.statement}" (${chosen.meaning}) sang câu hỏi có từ để hỏi (W-Frage):`;
-            ex.correct_answer = `${chosen.wQuestion} / ${chosen.wAlt}`;
-            ex.explanation = `Câu hỏi W-Frage tương ứng là: '${chosen.wQuestion}' (hoặc thân mật: '${chosen.wAlt}').`;
+            ex.question = `[Dynamic Chuyển đổi Câu]: Hãy chuyển câu trần thuật '${chosen.statement}' sang câu hỏi W-Frage (${chosen.wTarget}):`;
+            ex.correct_answer = chosen.wQuestion;
+            extra.silent_accepted_answers = chosen.wSilent || [];
+            ex.explanation = chosen.wExpl;
             extra.translation = chosen.wMeaning;
         } else {
-            ex.question = `[Chuyển sang Ja/Nein-Frage (Random)]: Hãy chuyển câu trần thuật "${chosen.statement}" (${chosen.meaning}) sang câu hỏi Có/Không (Ja/Nein-Frage):`;
-            ex.correct_answer = `${chosen.jnQuestion} / ${chosen.jnAlt}`;
-            ex.explanation = `Đẩy động từ lên đầu câu để tạo Ja/Nein-Frage: '${chosen.jnQuestion}' (hoặc: '${chosen.jnAlt}').`;
+            ex.question = `[Dynamic Chuyển đổi Câu]: Hãy chuyển câu trần thuật '${chosen.statement}' sang câu hỏi Có/Không (Ja/Nein-Frage):`;
+            ex.correct_answer = chosen.jnQuestion;
+            extra.silent_accepted_answers = chosen.jnSilent || [];
+            ex.explanation = chosen.jnExpl;
             extra.translation = chosen.jnMeaning;
         }
         ex.extra_data = JSON.stringify(extra);
@@ -3165,7 +3232,7 @@ function generateNewNumberData(ex, fallbackIndex = null, usedNumbers = null) {
 /**
  * Đổi toàn bộ các câu hỏi số đếm trong danh sách bài tập hiện tại
  */
-function randomizeAllNumberExercises(exercisesList) {
+function randomizeAllNumberExercises(exercisesList, isRetake = false) {
     if (!exercisesList || !Array.isArray(exercisesList)) return;
     const usedNumbers = new Set();
     exercisesList.forEach((ex, idx) => {
@@ -3176,9 +3243,54 @@ function randomizeAllNumberExercises(exercisesList) {
         } catch (e) {}
 
         if (isDynamic) {
+            if (isRetake) ex._fromRetake = true;
             generateNewNumberData(ex, idx + 1, usedNumbers);
+            if (isRetake) delete ex._fromRetake;
         }
     });
+}
+
+/**
+ * Chấm điểm tổ hợp đồng nghĩa tiếng Việt linh hoạt cho Bài 3 (Câu 23 & Câu 28: Dịch Đức -> Việt)
+ */
+function evaluateLesson3DVTranslation(userAnswer, qNum) {
+    if (!userAnswer || typeof userAnswer !== 'string') return false;
+    let s = userAnswer
+        .toLowerCase()
+        .normalize('NFC')
+        .replace(/[.,!?;:"'„“”«»‘`’–—\-\(\)\[\]\{\}\/\\~]+/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+    if (!s) return false;
+
+    if (qNum === 23) {
+        // Amsterdam liegt in den Niederlanden. Dort spricht man Niederländisch.
+        const s1 = 'amsterdam\\s+(?:đang\\s+)?(?:nằm\\s+ở|nằm\\s+tại|tọa\\s+lạc\\s+ở|tọa\\s+lạc\\s+tại|ở\\s+tại|ở|tại)\\s+(?:nước\\s+|đất\\s+nước\\s+)?hà\\s+lan(?:\\s+ạ)?';
+        const loc2 = '(?:ở\\s+đó|tại\\s+đó|nơi\\s+đó|ở\\s+đấy|tại\\s+đấy|ở\\s+nơi\\s+đó|ở\\s+nước\\s+đó)';
+        const subj2 = '(?:người\\s+ta|mọi\\s+người|người\\s+dân|họ)';
+        const lang2 = '(?:đều\\s+|thì\\s+|vẫn\\s+)?nói\\s+tiếng\\s+hà\\s+lan(?:\\s+ạ)?';
+        const c2a = `${loc2}(?:\\s+thì)?\\s+${subj2}\\s+${lang2}`;
+        const c2b = `${subj2}\\s+${lang2}\\s+${loc2}`;
+        const re = new RegExp(`^${s1}(?:\\s+và|\\s+còn)?\\s+(?:${c2a}|${c2b})$`, 'i');
+        return re.test(s);
+    }
+
+    if (qNum === 28) {
+        // Gestern hatten wir viel Spaß in Do Son am Meer.
+        const time = '(?:ngày\\s+)?hôm\\s+qua(?:\\s+thì)?';
+        const subj = '(?:chúng\\s+tôi|chúng\\s+mình|tụi\\s+mình|bọn\\s+mình|chúng\\s+ta)';
+        const funA = '(?:đã\\s+)?(?:có|được)\\s+(?:rất\\s+)?nhiều\\s+(?:niềm\\s+vui|sự\\s+vui\\s+vẻ|vui\\s+vẻ)';
+        const funB = '(?:đã\\s+|chơi\\s+|chơi\\s+đùa\\s+)?(?:rất\\s+|thật\\s+|vô\\s+cùng\\s+)?vui(?:\\s+vẻ)?';
+        const placeA = '(?:ở|tại)\\s+(?:bãi\\s+)?biển\\s+(?:ở\\s+|tại\\s+)?đồ\\s+sơn';
+        const placeB = '(?:ở|tại)\\s+đồ\\s+sơn\\s+(?:ở|tại|bên|bên\\s+bờ)\\s+(?:bãi\\s+)?biển';
+        const placeC = 'bên\\s+(?:bờ\\s+)?biển\\s+(?:ở\\s+|tại\\s+)?đồ\\s+sơn';
+        const place = `(?:${placeA}|${placeB}|${placeC})`;
+        const re1 = new RegExp(`^${time}\\s+${subj}\\s+(?:${funA}|${funB})\\s+${place}(?:\\s+ạ)?$`, 'i');
+        const re2 = new RegExp(`^${subj}\\s+(?:đã\\s+)?(?:${funA}|${funB})\\s+${place}\\s+(?:vào\\s+)?${time}(?:\\s+ạ)?$`, 'i');
+        return re1.test(s) || re2.test(s);
+    }
+
+    return false;
 }
 
 /**
@@ -3261,6 +3373,7 @@ if (typeof window !== 'undefined') {
     window.getRandomInt = getRandomInt;
     window.checkGermanAnswerEquivalence = checkGermanAnswerEquivalence;
     window.evaluateLesson2DVTranslation = evaluateLesson2DVTranslation;
+    window.evaluateLesson3DVTranslation = evaluateLesson3DVTranslation;
     window.evaluateLesson8Translation = evaluateLesson8Translation;
     window.evaluateLesson8VDTranslation = evaluateLesson8VDTranslation;
     window.evaluateLesson11DVTranslation = evaluateLesson11DVTranslation;
