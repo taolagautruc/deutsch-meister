@@ -349,11 +349,14 @@ def ensure_db_initialized():
                 )
                 conn.commit()
 
-        cursor.execute("SELECT id FROM lessons WHERE title LIKE 'Bài 4%' LIMIT 1;")
+        cursor.execute("SELECT id FROM lessons WHERE title LIKE 'Bài 4:%' LIMIT 1;")
         row_b4 = cursor.fetchone()
         need_reseed_b4 = not bool(row_b4)
         if row_b4:
             b4_id = row_b4["id"]
+            cursor.execute("SELECT COUNT(*) as cnt FROM exercises WHERE lesson_id = ?;", (b4_id,))
+            if cursor.fetchone()["cnt"] != 125:
+                need_reseed_b4 = True
             cursor.execute("SELECT id FROM exercises WHERE lesson_id = ? AND (question LIKE '%trước danh từ giống%' OR question LIKE '%(der Schlüssel)%') LIMIT 1;", (b4_id,))
             if cursor.fetchone():
                 need_reseed_b4 = True

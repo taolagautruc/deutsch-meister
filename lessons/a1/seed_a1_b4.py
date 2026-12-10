@@ -700,6 +700,974 @@ def build_b4_vocabs(lesson_id):
     ]
 
 
+def build_b4_exercises_125(lesson_id: int) -> list[tuple]:
+    """
+    Xây dựng trọn vẹn 125 bài tập độc nhất thuộc 16 dạng chuẩn Đặc tả kỹ thuật Bài 4:
+    14 + 14 + 6 + 6 + 6 + 10 + 10 + 8 + 8 + 8 + 5 + 8 + 6 + 4 + 6 + 6 = 125.
+    """
+    exs: list[tuple] = []
+
+    def add_ex(
+        q_num: int,
+        ex_type: str,
+        prompt_body: str,
+        options,
+        ans: str,
+        exp: str,
+        extra: dict,
+        xp: int = 15,
+    ) -> None:
+        opts_json = json.dumps(options, ensure_ascii=False) if options else None
+        extra_json = json.dumps(extra, ensure_ascii=False)
+        exs.append((
+            lesson_id,
+            ex_type,
+            f"Câu {q_num}: {prompt_body}",
+            opts_json,
+            ans,
+            exp,
+            xp,
+            extra_json,
+        ))
+
+    # =========================================================================
+    # NHÓM 1: TRẮC NGHIỆM (trac_nghiem — Câu 1 -> 14)
+    # =========================================================================
+    mc_specs = [
+        (1, "Chọn mạo từ đúng: „Das ist ___ Kühlschrank.“", ["ein", "einen", "den", "eine"], "ein",
+         "Đó là một chiếc tủ lạnh.",
+         "Động từ `sein` (`ist`) luôn đi với Cách 1 (Nominativ), nên `der Kühlschrank` dùng **ein** (không đổi sang `einen`).",
+         "Das ist ein Kühlschrank."),
+        (2, "Chọn mạo từ đúng: „Oben gibt es ___ Balkon.“", ["ein", "der", "eine", "einen"], "einen",
+         "Ở phía trên có một ban công.",
+         "Cấu trúc `es gibt` luôn đi với Cách 4 (Akkusativ); `der Balkon` (giống đực) đổi `ein →` **einen**.",
+         "Oben gibt es einen Balkon."),
+        (3, "Chọn mạo từ đúng: „Ich finde ___ Garten sehr schön.“", ["die", "den", "der", "das"], "den",
+         "Tôi thấy khu vườn đó rất đẹp.",
+         "`finden` đòi hỏi Akkusativ; `der Garten` (giống đực) đổi `der →` **den**.",
+         "Ich finde den Garten sehr schön."),
+        (4, "Chọn mạo từ đúng: „Das Wohnzimmer ist groß, aber ich finde ___ Küche zu klein.“", ["den", "der", "die", "das"], "die",
+         "Phòng khách thì rộng, nhưng tôi thấy phòng bếp quá nhỏ.",
+         "`die Küche` là giống cái, ở Akkusativ mạo từ **die** giữ nguyên.",
+         "Das Wohnzimmer ist groß, aber ich finde die Küche zu klein."),
+        (5, "Chọn mạo từ đúng: „Ich brauche ___ Bett für mein Schlafzimmer.“", ["ein", "einen", "eine", "den"], "ein",
+         "Tôi cần một chiếc giường cho phòng ngủ của tôi.",
+         "`das Bett` là giống trung, ở Akkusativ mạo từ bất định **ein** giữ nguyên.",
+         "Ich brauche ein Bett für mein Schlafzimmer."),
+        (6, "Chọn từ phủ định đúng: „Wir kaufen ___ Fernseher. Er ist zu teuer.“", ["kein", "keine", "keinen", "nicht"], "keinen",
+         "Chúng tôi không mua tivi. Nó quá đắt.",
+         "`der Fernseher` (giống đực) đứng sau `kaufen` (Akkusativ) → phủ định bằng **keinen**.",
+         "Wir kaufen keinen Fernseher. Er ist zu teuer."),
+        (7, "Chọn từ phủ định đúng: „Hier gibt es ___ Toiletten.“", ["kein", "keinen", "nicht", "keine"], "keine",
+         "Ở đây không có nhà vệ sinh nào.",
+         "`die Toiletten` là danh từ số nhiều → phủ định ở Akkusativ dùng **keine**.",
+         "Hier gibt es keine Toiletten."),
+        (8, "Chọn đại từ nhân xưng thay thế: „Das Haus hat einen Flur. ___ ist lang und dunkel.“", ["Es", "Er", "Ihn", "Sie"], "Er",
+         "Ngôi nhà có một hành lang. Nó dài và tối.",
+         "Thay thế chủ ngữ cho danh từ giống đực `der Flur` dùng `er` (viết hoa đầu câu: **Er**).",
+         "Das Haus hat einen Flur. Er ist lang und dunkel."),
+        (9, "Chọn đại từ nhân xưng thay thế: „Ich kaufe eine Lampe. ___ ist modern und günstig.“", ["Er", "Es", "Sie", "Ihr"], "Sie",
+         "Tôi mua một cây đèn. Nó hiện đại và giá phải chăng.",
+         "Thay thế chủ ngữ cho danh từ giống cái `die Lampe` dùng `sie` (viết hoa đầu câu: **Sie**).",
+         "Ich kaufe eine Lampe. Sie ist modern und günstig."),
+        (10, "Chọn mạo từ sở hữu đúng: „Sind das ___ Kinder, Maria und Lukas?“ (nói chuyện với 2 người bạn)", ["euer", "eure", "euren", "euere"], "eure",
+         "Maria và Lukas, đó có phải là các con của hai bạn không?",
+         "Ngôi `ihr` có gốc `euer-`; khi thêm `-e` cho số nhiều (`Kinder`) bắt buộc rụng chữ `e` ở giữa → **eure**.",
+         "Sind das eure Kinder, Maria und Lukas?"),
+        (11, "Chọn mạo từ sở hữu đúng: „Maria und Lukas, ich finde ___ Garten sehr schön!“", ["euer", "eure", "euren", "eueren"], "euren",
+         "Maria và Lukas ơi, mình thấy khu vườn của hai bạn rất đẹp!",
+         "`der Garten` (giống đực) ở Akkusativ sau `finden` + ngôi `ihr` → `euer-` + `-en` rụng `e` thành **euren**.",
+         "Maria und Lukas, ich finde euren Garten sehr schön!"),
+        (12, "Chọn mạo từ sở hữu đúng: „Das ist Anna. Sie sucht ___ Spiegel.“", ["seinen", "ihren", "ihr", "ihre"], "ihren",
+         "Đây là Anna. Cô ấy đang tìm chiếc gương của mình.",
+         "Chủ sở hữu là Anna (`sie` → `ihr-`), `der Spiegel` (giống đực) ở Akkusativ sau `suchen` → **ihren**.",
+         "Das ist Anna. Sie sucht ihren Spiegel."),
+        (13, "Chọn mạo từ sở hữu đúng: „Das ist Peter. ___ Wohnung liegt im ersten Stock.“", ["Seine", "Ihre", "Sein", "Seinen"], "Seine",
+         "Đây là Peter. Căn hộ của anh ấy nằm ở lầu 1 (tầng 2).",
+         "Chủ sở hữu là Peter (`er` → `sein-`), `die Wohnung` (giống cái) làm chủ ngữ Nominativ → **Seine**.",
+         "Das ist Peter. Seine Wohnung liegt im ersten Stock."),
+        (14, "Chọn mạo từ sở hữu lịch sự đúng: „Herr Müller, ich finde ___ Schrank sehr modern.“", ["Ihr", "Ihre", "Ihren", "ihren"], "Ihren",
+         "Ông Müller, tôi thấy chiếc tủ của ông rất hiện đại.",
+         "Ngôi lịch sự `Sie` luôn viết hoa `Ihr-`; `der Schrank` (giống đực) ở Akkusativ sau `finden` → **Ihren**.",
+         "Herr Müller, ich finde Ihren Schrank sehr modern."),
+    ]
+    for qn, prm, opts, ans, tr, exp, spk in mc_specs:
+        add_ex(qn, "trac_nghiem", prm, opts, ans, exp, {"translation": tr, "audio_text": spk})
+
+    # =========================================================================
+    # NHÓM 2: ĐIỀN KHUYẾT — 1 CHỖ TRỐNG (dien_khuyet — Câu 15 -> 28)
+    # =========================================================================
+    dk_specs = [
+        (15, "Điền mạo từ bất định: „Wir haben ___ Haus. Es ist sehr alt.“", "ein",
+         "Chúng tôi có một ngôi nhà. Nó rất cũ.",
+         "`das Haus` là giống trung nên ở Akkusativ giữ nguyên **ein**.",
+         "Wir haben ein Haus. Es ist sehr alt."),
+        (16, "Điền mạo từ bất định: „Das Haus hat ___ Flur.“", "einen",
+         "Ngôi nhà có một hành lang.",
+         "`der Flur` (giống đực) đứng sau `hat` (Akkusativ) → **einen**.",
+         "Das Haus hat einen Flur."),
+        (17, "Điền mạo từ phủ định (`kein-`): „Die Wohnung hat ___ Keller.“", "keinen",
+         "Căn hộ không có tầng hầm.",
+         "`der Keller` (giống đực) ở Akkusativ → phủ định là **keinen**.",
+         "Die Wohnung hat keinen Keller."),
+        (18, "Điền mạo từ phủ định (`kein-`): „Das Zimmer hat ___ Fenster.“", "kein",
+         "Căn phòng không có cửa sổ.",
+         "`das Fenster` (giống trung) ở Akkusativ giữ nguyên **kein**.",
+         "Das Zimmer hat kein Fenster."),
+        (19, "Điền mạo từ phủ định (`kein-`): „Das Haus hat ___ Garage.“", "keine",
+         "Ngôi nhà không có ga-ra.",
+         "`die Garage` (giống cái) ở Akkusativ giữ nguyên **keine**.",
+         "Das Haus hat keine Garage."),
+        (20, "Điền phó từ mang sắc thái phàn nàn („quá mức“): „Ich finde die Küche ___ klein.“", "zu",
+         "Tôi thấy phòng bếp quá nhỏ.",
+         "Phó từ **zu** + tính từ (`zu klein`) diễn tả mức độ quá mong muốn.",
+         "Ich finde die Küche zu klein."),
+        (21, "Điền mạo từ sở hữu của ngôi `wir`: „Das ist ___ Wohnung.“ (Căn hộ của chúng tôi)", "unsere",
+         "Đó là căn hộ của chúng tôi.",
+         "Ngôi `wir` (`unser-`) + `die Wohnung` (giống cái, Nominativ) → **unsere**.",
+         "Das ist unsere Wohnung."),
+        (22, "Điền mạo từ sở hữu của ngôi `wir`: „Wir suchen ___ Bücherregal.“ (Kệ sách của chúng tôi)", "unser",
+         "Chúng tôi đang tìm kệ sách của mình.",
+         "`das Bücherregal` là giống trung nên ở Akkusativ giữ nguyên **unser**.",
+         "Wir suchen unser Bücherregal."),
+        (23, "Điền mạo từ sở hữu của ngôi `du`: „Paul, ich finde ___ Schrank sehr modern.“ (Cái tủ của bạn)", "deinen",
+         "Paul, mình thấy cái tủ của bạn rất hiện đại.",
+         "Ngôi `du` (`dein-`) + `der Schrank` (giống đực, Akkusativ) → **deinen**.",
+         "Paul, ich finde deinen Schrank sehr modern."),
+        (24, "Điền mạo từ sở hữu của ngôi `du`: „Anna, ist das ___ Lampe?“ (Cây đèn của bạn)", "deine",
+         "Anna, đó có phải là cây đèn của bạn không?",
+         "Ngôi `du` (`dein-`) + `die Lampe` (giống cái, Nominativ) → **deine**.",
+         "Anna, ist das deine Lampe?"),
+        (25, "Điền mạo từ sở hữu của ngôi `sie` (họ): „Paul und Lisa wohnen hier. Ich finde ___ Haus sehr schön.“", "ihr",
+         "Paul và Lisa sống ở đây. Tôi thấy ngôi nhà của họ rất đẹp.",
+         "Ngôi `sie` (họ → `ihr-`) + `das Haus` (giống trung, Akkusativ) → **ihr**.",
+         "Paul und Lisa wohnen hier. Ich finde ihr Haus sehr schön."),
+        (26, "Điền mạo từ bất định: „Ich kaufe ___ Tisch, aber er ist ein bisschen teuer.“", "einen",
+         "Tôi mua một cái bàn, nhưng nó hơi đắt một chút.",
+         "`der Tisch` (giống đực) đứng sau `kaufe` (Akkusativ) → **einen**.",
+         "Ich kaufe einen Tisch, aber er ist ein bisschen teuer."),
+        (27, "Điền mạo từ bất định: „Im Bad gibt es ___ Spiegel.“", "einen",
+         "Trong phòng tắm có một chiếc gương.",
+         "`der Spiegel` (giống đực) đứng sau `es gibt` (Akkusativ) → **einen**.",
+         "Im Bad gibt es einen Spiegel."),
+        (28, "Điền mạo từ sở hữu lịch sự của ngôi `Sie`: „Frau Schiller, ist das ___ Arbeitszimmer?“", "Ihr",
+         "Bà Schiller, đó có phải là phòng làm việc của bà không?",
+         "Ngôi lịch sự `Sie` luôn viết hoa **Ihr** (`das Arbeitszimmer` giống trung, Nominativ).",
+         "Frau Schiller, ist das Ihr Arbeitszimmer?"),
+    ]
+    for qn, prm, ans, tr, exp, spk in dk_specs:
+        add_ex(qn, "dien_khuyet", prm, None, ans, exp, {
+            "translation": tr, "audio_text": spk, "accepted_answers": [ans],
+        })
+
+    # =========================================================================
+    # NHÓM 3: DỊCH TỪ: VIỆT → ĐỨC (dich_nghia_vd — Câu 29 -> 34)
+    # =========================================================================
+    vd_word_specs = [
+        (29, "Dịch sang tiếng Đức (kèm mạo từ `der / die / das`): „tủ lạnh“", "der Kühlschrank",
+         "tủ lạnh = der Kühlschrank",
+         "Tủ lạnh là **der Kühlschrank** (ghép từ `kühl` + `der Schrank`, số nhiều: `die Kühlschränke`)."),
+        (30, "Dịch sang tiếng Đức (kèm mạo từ `der / die / das`): „phòng làm việc“", "das Arbeitszimmer",
+         "phòng làm việc = das Arbeitszimmer",
+         "Mọi phòng ghép với `-zimmer` đều mang giống trung → **das Arbeitszimmer**."),
+        (31, "Dịch sang tiếng Đức (kèm mạo từ `der / die / das`): „bồn rửa bát“", "die Spüle",
+         "bồn rửa bát = die Spüle",
+         "Bồn rửa bát là **die Spüle** (số nhiều: `die Spülen`)."),
+        (32, "Dịch sang tiếng Đức (kèm mạo từ `der / die / das`): „tầng hầm“", "der Keller",
+         "tầng hầm = der Keller",
+         "Tầng hầm là **der Keller** (số nhiều giữ nguyên: `die Keller`)."),
+        (33, "Dịch sang tiếng Đức (kèm mạo từ `der / die / das`): „sân hiên / hiên nhà“", "die Terrasse",
+         "sân hiên = die Terrasse",
+         "Sân hiên / hiên nhà là **die Terrasse** (số nhiều: `die Terrassen`)."),
+        (34, "Dịch tính từ sang tiếng Đức: „ấm cúng, thoải mái“", "gemütlich",
+         "ấm cúng, thoải mái = gemütlich",
+         "Tính từ **gemütlich** (trái nghĩa: `ungemütlich`)."),
+    ]
+    for qn, prm, ans, tr, exp in vd_word_specs:
+        add_ex(qn, "dich_nghia_vd", prm, None, ans, exp, {
+            "translation": tr, "audio_text": ans, "accepted_answers": [ans],
+        })
+
+    # =========================================================================
+    # NHÓM 4: DỊCH TỪ: ĐỨC → VIỆT (dich_nghia_dv — Câu 35 -> 40)
+    # =========================================================================
+    dv_word_specs = [
+        (35, "Dịch sang tiếng Việt: „das Wohnheim“", "ký túc xá",
+         ["ký túc xá", "khu ký túc xá", "ký túc xá sinh viên", "nhà nội trú sinh viên"],
+         "das Wohnheim = ký túc xá",
+         "**das Wohnheim** (số nhiều: `die Wohnheime`) nghĩa là **ký túc xá**.",
+         "das Wohnheim"),
+        (36, "Dịch sang tiếng Việt: „der Teppich“", "tấm thảm",
+         ["tấm thảm", "thảm", "cái thảm", "chiếc thảm"],
+         "der Teppich = tấm thảm",
+         "**der Teppich** (số nhiều: `die Teppiche`) nghĩa là **tấm thảm**.",
+         "der Teppich"),
+        (37, "Dịch sang tiếng Việt: „das Bücherregal“", "kệ sách",
+         ["kệ sách", "giá sách", "tủ sách", "kệ để sách"],
+         "das Bücherregal = kệ sách, giá sách",
+         "**das Bücherregal** ghép từ `Bücher` (sách) + `das Regal` (cái kệ), nghĩa là **kệ sách** (giá sách).",
+         "das Bücherregal"),
+        (38, "Dịch sang tiếng Việt: „die Möbel (Pl.)“", "đồ nội thất",
+         ["đồ nội thất", "nội thất", "đồ đạc", "đồ đạc trong nhà"],
+         "die Möbel = đồ nội thất",
+         "**die Möbel** thường chỉ dùng ở số nhiều, nghĩa là **đồ nội thất**.",
+         "die Möbel"),
+        (39, "Dịch sang tiếng Việt: „altmodisch“", "lỗi thời",
+         ["lỗi thời", "kiểu cũ", "cũ kỹ", "lạc hậu", "cổ lỗ"],
+         "altmodisch = lỗi thời, kiểu cũ",
+         "**altmodisch** (nghĩa là **lỗi thời** / kiểu cũ) là từ trái nghĩa của `modern` (hiện đại).",
+         "altmodisch"),
+        (40, "Dịch sang tiếng Việt: „günstig“", "giá phải chăng",
+         ["giá phải chăng", "hợp lý", "giá hợp lý", "phải chăng", "rẻ", "giá rẻ", "vừa túi tiền"],
+         "günstig = giá phải chăng, hợp lý",
+         "**günstig** (**giá phải chăng**, hợp lý) trái nghĩa với `teuer` (đắt đỏ).",
+         "günstig"),
+    ]
+    for qn, prm, ans, acc, tr, exp, spk in dv_word_specs:
+        add_ex(qn, "dich_nghia_dv", prm, None, ans, exp, {
+            "translation": tr, "audio_text": spk, "accepted_answers": acc,
+        })
+
+    # =========================================================================
+    # NHÓM 5: NỐI Ô (noi_o — Câu 41 -> 46, mỗi bài 4 cặp)
+    # =========================================================================
+    noi_o_specs = [
+        (41, "Nối 4 cặp tính từ đối lập (Nhóm 1). Cột trái: hell | groß | lang | neu. Cột phải: alt | dunkel | kurz | klein.",
+         [("hell", "dunkel"), ("groß", "klein"), ("lang", "kurz"), ("neu", "alt")],
+         "sáng – tối; rộng – nhỏ; dài – ngắn; mới – cũ.",
+         "4 cặp tính từ cơ bản: **hell/dunkel**, **groß/klein**, **lang/kurz**, **neu/alt**."),
+        (42, "Nối 4 cặp tính từ đối lập (Nhóm 2). Cột trái: schön | modern | gemütlich | günstig. Cột phải: teuer | ungemütlich | hässlich | altmodisch.",
+         [("schön", "hässlich"), ("modern", "altmodisch"), ("gemütlich", "ungemütlich"), ("günstig", "teuer")],
+         "đẹp – xấu; hiện đại – lỗi thời; ấm cúng – không ấm cúng; phải chăng – đắt.",
+         "**schön/hässlich**, **modern/altmodisch**, **gemütlich/ungemütlich**, **günstig/teuer**."),
+        (43, "Nối 4 phòng ghép `-zimmer` với nghĩa tiếng Việt. Cột trái: das Wohnzimmer | das Schlafzimmer | das Badezimmer | das Esszimmer. Cột phải: phòng ăn | phòng ngủ | phòng khách | phòng tắm.",
+         [("das Wohnzimmer", "phòng khách"), ("das Schlafzimmer", "phòng ngủ"), ("das Badezimmer", "phòng tắm"), ("das Esszimmer", "phòng ăn")],
+         "phòng khách; phòng ngủ; phòng tắm; phòng ăn.",
+         "Tất cả các phòng ghép `-zimmer` đều mang giống trung `das`: **das Wohnzimmer ↔ phòng khách**, **das Schlafzimmer ↔ phòng ngủ**, **das Badezimmer ↔ phòng tắm**, **das Esszimmer ↔ phòng ăn**."),
+        (44, "Nối 4 đồ nội thất với dạng số nhiều (Plural) chuẩn. Cột trái: der Schrank | das Bett | das Regal | das Sofa. Cột phải: die Sofas | die Schränke | die Regale | die Betten.",
+         [("der Schrank", "die Schränke"), ("das Bett", "die Betten"), ("das Regal", "die Regale"), ("das Sofa", "die Sofas")],
+         "tủ; giường; kệ; ghế sofa.",
+         "**die Schränke** (biến âm a → ä + -e), **die Betten**, **die Regale**, **die Sofas**."),
+        (45, "Nối 4 ngôi nhân xưng với gốc Mạo từ sở hữu tương ứng. Cột trái: er / es | sie (cô ấy) | wir | ihr (các bạn). Cột phải: euer- | sein- | unser- | ihr-.",
+         [("er / es", "sein-"), ("sie (cô ấy)", "ihr-"), ("wir", "unser-"), ("ihr (các bạn)", "euer-")],
+         "của anh ấy/nó; của cô ấy; của chúng tôi; của các bạn.",
+         "Bảng gốc sở hữu chuẩn: er/es → **sein-**, sie → **ihr-**, wir → **unser-**, ihr → **euer-**."),
+        (46, "Nối 4 danh từ với dạng Akkusativ xác định & đại từ thay thế. Cột trái: der Garten | die Küche | das Haus | die Möbel. Cột phải: das Haus (es) | den Garten (er) | die Möbel (sie - Pl.) | die Küche (sie).",
+         [("der Garten", "den Garten (er)"), ("die Küche", "die Küche (sie)"), ("das Haus", "das Haus (es)"), ("die Möbel", "die Möbel (sie - Pl.)")],
+         "khu vườn; nhà bếp; ngôi nhà; đồ nội thất.",
+         "Chỉ giống đực đổi `der →` **den Garten (er)**; các giống còn lại giữ nguyên: **die Küche (sie)**, **das Haus (es)**, **die Möbel (sie - Pl.)**."),
+    ]
+    for qn, prm, pairs, tr, exp in noi_o_specs:
+        ans = "; ".join(f"{l} ↔ {r}" for l, r in pairs)
+        add_ex(qn, "noi_o", prm, None, ans, exp, {
+            "noi_o_pairs": [{"left": l, "right": r} for l, r in pairs],
+            "translation": tr,
+        })
+
+    # =========================================================================
+    # NHÓM 6: ĐIỀN 2 CHỖ TRỐNG TẠO CÂU (dien_tao_cau — Câu 47 -> 56)
+    # =========================================================================
+    dt_specs = [
+        (47, "Lần 1 bất định → Lần 2 xác định: „Wir haben [1] Garten. Ich finde [2] Garten sehr schön.“",
+         "einen", "den",
+         "Chúng tôi có một khu vườn. Tôi thấy khu vườn đó rất đẹp.",
+         "Nhắc lần 1 sau `haben` dùng **einen**, nhắc lần 2 đã xác định sau `finden` dùng **den**.",
+         "Wir haben einen Garten. Ich finde den Garten sehr schön."),
+        (48, "Lần 1 bất định → Lần 2 xác định: „Er kauft [1] Schrank, aber er findet [2] Schrank ein bisschen altmodisch.“",
+         "einen", "den",
+         "Anh ấy mua một chiếc tủ, nhưng anh ấy thấy chiếc tủ đó hơi lỗi thời.",
+         "`der Schrank` (giống đực, Akkusativ): lần 1 là **einen**, lần 2 là **den**.",
+         "Er kauft einen Schrank, aber er findet den Schrank ein bisschen altmodisch."),
+        (49, "Bẫy Nominativ + Akkusativ: „Das ist [1] Tisch und ich brauche auch [2] Stuhl.“",
+         "ein", "einen",
+         "Đó là một cái bàn và tôi cũng cần một cái ghế.",
+         "Sau `ist` là Nominativ (**ein**), sau `brauche` là Akkusativ (**einen**).",
+         "Das ist ein Tisch und ich brauche auch einen Stuhl."),
+        (50, "Sở hữu ngôi `ich` + mạo từ bất định: „[1] Küche ist klein, aber sie hat [2] Kühlschrank.“",
+         "Meine", "einen",
+         "Phòng bếp của tôi nhỏ, nhưng nó có một chiếc tủ lạnh.",
+         "`die Küche` (giống cái, Nom.) → **Meine**; `der Kühlschrank` (giống đực, Akk.) → **einen**.",
+         "Meine Küche ist klein, aber sie hat einen Kühlschrank."),
+        (51, "Bẫy giữ `e` (`euer`) vs. rụng `e` (`euren`) của ngôi `ihr`: „Maria und Lukas, ist das [1] Haus? Ich finde [2] Garten sehr schön!“",
+         "euer", "euren",
+         "Maria và Lukas, đó là nhà của hai bạn à? Mình thấy khu vườn của hai bạn rất đẹp!",
+         "`das Haus` không thêm đuôi nên giữ nguyên **euer**; `der Garten` (Akk.) thêm `-en` rụng `e` thành **euren**.",
+         "Maria und Lukas, ist das euer Haus? Ich finde euren Garten sehr schön!"),
+        (52, "Phủ định Nominativ + Akkusativ (dùng `kein-`): „Das ist [1] Bett, und das Zimmer hat [2] Spiegel.“",
+         "kein", "keinen",
+         "Đó không phải là giường, và căn phòng không có gương.",
+         "`das Bett` (giống trung, Nom.) → **kein**; `der Spiegel` (giống đực, Akk.) → **keinen**.",
+         "Das ist kein Bett, und das Zimmer hat keinen Spiegel."),
+        (53, "Mạo từ bất định + đại từ thay thế: „Das Wohnzimmer hat [1] Fernseher. [2] ist sehr modern.“",
+         "einen", "Er",
+         "Phòng khách có một chiếc tivi. Nó rất hiện đại.",
+         "`der Fernseher` sau `hat` là **einen**; đại từ thay thế cho giống đực đầu câu là **Er**.",
+         "Das Wohnzimmer hat einen Fernseher. Er ist sehr modern."),
+        (54, "Sở hữu ngôi `er` (của Tom): „Tom findet [1] Garten schön und [2] Terrasse groß.“",
+         "seinen", "seine",
+         "Tom thấy khu vườn của anh ấy đẹp và sân hiên của anh ấy rộng.",
+         "`der Garten` (Akk.) → **seinen**; `die Terrasse` (giống cái, Akk.) → **seine**.",
+         "Tom findet seinen Garten schön und seine Terrasse groß."),
+        (55, "Sở hữu ngôi `sie` (của Lisa): „Lisa sucht [1] Tisch und [2] Regal.“",
+         "ihren", "ihr",
+         "Lisa đang tìm cái bàn và cái kệ của cô ấy.",
+         "`der Tisch` (giống đực, Akk.) → **ihren**; `das Regal` (giống trung, Akk.) → **ihr**.",
+         "Lisa sucht ihren Tisch und ihr Regal."),
+        (56, "Cặp tính từ đối lập (`ồn ào` / `nhỏ tiếng`): „Die Straße ist sehr [1], aber die Musik im Zimmer ist [2].“",
+         "laut", "leise",
+         "Con đường rất ồn ào, nhưng âm nhạc trong phòng thì nhỏ tiếng.",
+         "Ồn ào = **laut**, nhỏ tiếng = **leise**.",
+         "Die Straße ist sehr laut, aber die Musik im Zimmer ist leise."),
+    ]
+    for qn, prm, w1, w2, tr, exp, spk in dt_specs:
+        ans = f"{w1}, {w2}"
+        add_ex(qn, "dien_tao_cau", prm, None, ans, exp, {
+            "translation": tr,
+            "audio_text": spk,
+            "multi_slot_hint_type": "b4_two_words",
+            "accepted_answers": [ans, f"{w1} / {w2}"],
+        })
+
+    # =========================================================================
+    # NHÓM 7: NGHE de-DE VÀ ĐIỀN TỪ / CHÉP CÂU (nghe_dien — Câu 57 -> 66)
+    # =========================================================================
+    nghe_gap_specs = [
+        (57, "Nghe và điền mạo từ còn thiếu: „Oben gibt es ___ Balkon.“",
+         "Oben gibt es ___ Balkon.", "Oben gibt es einen Balkon.", "einen",
+         "Ở phía trên có một ban công.",
+         "`es gibt` + Akkusativ giống đực `der Balkon` → **einen**."),
+        (58, "Nghe và điền danh từ: „Das Haus hat einen Flur und eine ___.“",
+         "Das Haus hat einen Flur und eine ___.", "Das Haus hat einen Flur und eine Garage.", "Garage",
+         "Ngôi nhà có một hành lang và một ga-ra.",
+         "Danh từ cần điền là **Garage** (*die Garage* = ga-ra ô tô)."),
+        (59, "Nghe và điền tính từ: „Mein Schlafzimmer ist sehr ruhig und ___.“",
+         "Mein Schlafzimmer ist sehr ruhig und ___.", "Mein Schlafzimmer ist sehr ruhig und gemütlich.", "gemütlich",
+         "Phòng ngủ của tôi rất yên tĩnh và ấm cúng.",
+         "Tính từ cần điền là **gemütlich** (ấm cúng)."),
+        (60, "Nghe và điền mạo từ sở hữu: „Ich finde ___ Garten sehr schön.“",
+         "Ich finde ___ Garten sehr schön.", "Ich finde euren Garten sehr schön.", "euren",
+         "Tôi thấy khu vườn của các bạn rất đẹp.",
+         "Ngôi `ihr` ở Akkusativ giống đực rụng `e` thành **euren**."),
+        (61, "Nghe và điền đồ nội thất: „Die Küche hat eine Spüle und einen ___.“",
+         "Die Küche hat eine Spüle und einen ___.", "Die Küche hat eine Spüle und einen Kühlschrank.", "Kühlschrank",
+         "Phòng bếp có một bồn rửa bát và một tủ lạnh.",
+         "Danh từ cần điền là **Kühlschrank** (tủ lạnh)."),
+        (62, "Nghe và điền từ phủ định: „Das Zimmer hat ___ Balkon.“",
+         "Das Zimmer hat ___ Balkon.", "Das Zimmer hat keinen Balkon.", "keinen",
+         "Căn phòng không có ban công.",
+         "`der Balkon` (giống đực) ở Akkusativ phủ định bằng **keinen**."),
+        (63, "Nghe và điền đại từ thay thế: „Ich kaufe das Sofa. ___ ist günstig und modern.“",
+         "Ich kaufe das Sofa. ___ ist günstig und modern.", "Ich kaufe das Sofa. Es ist günstig und modern.", "Es",
+         "Tôi mua chiếc ghế sofa đó. Nó có giá phải chăng và hiện đại.",
+         "Thay cho giống trung `das Sofa` dùng **Es**."),
+    ]
+    for qn, prm, disp_s, full_s, ans, tr, exp in nghe_gap_specs:
+        add_ex(qn, "nghe_dien", prm, None, ans, exp, {
+            "audio_text": full_s,
+            "full_sentence": full_s,
+            "display_sentence": disp_s,
+            "translation": tr,
+            "accepted_answers": [ans],
+        })
+
+    nghe_dict_specs = [
+        (64, "Das Kinderzimmer ist groß und hell.", "Phòng trẻ em rộng và sáng.",
+         "Câu hoàn chỉnh: **Das Kinderzimmer ist groß und hell.**"),
+        (65, "Wir suchen eine Wohnung in Berlin.", "Chúng tôi đang tìm một căn hộ ở Berlin.",
+         "Câu hoàn chỉnh: **Wir suchen eine Wohnung in Berlin.**"),
+        (66, "Im Bad gibt es einen Spiegel.", "Trong phòng tắm có một chiếc gương.",
+         "Câu hoàn chỉnh: **Im Bad gibt es einen Spiegel.**"),
+    ]
+    for qn, full_s, tr, exp in nghe_dict_specs:
+        add_ex(qn, "nghe_dien", "Nghe và viết lại câu hoàn chỉnh bằng tiếng Đức:", None, full_s, exp, {
+            "audio_text": full_s,
+            "full_sentence": full_s,
+            "dictation_mode": True,
+            "translation": tr,
+            "accepted_answers": [full_s],
+        })
+
+    # =========================================================================
+    # NHÓM 8: DỊCH CÂU: VIỆT → ĐỨC (dich_cau_vd — Câu 67 -> 74)
+    # =========================================================================
+    vd_sent_specs = [
+        (67, "Dịch sang tiếng Đức: „Tôi có một ngôi nhà. Ngôi nhà của tôi có 5 phòng.“",
+         "Ich habe ein Haus. Mein Haus hat 5 Zimmer. / Ich habe ein Haus. Mein Haus hat fünf Zimmer.",
+         ["Ich habe ein Haus. Mein Haus hat 5 Zimmer.", "Ich habe ein Haus. Mein Haus hat fünf Zimmer."],
+         "Tôi có một ngôi nhà. Ngôi nhà của tôi có 5 phòng.",
+         "`das Haus` (giống trung) → `ein Haus`, `Mein Haus`; `5 Zimmer` không thêm đuôi → Câu chuẩn: **Ich habe ein Haus. Mein Haus hat 5 Zimmer. / Ich habe ein Haus. Mein Haus hat fünf Zimmer.**",
+         "Ich habe ein Haus. Mein Haus hat fünf Zimmer."),
+        (68, "Dịch sang tiếng Đức: „Phòng khách của tôi sáng và hiện đại. Nó có một tivi và một kệ sách.“",
+         "Mein Wohnzimmer ist hell und modern. Es hat einen Fernseher und ein Bücherregal.",
+         [
+             "Mein Wohnzimmer ist hell und modern. Es hat einen Fernseher und ein Bücherregal.",
+             "Mein Wohnzimmer ist hell und modern. Es hat ein Bücherregal und einen Fernseher.",
+             "Mein Wohnzimmer ist modern und hell. Es hat einen Fernseher und ein Bücherregal.",
+         ],
+         "Phòng khách của tôi sáng và hiện đại. Nó có một tivi và một kệ sách.",
+         "`das Wohnzimmer` → `Es`; `der Fernseher` (Akk.) → **einen Fernseher**; `das Bücherregal` → **ein Bücherregal** → Câu chuẩn: **Mein Wohnzimmer ist hell und modern. Es hat einen Fernseher und ein Bücherregal.**",
+         "Mein Wohnzimmer ist hell und modern. Es hat einen Fernseher und ein Bücherregal."),
+        (69, "Dịch sang tiếng Đức: „Phòng ngủ của tôi ấm cúng và có một chiếc giường.“",
+         "Mein Schlafzimmer ist gemütlich und hat ein Bett. / Mein Schlafzimmer ist gemütlich und es hat ein Bett.",
+         [
+             "Mein Schlafzimmer ist gemütlich und hat ein Bett.",
+             "Mein Schlafzimmer ist gemütlich und es hat ein Bett.",
+         ],
+         "Phòng ngủ của tôi ấm cúng và có một chiếc giường.",
+         "`das Schlafzimmer` → `Mein Schlafzimmer`; `das Bett` (giống trung, Akk.) → **ein Bett** → Câu chuẩn: **Mein Schlafzimmer ist gemütlich und hat ein Bett. / Mein Schlafzimmer ist gemütlich und es hat ein Bett.**",
+         "Mein Schlafzimmer ist gemütlich und hat ein Bett."),
+        (70, "Dịch sang tiếng Đức: „Phòng làm việc của tôi nhỏ nhưng sáng. Nó có một cái bàn và một cái ghế.“",
+         "Mein Arbeitszimmer ist klein, aber hell. Es hat einen Tisch und einen Stuhl.",
+         [
+             "Mein Arbeitszimmer ist klein, aber hell. Es hat einen Tisch und einen Stuhl.",
+             "Mein Arbeitszimmer ist klein, aber hell. Es hat einen Stuhl und einen Tisch.",
+             "Mein Arbeitszimmer ist klein aber hell. Es hat einen Tisch und einen Stuhl.",
+         ],
+         "Phòng làm việc của tôi nhỏ nhưng sáng. Nó có một cái bàn và một cái ghế.",
+         "Cả `der Tisch` và `der Stuhl` đều là giống đực → sau `hat` đổi thành **einen Tisch und einen Stuhl** → Câu chuẩn: **Mein Arbeitszimmer ist klein, aber hell. Es hat einen Tisch und einen Stuhl.**",
+         "Mein Arbeitszimmer ist klein, aber hell. Es hat einen Tisch und einen Stuhl."),
+        (71, "Dịch sang tiếng Đức: „Phòng bếp của tôi nhỏ và đẹp. Nó có một bồn rửa bát và một tủ lạnh.“",
+         "Meine Küche ist klein und schön. Sie hat eine Spüle und einen Kühlschrank.",
+         [
+             "Meine Küche ist klein und schön. Sie hat eine Spüle und einen Kühlschrank.",
+             "Meine Küche ist klein und schön. Sie hat einen Kühlschrank und eine Spüle.",
+             "Meine Küche ist schön und klein. Sie hat eine Spüle und einen Kühlschrank.",
+         ],
+         "Phòng bếp của tôi nhỏ và đẹp. Nó có một bồn rửa bát và một tủ lạnh.",
+         "`die Küche` (giống cái) → **Meine Küche**, đại từ thay thế là **Sie**; `der Kühlschrank` → **einen Kühlschrank** → Câu chuẩn: **Meine Küche ist klein und schön. Sie hat eine Spüle und einen Kühlschrank.**",
+         "Meine Küche ist klein und schön. Sie hat eine Spüle und einen Kühlschrank."),
+        (72, "Dịch sang tiếng Đức: „Phía trên có một ban công và phía dưới có một tầng hầm.“",
+         "Oben gibt es einen Balkon und unten gibt es einen Keller. / Oben gibt es einen Balkon und unten einen Keller.",
+         [
+             "Oben gibt es einen Balkon und unten gibt es einen Keller.",
+             "Oben gibt es einen Balkon und unten einen Keller.",
+             "Oben gibt es einen Balkon, und unten gibt es einen Keller.",
+         ],
+         "Phía trên có một ban công và phía dưới có một tầng hầm.",
+         "`Oben` / `unten` + `gibt es` + Akkusativ: **einen Balkon**, **einen Keller** → Câu chuẩn: **Oben gibt es einen Balkon und unten gibt es einen Keller. / Oben gibt es einen Balkon und unten einen Keller.**",
+         "Oben gibt es einen Balkon und unten gibt es einen Keller."),
+        (73, "Dịch sang tiếng Đức: „Anh ấy mua một chiếc tủ và một cây đèn.“",
+         "Er kauft einen Schrank und eine Lampe.",
+         [
+             "Er kauft einen Schrank und eine Lampe.",
+             "Er kauft eine Lampe und einen Schrank.",
+         ],
+         "Anh ấy mua một chiếc tủ và một cây đèn.",
+         "`der Schrank` (Akk.) → **einen Schrank**; `die Lampe` (Akk.) → **eine Lampe** → Câu chuẩn: **Er kauft einen Schrank und eine Lampe.**",
+         "Er kauft einen Schrank und eine Lampe."),
+        (74, "Dịch sang tiếng Đức (dùng ngôi thân mật `ihr`): „Các bạn thấy khu vườn của chúng tôi thế nào?“",
+         "Wie findet ihr unseren Garten?",
+         ["Wie findet ihr unseren Garten?"],
+         "Các bạn thấy khu vườn của chúng tôi thế nào?",
+         "`finden` ngôi `ihr` là **findet**; `der Garten` (Akk.) + `wir` → **unseren Garten** → Câu chuẩn: **Wie findet ihr unseren Garten?**",
+         "Wie findet ihr unseren Garten?"),
+    ]
+    for qn, prm, ans, acc, tr, exp, spk in vd_sent_specs:
+        add_ex(qn, "dich_cau_vd", prm, None, ans, exp, {
+            "translation": tr, "audio_text": spk, "accepted_answers": acc,
+        }, xp=20)
+
+    # =========================================================================
+    # NHÓM 9: DỊCH CÂU: ĐỨC → VIỆT (dich_cau_dv — Câu 75 -> 82)
+    # =========================================================================
+    dv_sent_specs = [
+        (75, "Dịch sang tiếng Việt: „Wir haben auch einen Garten. Ich finde den Garten sehr schön.“",
+         "Chúng tôi cũng có một khu vườn. Tôi thấy khu vườn đó rất đẹp.",
+         [
+             "Chúng tôi cũng có một khu vườn. Tôi thấy khu vườn đó rất đẹp.",
+             "Chúng tôi cũng có một khu vườn. Tôi thấy khu vườn rất đẹp.",
+             "Chúng mình cũng có một khu vườn. Mình thấy khu vườn đó rất đẹp.",
+             "Chúng mình cũng có một khu vườn. Mình thấy khu vườn rất đẹp.",
+         ],
+         "Chúng tôi cũng có một khu vườn. Tôi thấy khu vườn đó rất đẹp.",
+         "`einen Garten` (lần 1) → `den Garten` (lần 2 đã xác định) → Dịch chuẩn: **Chúng tôi cũng có một khu vườn. Tôi thấy khu vườn đó rất đẹp.**",
+         "Wir haben auch einen Garten. Ich finde den Garten sehr schön."),
+        (76, "Dịch sang tiếng Việt: „Das Wohnzimmer ist groß, aber ich finde die Küche zu klein.“",
+         "Phòng khách thì rộng, nhưng tôi thấy phòng bếp quá nhỏ.",
+         [
+             "Phòng khách thì rộng, nhưng tôi thấy phòng bếp quá nhỏ.",
+             "Phòng khách rộng, nhưng tôi thấy nhà bếp quá nhỏ.",
+             "Phòng khách thì lớn, nhưng tôi thấy phòng bếp quá nhỏ.",
+             "Phòng khách rộng nhưng mình thấy bếp quá nhỏ.",
+         ],
+         "Phòng khách thì rộng, nhưng tôi thấy phòng bếp quá nhỏ.",
+         "`aber` = nhưng; `zu klein` = quá nhỏ → Dịch chuẩn: **Phòng khách thì rộng, nhưng tôi thấy phòng bếp quá nhỏ.**",
+         "Das Wohnzimmer ist groß, aber ich finde die Küche zu klein."),
+        (77, "Dịch sang tiếng Việt: „David wohnt im Studentenwohnheim. Sein Zimmer ist klein, aber ruhig.“",
+         "David sống ở ký túc xá sinh viên. Phòng của anh ấy nhỏ nhưng yên tĩnh.",
+         [
+             "David sống ở ký túc xá sinh viên. Phòng của anh ấy nhỏ nhưng yên tĩnh.",
+             "David sống trong ký túc xá sinh viên. Phòng của cậu ấy nhỏ nhưng yên tĩnh.",
+             "David ở ký túc xá sinh viên. Phòng của anh ấy nhỏ nhưng yên tĩnh.",
+         ],
+         "David sống ở ký túc xá sinh viên. Phòng của anh ấy nhỏ nhưng yên tĩnh.",
+         "`im Studentenwohnheim` = ở ký túc xá sinh viên; `ruhig` = yên tĩnh → Dịch chuẩn: **David sống ở ký túc xá sinh viên. Phòng của anh ấy nhỏ nhưng yên tĩnh.**",
+         "David wohnt im Studentenwohnheim. Sein Zimmer ist klein, aber ruhig."),
+        (78, "Dịch sang tiếng Việt: „Die Wohnung liegt im ersten Stock und hat keine Garage.“",
+         "Căn hộ nằm ở lầu 1 (tầng 2) và không có ga-ra.",
+         [
+             "Căn hộ nằm ở lầu 1 (tầng 2) và không có ga-ra.",
+             "Căn hộ nằm ở lầu 1 và không có ga-ra.",
+             "Căn hộ ở tầng 2 và không có nhà để xe.",
+             "Căn hộ nằm ở tầng 2 và không có gara.",
+             "Căn hộ nằm ở lầu một và không có nhà để xe.",
+         ],
+         "Căn hộ nằm ở lầu 1 (tầng 2) và không có ga-ra.",
+         "`im ersten Stock` = ở lầu 1 (tầng 2 theo cách đếm Việt Nam); `keine Garage` = không có ga-ra → Dịch chuẩn: **Căn hộ nằm ở lầu 1 (tầng 2) và không có ga-ra.**",
+         "Die Wohnung liegt im ersten Stock und hat keine Garage."),
+        (79, "Dịch sang tiếng Việt: „Ich finde das Sofa ein bisschen altmodisch und zu teuer.“",
+         "Tôi thấy chiếc ghế sofa hơi lỗi thời và quá đắt.",
+         [
+             "Tôi thấy chiếc ghế sofa hơi lỗi thời và quá đắt.",
+             "Tôi thấy ghế sofa hơi lỗi thời và quá đắt.",
+             "Mình thấy chiếc ghế sofa hơi kiểu cũ và quá đắt.",
+         ],
+         "Tôi thấy chiếc ghế sofa hơi lỗi thời và quá đắt.",
+         "`ein bisschen altmodisch` = hơi lỗi thời; `zu teuer` = quá đắt → Dịch chuẩn: **Tôi thấy chiếc ghế sofa hơi lỗi thời và quá đắt.**",
+         "Ich finde das Sofa ein bisschen altmodisch und zu teuer."),
+        (80, "Dịch sang tiếng Việt: „Die Straße ist sehr laut, aber unser Haus ist ruhig und gemütlich.“",
+         "Con đường rất ồn ào, nhưng ngôi nhà của chúng tôi yên tĩnh và ấm cúng.",
+         [
+             "Con đường rất ồn ào, nhưng ngôi nhà của chúng tôi yên tĩnh và ấm cúng.",
+             "Đường phố rất ồn, nhưng nhà của chúng tôi yên tĩnh và ấm cúng.",
+             "Con đường thì rất ồn ào, nhưng ngôi nhà của chúng mình yên tĩnh và ấm cúng.",
+         ],
+         "Con đường rất ồn ào, nhưng ngôi nhà của chúng tôi yên tĩnh và ấm cúng.",
+         "`laut` = ồn ào; `ruhig und gemütlich` = yên tĩnh và ấm cúng → Dịch chuẩn: **Con đường rất ồn ào, nhưng ngôi nhà của chúng tôi yên tĩnh và ấm cúng.**",
+         "Die Straße ist sehr laut, aber unser Haus ist ruhig und gemütlich."),
+        (81, "Dịch sang tiếng Việt: „Die Möbel sind neu und günstig.“",
+         "Đồ nội thất thì mới và có giá phải chăng.",
+         [
+             "Đồ nội thất thì mới và có giá phải chăng.",
+             "Đồ nội thất mới và giá phải chăng.",
+             "Đồ nội thất mới và hợp lý.",
+             "Đồ nội thất mới và rẻ.",
+         ],
+         "Đồ nội thất thì mới và có giá phải chăng.",
+         "`Die Möbel` (số nhiều) đi với `sind`; `günstig` = giá phải chăng / hợp lý → Dịch chuẩn: **Đồ nội thất thì mới và có giá phải chăng.**",
+         "Die Möbel sind neu und günstig."),
+        (82, "Dịch sang tiếng Việt: „Wir essen im Esszimmer und sitzen auf der Terrasse.“",
+         "Chúng tôi ăn trong phòng ăn và ngồi trên sân hiên.",
+         [
+             "Chúng tôi ăn trong phòng ăn và ngồi trên sân hiên.",
+             "Chúng tôi ăn cơm ở phòng ăn và ngồi ngoài hiên nhà.",
+             "Chúng mình ăn trong phòng ăn và ngồi trên sân hiên.",
+         ],
+         "Chúng tôi ăn trong phòng ăn và ngồi trên sân hiên.",
+         "`im Esszimmer` = trong phòng ăn; `auf der Terrasse` = trên sân hiên → Dịch chuẩn: **Chúng tôi ăn trong phòng ăn và ngồi trên sân hiên.**",
+         "Wir essen im Esszimmer und sitzen auf der Terrasse."),
+    ]
+    for qn, prm, ans, acc, tr, exp, spk in dv_sent_specs:
+        add_ex(qn, "dich_cau_dv", prm, None, ans, exp, {
+            "translation": tr, "audio_text": spk, "accepted_answers": acc,
+        }, xp=20)
+
+    # =========================================================================
+    # NHÓM 10: SẮP XẾP TỪ THÀNH CÂU (sap_xep_cau — Câu 83 -> 90)
+    # =========================================================================
+    sx_specs = [
+        (83, "Sắp xếp (Ở phía trên có một ban công và hai cửa sổ.): [Oben | es | gibt | Balkon | einen | und | zwei | Fenster]",
+         ["Oben", "es", "gibt", "Balkon", "einen", "und", "zwei", "Fenster"],
+         "Oben gibt es einen Balkon und zwei Fenster.",
+         ["Oben gibt es einen Balkon und zwei Fenster.", "Oben gibt es zwei Fenster und einen Balkon."],
+         "Ở phía trên có một ban công và hai cửa sổ.",
+         "Đảo ngữ với `Oben` ở vị trí 1 → `gibt` vị trí 2 → `es`: **Oben gibt es einen Balkon und zwei Fenster.**"),
+        (84, "Sắp xếp (Ngôi nhà có một hành lang. Nó dài và tối.): [Das Haus | einen Flur | hat | . | ist | Er | lang und dunkel]",
+         ["Das Haus", "einen Flur", "hat", ".", "ist", "Er", "lang und dunkel"],
+         "Das Haus hat einen Flur. Er ist lang und dunkel.",
+         ["Das Haus hat einen Flur. Er ist lang und dunkel."],
+         "Ngôi nhà có một hành lang. Nó dài và tối.",
+         "**Das Haus hat einen Flur. Er ist lang und dunkel.** (`Er` thay cho `der Flur`)."),
+        (85, "Sắp xếp (Maria và Lukas, đó có phải là các con của các bạn không?): [Sind | eure | das | Kinder, | Maria und Lukas | ?]",
+         ["Sind", "eure", "das", "Kinder,", "Maria und Lukas", "?"],
+         "Sind das eure Kinder, Maria und Lukas?",
+         ["Sind das eure Kinder, Maria und Lukas?"],
+         "Maria và Lukas, đó có phải là các con của hai bạn không?",
+         "Câu hỏi Ja/Nein đảo `Sind` lên đầu: **Sind das eure Kinder, Maria und Lukas?**"),
+        (86, "Sắp xếp (Tôi thấy tấm thảm đó xấu và quá đắt.): [finde | Ich | den Teppich | hässlich | und | zu teuer]",
+         ["finde", "Ich", "den Teppich", "hässlich", "und", "zu teuer"],
+         "Ich finde den Teppich hässlich und zu teuer.",
+         ["Ich finde den Teppich hässlich und zu teuer.", "Ich finde den Teppich zu teuer und hässlich."],
+         "Tôi thấy tấm thảm đó xấu và quá đắt.",
+         "Cấu trúc `finden + Akkusativ + Tính từ`: **Ich finde den Teppich hässlich und zu teuer.**"),
+        (87, "Sắp xếp (Chúng tôi đang tìm một căn hộ ở Berlin.): [eine Wohnung | suchen | Wir | in Berlin]",
+         ["eine Wohnung", "suchen", "Wir", "in Berlin"],
+         "Wir suchen eine Wohnung in Berlin.",
+         ["Wir suchen eine Wohnung in Berlin."],
+         "Chúng tôi đang tìm một căn hộ ở Berlin.",
+         "**Wir suchen eine Wohnung in Berlin.** (`suchen` vị trí 2)."),
+        (88, "Sắp xếp (Trong phòng tắm có một chiếc gương, nhưng không có cửa sổ.): [Im Bad | es | gibt | einen Spiegel, | aber | kein Fenster]",
+         ["Im Bad", "es", "gibt", "einen Spiegel,", "aber", "kein Fenster"],
+         "Im Bad gibt es einen Spiegel, aber kein Fenster.",
+         ["Im Bad gibt es einen Spiegel, aber kein Fenster."],
+         "Trong phòng tắm có một chiếc gương, nhưng không có cửa sổ.",
+         "`Im Bad` vị trí 1 → `gibt` vị trí 2: **Im Bad gibt es einen Spiegel, aber kein Fenster.**"),
+        (89, "Sắp xếp (Phòng ngủ của cô ấy rất yên tĩnh và ấm cúng.): [Ihr Schlafzimmer | sehr | ist | ruhig | und | gemütlich]",
+         ["Ihr Schlafzimmer", "sehr", "ist", "ruhig", "und", "gemütlich"],
+         "Ihr Schlafzimmer ist sehr ruhig und gemütlich.",
+         ["Ihr Schlafzimmer ist sehr ruhig und gemütlich.", "Ihr Schlafzimmer ist sehr gemütlich und ruhig."],
+         "Phòng ngủ của cô ấy rất yên tĩnh và ấm cúng.",
+         "**Ihr Schlafzimmer ist sehr ruhig und gemütlich.**"),
+        (90, "Sắp xếp (Họ cần một cái bàn, một cái ghế và một chiếc tủ.): [brauchen | Sie | einen Tisch, | einen Stuhl | und | einen Schrank]",
+         ["brauchen", "Sie", "einen Tisch,", "einen Stuhl", "und", "einen Schrank"],
+         "Sie brauchen einen Tisch, einen Stuhl und einen Schrank.",
+         ["Sie brauchen einen Tisch, einen Stuhl und einen Schrank."],
+         "Họ cần một cái bàn, một cái ghế và một chiếc tủ.",
+         "Cả 3 danh từ đều giống đực ở Akkusativ: **Sie brauchen einen Tisch, einen Stuhl und einen Schrank.**"),
+    ]
+    for qn, prm, toks, ans, acc, tr, exp in sx_specs:
+        add_ex(qn, "sap_xep_cau", prm, None, ans, exp, {
+            "tokens": toks, "words": toks, "translation": tr, "audio_text": ans, "accepted_answers": acc,
+        })
+
+    # =========================================================================
+    # NHÓM 11: PHÂN LOẠI der / die / das (phan_loai_giong — Câu 91 -> 95)
+    # =========================================================================
+    plg_specs = [
+        (91, [
+            ("Garten", "der", "khu vườn"), ("Balkon", "der", "ban công"),
+            ("Wohnung", "die", "căn hộ"), ("Küche", "die", "phòng bếp"),
+            ("Haus", "das", "ngôi nhà"), ("Zimmer", "das", "căn phòng"),
+        ], "**der Garten, der Balkon**; **die Wohnung, die Küche**; **das Haus, das Zimmer**."),
+        (92, [
+            ("Flur", "der", "hành lang"), ("Keller", "der", "tầng hầm"),
+            ("Garage", "die", "ga-ra"), ("Terrasse", "die", "sân hiên"),
+            ("Fenster", "das", "cửa sổ"), ("Bad", "das", "phòng tắm"),
+        ], "**der Flur, der Keller**; **die Garage, die Terrasse**; **das Fenster, das Bad**."),
+        (93, [
+            ("Stock", "der", "tầng lầu"), ("Fernseher", "der", "tivi"),
+            ("Toilette", "die", "nhà vệ sinh"), ("Wohnheim", "das", "ký túc xá"),
+            ("Wohnzimmer", "das", "phòng khách"), ("Schlafzimmer", "das", "phòng ngủ"),
+        ], "**der Stock, der Fernseher**; **die Toilette**; **das Wohnheim, das Wohnzimmer, das Schlafzimmer**."),
+        (94, [
+            ("Schrank", "der", "tủ"), ("Kühlschrank", "der", "tủ lạnh"),
+            ("Lampe", "die", "cây đèn"), ("Bett", "das", "giường"),
+            ("Regal", "das", "cái kệ"), ("Sofa", "das", "ghế sofa"),
+        ], "**der Schrank, der Kühlschrank**; **die Lampe**; **das Bett, das Regal, das Sofa**."),
+        (95, [
+            ("Tisch", "der", "bàn"), ("Stuhl", "der", "ghế"),
+            ("Teppich", "der", "tấm thảm"), ("Spiegel", "der", "gương"),
+            ("Spüle", "die", "bồn rửa bát"), ("Bücherregal", "das", "kệ sách"),
+        ], "**der Tisch, der Stuhl, der Teppich, der Spiegel**; **die Spüle**; **das Bücherregal**."),
+    ]
+    for qn, six_items, exp in plg_specs:
+        prm = "Xếp 6 danh từ vào đúng mạo từ: " + " | ".join(w for w, _, _ in six_items)
+        ans = ", ".join(f"{a} {w}" for w, a, _ in six_items)
+        tr = "; ".join(m for _, _, m in six_items) + "."
+        add_ex(qn, "phan_loai_giong", prm, None, ans, exp, {
+            "items": [{"word": w, "article": a, "meaning_vi": m} for w, a, m in six_items],
+            "instruction_vi": "Bấm chọn mạo từ (der / die / das) tương ứng cho 6 danh từ dưới đây:",
+            "translation": tr,
+        })
+
+    # =========================================================================
+    # NHÓM 12: TÌM LỖI VÀ SỬA CÂU (tim_loi_sai — Câu 96 -> 103)
+    # =========================================================================
+    tls_specs = [
+        (96, "Das ist einen Garten.", "Das ist ein Garten.",
+         "Đó là một khu vườn.",
+         "Sau `sein` (`ist`) luôn là Nominativ → **Das ist ein Garten.**"),
+        (97, "Oben gibt es ein Balkon.", "Oben gibt es einen Balkon.",
+         "Ở phía trên có một ban công.",
+         "`es gibt` đi với Akkusativ (`der Balkon → einen Balkon`) → **Oben gibt es einen Balkon.**"),
+        (98, "Ich finde der Schrank sehr modern.", "Ich finde den Schrank sehr modern.",
+         "Tôi thấy chiếc tủ đó rất hiện đại.",
+         "`finden` đi với Akkusativ (`der → den`) → **Ich finde den Schrank sehr modern.**"),
+        (99, "Sind das euere Kinder, Maria und Lukas?", "Sind das eure Kinder, Maria und Lukas?",
+         "Maria và Lukas, đó có phải là các con của hai bạn không?",
+         "Ngôi `ihr` khi thêm đuôi `-e` phải rụng chữ `e` ở giữa (`eure`) → **Sind das eure Kinder, Maria und Lukas?**"),
+        (100, "Ich finde eueren Garten sehr schön.", "Ich finde euren Garten sehr schön.",
+         "Tôi thấy khu vườn của các bạn rất đẹp.",
+         "`euer-` + `-en` rụng chữ `e` thành `euren` → **Ich finde euren Garten sehr schön.**"),
+        (101, "Die Küche ist kleine.", "Die Küche ist klein.",
+         "Phòng bếp thì nhỏ.",
+         "Tính từ đứng sau `sein` giữ nguyên không chia đuôi → **Die Küche ist klein.**"),
+        (102, "Das Haus hat einen Flur. Es ist lang und dunkel.", "Das Haus hat einen Flur. Er ist lang und dunkel.",
+         "Ngôi nhà có một hành lang. Nó dài và tối.",
+         "`der Flur` là giống đực nên đại từ thay thế phải là `Er` → **Das Haus hat einen Flur. Er ist lang und dunkel.**"),
+        (103, "Wir haben keinen Haus.", "Wir haben kein Haus.",
+         "Chúng tôi không có nhà.",
+         "`das Haus` là giống trung nên phủ định ở Akkusativ là `kein` → **Wir haben kein Haus.**"),
+    ]
+    for qn, wrong_s, right_s, tr, exp in tls_specs:
+        add_ex(qn, "tim_loi_sai", f"Câu sai: „{wrong_s}“ Hãy sửa lại.", None, right_s, exp, {
+            "wrong_sentence": wrong_s,
+            "translation": tr,
+            "audio_text": right_s,
+            "accepted_answers": [right_s],
+        })
+
+    # =========================================================================
+    # NHÓM 13: ĐỌC HIỂU ĐÚNG / SAI — RICHTIG / FALSCH (dung_sai — Câu 104 -> 109)
+    # =========================================================================
+    pass_a_disp = (
+        "Liebe Claudia,\n"
+        "wir haben ein Haus. Unser Haus ist sehr alt und hat 5 Zimmer. Oben gibt es einen Balkon. "
+        "Das Wohnzimmer ist groß, aber ich finde die Küche zu klein. Das Haus hat einen Flur. "
+        "Er ist lang und dunkel. Wir haben auch einen Garten. Ich finde den Garten sehr schön.\n"
+        "Viele Grüße\n"
+        "Julia"
+    )
+    pass_a_spk = (
+        "Liebe Claudia, wir haben ein Haus. Unser Haus ist sehr alt und hat fünf Zimmer. "
+        "Oben gibt es einen Balkon. Das Wohnzimmer ist groß, aber ich finde die Küche zu klein. "
+        "Das Haus hat einen Flur. Er ist lang und dunkel. Wir haben auch einen Garten. "
+        "Ich finde den Garten sehr schön. Viele Grüße Julia."
+    )
+    pass_a_vi = (
+        "Claudia thân mến, chúng mình có một ngôi nhà. Ngôi nhà của chúng mình rất cũ và có 5 phòng. "
+        "Ở phía trên có một ban công. Phòng khách thì rộng, nhưng mình thấy nhà bếp quá nhỏ. "
+        "Ngôi nhà có một hành lang. Nó dài và tối. Chúng mình cũng có một khu vườn. "
+        "Mình thấy khu vườn đó rất đẹp. Thân ái, Julia"
+    )
+
+    pass_b_disp = (
+        "Wohnung in München (im 1. Stock):\n"
+        "Die Wohnung ist hell, ruhig und modern. Sie hat 3 Zimmer: ein Wohnzimmer, ein Schlafzimmer "
+        "und ein Arbeitszimmer. Die Küche hat schon eine Spüle und einen Kühlschrank. "
+        "Es gibt einen Balkon, aber keine Garage und keinen Keller. "
+        "Die Möbel sind neu und die Wohnung ist sehr günstig!"
+    )
+    pass_b_spk = (
+        "Wohnung in München im ersten Stock. Die Wohnung ist hell, ruhig und modern. "
+        "Sie hat drei Zimmer, ein Wohnzimmer, ein Schlafzimmer und ein Arbeitszimmer. "
+        "Die Küche hat schon eine Spüle und einen Kühlschrank. "
+        "Es gibt einen Balkon, aber keine Garage und keinen Keller. "
+        "Die Möbel sind neu und die Wohnung ist sehr günstig!"
+    )
+    pass_b_vi = (
+        "Căn hộ tại München (ở lầu 1 / tầng 2): Căn hộ sáng sủa, yên tĩnh và hiện đại. "
+        "Nó có 3 phòng: 1 phòng khách, 1 phòng ngủ và 1 phòng làm việc. "
+        "Phòng bếp đã có sẵn bồn rửa bát và tủ lạnh. Có một ban công, nhưng không có ga-ra và không có tầng hầm. "
+        "Đồ nội thất đều mới và căn hộ có giá rất phải chăng!"
+    )
+
+    ds_specs = [
+        (104, "Bức thư của Julia gửi Claudia", pass_a_disp, pass_a_vi, pass_a_spk,
+         "Mệnh đề: „Das Haus von Julia ist sehr neu und modern.“", "Falsch",
+         "Ngôi nhà của Julia rất mới và hiện đại.",
+         "**Falsch** — bức thư viết *Unser Haus ist sehr alt*."),
+        (105, "Bức thư của Julia gửi Claudia", pass_a_disp, pass_a_vi, pass_a_spk,
+         "Mệnh đề: „Oben gibt es einen Balkon und Julia findet die Küche zu klein.“", "Richtig",
+         "Ở phía trên có một ban công và Julia thấy nhà bếp quá nhỏ.",
+         "**Richtig** — khớp hoàn toàn với nội dung bức thư."),
+        (106, "Bức thư của Julia gửi Claudia", pass_a_disp, pass_a_vi, pass_a_spk,
+         "Mệnh đề: „Der Flur im Haus ist kurz und hell.“", "Falsch",
+         "Hành lang trong nhà ngắn và sáng.",
+         "**Falsch** — bức thư viết *Er ist lang und dunkel*."),
+        (107, "Tin đăng cho thuê căn hộ (Wohnungsanzeige)", pass_b_disp, pass_b_vi, pass_b_spk,
+         "Mệnh đề: „Die Wohnung in München hat drei Zimmer und einen Balkon.“", "Richtig",
+         "Căn hộ ở München có ba phòng và một ban công.",
+         "**Richtig** — tin đăng ghi *Sie hat 3 Zimmer* và *Es gibt einen Balkon*."),
+        (108, "Tin đăng cho thuê căn hộ (Wohnungsanzeige)", pass_b_disp, pass_b_vi, pass_b_spk,
+         "Mệnh đề: „Die Wohnung hat eine Garage und einen Keller.“", "Falsch",
+         "Căn hộ có một ga-ra và một tầng hầm.",
+         "**Falsch** — tin đăng ghi rõ *keine Garage und keinen Keller*."),
+        (109, "Tin đăng cho thuê căn hộ (Wohnungsanzeige)", pass_b_disp, pass_b_vi, pass_b_spk,
+         "Mệnh đề: „In der Küche gibt es schon eine Spüle und einen Kühlschrank.“", "Richtig",
+         "Trong phòng bếp đã có sẵn một bồn rửa bát và một tủ lạnh.",
+         "**Richtig** — khớp với câu *Die Küche hat schon eine Spüle und einen Kühlschrank*."),
+    ]
+    for qn, r_title, p_disp, p_vi, p_spk, prm, ans, tr, exp in ds_specs:
+        add_ex(qn, "dung_sai", prm, ["Richtig", "Falsch"], ans, exp, {
+            "reading_title": r_title,
+            "reading_text": p_disp,
+            "reading_vi": p_vi,
+            "audio_text": p_spk,
+            "translation": tr,
+            "accepted_answers": [ans],
+        })
+
+    # =========================================================================
+    # NHÓM 14: SẮP XẾP HỘI THOẠI (hoi_thoai_sap_xep — Câu 110 -> 113)
+    # =========================================================================
+    ht_specs = [
+        (110, "hỏi thăm ngôi nhà của Julia", [
+            ("A", "Hallo Julia! Wie ist euer Haus?", "Hallo Julia! Wie ist euer Haus?", "Chào Julia! Ngôi nhà của các bạn thế nào?"),
+            ("B", "Es ist sehr alt, aber es hat 5 Zimmer und einen Garten.", "Es ist sehr alt, aber es hat fünf Zimmer und einen Garten.", "Nó rất cũ, nhưng có 5 phòng và một khu vườn."),
+            ("A", "Super! Wie findest du die Küche?", "Super! Wie findest du die Küche?", "Tuyệt quá! Bạn thấy phòng bếp thế nào?"),
+            ("B", "Ich finde die Küche leider zu klein.", "Ich finde die Küche leider zu klein.", "Tiếc là mình thấy phòng bếp quá nhỏ."),
+        ], "Hỏi tổng quan ngôi nhà → trả lời → hỏi chi tiết phòng bếp → nhận xét. (Thứ tự đúng: **1 → 2 → 3 → 4**.)"),
+        (111, "đi xem căn hộ cho thuê", [
+            ("A", "Guten Tag! Suchen Sie eine Wohnung hier?", "Guten Tag! Suchen Sie eine Wohnung hier?", "Xin chào! Ngài đang tìm căn hộ ở đây phải không?"),
+            ("B", "Ja, ich suche eine Wohnung. Hat sie einen Balkon?", "Ja, ich suche eine Wohnung. Hat sie einen Balkon?", "Vâng, tôi đang tìm căn hộ. Nó có ban công không?"),
+            ("A", "Ja, oben gibt es einen Balkon. Aber die Wohnung hat keinen Keller.", "Ja, oben gibt es einen Balkon. Aber die Wohnung hat keinen Keller.", "Có, ở trên có ban công. Nhưng căn hộ không có tầng hầm."),
+            ("B", "Kein Problem! Ich finde die Wohnung sehr hell und gemütlich.", "Kein Problem! Ich finde die Wohnung sehr hell und gemütlich.", "Không sao đâu! Tôi thấy căn hộ rất sáng và ấm cúng."),
+        ], "Chào hỏi → hỏi ban công → trả lời kèm nhược điểm → đồng ý và khen. (Thứ tự đúng: **1 → 2 → 3 → 4**.)"),
+        (112, "mua sắm nội thất cho phòng làm việc", [
+            ("A", "Was brauchst du für dein Arbeitszimmer, Tom?", "Was brauchst du für dein Arbeitszimmer, Tom?", "Bạn cần gì cho phòng làm việc của mình, Tom?"),
+            ("B", "Ich brauche einen Tisch, einen Stuhl und ein Bücherregal.", "Ich brauche einen Tisch, einen Stuhl und ein Bücherregal.", "Mình cần một cái bàn, một cái ghế và một kệ sách."),
+            ("A", "Wie findest du den Tisch hier? Er ist modern.", "Wie findest du den Tisch hier? Er ist modern.", "Bạn thấy cái bàn này thế nào? Nó hiện đại đấy."),
+            ("B", "Ja, er ist schön und sehr günstig. Ich kaufe den Tisch!", "Ja, er ist schön und sehr günstig. Ich kaufe den Tisch!", "Ừ, nó đẹp và giá rất phải chăng. Mình mua cái bàn này!"),
+        ], "Hỏi nhu cầu → liệt kê đồ cần mua → gợi ý mẫu bàn → chốt mua. (Thứ tự đúng: **1 → 2 → 3 → 4**.)"),
+        (113, "xác nhận chủ sở hữu đồ đạc", [
+            ("A", "Ist das dein Spiegel, Anna?", "Ist das dein Spiegel, Anna?", "Đó có phải là gương của bạn không, Anna?"),
+            ("B", "Nein, das ist nicht mein Spiegel. Das ist der Spiegel von Peter.", "Nein, das ist nicht mein Spiegel. Das ist der Spiegel von Peter.", "Không, đó không phải gương của mình. Đó là gương của Peter."),
+            ("A", "Ach so, es ist sein Spiegel! Und ist das die Lampe von Maria und Lukas?", "Ach so, es ist sein Spiegel! Und ist das die Lampe von Maria und Lukas?", "À ra vậy, đó là gương của anh ấy! Thế kia có phải là đèn của Maria và Lukas không?"),
+            ("B", "Ja, das ist ihre Lampe. Sie ist sehr schön.", "Ja, das ist ihre Lampe. Sie ist sehr schön.", "Đúng rồi, đó là đèn của họ. Nó rất đẹp."),
+        ], "Hỏi gương → phủ nhận và báo chủ nhân → xác nhận `sein Spiegel` và hỏi đèn → xác nhận `ihre Lampe`. (Thứ tự đúng: **1 → 2 → 3 → 4**.)"),
+    ]
+    for qn, sit, raw_lines, exp in ht_specs:
+        lines_objs = [
+            {"id": idx + 1, "speaker": sp, "text": de_disp, "de": de_disp, "speak": de_spk, "vi": vi}
+            for idx, (sp, de_disp, de_spk, vi) in enumerate(raw_lines)
+        ]
+        ans = "1 → 2 → 3 → 4"
+        tr = " | ".join(f"{sp}: {vi}" for sp, _, _, vi in raw_lines)
+        full_spk = " ".join(de_spk for _, _, de_spk, _ in raw_lines)
+        add_ex(
+            qn,
+            "hoi_thoai_sap_xep",
+            f"Sắp xếp các lượt lời thành hội thoại đúng. Tình huống: {sit}.",
+            None,
+            ans,
+            exp,
+            {
+                "situation": sit,
+                "lines": lines_objs,
+                "correct_order": [1, 2, 3, 4],
+                "translation": tr,
+                "audio_text": full_spk,
+                "accepted_answers": [ans, "1, 2, 3, 4", "1 -> 2 -> 3 -> 4"],
+            },
+        )
+
+    # =========================================================================
+    # NHÓM 15: PHÂN LOẠI NOMINATIV / AKKUSATIV (phan_loai_cach — Câu 114 -> 119)
+    # =========================================================================
+    plc_specs = [
+        (114, "a) **Der Garten** ist groß. · b) Ich finde **den Garten** schön. · c) Das ist **ein Balkon**. · d) Oben gibt es **einen Balkon**.",
+         [
+             ("Der Garten ist groß.", "Der Garten", "Nominativ", "Khu vườn rộng.", "`Der Garten` làm chủ ngữ đứng trước `ist` → **Nominativ**."),
+             ("Ich finde den Garten schön.", "den Garten", "Akkusativ", "Tôi thấy khu vườn đẹp.", "`den Garten` là tân ngữ sau `finde` → **Akkusativ**."),
+             ("Das ist ein Balkon.", "ein Balkon", "Nominativ", "Đó là ban công.", "Đứng sau động từ `sein` (`ist`) luôn là **Nominativ**."),
+             ("Oben gibt es einen Balkon.", "einen Balkon", "Akkusativ", "Phía trên có ban công.", "Cấu trúc `es gibt` luôn đòi hỏi **Akkusativ**."),
+         ],
+         "Khu vườn rộng; Tôi thấy khu vườn đẹp; Đó là ban công; Phía trên có ban công.",
+         "Chủ ngữ và sau `sein` là **Nominativ**; sau `finden` và `es gibt` là **Akkusativ**. (Đáp án: **Nominativ, Akkusativ, Nominativ, Akkusativ**.)"),
+        (115, "a) **Unser Haus** ist alt. · b) Wir haben **ein Haus**. · c) **Die Küche** ist hell. · d) Ich finde **die Küche** zu klein.",
+         [
+             ("Unser Haus ist alt.", "Unser Haus", "Nominativ", "Nhà chúng tôi cũ.", "`Unser Haus` làm chủ ngữ đứng trước `ist` → **Nominativ**."),
+             ("Wir haben ein Haus.", "ein Haus", "Akkusativ", "Chúng tôi có một ngôi nhà.", "`ein Haus` là tân ngữ trực tiếp sau `haben` → **Akkusativ**."),
+             ("Die Küche ist hell.", "Die Küche", "Nominativ", "Phòng bếp sáng.", "`Die Küche` làm chủ ngữ của câu → **Nominativ**."),
+             ("Ich finde die Küche zu klein.", "die Küche", "Akkusativ", "Tôi thấy phòng bếp quá nhỏ.", "`die Küche` là tân ngữ trực tiếp sau `finde` → **Akkusativ**."),
+         ],
+         "Nhà chúng tôi cũ; Chúng tôi có một ngôi nhà; Phòng bếp sáng; Tôi thấy phòng bếp quá nhỏ.",
+         "Dù `ein Haus` và `die Küche` không đổi hình thức, đứng sau `haben / finden` chúng vẫn là **Akkusativ**. (Đáp án: **Nominativ, Akkusativ, Nominativ, Akkusativ**.)"),
+        (116, "a) **Mein Wohnzimmer** ist modern. · b) Es hat **einen Fernseher**. · c) Das ist **kein Keller**. · d) Die Wohnung hat **keinen Keller**.",
+         [
+             ("Mein Wohnzimmer ist modern.", "Mein Wohnzimmer", "Nominativ", "Phòng khách hiện đại.", "`Mein Wohnzimmer` là chủ ngữ trước `ist` → **Nominativ**."),
+             ("Es hat einen Fernseher.", "einen Fernseher", "Akkusativ", "Nó có tivi.", "`einen Fernseher` đứng sau `hat` → **Akkusativ**."),
+             ("Das ist kein Keller.", "kein Keller", "Nominativ", "Đó không phải tầng hầm.", "Vị ngữ danh từ sau `ist` là **Nominativ**."),
+             ("Die Wohnung hat keinen Keller.", "keinen Keller", "Akkusativ", "Căn hộ không có tầng hầm.", "`keinen Keller` đứng sau `hat` → **Akkusativ**."),
+         ],
+         "Phòng khách hiện đại; Nó có tivi; Đó không phải tầng hầm; Căn hộ không có tầng hầm.",
+         "Sau `ist` là **Nominativ**; sau `hat` là **Akkusativ**. (Đáp án: **Nominativ, Akkusativ, Nominativ, Akkusativ**.)"),
+        (117, "a) **Die Möbel** sind neu. · b) Wir kaufen **einen Schrank**. · c) **Der Flur** ist lang. · d) Das Haus hat **einen Flur**.",
+         [
+             ("Die Möbel sind neu.", "Die Möbel", "Nominativ", "Đồ nội thất mới.", "`Die Möbel` là chủ ngữ trước `sind` → **Nominativ**."),
+             ("Wir kaufen einen Schrank.", "einen Schrank", "Akkusativ", "Chúng tôi mua tủ.", "`einen Schrank` là tân ngữ sau `kaufen` → **Akkusativ**."),
+             ("Der Flur ist lang.", "Der Flur", "Nominativ", "Hành lang dài.", "`Der Flur` là chủ ngữ trước `ist` → **Nominativ**."),
+             ("Das Haus hat einen Flur.", "einen Flur", "Akkusativ", "Ngôi nhà có hành lang.", "`einen Flur` là tân ngữ sau `hat` → **Akkusativ**."),
+         ],
+         "Đồ nội thất mới; Chúng tôi mua tủ; Hành lang dài; Ngôi nhà có hành lang.",
+         "`Die Möbel`, `Der Flur` làm chủ ngữ (**Nominativ**); sau `kaufen`, `hat` là **Akkusativ**. (Đáp án: **Nominativ, Akkusativ, Nominativ, Akkusativ**.)"),
+        (118, "a) Ist das **dein Bett**? · b) Ich brauche **ein Bett**. · c) **Seine Wohnung** ist ruhig. · d) Er sucht **eine Wohnung**.",
+         [
+             ("Ist das dein Bett?", "dein Bett", "Nominativ", "Đó là giường bạn à?", "Bổ ngữ sau `sein` (`Ist das ...`) luôn ở **Nominativ**."),
+             ("Ich brauche ein Bett.", "ein Bett", "Akkusativ", "Tôi cần một cái giường.", "`ein Bett` là tân ngữ trực tiếp sau `brauche` → **Akkusativ**."),
+             ("Seine Wohnung ist ruhig.", "Seine Wohnung", "Nominativ", "Căn hộ anh ấy yên tĩnh.", "`Seine Wohnung` là chủ ngữ của `ist` → **Nominativ**."),
+             ("Er sucht eine Wohnung.", "eine Wohnung", "Akkusativ", "Anh ấy tìm căn hộ.", "`eine Wohnung` là tân ngữ trực tiếp sau `sucht` → **Akkusativ**."),
+         ],
+         "Đó là giường bạn à?; Tôi cần một cái giường; Căn hộ anh ấy yên tĩnh; Anh ấy tìm căn hộ.",
+         "Sau `ist` và chủ ngữ là **Nominativ**; sau `brauche`, `sucht` là **Akkusativ**. (Đáp án: **Nominativ, Akkusativ, Nominativ, Akkusativ**.)"),
+        (119, "a) Hier gibt es **keine Toiletten**. · b) Sind das **eure Kinder**? · c) Ich finde **euren Garten** schön. · d) **Ihr Spiegel** ist groß.",
+         [
+             ("Hier gibt es keine Toiletten.", "keine Toiletten", "Akkusativ", "Ở đây không có nhà vệ sinh.", "Sau `gibt es` luôn là **Akkusativ**."),
+             ("Sind das eure Kinder?", "eure Kinder", "Nominativ", "Đó là con các bạn à?", "Sau `sein` (`Sind das ...`) luôn là **Nominativ**."),
+             ("Ich finde euren Garten schön.", "euren Garten", "Akkusativ", "Tôi thấy vườn các bạn đẹp.", "`euren Garten` là tân ngữ sau `finde` → **Akkusativ**."),
+             ("Ihr Spiegel ist groß.", "Ihr Spiegel", "Nominativ", "Gương của ngài to.", "`Ihr Spiegel` làm chủ ngữ trước `ist` → **Nominativ**."),
+         ],
+         "Ở đây không có nhà vệ sinh; Đó là con các bạn à?; Tôi thấy vườn các bạn đẹp; Gương của ngài to.",
+         "Sau `gibt es` và `finde` là **Akkusativ**; sau `sind` và chủ ngữ là **Nominativ**. (Đáp án: **Akkusativ, Nominativ, Akkusativ, Nominativ**.)"),
+    ]
+    for qn, prm, rows_c, tr, exp in plc_specs:
+        ans = ", ".join(r[2] for r in rows_c)
+        labeled = "; ".join(f"{'abcd'[idx]}) {r[2]}" for idx, r in enumerate(rows_c))
+        add_ex(qn, "phan_loai_cach", prm, None, ans, exp, {
+            "case_pair": "NomAkk",
+            "items": [
+                {
+                    "sentence": r[0],
+                    "target_phrase": r[1],
+                    "case": r[2],
+                    "translation_vi": r[3],
+                    "reason_vi": r[4],
+                }
+                for r in rows_c
+            ],
+            "translation": tr,
+            "accepted_answers": [ans, labeled],
+        })
+
+    # =========================================================================
+    # NHÓM 16: VIẾT LẠI & BIẾN ĐỔI CÂU (viet_lai_cau — Câu 120 -> 125)
+    # =========================================================================
+    vlc_specs = [
+        (120, "Chuyển sang Akkusativ (bắt đầu bằng `Wir haben ...`): „Das ist ein Garten.“",
+         "Das ist ein Garten.", "Chuyển sang Akkusativ (bắt đầu bằng `Wir haben ...`)",
+         "Wir haben einen Garten.", ["Wir haben einen Garten."],
+         "Chúng tôi có một khu vườn.",
+         "`der Garten` sau `haben` đổi `ein →` **einen**: **Wir haben einen Garten.**",
+         "Wir haben einen Garten."),
+        (121, "Chuyển sang dạng phủ định với `kein-`: „Wir haben einen Fernseher.“",
+         "Wir haben einen Fernseher.", "Chuyển sang dạng phủ định với `kein-`",
+         "Wir haben keinen Fernseher.", ["Wir haben keinen Fernseher."],
+         "Chúng tôi không có tivi.",
+         "Phủ định của `einen` ở Akkusativ là **keinen**: **Wir haben keinen Fernseher.**",
+         "Wir haben keinen Fernseher."),
+        (122, "Thay cụm `von Lena` bằng mạo từ sở hữu thích hợp: „Das ist der Teppich von Lena.“",
+         "Das ist der Teppich von Lena.", "Thay cụm `von Lena` bằng mạo từ sở hữu thích hợp",
+         "Das ist ihr Teppich.", ["Das ist ihr Teppich."],
+         "Đó là tấm thảm của cô ấy.",
+         "Lena (`sie` → `ihr-`) + `der Teppich` (Nominativ) → **Das ist ihr Teppich.**",
+         "Das ist ihr Teppich."),
+        (123, "Thay cụm `von Peter` bằng mạo từ sở hữu thích hợp: „Ich finde den Schrank von Peter modern.“",
+         "Ich finde den Schrank von Peter modern.", "Thay cụm `von Peter` bằng mạo từ sở hữu thích hợp",
+         "Ich finde seinen Schrank modern.", ["Ich finde seinen Schrank modern."],
+         "Tôi thấy chiếc tủ của anh ấy hiện đại.",
+         "Peter (`er` → `sein-`) + `der Schrank` (Akkusativ) → **Ich finde seinen Schrank modern.**",
+         "Ich finde seinen Schrank modern."),
+        (124, "Đổi chủ ngữ sang `ihr` (các bạn) và chia lại động từ + mạo từ sở hữu: „Wir suchen unseren Kühlschrank.“",
+         "Wir suchen unseren Kühlschrank.", "Đổi chủ ngữ sang `ihr` (các bạn) và chia lại động từ + mạo từ sở hữu",
+         "Ihr sucht euren Kühlschrank.", ["Ihr sucht euren Kühlschrank."],
+         "Các bạn đang tìm tủ lạnh của các bạn.",
+         "`suchen` ngôi `ihr` là **sucht**; sở hữu `ihr` ở Akk. giống đực rụng `e` là **euren** → **Ihr sucht euren Kühlschrank.**",
+         "Ihr sucht euren Kühlschrank."),
+        (125, "Đổi số lượng cả hai đồ vật sang số nhiều **2 (`zwei`)**: „Das Zimmer hat einen Schrank und ein Bett.“",
+         "Das Zimmer hat einen Schrank und ein Bett.", "Đổi số lượng cả hai đồ vật sang số nhiều **2 (`zwei`)**",
+         "Das Zimmer hat zwei Schränke und zwei Betten. / Das Zimmer hat 2 Schränke und 2 Betten.",
+         [
+             "Das Zimmer hat zwei Schränke und zwei Betten.",
+             "Das Zimmer hat 2 Schränke und 2 Betten.",
+         ],
+         "Căn phòng có hai chiếc tủ và hai chiếc giường.",
+         "Số nhiều của `der Schrank` là **Schränke**, của `das Bett` là **Betten** → **Das Zimmer hat zwei Schränke und zwei Betten. / Das Zimmer hat 2 Schränke und 2 Betten.**",
+         "Das Zimmer hat zwei Schränke und zwei Betten."),
+    ]
+    for qn, prm, src_s, ins_vi, ans, acc, tr, exp, spk in vlc_specs:
+        add_ex(qn, "viet_lai_cau", prm, None, ans, exp, {
+            "source_sentence": src_s,
+            "instruction_vi": ins_vi,
+            "translation": tr,
+            "audio_text": spk,
+            "accepted_answers": acc,
+        }, xp=20)
+
+    assert len(exs) == 125, f"Số lượng bài tập Bài 4 phải là 125, hiện có {len(exs)}"
+    return exs
+
+
 def seed_lesson_4():
     conn = get_connection()
     cursor = conn.cursor()
@@ -714,572 +1682,62 @@ def seed_lesson_4():
     level_a1 = cursor.fetchone()
     if not level_a1:
         print("❌ Hãy chạy database.py trước!")
+        conn.close()
         return
     a1_id = level_a1["id"]
 
-    cursor.execute("SELECT id FROM lessons WHERE level_id = ? AND title LIKE 'Bài 4%';", (a1_id,))
+    cursor.execute("SELECT id, title, grammar_content FROM lessons WHERE level_id = ? AND title LIKE 'Bài 4:%' LIMIT 1;", (a1_id,))
     existing_lesson = cursor.fetchone()
     fixed_lesson_id = existing_lesson["id"] if existing_lesson else None
     lesson_id = fixed_lesson_id if fixed_lesson_id else 18
 
     lesson_title = 'Bài 4: "Menschen und Häuser - Nhà Ở, Cách 1 Nominativ / Cách 4 Akkusativ & Mạo Từ Sở Hữu"'
     grammar_html = build_b4_grammar_html()
-
-    if fixed_lesson_id:
-        cursor.execute("DELETE FROM vocabularies WHERE lesson_id = ?;", (fixed_lesson_id,))
-        cursor.execute("DELETE FROM exercises WHERE lesson_id = ?;", (fixed_lesson_id,))
-        cursor.execute(
-            "UPDATE lessons SET level_id = ?, title = ?, grammar_content = ? WHERE id = ?;",
-            (a1_id, lesson_title, grammar_html, fixed_lesson_id),
-        )
-    else:
-        cursor.execute("""
-            INSERT INTO lessons (id, level_id, title, grammar_content)
-            VALUES (?, ?, ?, ?);
-        """, (lesson_id, a1_id, lesson_title, grammar_html))
-
-    # =========================================================================
-    # DANH SÁCH TỪ VỰNG BÀI 4 (59 TỪ VỰNG CHUẨN ĐẶC TẢ)
-    # =========================================================================
     vocabularies = build_b4_vocabs(lesson_id)
 
-    cursor.executemany("""
-        INSERT INTO vocabularies (lesson_id, german_word, article, vietnamese_meaning, example_sentence)
-        VALUES (?, ?, ?, ?, ?);
-    """, vocabularies)
-
-    # =========================================================================
-    # KHO 50 BÀI TẬP BÀI 4 (12 Trắc nghiệm + 12 Điền khuyết + 8 Dịch + 5 Nghe + 4 Nói + 4 Đọc + 5 Viết)
-    # =========================================================================
-    passage_b4_julia = (
-        "Bức thư của Julia gửi các bạn (Brief von Julia):\n"
-        "Liebe Freunde,\n"
-        "unser Haus ist sehr alt und hat 5 Zimmer.\n"
-        "Oben gibt es einen Balkon.\n"
-        "Aber ich finde die Küche zu klein.\n"
-        "Das Haus hat einen Flur. Er ist lang und dunkel.\n"
-        "Viele Grüße,\n"
-        "Julia"
-    )
-
-
-    EXERCISE_TRANSLATIONS = {
-    "1": "Chúng tôi có một ngôi nhà. (Wir haben ein Haus.)",
-    "2": "Ở phía trên có một ban công. (Oben gibt es einen Balkon.)",
-    "3": "Tôi thấy khu vườn rất đẹp. (Ich finde den Garten sehr schön.)",
-    "4": "Phòng khách thì rộng, nhưng tôi thấy nhà bếp quá nhỏ. (Das Wohnzimmer ist groß, aber ich finde die Küche zu klein.)",
-    "5": "Ngôi nhà có một hành lang. Nó dài và tối. (Das Haus hat einen Flur. Er ist lang und dunkel.)",
-    "6": "Kia có phải là túi xách của bạn không, Anna? (Ist das deine Tasche, Anna?)",
-    "7": "Kia có phải là ô tô của Ngài không, ông Müller? (Ist das Ihr Auto, Herr Müller?)",
-    "8": "Kia có phải là con của các bạn không, Maria và Lukas? (Sind das eure Kinder, Maria und Lukas?)",
-    "9": "Kia có phải là sách của bạn không, Tina? – Không, đó là sách của cô ấy. (Ist das dein Buch, Tina? – Nein, das ist ihr Buch.)",
-    "10": "Tất cả các phòng có đuôi '-zimmer' (Wohnzimmer, Schlafzimmer...) đều mang giống trung (das).",
-    "11": "Từ trái nghĩa của 'hell' (sáng sủa) là 'dunkel' (tối tăm).",
-    "12": "Chúng tôi có một khu vườn. (Wir haben einen Garten.)",
-    "13": "Ở phía trên có một ban công. (Oben gibt es einen Balkon.)",
-    "14": "Ngôi nhà có một hành lang. (Das Haus hat einen Flur.)",
-    "15": "Chúng tôi cũng có một khu vườn. Tôi thấy khu vườn rất đẹp. (Wir haben auch einen Garten. Ich finde den Garten sehr schön.)",
-    "16": "Phòng khách thì rộng, nhưng tôi thấy nhà bếp quá nhỏ. (Das Wohnzimmer ist groß, aber ich finde die Küche zu klein.)",
-    "17": "Đó có phải là một tầng hầm không? – Không, căn hộ không có tầng hầm. (Ist das ein Keller? – Nein, die Wohnung hat keinen Keller.)",
-    "18": "Đây là căn hộ của chúng tôi. (Das ist unsere Wohnung.)",
-    "19": "Chúng tôi đến thăm khu vườn của các bạn. (Wir besuchen euren Garten.)",
-    "20": "Đó là ngôi nhà của anh ấy. (Das ist sein Haus.)",
-    "21": "Cô ấy đang tìm chìa khóa của mình. (Sie sucht ihren Schlüssel.)",
-    "22": "Hôm qua chúng tôi không có thời gian. (Gestern hatten wir keine Zeit.)",
-    "23": "Đó là phòng của tôi. (Das ist mein Zimmer.)",
-    "24": "Căn phòng làm việc không tối tăm, mà nó sáng sủa.",
-    "25": "Tôi có một ngôi nhà. Ngôi nhà của tôi có 5 phòng. (Ich habe ein Haus. Mein Haus hat 5 Zimmer.)",
-    "26": "Phòng khách của tôi thì sáng và hiện đại. (Mein Wohnzimmer ist hell und modern.)",
-    "27": "Nó có 1 Tivi và 1 giá sách. (Es hat einen Fernseher und ein Bücherregal.)",
-    "28": "Phòng ngủ của tôi thì ấm cúng và có 1 giường. (Mein Schlafzimmer ist gemütlich und hat ein Bett.)",
-    "29": "Phòng làm việc của tôi thì nhỏ nhưng sáng. Nó có 1 bàn và 1 ghế. (Mein Arbeitszimmer ist klein, aber hell. Es hat einen Tisch und einen Stuhl.)",
-    "30": "Phòng bếp của tôi thì nhỏ và đẹp. (Meine Küche ist klein und schön.)",
-    "31": "Chúng mình cũng có một khu vườn. Mình thấy khu vườn rất đẹp. (Wir haben auch einen Garten. Ich finde den Garten sehr schön.)",
-    "32": "Phòng khách của tôi thì sáng và hiện đại. (Mein Wohnzimmer ist hell und modern.)",
-    "33": "Ở phía trên có một ban công. (Oben gibt es einen Balkon.)",
-    "34": "Tôi thấy khu vườn rất đẹp. (Ich finde den Garten rất đẹp / sehr schön.)",
-    "35": "Ngôi nhà có một hành lang. (Das Haus hat einen Flur.)",
-    "36": "Kia có phải các con của các bạn không, Maria và Lukas? (Sind das eure Kinder, Maria und Lukas?)",
-    "37": "Phòng khách của tôi sáng sủa và hiện đại. (Mein Wohnzimmer ist hell und modern.)",
-    "38": "Phòng khách của tôi sáng và hiện đại. Nó có một chiếc TV và một giá sách. (Mein Wohnzimmer ist hell und modern. Es hat einen Fernseher und ein Bücherregal.)",
-    "39": "Đó có phải con của các bạn không, Maria và Lukas? (Sind das eure Kinder, Maria und Lukas?)",
-    "40": "Ngôi nhà có một hành lang. Nó dài và tối. (Das Haus hat einen Flur. Er ist lang und dunkel.)",
-    "41": "Chúng tôi cũng có một khu vườn. Tôi thấy khu vườn rất đẹp. (Wir haben auch einen Garten. Ich finde den Garten sehr schön.)",
-    "42": "Bức thư của Julia gửi các bạn:\nCác bạn thân mến,\nNgôi nhà của chúng mình rất cổ kính và có 5 phòng.\nỞ phía trên có một ban công.\nNhưng mình thấy nhà bếp quá nhỏ.\nNgôi nhà có một hành lang. Nó dài và tối.\nThân ái,\nJulia",
-    "43": "Bức thư của Julia gửi các bạn:\nCác bạn thân mến,\nNgôi nhà của chúng mình rất cổ kính và có 5 phòng.\nỞ phía trên có một ban công.\nNhưng mình thấy nhà bếp quá nhỏ.\nNgôi nhà có một hành lang. Nó dài và tối.\nThân ái,\nJulia",
-    "44": "Bức thư của Julia gửi các bạn:\nCác bạn thân mến,\nNgôi nhà của chúng mình rất cổ kính và có 5 phòng.\nỞ phía trên có một ban công.\nNhưng mình thấy nhà bếp quá nhỏ.\nNgôi nhà có một hành lang. Nó dài và tối.\nThân ái,\nJulia",
-    "45": "Bức thư của Julia gửi các bạn:\nCác bạn thân mến,\nNgôi nhà của chúng mình rất cổ kính và có 5 phòng.\nỞ phía trên có một ban công.\nNhưng mình thấy nhà bếp quá nhỏ.\nNgôi nhà có một hành lang. Nó dài và tối.\nThân ái,\nJulia",
-    "46": "Chúng tôi có một khu vườn. (Wir haben einen Garten.)",
-    "47": "Đó là cuốn sách của cô ấy. (Das ist ihr Buch.)",
-    "48": "Đó là chiếc tủ của anh ấy. (Das ist sein Schrank.)",
-    "49": "Chúng tôi không có tivi. (Wir haben keinen Fernseher.)",
-    "50": "Ngôi nhà có một hành lang. Nó dài và tối. (Das Haus hat einen Flur. Er ist lang und dunkel.)"
-}
-
-    exercises = [
-        # --- DẠNG 1: TRẮC NGHIỆM NGỮ PHÁP & TỪ VỰNG (12 CÂU) ---
-        (
-            lesson_id, "trac_nghiem",
-            "Câu 1: Chọn mạo từ thích hợp cho câu sau: 'Wir haben ___ Haus.'",
-            json.dumps(["ein", "einen", "eine", "den"]),
-            "ein",
-            "'das Haus' là danh từ giống trung (das), đứng sau 'haben' ở Akkusativ vẫn giữ nguyên là 'ein'.",
-            15, None
-        ),
-        (
-            lesson_id, "trac_nghiem",
-            "Câu 2: Chọn mạo từ đúng: 'Oben gibt es ___ Balkon.'",
-            json.dumps(["einen", "ein", "eine", "der"]),
-            "einen",
-            "Cấu trúc 'es gibt' luôn đòi hỏi tân ngữ Akkusativ. 'der Balkon' (giống đực) đổi 'ein' thành 'einen Balkon'.",
-            15, None
-        ),
-        (
-            lesson_id, "trac_nghiem",
-            "Câu 3: Chọn mạo từ thích hợp: 'Ich finde ___ Garten sehr schön.'",
-            json.dumps(["den", "der", "die", "das"]),
-            "den",
-            "Động từ 'finden' đòi hỏi Akkusativ. Khu vườn đã được xác định và mang giống đực (der) nên đổi thành 'den Garten'.",
-            15, None
-        ),
-        (
-            lesson_id, "trac_nghiem",
-            "Câu 4: Chọn mạo từ đúng: 'Das Wohnzimmer ist groß, aber ich finde ___ Küche zu klein.'",
-            json.dumps(["die", "den", "der", "das"]),
-            "die",
-            "'die Küche' mang giống cái (die), khi đứng sau động từ 'finden' (Akkusativ) vẫn giữ nguyên là 'die Küche'.",
-            15, None
-        ),
-        (
-            lesson_id, "trac_nghiem",
-            "Câu 5: Chọn đại từ nhân xưng thay thế thích hợp: 'Das Haus hat einen Flur. ___ ist lang und dunkel.'",
-            json.dumps(["Er", "Es", "Sie", "Ihn"]),
-            "Er",
-            "'der Flur' mang giống đực (der). Khi làm chủ ngữ ở câu sau (Nominativ), danh từ giống đực được thay bằng đại từ 'Er'.",
-            15, None
-        ),
-        (
-            lesson_id, "trac_nghiem",
-            "Câu 6: Điền mạo từ sở hữu đúng: 'Ist das ___ Tasche, Anna?' (Anna là bạn bè thân mật)",
-            json.dumps(["deine", "dein", "deinen", "ihre"]),
-            "deine",
-            "'die Tasche' mang giống cái (die). Chủ sở hữu là bạn (du) → gốc 'dein' + đuôi '-e' thành 'deine Tasche'.",
-            15, None
-        ),
-        (
-            lesson_id, "trac_nghiem",
-            "Câu 7: Điền mạo từ sở hữu lịch sự: 'Ist das ___ Auto, Herr Müller?'",
-            json.dumps(["Ihr", "Ihre", "Ihren", "dein"]),
-            "Ihr",
-            "Xưng hô trang trọng với Herr Müller dùng ngôi 'Sie' → gốc sở hữu 'Ihr' (viết hoa). 'das Auto' giống trung nên không thêm đuôi: 'Ihr Auto'.",
-            15, None
-        ),
-        (
-            lesson_id, "trac_nghiem",
-            "Câu 8: Điền mạo từ sở hữu: 'Sind das ___ Kinder, Maria und Lukas?' (nói chuyện với 2 bạn)",
-            json.dumps(["eure", "euer", "euren", "unsere"]),
-            "eure",
-            "Nói với Maria und Lukas là ngôi 'ihr' (các bạn) → gốc 'euer'. 'die Kinder' là số nhiều → thêm '-e' và lược bỏ 'e' ở giữa: 'eure Kinder'.",
-            15, None
-        ),
-        (
-            lesson_id, "trac_nghiem",
-            "Câu 9: Điền mạo từ sở hữu: 'Ist das dein Buch, Tina? – Nein, das ist das Buch von Lena. Es ist ___ Buch.'",
-            json.dumps(["ihr", "sein", "ihre", "seine"]),
-            "ihr",
-            "Quyển sách của Lena (nữ = sie/cô ấy) → gốc sở hữu là 'ihr'. 'das Buch' mang giống trung nên không thêm đuôi → 'ihr Buch'.",
-            15, None
-        ),
-        (
-            lesson_id, "trac_nghiem",
-            "Câu 10: Tất cả các phòng có đuôi '-zimmer' (Wohnzimmer, Schlafzimmer, Badezimmer...) mang giống gì?",
-            json.dumps(["das (Giống trung)", "der (Giống đực)", "die (Giống cái)", "die (Số nhiều)"]),
-            "das (Giống trung)",
-            "Theo quy tắc từ ghép (Komposita), từ đứng cuối là 'das Zimmer' (giống trung) nên tất cả các phòng '-zimmer' đều mang giống 'das'.",
-            15, None
-        ),
-        (
-            lesson_id, "trac_nghiem",
-            "Câu 11: Từ trái nghĩa (Gegenteil) của tính từ 'hell' (sáng sủa) là gì?",
-            json.dumps(["dunkel", "laut", "klein", "teuer"]),
-            "dunkel",
-            "'hell' (sáng sủa) trái nghĩa với 'dunkel' (tối tăm).",
-            15, None
-        ),
-        (
-            lesson_id, "trac_nghiem",
-            "Câu 12 [Dynamic Phân biệt Nominativ / Akkusativ]: Chọn mạo từ đúng nhất cho câu sau:",
-            json.dumps(["einen", "ein", "eine", "den"]),
-            "einen",
-            "Kiểm tra động từ (sein vs. haben/es gibt/finden) và giống của danh từ để chia mạo từ chính xác.",
-            15,
-            json.dumps({"dynamic_nom_akk_quiz": True})
-        ),
-
-        # --- DẠNG 2: ĐIỀN KHUYẾT NGỮ PHÁP CHUYÊN SÂU (12 CÂU) ---
-        (
-            lesson_id, "dien_khuyet",
-            "Câu 13: Hoàn thành câu trong thư Julia: 'Oben gibt es ___ Balkon.' (Điền mạo từ bất định)",
-            None,
-            "einen",
-            "der Balkon (giống đực) sau 'gibt es' (Akkusativ) đổi 'ein' thành 'einen'.",
-            15, None
-        ),
-        (
-            lesson_id, "dien_khuyet",
-            "Câu 14: Hoàn thành câu trong thư Julia: 'Das Haus hat ___ Flur.' (Điền mạo từ bất định)",
-            None,
-            "einen",
-            "der Flur (giống đực) sau 'hat' (Akkusativ) đổi 'ein' thành 'einen'.",
-            15, None
-        ),
-        (
-            lesson_id, "dien_khuyet",
-            "Câu 15: Hoàn thành câu trong thư Julia: 'Wir haben auch einen Garten. Ich finde ___ Garten sehr schön.' (Điền mạo từ xác định)",
-            None,
-            "den",
-            "der Garten đã được nhắc ở câu trước (đã xác định) và đứng sau 'finde' (Akkusativ) nên đổi thành 'den Garten'.",
-            15, None
-        ),
-        (
-            lesson_id, "dien_khuyet",
-            "Câu 16: Điền từ thích hợp vào câu: 'Das Wohnzimmer ist groß, aber ich finde die Küche ___ klein.' (Phó từ mang ý 'quá mức')",
-            None,
-            "zu",
-            "Phó từ 'zu' đi kèm tính từ mang nghĩa phàn nàn 'quá...': zu klein (quá nhỏ).",
-            15, None
-        ),
-        (
-            lesson_id, "dien_khuyet",
-            "Câu 17: Hoàn thành câu hỏi phủ định: 'Ist das ein Keller?' → 'Nein, die Wohnung hat ___ Keller.' (Điền từ phủ định)",
-            None,
-            "keinen",
-            "der Keller (giống đực) đứng sau 'hat' ở Akkusativ nên từ phủ định đổi 'kein' thành 'keinen'.",
-            15, None
-        ),
-        (
-            lesson_id, "dien_khuyet",
-            "Câu 18: Điền mạo từ sở hữu thích hợp của ngôi 'wir' vào chỗ trống: 'Das ist ___ Wohnung.' (Căn hộ của chúng tôi)",
-            None,
-            "unsere",
-            "Người sở hữu 'wir' → gốc 'unser'. 'die Wohnung' mang giống cái nên thêm '-e' thành 'unsere Wohnung'.",
-            15, None
-        ),
-        (
-            lesson_id, "dien_khuyet",
-            "Câu 19: Điền mạo từ sở hữu thích hợp của ngôi 'ihr' (các bạn) vào chỗ trống: 'Wir besuchen ___ Garten.' (khu vườn của các bạn)",
-            None,
-            "euren",
-            "Gốc 'euer' khi thêm đuôi '-en' ở Akkusativ sẽ lược bỏ 'e' ở giữa: 'euer + en' → 'euren'.",
-            15, None
-        ),
-        (
-            lesson_id, "dien_khuyet",
-            "Câu 20: Điền mạo từ sở hữu thích hợp của ngôi 'er' vào chỗ trống: 'Das ist ___ Haus.' (Ngôi nhà của anh ấy)",
-            None,
-            "sein",
-            "Người sở hữu là 'er' (anh ấy) → gốc 'sein'. 'das Haus' mang giống trung nên giữ nguyên: 'sein Haus'.",
-            15, None
-        ),
-        (
-            lesson_id, "dien_khuyet",
-            "Câu 21: Điền mạo từ sở hữu thích hợp của ngôi 'sie' (cô ấy) vào chỗ trống: 'Sie sucht ___ Schlüssel.' (Chìa khóa của cô ấy)",
-            None,
-            "ihren",
-            "Cô ấy ('sie') → gốc 'ihr'. 'der Schlüssel' (giống đực) sau 'sucht' (Akkusativ) thêm đuôi '-en' → 'ihren Schlüssel'.",
-            15, None
-        ),
-        (
-            lesson_id, "dien_khuyet",
-            "Câu 22: Điền dạng quá khứ của động từ 'haben' ở ngôi 'wir': 'Gestern ___ wir keine Zeit.' (Hôm qua chúng tôi không có thời gian)",
-            None,
-            "hatten",
-            "Thì quá khứ Präteritum của 'haben' ở ngôi 'wir' là 'hatten'.",
-            15, None
-        ),
-        (
-            lesson_id, "dien_khuyet",
-            "Câu 23 [Dynamic Sở Hữu 9 Ngôi]: Hãy chia mạo từ sở hữu thích hợp cho câu sau:",
-            None,
-            "meine",
-            "Xác định người sở hữu (ich, du, er, sie, wir, ihr, Sie) và giống/cách của danh từ để chia đuôi chính xác.",
-            15,
-            json.dumps({"dynamic_possessiv_quiz": True})
-        ),
-        (
-            lesson_id, "dien_khuyet",
-            "Câu 24 [Dynamic Tính Từ Đối Lập]: Điền tính từ trái nghĩa thích hợp vào chỗ trống:",
-            None,
-            "dunkel",
-            "Ghi nhớ các cặp tính từ đối lập miêu tả nhà cửa: hell/dunkel, groß/klein, ruhig/laut, neu/alt, billig/teuer, schön/hässlich.",
-            15,
-            json.dumps({"dynamic_adjective_antonym_quiz": True})
-        ),
-
-        # --- DẠNG 3: DỊCH 2 CHIỀU VIỆT ⇄ ĐỨC (8 CÂU) ---
-        (
-            lesson_id, "dich",
-            "Câu 25: Dịch câu sau sang tiếng Đức: 'Tôi có một ngôi nhà. Ngôi nhà của tôi có 5 phòng.'",
-            None,
-            "Ich habe ein Haus. Mein Haus hat 5 Zimmer. / Ich habe ein Haus. Mein Haus hat fünf Zimmer. / Ich besitze ein Haus. Mein Haus hat 5 Zimmer.",
-            "das Haus đứng sau habe (Akkusativ) → ein Haus; làm chủ ngữ (Nominativ) → Mein Haus. Số nhiều của Zimmer giữ nguyên.",
-            20, None
-        ),
-        (
-            lesson_id, "dich",
-            "Câu 26: Dịch câu sau sang tiếng Đức: 'Phòng khách của tôi thì sáng và hiện đại.'",
-            None,
-            "Mein Wohnzimmer ist hell und modern. / Mein Wohnzimmer ist modern und hell.",
-            "das Wohnzimmer (giống trung) → Mein Wohnzimmer. Tính từ sau 'ist' giữ nguyên không chia đuôi.",
-            20, None
-        ),
-        (
-            lesson_id, "dich",
-            "Câu 27: Dịch câu sau sang tiếng Đức: 'Nó có 1 Tivi và 1 giá sách.' (Nó = thay thế cho das Wohnzimmer)",
-            None,
-            "Es hat einen Fernseher und ein Bücherregal. / Es hat ein Bücherregal und einen Fernseher. / Es hat einen Fernseher und ein Regal.",
-            "Đại từ 'Es' thay cho das Wohnzimmer; der Fernseher (giống đực) sau hat đổi thành 'einen Fernseher'; das Bücherregal giữ nguyên 'ein'.",
-            20, None
-        ),
-        (
-            lesson_id, "dich",
-            "Câu 28: Dịch câu sau sang tiếng Đức: 'Phòng ngủ của tôi thì ấm cúng và có 1 giường.'",
-            None,
-            "Mein Schlafzimmer ist gemütlich und hat ein Bett. / Mein Schlafzimmer ist gemütlich und hat 1 Bett.",
-            "das Schlafzimmer → Mein Schlafzimmer; das Bett (giống trung) sau hat → ein Bett.",
-            20, None
-        ),
-        (
-            lesson_id, "dich",
-            "Câu 29: Dịch câu sau sang tiếng Đức: 'Phòng làm việc của tôi thì nhỏ nhưng sáng. Nó có 1 bàn và 1 ghế.'",
-            None,
-            "Mein Arbeitszimmer ist klein, aber hell. Es hat einen Tisch und einen Stuhl. / Mein Arbeitszimmer ist klein, aber hell. Es hat einen Stuhl und einen Tisch. / Mein Arbeitszimmer ist klein aber hell. Es hat einen Tisch und einen Stuhl.",
-            "Liên từ aber nối 2 tính từ tương phản; der Tisch và der Stuhl đều là giống đực nên đổi thành 'einen Tisch und einen Stuhl'.",
-            20, None
-        ),
-        (
-            lesson_id, "dich",
-            "Câu 30: Dịch câu sau sang tiếng Đức: 'Phòng bếp của tôi thì nhỏ và đẹp.'",
-            None,
-            "Meine Küche ist klein und schön. / Meine Küche ist schön und klein.",
-            "die Küche (giống cái) nên mạo từ sở hữu phải có đuôi -e: Meine Küche.",
-            20, None
-        ),
-        (
-            lesson_id, "dich",
-            "Câu 31: Dịch câu sau sang tiếng Việt: 'Wir haben auch einen Garten. Ich finde den Garten sehr schön.'",
-            None,
-            "Chúng mình cũng có một khu vườn. Mình thấy khu vườn rất đẹp. / Chúng tôi cũng có một khu vườn. Tôi thấy khu vườn rất đẹp. / Chúng ta cũng có một khu vườn. Tôi thấy khu vườn rất đẹp. / Chúng mình cũng có một cái vườn. Mình thấy vườn rất đẹp.",
-            "Bản dịch câu kết trong thư của Julia gửi Claudia.",
-            20, None
-        ),
-        (
-            lesson_id, "dich",
-            "Câu 32 [Dynamic Dịch Câu Miêu Tả Nhà & Nội Thất]: Hãy dịch câu sau sang tiếng Đức chuẩn xác:",
-            None,
-            "Mein Wohnzimmer ist hell und modern. / Mein Wohnzimmer ist modern und hell.",
-            "Vận dụng chính xác mạo từ sở hữu (Mein/Meine), đại từ thay thế (Er/Sie/Es) và Akkusativ giống đực (einen Tisch, einen Stuhl, einen Fernseher).",
-            20,
-            json.dumps({"dynamic_house_translation_quiz": True})
-        ),
-
-        # --- DẠNG 4: LUYỆN NGHE 1.0X & 0.65X (5 CÂU) ---
-        (
-            lesson_id, "nghe",
-            "Câu 33 [Luyện Nghe]: Nghe và điền mạo từ còn thiếu trong câu: 'Oben gibt es ___ Balkon.'",
-            None,
-            "einen",
-            "Âm thanh phát câu: 'Oben gibt es einen Balkon.' (Ở phía trên có một ban công.) → Điền mạo từ Akkusativ 'einen'.",
-            20,
-            json.dumps({"audio_text": "Oben gibt es einen Balkon.", "translation": "Ở phía trên có một ban công."}, ensure_ascii=False)
-        ),
-        (
-            lesson_id, "nghe",
-            "Câu 34 [Luyện Nghe]: Nghe và điền từ còn thiếu: 'Ich finde den Garten sehr ___.'",
-            None,
-            "schön",
-            "Âm thanh phát câu: 'Ich finde den Garten sehr schön.' (Tôi thấy khu vườn rất đẹp.) → Tính từ còn thiếu là 'schön'.",
-            20,
-            json.dumps({"audio_text": "Ich finde den Garten sehr schön.", "translation": "Tôi thấy khu vườn rất đẹp."}, ensure_ascii=False)
-        ),
-        (
-            lesson_id, "nghe",
-            "Câu 35 [Luyện Nghe]: Nghe và điền danh từ: 'Das Haus hat einen ___.'",
-            None,
-            "Flur",
-            "Âm thanh phát câu: 'Das Haus hat einen Flur.' (Ngôi nhà có một hành lang.) → Danh từ còn thiếu là 'Flur'.",
-            20,
-            json.dumps({"audio_text": "Das Haus hat einen Flur.", "translation": "Ngôi nhà có một hành lang."}, ensure_ascii=False)
-        ),
-        (
-            lesson_id, "nghe",
-            "Câu 36 [Luyện Nghe]: Nghe và điền mạo từ sở hữu: 'Sind das ___ Kinder, Maria und Lukas?'",
-            None,
-            "eure",
-            "Âm thanh phát câu: 'Sind das eure Kinder, Maria und Lukas?' (Kia có phải các con của các bạn không, Maria và Lukas?) → Mạo từ sở hữu số nhiều là 'eure'.",
-            20,
-            json.dumps({"audio_text": "Sind das eure Kinder, Maria und Lukas?", "translation": "Kia có phải các con của các bạn không, Maria và Lukas?"}, ensure_ascii=False)
-        ),
-        (
-            lesson_id, "nghe",
-            "Câu 37 [Luyện Nghe]: Nghe và viết lại câu miêu tả bạn nghe được bằng tiếng Đức:",
-            None,
-            "Mein Wohnzimmer ist hell und modern. / Mein Wohnzimmer ist modern und hell.",
-            "Âm thanh phát câu: 'Mein Wohnzimmer ist hell und modern.' (Phòng khách của tôi sáng sủa và hiện đại.)",
-            20,
-            json.dumps({"audio_text": "Mein Wohnzimmer ist hell und modern.", "translation": "Phòng khách của tôi sáng sủa và hiện đại."}, ensure_ascii=False)
-        ),
-
-        # --- DẠNG 5: SẮP XẾP TỪ THÀNH CÂU (sap_xep) - ĐÚNG 4 CÂU (Câu 38 -> 41) ---
-        (
-            lesson_id, "sap_xep",
-            "Câu 38 [Sắp xếp từ thành câu]: Sắp xếp các từ sau thành 2 câu miêu tả phòng khách và đồ đạc: [hell und modern / ist / Mein Wohnzimmer / . / einen Fernseher / Es / hat / und / ein Bücherregal / .]",
-            None,
-            "Mein Wohnzimmer ist hell und modern. Es hat einen Fernseher und ein Bücherregal.",
-            "Câu 1: Mein Wohnzimmer ist hell und modern. Câu 2: Động từ haben đi với Akkusativ: einen Fernseher (der Fernseher) và ein Bücherregal (das Bücherregal).",
-            20,
-            json.dumps({"audio_text": "Mein Wohnzimmer ist hell und modern. Es hat einen Fernseher und ein Bücherregal.", "translation": "Phòng khách của tôi sáng và hiện đại. Nó có một chiếc TV và một giá sách."}, ensure_ascii=False)
-        ),
-        (
-            lesson_id, "sap_xep",
-            "Câu 39 [Sắp xếp từ thành câu]: Sắp xếp câu hỏi xác nhận mạo từ sở hữu số nhiều: [eure / Sind / Kinder / das / , / Maria und Lukas / ?]",
-            None,
-            "Sind das eure Kinder, Maria und Lukas?",
-            "Động từ Sind đảo lên đầu câu hỏi Ja/Nein. Đại từ sở hữu ngôi ihr ở dạng số nhiều (die Kinder) là eure.",
-            20,
-            json.dumps({"audio_text": "Sind das eure Kinder, Maria und Lukas?", "translation": "Đó có phải con của các bạn không, Maria và Lukas?"}, ensure_ascii=False)
-        ),
-        (
-            lesson_id, "sap_xep",
-            "Câu 40 [Sắp xếp từ thành câu]: Sắp xếp câu miêu tả hành lang sử dụng đại từ thay thế Er: [einen Flur / hat / Das Haus / . / ist / Er / lang und dunkel / .]",
-            None,
-            "Das Haus hat einen Flur. Er ist lang und dunkel.",
-            "Câu 1: Động từ hat đòi hỏi Akkusativ -> einen Flur (der Flur). Câu 2: Đại từ Er thay thế cho danh từ giống đực der Flur.",
-            20,
-            json.dumps({"audio_text": "Das Haus hat einen Flur. Er ist lang und dunkel.", "translation": "Ngôi nhà có một hành lang. Nó dài và tối."}, ensure_ascii=False)
-        ),
-        (
-            lesson_id, "sap_xep",
-            "Câu 41 [Sắp xếp từ thành câu]: Sắp xếp câu miêu tả có khu vườn và cảm nghĩ: [einen Garten / Wir / auch / haben / . / den Garten / sehr schön / finde / Ich / .]",
-            None,
-            "Wir haben auch einen Garten. Ich finde den Garten sehr schön.",
-            "Câu 1: haben đòi hỏi Akkusativ -> einen Garten. Câu 2: finden đòi hỏi Akkusativ -> den Garten sehr schön.",
-            20,
-            json.dumps({"audio_text": "Wir haben auch einen Garten. Ich finde den Garten sehr schön.", "translation": "Chúng tôi cũng có một khu vườn. Tôi thấy khu vườn rất đẹp."}, ensure_ascii=False)
-        ),
-        # --- DẠNG 6: ĐỌC HIỂU BỨC THƯ CỦA JULIA (4 CÂU) ---
-        (
-            lesson_id, "doc",
-            "Câu 42 [Đọc hiểu Thư Julia]: Dựa vào bức thư của Julia, ngôi nhà của Julia có bao nhiêu phòng (Zimmer)? (Điền con số)",
-            None,
-            "5 / fünf / 5 Zimmer / fünf Zimmer",
-            "Trong thư Julia viết: 'Unser Haus ist sehr alt und hat 5 Zimmer.' → Đáp án là 5 phòng.",
-            20, json.dumps({"passage": passage_b4_julia}, ensure_ascii=False)
-        ),
-        (
-            lesson_id, "doc",
-            "Câu 43 [Đọc hiểu Thư Julia]: Ở phía trên (Oben) của ngôi nhà có cái gì? (Điền tiếng Đức kèm mạo từ: 'einen ...')",
-            None,
-            "einen Balkon / Balkon / ein Balkon / der Balkon",
-            "Trong thư viết: 'Oben gibt es einen Balkon.'",
-            20, json.dumps({"passage": passage_b4_julia}, ensure_ascii=False)
-        ),
-        (
-            lesson_id, "doc",
-            "Câu 44 [Đọc hiểu Thư Julia]: Julia cảm thấy nhà bếp (Küche) như thế nào? (Điền cụm 2 từ tiếng Đức)",
-            None,
-            "zu klein / quá nhỏ / sie ist zu klein / nhỏ quá",
-            "Julia viết: '...aber ich finde die Küche zu klein.'",
-            20, json.dumps({"passage": passage_b4_julia}, ensure_ascii=False)
-        ),
-        (
-            lesson_id, "doc",
-            "Câu 45 [Đọc hiểu Thư Julia]: Hành lang (Flur) của ngôi nhà được miêu tả bằng 2 tính từ nào? (Điền dạng '... und ...')",
-            None,
-            "lang und dunkel / dunkel und lang / dài và tối / tối và dài",
-            "Julia viết: 'Das Haus hat einen Flur. Er ist lang und dunkel.'",
-            20, json.dumps({"passage": passage_b4_julia}, ensure_ascii=False)
-        ),
-
-        # --- DẠNG 7: VIẾT LẠI CÂU & BIẾN ĐỔI NGỮ PHÁP (5 CÂU) ---
-        (
-            lesson_id, "viet",
-            "Câu 46: Viết lại câu sau dùng động từ 'haben': 'Das ist ein Garten.' → 'Wir haben ___.'",
-            None,
-            "einen Garten / den Garten / Garten",
-            "Chuyển từ Nominativ 'ein Garten' sang Akkusativ sau 'haben': 'Wir haben einen Garten.'",
-            25, None
-        ),
-        (
-            lesson_id, "viet",
-            "Câu 47: Viết lại câu sau dùng mạo từ sở hữu thay thế cụm 'von Lena': 'Das ist das Buch von Lena.' → 'Das ist ___ Buch.'",
-            None,
-            "ihr",
-            "Lena là nữ (sie/cô ấy) → dùng gốc 'ihr'. das Buch là giống trung nên không thêm đuôi: 'ihr Buch'.",
-            25, None
-        ),
-        (
-            lesson_id, "viet",
-            "Câu 48: Viết lại câu sau dùng mạo từ sở hữu thay thế cụm 'von Peter': 'Das ist der Schrank von Peter.' → 'Das ist ___ Schrank.'",
-            None,
-            "sein",
-            "Peter là nam (er/anh ấy) → dùng gốc 'sein'. der Schrank ở Nominativ nên giữ nguyên: 'sein Schrank'.",
-            25, None
-        ),
-        (
-            lesson_id, "viet",
-            "Câu 49: Viết lại câu sau sang dạng phủ định với 'kein-': 'Wir haben einen Fernseher.' → 'Wir haben ___ Fernseher.'",
-            None,
-            "keinen",
-            "der Fernseher đứng sau 'haben' ở Akkusativ nên từ phủ định là 'keinen Fernseher'.",
-            25, None
-        ),
-        (
-            lesson_id, "viet",
-            "Câu 50 [Dynamic Thay Thế Đại Từ Nhân Xưng (Er/Sie/Es)]: Điền đại từ nhân xưng thích hợp:",
-            None,
-            "Er",
-            "Đại từ nhân xưng thay thế danh từ làm chủ ngữ: der → Er, die → Sie, das → Es.",
-            25,
-            json.dumps({"dynamic_pronoun_replacement_quiz": True})
+    if fixed_lesson_id:
+        # Bảo toàn nguyên vẹn Lý thuyết & Từ vựng Bài 4 nếu đã khớp 100% (chống dịch chuyển row ID)
+        if existing_lesson["title"] != lesson_title or existing_lesson["grammar_content"] != grammar_html:
+            cursor.execute(
+                "UPDATE lessons SET level_id = ?, title = ?, grammar_content = ? WHERE id = ?;",
+                (a1_id, lesson_title, grammar_html, fixed_lesson_id),
+            )
+        existing_vocabs = cursor.execute(
+            "SELECT lesson_id, german_word, article, vietnamese_meaning, example_sentence FROM vocabularies WHERE lesson_id = ? ORDER BY id;",
+            (fixed_lesson_id,),
+        ).fetchall()
+        existing_vocab_tuples = [tuple(r) for r in existing_vocabs]
+        if existing_vocab_tuples != vocabularies:
+            cursor.execute("DELETE FROM vocabularies WHERE lesson_id = ?;", (fixed_lesson_id,))
+            cursor.executemany(
+                "INSERT INTO vocabularies (lesson_id, german_word, article, vietnamese_meaning, example_sentence) VALUES (?, ?, ?, ?, ?);",
+                vocabularies,
+            )
+    else:
+        cursor.execute(
+            "INSERT INTO lessons (id, level_id, title, grammar_content) VALUES (?, ?, ?, ?);",
+            (lesson_id, a1_id, lesson_title, grammar_html),
         )
-    ]
+        cursor.executemany(
+            "INSERT INTO vocabularies (lesson_id, german_word, article, vietnamese_meaning, example_sentence) VALUES (?, ?, ?, ?, ?);",
+            vocabularies,
+        )
 
-    import random
-    shuffled_exercises = []
-    for idx, ex in enumerate(exercises):
-        ex_list = list(ex)
-        q_num = idx + 1
-        extra_d = {}
-        if ex_list[7]:
-            try:
-                extra_d = json.loads(ex_list[7]) if isinstance(ex_list[7], str) else dict(ex_list[7])
-            except Exception:
-                extra_d = {}
-        trans_val = EXERCISE_TRANSLATIONS.get(str(q_num)) or EXERCISE_TRANSLATIONS.get(q_num)
-        if trans_val and not extra_d.get("translation"):
-            extra_d["translation"] = trans_val
-            # trans applied
-        ex_list[7] = json.dumps(extra_d, ensure_ascii=False) if extra_d else None
-        if ex_list[1] == "trac_nghiem" and ex_list[3]:
-            try:
-                opts = json.loads(ex_list[3])
-                if isinstance(opts, list) and len(opts) > 1:
-                    random.shuffle(opts)
-                    ex_list[3] = json.dumps(opts, ensure_ascii=False)
-            except Exception:
-                pass
-        shuffled_exercises.append(tuple(ex_list))
-    exercises = shuffled_exercises
-
-    cursor.executemany("""
+    # Chỉ làm mới đúng Phần Bài tập của Bài 4 (lesson_id = 18)
+    cursor.execute("DELETE FROM exercises WHERE lesson_id = ?;", (lesson_id,))
+    exercises = build_b4_exercises_125(lesson_id)
+    cursor.executemany(
+        """
         INSERT INTO exercises (lesson_id, exercise_type, question, options_json, correct_answer, explanation, exp_reward, extra_data)
         VALUES (?, ?, ?, ?, ?, ?, ?, ?);
-    """, exercises)
+        """,
+        exercises,
+    )
 
     conn.commit()
     conn.close()
-    print("✅ Đã khởi tạo thành công Bài 4: 'Menschen und Häuser' với đầy đủ 7 Học phần Lý thuyết (Không link YouTube) + 48 Từ vựng + ĐÚNG 50 Bài tập (12+12+8+5+4+4+5) có 5 Bộ Random Đổi đề!")
+    print(f"✅ Đã cập nhật hoàn chỉnh Bài 4 (id={lesson_id}): bảo toàn Lý thuyết + {len(vocabularies)} Từ vựng, nâng cấp ĐÚNG {len(exercises)} Bài tập thuộc 16 dạng chuẩn đặc tả!")
+
 
 if __name__ == "__main__":
     seed_lesson_4()
