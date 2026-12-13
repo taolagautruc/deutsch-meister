@@ -412,7 +412,7 @@
             const [cMode, tDe, tVi, rule] = mcFrames[idx % mcFrames.length];
             const ans = indefArt(art, cMode);
             const opts = ["ein", "einen", "eine", "den"];
-            const prm = `Chọn mạo từ đúng: „${tDe.replace("{n}", n)}“`;
+            const prm = `Chọn mạo từ đúng: "${tDe.replace("{n}", n)}"`;
             const aud = tDe.replace("{n}", n).replace("___", ans);
             pushQ("trac_nghiem", prm, opts, ans, `${rule}; \`${art} ${n}\` dùng **${ans}**.`, { translation: tVi.replace("{vi}", vi), audio_text: aud });
         });
@@ -440,7 +440,7 @@
             });
             while (uniq.length < 4) uniq.push(isStart ? "Deine" : "deinen");
             const viCap = vi.charAt(0).toUpperCase() + vi.slice(1);
-            pushQ("trac_nghiem", `Chọn mạo từ sở hữu đúng: „${tDe.replace("{n}", n)}“`, uniq, ans, `Ngôi \`${p}\` đi với \`${art} ${n}\` (${cMode}.) → **${ans}**.`, {
+            pushQ("trac_nghiem", `Chọn mạo từ sở hữu đúng: "${tDe.replace("{n}", n)}"`, uniq, ans, `Ngôi \`${p}\` đi với \`${art} ${n}\` (${cMode}.) → **${ans}**.`, {
                 translation: tVi.replace("{vi}", vi).replace("{viCap}", viCap),
                 audio_text: tDe.replace("{n}", n).replace("___", ans)
             });
@@ -453,7 +453,7 @@
             if (idx % 2 === 0) {
                 const ans = keinArt(art, "Akk");
                 const sDe = `Leider hat unsere Wohnung ___ ${n}.`;
-                pushQ("dien_khuyet", `Điền mạo từ phủ định (\`kein-\`): „${sDe}“`, null, ans, `\`${art} ${n}\` sau \`hat\` (Akkusativ) → **${ans}**.`, {
+                pushQ("dien_khuyet", `Điền mạo từ phủ định (\`kein-\`): "${sDe}"`, null, ans, `\`${art} ${n}\` sau \`hat\` (Akkusativ) → **${ans}**.`, {
                     translation: `Tiếc là căn hộ của chúng tôi không có ${vi}.`,
                     audio_text: sDe.replace("___", ans),
                     accepted_answers: [ans]
@@ -461,7 +461,7 @@
             } else {
                 const ans = indefArt(art, "Akk");
                 const sDe = `Für das Zimmer kaufen wir ___ ${n}.`;
-                pushQ("dien_khuyet", `Điền mạo từ bất định: „${sDe}“`, null, ans, `\`${art} ${n}\` sau \`kaufen\` (Akkusativ) → **${ans}**.`, {
+                pushQ("dien_khuyet", `Điền mạo từ bất định: "${sDe}"`, null, ans, `\`${art} ${n}\` sau \`kaufen\` (Akkusativ) → **${ans}**.`, {
                     translation: `Cho căn phòng, chúng tôi mua một ${vi}.`,
                     audio_text: sDe.replace("___", ans),
                     accepted_answers: [ans]
@@ -478,7 +478,7 @@
             if (buckets.dien_khuyet.length >= 14) return;
             const art = B4_NOUNS[n][0];
             const ans = possessivForm(p, art, cMode);
-            pushQ("dien_khuyet", `Điền mạo từ sở hữu của ngôi \`${p}\`: „${sDe}“`, null, ans, `Ngôi \`${p}\` + \`${art} ${n}\` (${cMode}.) → **${ans}**.`, {
+            pushQ("dien_khuyet", `Điền mạo từ sở hữu của ngôi \`${p}\`: "${sDe}"`, null, ans, `Ngôi \`${p}\` + \`${art} ${n}\` (${cMode}.) → **${ans}**.`, {
                 translation: tr, audio_text: sDe.replace("___", ans), accepted_answers: [ans]
             });
         });
@@ -490,7 +490,7 @@
             const [art, pl, vi] = ALL_B4_NOUNS[n];
             if (buckets.dich_nghia_vd.some(x => x.extra_data.translation.indexOf(vi + " =") === 0)) return;
             const ans = `${art} ${n}`;
-            pushQ("dich_nghia_vd", `Dịch sang tiếng Đức (kèm mạo từ \`der / die / das\`): „${vi}“`, null, ans, `Danh từ „${vi}“ là **${ans}** (số nhiều: \`die ${pl}\`).`, {
+            pushQ("dich_nghia_vd", `Dịch sang tiếng Đức (kèm mạo từ \`der / die / das\`): "${vi}"`, null, ans, `Danh từ "${vi}" là **${ans}** (số nhiều: \`die ${pl}\`).`, {
                 translation: `${vi} = ${ans}`, audio_text: ans, accepted_answers: [ans]
             });
         });
@@ -511,7 +511,7 @@
         ]);
         dvPool.forEach(([deTerm, vi, syns]) => {
             if (buckets.dich_nghia_dv.length >= 6) return;
-            pushQ("dich_nghia_dv", `Dịch sang tiếng Việt: „${deTerm}“`, null, vi, `**${deTerm}** có nghĩa là **${vi}**.`, {
+            pushQ("dich_nghia_dv", `Dịch sang tiếng Việt: "${deTerm}"`, null, vi, `**${deTerm}** có nghĩa là **${vi}**.`, {
                 translation: `${deTerm} = ${vi}`, audio_text: deTerm, accepted_answers: syns
             });
         });
@@ -541,7 +541,7 @@
         // 6. dien_tao_cau (10)
         mascNouns.slice(0, 4).forEach(n => {
             const vi = B4_NOUNS[n][2];
-            pushQ("dien_tao_cau", `Lần 1 bất định → Lần 2 xác định: „Julia kauft [1] ${n} und findet [2] ${n} sehr modern.“`, null, "einen, den",
+            pushQ("dien_tao_cau", `Lần 1 bất định → Lần 2 xác định: "Julia kauft [1] ${n} und findet [2] ${n} sehr modern."`, null, "einen, den",
                 `\`der ${n}\` ở Akkusativ: nhắc lần 1 dùng **einen**, nhắc lần 2 dùng **den**.`, {
                     translation: `Julia mua một ${vi} và thấy ${vi} đó rất hiện đại.`,
                     audio_text: `Julia kauft einen ${n} und findet den ${n} sehr modern.`,
@@ -551,7 +551,7 @@
         });
         neutNouns.slice(0, 3).forEach((n1, idx) => {
             const n2 = mascNouns[(idx + 4) % mascNouns.length];
-            pushQ("dien_tao_cau", `Phân biệt Nominativ & Akkusativ: „Hier ist [1] ${n1}, und wir suchen noch [2] ${n2}.“`, null, "ein, einen",
+            pushQ("dien_tao_cau", `Phân biệt Nominativ & Akkusativ: "Hier ist [1] ${n1}, und wir suchen noch [2] ${n2}."`, null, "ein, einen",
                 `\`das ${n1}\` sau \`ist\` là Nominativ (**ein**); \`der ${n2}\` sau \`suchen\` là Akkusativ (**einen**).`, {
                     translation: `Ở đây là một ${B4_NOUNS[n1][2]}, và chúng tôi vẫn đang tìm một ${B4_NOUNS[n2][2]}.`,
                     audio_text: `Hier ist ein ${n1}, und wir suchen noch einen ${n2}.`,
@@ -561,7 +561,7 @@
         });
         [["Zimmer", "Balkon"], ["Sofa", "Teppich"], ["Bad", "Spiegel"]].forEach(([nNeut, nMasc]) => {
             if (buckets.dien_tao_cau.length >= 10) return;
-            pushQ("dien_tao_cau", `Ngôi \`ihr\` (giữ \`e\` vs. rụng \`e\`): „Freunde, ist das [1] ${nNeut}? Wir finden [2] ${nMasc} super!“`, null, "euer, euren",
+            pushQ("dien_tao_cau", `Ngôi \`ihr\` (giữ \`e\` vs. rụng \`e\`): "Freunde, ist das [1] ${nNeut}? Wir finden [2] ${nMasc} super!"`, null, "euer, euren",
                 `\`das ${nNeut}\` giữ nguyên **euer**; \`der ${nMasc}\` (Akk.) rụng \`e\` thành **euren**.`, {
                     translation: `Các bạn ơi, đó là ${B4_NOUNS[nNeut][2]} của các bạn à? Chúng mình thấy ${B4_NOUNS[nMasc][2]} của các bạn tuyệt lắm!`,
                     audio_text: `Freunde, ist das euer ${nNeut}? Wir finden euren ${nMasc} super!`,
@@ -574,7 +574,7 @@
         mascNouns.slice(0, 4).forEach(n => {
             const fullS = `Im Wohnzimmer gibt es einen ${n}.`;
             const dispS = `Im Wohnzimmer gibt es ___ ${n}.`;
-            pushQ("nghe_dien", `Nghe và điền mạo từ còn thiếu: „${dispS}“`, null, "einen",
+            pushQ("nghe_dien", `Nghe và điền mạo từ còn thiếu: "${dispS}"`, null, "einen",
                 `\`es gibt\` + Akkusativ giống đực \`der ${n}\` → **einen**.`, {
                     audio_text: fullS, full_sentence: fullS, display_sentence: dispS,
                     translation: `Trong phòng khách có một ${B4_NOUNS[n][2]}.`, accepted_answers: ["einen"]
@@ -585,7 +585,7 @@
             const ia = indefArt(art, "Akk");
             const fullS = `Wir kaufen heute ${ia} ${n}.`;
             const dispS = `Wir kaufen heute ${ia} ___.`;
-            pushQ("nghe_dien", `Nghe và điền danh từ: „${dispS}“`, null, n,
+            pushQ("nghe_dien", `Nghe và điền danh từ: "${dispS}"`, null, n,
                 `Danh từ nghe được là **${n}** (\`${art} ${n}\` = ${vi}).`, {
                     audio_text: fullS, full_sentence: fullS, display_sentence: dispS,
                     translation: `Hôm nay chúng tôi mua một ${vi}.`, accepted_answers: [n]
@@ -616,7 +616,7 @@
             ["Phòng ăn của anh ấy nhỏ nhưng rất ấm cúng.", "Sein Esszimmer ist klein, aber sehr gemütlich.", ["Sein Esszimmer ist klein, aber sehr gemütlich."]]
         ]).forEach(([viS, deS, acc]) => {
             if (buckets.dich_cau_vd.length >= 8) return;
-            pushQ("dich_cau_vd", `Dịch sang tiếng Đức: „${viS}“`, null, deS, `Câu tiếng Đức chuẩn: **${deS}**`, {
+            pushQ("dich_cau_vd", `Dịch sang tiếng Đức: "${viS}"`, null, deS, `Câu tiếng Đức chuẩn: **${deS}**`, {
                 translation: viS, audio_text: deS, accepted_answers: acc
             }, 20);
         });
@@ -634,7 +634,7 @@
             ["Hier oben gibt es zwei Zimmer und eine Toilette.", "Ở phía trên này có hai căn phòng và một nhà vệ sinh."]
         ]).forEach(([deS, viS]) => {
             if (buckets.dich_cau_dv.length >= 8) return;
-            pushQ("dich_cau_dv", `Dịch sang tiếng Việt: „${deS}“`, null, viS, `Dịch chuẩn: **${viS}**`, {
+            pushQ("dich_cau_dv", `Dịch sang tiếng Việt: "${deS}"`, null, viS, `Dịch chuẩn: **${viS}**`, {
                 translation: viS, audio_text: deS, accepted_answers: [viS]
             }, 20);
         });
@@ -692,7 +692,7 @@
             ["Das Zimmer hat keinen Fenster.", "Das Zimmer hat kein Fenster.", "Căn phòng không có cửa sổ.", "`das Fenster` giống trung nên phủ định là `kein` → **Das Zimmer hat kein Fenster.**"]
         ]).forEach(([wS, rS, tr, exp]) => {
             if (buckets.tim_loi_sai.length >= 8) return;
-            pushQ("tim_loi_sai", `Câu sai: „${wS}“ Hãy sửa lại.`, null, rS, exp, {
+            pushQ("tim_loi_sai", `Câu sai: "${wS}" Hãy sửa lại.`, null, rS, exp, {
                 wrong_sentence: wS, translation: tr, audio_text: rS, accepted_answers: [rS]
             });
         });
@@ -701,7 +701,7 @@
         shuffleWith(rng, JS_PASSAGES_B4).slice(0, 2).forEach(pObj => {
             pObj.stmts.forEach(([stDe, ans, stVi, exp]) => {
                 if (buckets.dung_sai.length >= 6) return;
-                pushQ("dung_sai", `Mệnh đề: „${stDe}“`, ["Richtig", "Falsch"], ans, exp, {
+                pushQ("dung_sai", `Mệnh đề: "${stDe}"`, ["Richtig", "Falsch"], ans, exp, {
                     reading_title: pObj.title,
                     reading_text: pObj.de,
                     reading_vi: pObj.vi,
@@ -771,7 +771,7 @@
         ]);
         rwList.forEach(([src, ins, ans, tr]) => {
             if (buckets.viet_lai_cau.length >= 6) return;
-            pushQ("viet_lai_cau", `${ins}: „${src}“`, null, ans, `Câu biến đổi đúng: **${ans}**`, {
+            pushQ("viet_lai_cau", `${ins}: "${src}"`, null, ans, `Câu biến đổi đúng: **${ans}**`, {
                 source_sentence: src, instruction_vi: ins, translation: tr, audio_text: ans, accepted_answers: [ans]
             }, 20);
         });

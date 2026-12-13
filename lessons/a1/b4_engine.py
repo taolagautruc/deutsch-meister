@@ -461,7 +461,7 @@ def generate_random_125_b4(seed: int = 1, forbidden_pairs: set[tuple[str, str]] 
         opts = ["ein", "einen", "eine", "den"]
         if ans not in opts:
             opts[3] = ans
-        prompt = f"Chọn mạo từ đúng: „{tpl_de.format(n=n)}“"
+        prompt = f"Chọn mạo từ đúng: \"{tpl_de.format(n=n)}\""
         audio = tpl_de.format(n=n).replace("___", ans)
         exp = f"{rule_vi}; `{art} {n}` dùng **{ans}**."
         mc_candidates.append((prompt, opts, ans, exp, {"translation": tpl_vi.format(vi=vi), "audio_text": audio}))
@@ -501,7 +501,7 @@ def generate_random_125_b4(seed: int = 1, forbidden_pairs: set[tuple[str, str]] 
                     opts.append(cand_fill)
                 else:
                     opts.append("deine" if not is_start else "Deine")
-            prompt = f"Chọn mạo từ sở hữu đúng: „{tpl_de.format(n=n)}“"
+            prompt = f"Chọn mạo từ sở hữu đúng: \"{tpl_de.format(n=n)}\""
             audio = tpl_de.format(n=n).replace("___", ans)
             vi_cap = vi[0].upper() + vi[1:]
             exp = f"Ngôi `{person}` (`{base_stem}-`) đi với `{art} {n}` ở {c_mode}. → **{ans}**."
@@ -523,7 +523,7 @@ def generate_random_125_b4(seed: int = 1, forbidden_pairs: set[tuple[str, str]] 
         k_ans = kein_art(art, "Akk")
         s_de = f"Leider hat unsere Wohnung ___ {n}."
         dk_candidates.append((
-            f"Điền mạo từ phủ định (`kein-`): „{s_de}“",
+            f"Điền mạo từ phủ định (`kein-`): \"{s_de}\"",
             k_ans,
             f"`{art} {n}` đứng sau `hat` (Akkusativ) → phủ định là **{k_ans}**.",
             {"translation": f"Tiếc là căn hộ của chúng tôi không có {vi}.", "audio_text": s_de.replace("___", k_ans), "accepted_answers": [k_ans]},
@@ -532,7 +532,7 @@ def generate_random_125_b4(seed: int = 1, forbidden_pairs: set[tuple[str, str]] 
         i_ans = indef_art(art, "Akk")
         s_de2 = f"Für das Zimmer kaufen wir ___ {n}."
         dk_candidates.append((
-            f"Điền mạo từ bất định: „{s_de2}“",
+            f"Điền mạo từ bất định: \"{s_de2}\"",
             i_ans,
             f"`{art} {n}` đứng sau `kaufen` (Akkusativ) → **{i_ans}**.",
             {"translation": f"Cho căn phòng, chúng tôi mua một {vi}.", "audio_text": s_de2.replace("___", i_ans), "accepted_answers": [i_ans]},
@@ -544,7 +544,7 @@ def generate_random_125_b4(seed: int = 1, forbidden_pairs: set[tuple[str, str]] 
         d_akk = def_art(art, "Akk")
         s_de3 = f"Wir kaufen {d_akk} {n} nicht. Ich finde {d_akk} {n} ___ {adj_neg}."
         dk_candidates.append((
-            f"Điền phó từ mang sắc thái phàn nàn („quá mức“): „{s_de3}“",
+            f"Điền phó từ mang sắc thái phàn nàn (\"quá mức\"): \"{s_de3}\"",
             "zu",
             f"Phó từ **zu** + `{adj_neg}` diễn tả mức độ quá mức mong muốn (`zu {adj_neg}`).",
             {"translation": f"Chúng tôi không mua {vi} đó. Tôi thấy {vi} đó quá {B4_ADJ_VI[adj_neg]}.", "audio_text": s_de3.replace("___", "zu"), "accepted_answers": ["zu"]},
@@ -563,7 +563,7 @@ def generate_random_125_b4(seed: int = 1, forbidden_pairs: set[tuple[str, str]] 
         art = B4_NOUNS[n][0]
         p_ans = possessiv_form(person, art, c_mode)
         dk_candidates.append((
-            f"Điền mạo từ sở hữu của ngôi `{person}`: „{s_de4}“",
+            f"Điền mạo từ sở hữu của ngôi `{person}`: \"{s_de4}\"",
             p_ans,
             f"Ngôi `{person}` + `{art} {n}` ({c_mode}.) → **{p_ans}**.",
             {"translation": tr4, "audio_text": s_de4.replace("___", p_ans), "accepted_answers": [p_ans]},
@@ -585,18 +585,18 @@ def generate_random_125_b4(seed: int = 1, forbidden_pairs: set[tuple[str, str]] 
             continue
         ans = f"{art} {n}"
         vd_pool.append((
-            f"Dịch sang tiếng Đức (kèm mạo từ `der / die / das`): „{vi}“",
+            f"Dịch sang tiếng Đức (kèm mạo từ `der / die / das`): \"{vi}\"",
             ans,
-            f"Danh từ „{vi}“ trong tiếng Đức là **{ans}** (số nhiều: `die {pl}`).",
+            f"Danh từ \"{vi}\" trong tiếng Đức là **{ans}** (số nhiều: `die {pl}`).",
             {"translation": f"{vi} = {ans}", "audio_text": ans, "accepted_answers": [ans]},
         ))
     for adj, vi_adj in B4_ADJ_VI.items():
         if adj in ("gemütlich", "altmodisch", "günstig", "billig", "ruhig", "leise"):
             continue
         vd_pool.append((
-            f"Dịch tính từ sang tiếng Đức: „{vi_adj}“",
+            f"Dịch tính từ sang tiếng Đức: \"{vi_adj}\"",
             adj,
-            f"Tính từ „{vi_adj}“ trong tiếng Đức là **{adj}**.",
+            f"Tính từ \"{vi_adj}\" trong tiếng Đức là **{adj}**.",
             {"translation": f"{vi_adj} = {adj}", "audio_text": adj, "accepted_answers": [adj]},
         ))
     rng.shuffle(vd_pool)
@@ -638,7 +638,7 @@ def generate_random_125_b4(seed: int = 1, forbidden_pairs: set[tuple[str, str]] 
         art, pl, vi, _ = ALL_B4_SINGULAR_NOUNS[n]
         de_term = f"{art} {n}"
         dv_pool.append((
-            f"Dịch sang tiếng Việt: „{de_term}“",
+            f"Dịch sang tiếng Việt: \"{de_term}\"",
             vi,
             f"**{de_term}** (số nhiều: `die {pl}`) có nghĩa là **{vi}**.",
             {"translation": f"{de_term} = {vi}", "audio_text": de_term, "accepted_answers": syns},
@@ -653,7 +653,7 @@ def generate_random_125_b4(seed: int = 1, forbidden_pairs: set[tuple[str, str]] 
     ]:
         vi = syns[0]
         dv_pool.append((
-            f"Dịch sang tiếng Việt: „{adj}“",
+            f"Dịch sang tiếng Việt: \"{adj}\"",
             vi,
             f"Tính từ **{adj}** có nghĩa là **{vi}**.",
             {"translation": f"{adj} = {vi}", "audio_text": adj, "accepted_answers": syns},
@@ -722,7 +722,7 @@ def generate_random_125_b4(seed: int = 1, forbidden_pairs: set[tuple[str, str]] 
     for n in rng.sample(masc_nouns, len(masc_nouns)):
         _, _, vi, _ = B4_NOUNS[n]
         adj = rng.choice(["modern", "schön", "groß", "günstig", "praktisch" if False else "neu"])
-        prm = f"Lần 1 bất định → Lần 2 xác định: „Julia kauft [1] {n} und findet [2] {n} sehr {adj}.“"
+        prm = f"Lần 1 bất định → Lần 2 xác định: \"Julia kauft [1] {n} und findet [2] {n} sehr {adj}.\""
         ans = "einen, den"
         audio = f"Julia kauft einen {n} und findet den {n} sehr {adj}."
         tr = f"Julia mua một {vi} và thấy {vi} đó rất {B4_ADJ_VI[adj]}."
@@ -734,7 +734,7 @@ def generate_random_125_b4(seed: int = 1, forbidden_pairs: set[tuple[str, str]] 
         for n2 in rng.sample(masc_nouns, 3):
             vi1 = B4_NOUNS[n1][2]
             vi2 = B4_NOUNS[n2][2]
-            prm = f"Phân biệt Nominativ & Akkusativ: „Hier ist [1] {n1}, und wir suchen noch [2] {n2}.“"
+            prm = f"Phân biệt Nominativ & Akkusativ: \"Hier ist [1] {n1}, und wir suchen noch [2] {n2}.\""
             ans = "ein, einen"
             audio = f"Hier ist ein {n1}, und wir suchen noch einen {n2}."
             tr = f"Ở đây là một {vi1}, và chúng tôi vẫn đang tìm một {vi2}."
@@ -744,7 +744,7 @@ def generate_random_125_b4(seed: int = 1, forbidden_pairs: set[tuple[str, str]] 
     # Bẫy euer vs euren / eure
     for n_neut in ["Zimmer", "Sofa", "Bett", "Bad"]:
         for n_masc in ["Balkon", "Flur", "Tisch", "Kühlschrank"]:
-            prm = f"Ngôi `ihr` (giữ `e` vs. rụng `e`): „Freunde, ist das [1] {n_neut}? Wir finden [2] {n_masc} super!“"
+            prm = f"Ngôi `ihr` (giữ `e` vs. rụng `e`): \"Freunde, ist das [1] {n_neut}? Wir finden [2] {n_masc} super!\""
             ans = "euer, euren"
             audio = f"Freunde, ist das euer {n_neut}? Wir finden euren {n_masc} super!"
             tr = f"Các bạn ơi, đó là {B4_NOUNS[n_neut][2]} của các bạn à? Chúng mình thấy {B4_NOUNS[n_masc][2]} của các bạn tuyệt lắm!"
@@ -757,7 +757,7 @@ def generate_random_125_b4(seed: int = 1, forbidden_pairs: set[tuple[str, str]] 
         a1 = indef_art(art, "Akk")
         pr = pronoun_for_art(art, capitalize=True)
         adj = "groß" if art != "die" else "hell"
-        prm = f"Mạo từ bất định + đại từ thay thế: „Die Wohnung hat [1] {n}. [2] ist sehr {adj}.“"
+        prm = f"Mạo từ bất định + đại từ thay thế: \"Die Wohnung hat [1] {n}. [2] ist sehr {adj}.\""
         ans = f"{a1}, {pr}"
         audio = f"Die Wohnung hat {a1} {n}. {pr} ist sehr {adj}."
         tr = f"Căn hộ có một {vi}. Nó rất {B4_ADJ_VI[adj]}."
@@ -779,7 +779,7 @@ def generate_random_125_b4(seed: int = 1, forbidden_pairs: set[tuple[str, str]] 
         full_s = f"Im Wohnzimmer gibt es einen {n}."
         disp_s = f"Im Wohnzimmer gibt es ___ {n}."
         nghe_gap_pool.append((
-            f"Nghe và điền mạo từ còn thiếu: „{disp_s}“",
+            f"Nghe và điền mạo từ còn thiếu: \"{disp_s}\"",
             "einen",
             f"`es gibt` + Akkusativ giống đực `der {n}` → **einen**.",
             {"audio_text": full_s, "full_sentence": full_s, "display_sentence": disp_s, "translation": f"Trong phòng khách có một {vi}.", "accepted_answers": ["einen"]},
@@ -790,7 +790,7 @@ def generate_random_125_b4(seed: int = 1, forbidden_pairs: set[tuple[str, str]] 
         full_s = f"Wir kaufen heute {ia} {n}."
         disp_s = f"Wir kaufen heute {ia} ___."
         nghe_gap_pool.append((
-            f"Nghe và điền danh từ: „{disp_s}“",
+            f"Nghe và điền danh từ: \"{disp_s}\"",
             n,
             f"Danh từ nghe được là **{n}** (`{art} {n}` = {vi}).",
             {"audio_text": full_s, "full_sentence": full_s, "display_sentence": disp_s, "translation": f"Hôm nay chúng tôi mua một {vi}.", "accepted_answers": [n]},
@@ -799,7 +799,7 @@ def generate_random_125_b4(seed: int = 1, forbidden_pairs: set[tuple[str, str]] 
         full_s = f"Ich finde das Zimmer sehr {adj}."
         disp_s = "Ich finde das Zimmer sehr ___."
         nghe_gap_pool.append((
-            f"Nghe và điền tính từ: „{disp_s}“",
+            f"Nghe và điền tính từ: \"{disp_s}\"",
             adj,
             f"Tính từ nghe được là **{adj}** ({B4_ADJ_VI[adj]}).",
             {"audio_text": full_s, "full_sentence": full_s, "display_sentence": disp_s, "translation": f"Tôi thấy căn phòng rất {B4_ADJ_VI[adj]}.", "accepted_answers": [adj]},
@@ -857,7 +857,7 @@ def generate_random_125_b4(seed: int = 1, forbidden_pairs: set[tuple[str, str]] 
             break
         try_add(
             "dich_cau_vd",
-            f"Dịch sang tiếng Đức: „{vi_s}“",
+            f"Dịch sang tiếng Đức: \"{vi_s}\"",
             None,
             de_s,
             exp,
@@ -885,7 +885,7 @@ def generate_random_125_b4(seed: int = 1, forbidden_pairs: set[tuple[str, str]] 
             break
         try_add(
             "dich_cau_dv",
-            f"Dịch sang tiếng Việt: „{de_s}“",
+            f"Dịch sang tiếng Việt: \"{de_s}\"",
             None,
             vi_s,
             exp,
@@ -965,7 +965,7 @@ def generate_random_125_b4(seed: int = 1, forbidden_pairs: set[tuple[str, str]] 
             break
         try_add(
             "tim_loi_sai",
-            f"Câu sai: „{wrong_s}“ Hãy sửa lại.",
+            f"Câu sai: \"{wrong_s}\" Hãy sửa lại.",
             None,
             right_s,
             exp,
@@ -987,7 +987,7 @@ def generate_random_125_b4(seed: int = 1, forbidden_pairs: set[tuple[str, str]] 
                 break
             ok = try_add(
                 "dung_sai",
-                f"Mệnh đề: „{stmt_de}“",
+                f"Mệnh đề: \"{stmt_de}\"",
                 ["Richtig", "Falsch"],
                 ans,
                 exp,
@@ -1127,7 +1127,7 @@ def generate_random_125_b4(seed: int = 1, forbidden_pairs: set[tuple[str, str]] 
         src = f"Das ist ein {n}."
         ins = "Chuyển sang Akkusativ (bắt đầu bằng `Ich kaufe ...`)"
         ans = f"Ich kaufe einen {n}."
-        rw_pool.append((f"{ins}: „{src}“", src, ins, ans, f"Tôi mua một {vi}.", [ans]))
+        rw_pool.append((f"{ins}: \"{src}\"", src, ins, ans, f"Tôi mua một {vi}.", [ans]))
     # 2. Phủ định kein-
     for n in ["Balkon", "Keller", "Spiegel", "Tisch", "Garage", "Fenster"]:
         art, _, vi, _ = B4_NOUNS[n]
@@ -1136,7 +1136,7 @@ def generate_random_125_b4(seed: int = 1, forbidden_pairs: set[tuple[str, str]] 
         src = f"Die Wohnung hat {ia} {n}."
         ins = "Chuyển sang dạng phủ định với `kein-`"
         ans = f"Die Wohnung hat {ka} {n}."
-        rw_pool.append((f"{ins}: „{src}“", src, ins, ans, f"Căn hộ không có {vi}.", [ans]))
+        rw_pool.append((f"{ins}: \"{src}\"", src, ins, ans, f"Căn hộ không có {vi}.", [ans]))
     # 3. von + Tên -> sở hữu
     for name, person, vi_owner in [("Clara", "sie", "cô ấy"), ("Markus", "er", "anh ấy")]:
         for n in ["Sofa", "Kühlschrank", "Lampe", "Schrank", "Wohnung"]:
@@ -1146,7 +1146,7 @@ def generate_random_125_b4(seed: int = 1, forbidden_pairs: set[tuple[str, str]] 
             src = f"Wir finden {da} {n} von {name} schön."
             ins = f"Thay cụm `von {name}` bằng mạo từ sở hữu thích hợp"
             ans = f"Wir finden {pa} {n} schön."
-            rw_pool.append((f"{ins}: „{src}“", src, ins, ans, f"Chúng tôi thấy {vi} của {vi_owner} đẹp.", [ans]))
+            rw_pool.append((f"{ins}: \"{src}\"", src, ins, ans, f"Chúng tôi thấy {vi} của {vi_owner} đẹp.", [ans]))
     # 4. Đổi chủ ngữ wir -> ihr
     for n in ["Garten", "Balkon", "Tisch", "Wohnung"]:
         art, _, vi, _ = B4_NOUNS[n]
@@ -1155,7 +1155,7 @@ def generate_random_125_b4(seed: int = 1, forbidden_pairs: set[tuple[str, str]] 
         src = f"Wir brauchen {p_wir} {n}."
         ins = "Đổi chủ ngữ sang `ihr` (các bạn) và chia lại động từ + mạo từ sở hữu"
         ans = f"Ihr braucht {p_ihr} {n}."
-        rw_pool.append((f"{ins}: „{src}“", src, ins, ans, f"Các bạn cần {vi} của các bạn.", [ans]))
+        rw_pool.append((f"{ins}: \"{src}\"", src, ins, ans, f"Các bạn cần {vi} của các bạn.", [ans]))
     # 5. Đổi sang số nhiều zwei (2)
     for n1, n2 in [("Tisch", "Stuhl"), ("Sofa", "Regal"), ("Lampe", "Spiegel"), ("Fenster", "Balkon")]:
         a1, pl1, vi1, _ = B4_NOUNS[n1]
@@ -1164,7 +1164,7 @@ def generate_random_125_b4(seed: int = 1, forbidden_pairs: set[tuple[str, str]] 
         ins = "Đổi số lượng cả hai đồ vật sang số nhiều **2 (`zwei`)**"
         ans = f"Das Haus hat zwei {pl1} und zwei {pl2}."
         ans_num = f"Das Haus hat 2 {pl1} und 2 {pl2}."
-        rw_pool.append((f"{ins}: „{src}“", src, ins, ans, f"Ngôi nhà có hai {vi1} và hai {vi2}.", [ans, ans_num]))
+        rw_pool.append((f"{ins}: \"{src}\"", src, ins, ans, f"Ngôi nhà có hai {vi1} và hai {vi2}.", [ans, ans_num]))
 
     rng.shuffle(rw_pool)
     for prm, src, ins, ans, tr, acc in rw_pool:

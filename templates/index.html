@@ -393,7 +393,7 @@
     <script src="/static/js/on_tap_a1_b16_svg.js?v=20261203_v1"></script>
     <script src="/static/js/on_tap_a1_b17_svg.js?v=20261204_v1"></script>
     <script src="/static/js/on_tap_a1_b18_svg.js?v=20261206_v1"></script>
-    <script src="/static/js/b4_exercises_engine.js?v=20261210_v1"></script>
+    <script src="/static/js/b4_exercises_engine.js?v=20261213_v2"></script>
     <script src="/static/js/verbs_db.js?v=20261116_v4"></script>
     <script src="/static/js/lexikon_db.js?v=20261116_v4"></script>
     <script src="/static/js/arena_engine.js?v=20261208_v1"></script>
@@ -1892,7 +1892,11 @@
             if (activeSession && (lId === 18 || (currentLesson && currentLesson.title && /bài 4\b/i.test(currentLesson.title)))) {
                 const savedArrB4 = activeSession.allRenderExercises || [];
                 const savedTypesB4 = new Set(savedArrB4.map(x => x && x.exercise_type).filter(Boolean));
-                if (savedArrB4.length !== 125 || savedTypesB4.size < 16 || !savedTypesB4.has('viet_lai_cau') || !savedTypesB4.has('phan_loai_cach')) {
+                const hasGermanQuotesB4 = savedArrB4.some(ex => {
+                    const txt = `${ex && ex.question ? ex.question : ''} ${ex && ex.explanation ? ex.explanation : ''} ${ex && ex.extra_data ? JSON.stringify(ex.extra_data) : ''}`;
+                    return /[„“”]/.test(txt);
+                });
+                if (savedArrB4.length !== 125 || savedTypesB4.size < 16 || !savedTypesB4.has('viet_lai_cau') || !savedTypesB4.has('phan_loai_cach') || hasGermanQuotesB4) {
                     clearActiveLessonSession(lId);
                     activeSession = null;
                 }
@@ -2627,8 +2631,9 @@
                 const isLesson9 = currentLesson && (String(currentLesson.id) === '23' || (currentLesson.title && /bài 9\b/i.test(currentLesson.title)));
                 const isLesson10 = currentLesson && (String(currentLesson.id) === '24' || (currentLesson.title && /bài 10\b/i.test(currentLesson.title)));
                 const isL10To14Ex = isLesson10To14Exercise(ex);
-                const qO = isL10To14Ex ? '"' : '„';
-                const qC = isL10To14Ex ? '"' : '“';
+                const useStdQuotesEx = Boolean(isL10To14Ex || isLesson4);
+                const qO = useStdQuotesEx ? '"' : '„';
+                const qC = useStdQuotesEx ? '"' : '“';
 
                 if (isLesson9 && extra.visual && typeof renderExercisePerfektSvg === 'function') {
                     extraHtml += `<div class="my-3 overflow-hidden rounded-2xl border border-slate-700/50 shadow-md">${renderExercisePerfektSvg(extra.visual)}</div>`;
@@ -2719,7 +2724,7 @@
                 if ((ex.exercise_type === 'viet_lai_cau_modal_imperativ' || ex.exercise_type === 'viet_lai_cau') && extra.source_sentence) {
                     extraHtml += `
                         <div class="my-2.5 p-3 rounded-xl bg-indigo-50/70 border border-indigo-200 text-xs space-y-1">
-                            <div class="font-bold text-slate-900">📌 Câu gốc: „${extra.source_sentence}“</div>
+                            <div class="font-bold text-slate-900">📌 Câu gốc: ${qO}${extra.source_sentence}${qC}</div>
                             ${extra.instruction_vi ? `<div class="text-indigo-800 font-semibold">👉 Yêu cầu: ${typeof formatMarkdownB15 === 'function' ? formatMarkdownB15(extra.instruction_vi) : extra.instruction_vi}</div>` : ''}
                         </div>
                     `;
@@ -2889,7 +2894,7 @@
                         ? `📖 Đoạn văn đọc hiểu — ${extra.reading_title}:`
                         : '📖 Đoạn văn đọc hiểu (Lesetext):';
                     const readingViSubHtml = (isLesson4 && extra.reading_vi)
-                        ? `<div class="text-xs text-slate-600 pt-1.5 border-t border-indigo-200/70"><b>Dịch đoạn văn:</b> <i>„${extra.reading_vi}“</i></div>`
+                        ? `<div class="text-xs text-slate-600 pt-1.5 border-t border-indigo-200/70"><b>Dịch đoạn văn:</b> <i>"${extra.reading_vi}"</i></div>`
                         : '';
                     extraHtml += `
                         <div class="my-3 p-4 rounded-2xl bg-indigo-50/80 border border-indigo-200 text-slate-800 text-sm leading-relaxed space-y-2">
@@ -3992,8 +3997,9 @@
                             <div class="space-y-1">
                                 ${list.map((lid, idx) => {
                                     const l = (extra.lines || []).find(x => x.id === lid);
-                                    const qO = isLesson10To14Exercise(ex) ? '"' : '„';
-                                    const qC = isLesson10To14Exercise(ex) ? '"' : '“';
+                                    const useStdQ = Boolean(isLesson10To14Exercise(ex) || isLesson4Exercise(ex));
+                                    const qO = useStdQ ? '"' : '„';
+                                    const qC = useStdQ ? '"' : '“';
                                     return `<div class="text-xs text-indigo-950 font-semibold">• <b>${l ? l.speaker : ''}:</b> ${qO}${l ? l.text : ''}${qC}</div>`;
                                 }).join('')}
                             </div>
@@ -4686,7 +4692,7 @@
             if (!translation || typeof translation !== 'string') return '';
             let cleanTrans = translation.trim();
             if (!cleanTrans) return '';
-            if (isLesson10To14Exercise(ex)) {
+            if (isLesson10To14Exercise(ex) || isLesson4Exercise(ex)) {
                 cleanTrans = cleanTrans.replace(/[„“”]/g, '"');
             }
 
@@ -4810,7 +4816,7 @@
             if (isL15Or16) {
                 raw = formatMarkdownB15(raw);
             }
-            const cleanExp = isL15Or16 ? raw.trim() : raw.replace(/[„“”]/g, '"').trim();
+            const cleanExp = (isL15Or16 && !isLesson4Exercise(ex)) ? raw.trim() : raw.replace(/[„“”]/g, '"').trim();
             const lines = cleanExp.split(/\n+/).map(s => s.trim()).filter(Boolean);
             if (lines.length <= 1) {
                 return `<div class="${cls} leading-relaxed pt-1"><span class="font-bold">💡 Giải thích:</span> ${lines[0] || ''}</div>`;
@@ -5671,8 +5677,9 @@
                             </div>
                             <div class="space-y-1 pl-0.5" style="line-height: 1.6;">
                                 ${sortedLines.map(l => {
-                                    const qO = isLesson10To14Exercise(ex) ? '"' : '„';
-                                    const qC = isLesson10To14Exercise(ex) ? '"' : '“';
+                                    const useStdQ = Boolean(isLesson10To14Exercise(ex) || isLesson4Exercise(ex));
+                                    const qO = useStdQ ? '"' : '„';
+                                    const qC = useStdQ ? '"' : '“';
                                     return `<div class="py-0.5 leading-relaxed"><b>${l.speaker}:</b> ${qO}${l.text}${qC}</div>`;
                                 }).join('')}
                             </div>
@@ -6256,8 +6263,9 @@
                                     </div>
                                     <div class="space-y-1.5 pl-0.5" style="line-height: 1.6;">
                                         ${sortedLines.map(l => {
-                                            const qO = isLesson10To14Exercise(ex) ? '"' : '„';
-                                            const qC = isLesson10To14Exercise(ex) ? '"' : '“';
+                                            const useStdQ = Boolean(isLesson10To14Exercise(ex) || isLesson4Exercise(ex));
+                                            const qO = useStdQ ? '"' : '„';
+                                            const qC = useStdQ ? '"' : '“';
                                             return `<div class="py-0.5 leading-relaxed"><b>${l.speaker}:</b> ${qO}${l.text}${qC}</div>`;
                                         }).join('')}
                                     </div>

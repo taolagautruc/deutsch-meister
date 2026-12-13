@@ -357,7 +357,7 @@ def ensure_db_initialized():
             cursor.execute("SELECT COUNT(*) as cnt FROM exercises WHERE lesson_id = ?;", (b4_id,))
             if cursor.fetchone()["cnt"] != 125:
                 need_reseed_b4 = True
-            cursor.execute("SELECT id FROM exercises WHERE lesson_id = ? AND (question LIKE '%trước danh từ giống%' OR question LIKE '%(der Schlüssel)%') LIMIT 1;", (b4_id,))
+            cursor.execute("SELECT id FROM exercises WHERE lesson_id = ? AND (question LIKE '%trước danh từ giống%' OR question LIKE '%(der Schlüssel)%' OR question LIKE '%„%' OR question LIKE '%“%') LIMIT 1;", (b4_id,))
             if cursor.fetchone():
                 need_reseed_b4 = True
             cursor.execute("SELECT COUNT(*) as cnt FROM vocabularies WHERE lesson_id = ? AND german_word = 'Stock' AND vietnamese_meaning LIKE '%die Stockwerke%';", (b4_id,))

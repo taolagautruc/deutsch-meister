@@ -106,6 +106,14 @@ def verify_question(ex: dict, ctx: str, errors: list[str]) -> None:
     if re.search(r"\b(?:hatten|Schlüssel)\b", q) or re.search(r"\b(?:hatten|Schlüssel)\b", ans):
         errors.append(f"{ctx}: Chứa kiến thức lạc bài (hatten/Schlüssel): {q!r} / {ans!r}")
 
+    # 1b. Chuẩn hóa dấu ngoặc kép tiêu chuẩn "..." (tuyệt đối không còn „ / “ / ” trong Bài tập Bài 4)
+    raw_blob = json.dumps(
+        [q, ans, exp, ex.get("options") if "options" in ex else ex.get("options_json"), extra],
+        ensure_ascii=False,
+    )
+    if re.search(r"[„“”]", raw_blob):
+        errors.append(f"{ctx}: Còn chứa dấu ngoặc kép kiểu Đức („ / “ / ”): {raw_blob[:120]!r}")
+
     # 2. Dịch nghĩa & Giải thích
     trans = str(extra.get("translation") or "").strip()
     if not trans:
@@ -430,6 +438,7 @@ def main() -> int:
         if (!r || r.questions.length !== 125) throw new Error('JS b4_generateRandomSet != 125 at seed ' + s);
         const types = new Set(r.questions.map(q => q.exercise_type));
         if (types.size !== 16) throw new Error('JS random types != 16');
+        if (/[„“”]/.test(JSON.stringify(r.questions))) throw new Error('JS random questions contain German quotes „“” at seed ' + s);
     }}
     const sq = globalThis.b4_generateSingleQuestion('viet_lai_cau', 120, base);
     if (!sq || sq.exercise_type !== 'viet_lai_cau') throw new Error('JS b4_generateSingleQuestion failed');
