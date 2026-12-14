@@ -1782,14 +1782,14 @@ function generateNewNumberData(ex, fallbackIndex = null, usedNumbers = null) {
             ex.translation = extra.translation;
             ex.question = `[Luyện Nghe giá tiền (Random)]: Nghe câu thông báo của bồi bàn và điền số tiền dạng số (ví dụ: 7,30):`;
             ex.correct_answer = formattedPrice;
-            ex.explanation = `Bồi bàn thông báo '${extra.audio_text}' → Số tiền là ${formattedPrice} € (hoặc ${formattedPrice.replace(',', '.')}).`;
+            ex.explanation = `Bồi bàn thông báo \`${extra.audio_text}\` → Số tiền là ${formattedPrice} € (hoặc ${formattedPrice.replace(',', '.')}).`;
         } else if (extra.dynamic_mode === 'de_price_to_num') {
             extra.translation = `Giá tiền: ${formattedPrice} € (${dePrice}).`;
             ex.extra_data = JSON.stringify(extra);
             ex.translation = extra.translation;
             ex.question = `[Đọc giá tiền Euro → Số (Random)]: Đọc giá tiền viết bằng chữ tiếng Đức sau và nhập số tiền tương ứng (ví dụ: 4,50): '${dePrice}'`;
             ex.correct_answer = formattedPrice;
-            ex.explanation = `'${dePrice}' = ${formattedPrice} €.`;
+            ex.explanation = `\`${dePrice}\` = ${formattedPrice} €.`;
         } else {
             extra.words_only_price = true;
             extra.silent_accepted_answers = [`${dePrice} Cent`];
@@ -1798,7 +1798,7 @@ function generateNewNumberData(ex, fallbackIndex = null, usedNumbers = null) {
             ex.translation = extra.translation;
             ex.question = `[Viết giá tiền Euro (Random)]: Hãy viết cách đọc giá tiền ${formattedPrice} € hoàn toàn bằng chữ tiếng Đức (không dùng chữ số, chấp nhận có hoặc không có chữ Cent):`;
             ex.correct_answer = dePrice;
-            ex.explanation = `Giá tiền ${formattedPrice} € viết hoàn toàn bằng chữ tiếng Đức là: '${dePrice}' (hoặc kèm 'Cent').`;
+            ex.explanation = `Giá tiền ${formattedPrice} € viết hoàn toàn bằng chữ tiếng Đức là: \`${dePrice}\` (hoặc kèm \`Cent\`).`;
         }
         return finalize(ex);
     }
@@ -1844,9 +1844,12 @@ function generateNewNumberData(ex, fallbackIndex = null, usedNumbers = null) {
         const chosenSubject = subjects[Math.floor(Math.random() * subjects.length)];
         const correctForm = chosenVerb.forms[chosenSubject.personKey];
 
+        const subjPill = chosenSubject.label.includes(' (')
+            ? `\`${chosenSubject.pronoun}\` (${chosenSubject.label.split(' (')[1]}`
+            : `\`${chosenSubject.label}\``;
         ex.question = `[Rèn phản xạ Chia Động Từ (Random)]: Hãy chia động từ '${chosenVerb.infinitiv}' (${chosenVerb.meaning}) cho chủ ngữ '${chosenSubject.label}': '${chosenSubject.pronoun} ___'`;
         ex.correct_answer = correctForm;
-        ex.explanation = `Động từ '${chosenVerb.infinitiv}' đi với chủ ngữ '${chosenSubject.label}' được chia là: '${correctForm}'.`;
+        ex.explanation = `Động từ \`${chosenVerb.infinitiv}\` đi với chủ ngữ ${subjPill} được chia là: \`${correctForm}\`.`;
         extra.translation = `${chosenSubject.vi} ${chosenVerb.meaning}.`;
         ex.extra_data = JSON.stringify(extra);
         ex.translation = extra.translation;
@@ -1891,7 +1894,7 @@ function generateNewNumberData(ex, fallbackIndex = null, usedNumbers = null) {
 
         ex.question = `[Mạo từ & Phủ định (Random)]: Hoàn thành câu trả lời phủ định: "Ist das ${qIndefinite} ${item1.word}?" → "Nein, das ist ___ ${item1.word}. Das ist ___ ${item2.word}." (Điền 2 mạo từ cách nhau bởi dấu phẩy):`;
         ex.correct_answer = `${negWord}, ${indWord}`;
-        ex.explanation = `'${item1.word}' mang giống ${item1.article} nên phủ định dùng '${negWord}'; '${item2.word}' mang giống ${item2.article} nên dùng mạo từ bất định '${indWord}'.`;
+        ex.explanation = `\`${item1.word}\` mang giống \`${item1.article}\` nên phủ định dùng \`${negWord}\`; \`${item2.word}\` mang giống \`${item2.article}\` nên dùng mạo từ bất định \`${indWord}\`.`;
         extra.translation = `Đây có phải là ${m1} không? – Không, đó không phải là ${m1}. Đó là một ${m2}. (Ist das ${qIndefinite} ${item1.word}? – Nein, das ist ${negWord} ${item1.word}. Das ist ${indWord} ${item2.word}.)`;
         extra.multi_slot_hint_type = 'article_pair';
         ex.extra_data = JSON.stringify(extra);
@@ -1933,7 +1936,7 @@ function generateNewNumberData(ex, fallbackIndex = null, usedNumbers = null) {
 
         ex.question = `[Mạo từ Xác Định & Sở Hữu (Random)]: Hoàn thành câu xác nhận đồ vật của ${chosenName}: "Ist das ___ ${chosenItem.word}?" → "Ja, das ist ___ ${chosenItem.word} von ${personName}." (Điền 2 mạo từ cách nhau bởi dấu phẩy):`;
         ex.correct_answer = `${indWord}, ${defWord}`;
-        ex.explanation = `'${chosenItem.word}' (${m}) mang giống ${defWord} → Mạo từ bất định là '${indWord}', và khi có cụm sở hữu 'von + Tên riêng' ta dùng mạo từ xác định '${defWord}' (${defWord} ${chosenItem.word} von ${personName}).`;
+        ex.explanation = `\`${chosenItem.word}\` (${m}) mang giống \`${defWord}\` → Mạo từ bất định là \`${indWord}\`, và khi có cụm sở hữu \`von\` + Tên riêng ta dùng mạo từ xác định \`${defWord}\` (\`${defWord} ${chosenItem.word} von ${personName}\`).`;
         extra.translation = `Đây có phải là ${m} không? – Vâng, đó là ${m} của ${chosenName}. (Ist das ${indWord} ${chosenItem.word}? – Ja, das ist ${defWord} ${chosenItem.word} von ${personName}.)`;
         extra.multi_slot_hint_type = 'article_pair';
         ex.extra_data = JSON.stringify(extra);
@@ -1947,23 +1950,23 @@ function generateNewNumberData(ex, fallbackIndex = null, usedNumbers = null) {
         const allowedCategories = ['Đồ dùng lớp học'];
         const excludedWords = ['Hausaufgabe', 'Papier', 'verstehen', 'können', 'erklären'];
         const fallbackPluralPool = [
-            { word: "Handy", article: "das", plural: "die Handys", rule: "Từ mượn thêm đuôi -s (không biến y thành ie).", meaning: "chiếc điện thoại di động" },
-            { word: "Kuli", article: "der", plural: "die Kulis", rule: "Thêm đuôi -s (die Kulis).", meaning: "cây bút bi" },
-            { word: "Mäppchen", article: "das", plural: "die Mäppchen", rule: "Đuôi -chen giữ nguyên dạng ở số nhiều.", meaning: "hộp bút" },
-            { word: "Landkarte", article: "die", plural: "die Landkarten", rule: "Tận cùng bằng -e thêm -n.", meaning: "tấm bản đồ" },
-            { word: "Bleistift", article: "der", plural: "die Bleistifte", rule: "Thêm đuôi -e.", meaning: "cây bút chì" },
-            { word: "Radiergummi", article: "der", plural: "die Radiergummis", rule: "Thêm đuôi -s.", meaning: "cục tẩy" },
-            { word: "Tafel", article: "die", plural: "die Tafeln", rule: "Danh từ giống cái đuôi -el thêm -n.", meaning: "cái bảng đen" },
-            { word: "Tisch", article: "der", plural: "die Tische", rule: "Thêm đuôi -e.", meaning: "cái bàn" },
-            { word: "Stuhl", article: "der", plural: "die Stühle", rule: "Biến âm u → ü và thêm -e.", meaning: "cái ghế" },
-            { word: "Brille", article: "die", plural: "die Brillen", rule: "Tận cùng bằng -e thêm -n.", meaning: "cái kính mắt" },
-            { word: "Tasche", article: "die", plural: "die Taschen", rule: "Tận cùng bằng -e thêm -n.", meaning: "chiếc túi xách" },
-            { word: "Buch", article: "das", plural: "die Bücher", rule: "Biến âm u → ü và thêm -er.", meaning: "quyển sách" },
-            { word: "Heft", article: "das", plural: "die Hefte", rule: "Thêm đuôi -e.", meaning: "quyển vở" },
-            { word: "Wörterbuch", article: "das", plural: "die Wörterbücher", rule: "Số nhiều theo từ gốc Buch (biến âm u → ü và thêm -er).", meaning: "quyển từ điển" },
-            { word: "Füller", article: "der", plural: "die Füller", rule: "Đuôi -er giữ nguyên ở số nhiều.", meaning: "cây bút mực" },
-            { word: "Becher", article: "der", plural: "die Becher", rule: "Đuôi -er giữ nguyên ở số nhiều.", meaning: "cái cốc" },
-            { word: "Whiteboard", article: "das", plural: "die Whiteboards", rule: "Từ mượn thêm đuôi -s.", meaning: "tấm bảng trắng" }
+            { word: "Handy", article: "das", plural: "die Handys", rule: "Từ mượn thêm đuôi `-s` (không biến `y` thành `ie`).", meaning: "chiếc điện thoại di động" },
+            { word: "Kuli", article: "der", plural: "die Kulis", rule: "Thêm đuôi `-s` (`die Kulis`).", meaning: "cây bút bi" },
+            { word: "Mäppchen", article: "das", plural: "die Mäppchen", rule: "Đuôi `-chen` giữ nguyên dạng ở số nhiều.", meaning: "hộp bút" },
+            { word: "Landkarte", article: "die", plural: "die Landkarten", rule: "Tận cùng bằng `-e` thêm `-n`.", meaning: "tấm bản đồ" },
+            { word: "Bleistift", article: "der", plural: "die Bleistifte", rule: "Thêm đuôi `-e`.", meaning: "cây bút chì" },
+            { word: "Radiergummi", article: "der", plural: "die Radiergummis", rule: "Thêm đuôi `-s`.", meaning: "cục tẩy" },
+            { word: "Tafel", article: "die", plural: "die Tafeln", rule: "Danh từ giống cái đuôi `-el` thêm `-n`.", meaning: "cái bảng đen" },
+            { word: "Tisch", article: "der", plural: "die Tische", rule: "Thêm đuôi `-e`.", meaning: "cái bàn" },
+            { word: "Stuhl", article: "der", plural: "die Stühle", rule: "Biến âm `u` → `ü` và thêm `-e`.", meaning: "cái ghế" },
+            { word: "Brille", article: "die", plural: "die Brillen", rule: "Tận cùng bằng `-e` thêm `-n`.", meaning: "cái kính mắt" },
+            { word: "Tasche", article: "die", plural: "die Taschen", rule: "Tận cùng bằng `-e` thêm `-n`.", meaning: "chiếc túi xách" },
+            { word: "Buch", article: "das", plural: "die Bücher", rule: "Biến âm `u` → `ü` và thêm `-er`.", meaning: "quyển sách" },
+            { word: "Heft", article: "das", plural: "die Hefte", rule: "Thêm đuôi `-e`.", meaning: "quyển vở" },
+            { word: "Wörterbuch", article: "das", plural: "die Wörterbücher", rule: "Số nhiều theo từ gốc `Buch` (biến âm `u` → `ü` và thêm `-er`).", meaning: "quyển từ điển" },
+            { word: "Füller", article: "der", plural: "die Füller", rule: "Đuôi `-er` giữ nguyên ở số nhiều.", meaning: "cây bút mực" },
+            { word: "Becher", article: "der", plural: "die Becher", rule: "Đuôi `-er` giữ nguyên ở số nhiều.", meaning: "cái cốc" },
+            { word: "Whiteboard", article: "das", plural: "die Whiteboards", rule: "Từ mượn thêm đuôi `-s`.", meaning: "tấm bảng trắng" }
         ];
         const db = (typeof GERMAN_LEXIKON_DB !== 'undefined' && GERMAN_LEXIKON_DB.length > 0)
             ? GERMAN_LEXIKON_DB.filter(x =>
@@ -1981,9 +1984,21 @@ function generateNewNumberData(ex, fallbackIndex = null, usedNumbers = null) {
         }
         const m = cleanViMeaning(chosenItem.meaning) || chosenItem.word;
 
+        let fmtRule = String(chosenItem.rule || '');
+        if (fmtRule && !fmtRule.includes('`')) {
+            fmtRule = fmtRule
+                .replace(/\b(der|die|das)\s+([A-ZÄÖÜ][A-Za-zÄÖÜäöüß-]*)\b/g, '`$1 $2`')
+                .replace(/(?<!`)\b(der|die|das|Buch)\b(?!`)/g, (m, w, off, str) => {
+                    const before = str.slice(0, off);
+                    return ((before.match(/`/g) || []).length % 2 === 1) ? m : `\`${w}\``;
+                })
+                .replace(/\b(au|a|o|u)\s*(→|->)\s*(äu|ä|ö|ü)\b/g, '`$1` $2 `$3`')
+                .replace(/\bkhông biến(\s+đổi)?\s+y\s+thành\s+ie\b/g, 'không biến$1 `y` thành `ie`')
+                .replace(/(^|[\s(])(-[a-zäöüß]+)\b/g, '$1`$2`');
+        }
         ex.question = `[Số Nhiều Danh Từ (Random)]: Hãy viết dạng số nhiều (kèm mạo từ 'die') của danh từ '${chosenItem.article} ${chosenItem.word}':`;
         ex.correct_answer = chosenItem.plural;
-        ex.explanation = `'${chosenItem.article} ${chosenItem.word}' khi chuyển sang số nhiều là '${chosenItem.plural}'. ${chosenItem.rule || ''}`.trim();
+        ex.explanation = `\`${chosenItem.article} ${chosenItem.word}\` khi chuyển sang số nhiều là \`${chosenItem.plural}\`. ${fmtRule}`.trim();
         extra.translation = `Những ${m}: ${chosenItem.plural}.`;
         extra.strict_umlaut = /[äöüÄÖÜ]/.test(chosenItem.plural);
         ex.extra_data = JSON.stringify(extra);
@@ -2023,7 +2038,7 @@ function generateNewNumberData(ex, fallbackIndex = null, usedNumbers = null) {
             ex.question = `[Phương hướng Tính từ -lich (Random)]: Hãy dịch câu sau sang tiếng Đức (nằm BÊN NGOÀI, dùng TÍNH TỪ -lich): '${pair.viA} nằm ở ${pair.viDir} của ${pair.viB}.'`;
             ex.correct_answer = `${pair.a} liegt ${pair.adj} von ${pair.b}.`;
             extra.silent_accepted_answers = [`${pair.a} ist ${pair.adj} von ${pair.b}.`];
-            ex.explanation = `${pair.viA} nằm BÊN NGOÀI ${pair.viB} nên dùng tính từ chỉ phương hướng '${pair.adj} von' (không có 'im').`;
+            ex.explanation = `${pair.viA} nằm BÊN NGOÀI ${pair.viB} nên dùng tính từ chỉ phương hướng \`${pair.adj} von\` (không có \`im\`).`;
             extra.translation = `${pair.viA} nằm ở ${pair.viDir} của ${pair.viB}. (${pair.a} liegt ${pair.adj} von ${pair.b}.)`;
         } else {
             const chosen = cities[Math.floor(Math.random() * cities.length)];
@@ -2032,7 +2047,7 @@ function generateNewNumberData(ex, fallbackIndex = null, usedNumbers = null) {
             ex.correct_answer = `${chosen.city} liegt ${chosen.noun} von ${chosen.country}.`;
             extra.silent_accepted_answers = [`${chosen.city} ist ${chosen.noun} von ${chosen.country}.`];
             if (chosen.city === "Hanoi") extra.silent_accepted_answers.push(`Ha Noi liegt ${chosen.noun} von ${chosen.country}.`);
-            ex.explanation = `Vì '${chosen.city}' nằm BÊN TRONG ${countryVi}, ta dùng cụm danh từ '${chosen.noun} von ${chosen.country}'.`;
+            ex.explanation = `Vì \`${chosen.city}\` nằm BÊN TRONG ${countryVi}, ta dùng cụm danh từ \`${chosen.noun} von ${chosen.country}\`.`;
             extra.translation = `${chosen.city} nằm ở ${chosen.vi} của ${countryVi}. (${chosen.city} liegt ${chosen.noun} von ${chosen.country}.)`;
         }
         ex.extra_data = JSON.stringify(extra);
@@ -2050,70 +2065,70 @@ function generateNewNumberData(ex, fallbackIndex = null, usedNumbers = null) {
                 q: "Công trình 'die Akropolis' (Thành cổ Akropolis) nằm ở thành phố và quốc gia nào?",
                 ans: "Athen, Griechenland",
                 options: ["Athen, Griechenland", "Rom, Italien", "Wien, Österreich", "Paris, Frankreich"],
-                expl: "'die Akropolis' (Thành cổ Akropolis) nằm ở thủ đô Athen, Hy Lạp (Griechenland).",
+                expl: "`die Akropolis` (Thành cổ Akropolis) nằm ở thủ đô `Athen`, Hy Lạp (`Griechenland`).",
                 vi: "Thành cổ Akropolis nằm ở Athen, Hy Lạp. (Die Akropolis liegt in Athen, Griechenland.)"
             },
             {
                 q: "Tháp đồng hồ 'der Big Ben' nằm ở thành phố và quốc gia nào?",
                 ans: "London, England",
                 options: ["London, England", "Berlin, Deutschland", "Paris, Frankreich", "Pisa, Italien"],
-                expl: "'der Big Ben' tọa lạc tại thủ đô London, nước Anh (England).",
+                expl: "`der Big Ben` tọa lạc tại thủ đô `London`, nước Anh (`England`).",
                 vi: "Tháp Big Ben ở London, nước Anh. (Der Big Ben ist in London, England.)"
             },
             {
                 q: "Công trình biểu tượng 'der Eiffelturm' nằm ở thành phố và quốc gia nào?",
                 ans: "Paris, Frankreich",
                 options: ["Paris, Frankreich", "Wien, Österreich", "London, England", "Moskau, Russland"],
-                expl: "'der Eiffelturm' (Tháp Eiffel) nằm ở Paris, nước Pháp (Frankreich).",
+                expl: "`der Eiffelturm` (Tháp Eiffel) nằm ở `Paris`, nước Pháp (`Frankreich`).",
                 vi: "Tháp Eiffel ở Paris, nước Pháp. (Der Eiffelturm ist in Paris, Frankreich.)"
             },
             {
                 q: "'der Schiefe Turm' (Tháp nghiêng nổi tiếng) nằm ở thành phố và quốc gia nào?",
                 ans: "Pisa, Italien",
                 options: ["Pisa, Italien", "Athen, Griechenland", "Berlin, Deutschland", "Paris, Frankreich"],
-                expl: "'der Schiefe Turm von Pisa' (Tháp nghiêng Pisa) nằm ở Pisa, nước Ý (Italien).",
+                expl: "`der Schiefe Turm von Pisa` (Tháp nghiêng Pisa) nằm ở `Pisa`, nước Ý (`Italien`).",
                 vi: "Tháp nghiêng Pisa ở Pisa, nước Ý. (Der Schiefe Turm von Pisa ist in Pisa, Italien.)"
             },
             {
                 q: "Công viên giải trí 'der Prater' nằm ở thành phố và quốc gia nào?",
                 ans: "Wien, Österreich",
                 options: ["Wien, Österreich", "Berlin, Deutschland", "London, England", "Moskau, Russland"],
-                expl: "'der Prater' là công viên giải trí nổi tiếng ở thủ đô Wien, nước Áo (Österreich).",
+                expl: "`der Prater` là công viên giải trí nổi tiếng ở thủ đô `Wien`, nước Áo (`Österreich`).",
                 vi: "Công viên Prater ở Viên, nước Áo. (Der Prater ist in Wien, Österreich.)"
             },
             {
                 q: "Danh thắng 'das Brandenburger Tor' (Cổng Brandenburg) nằm ở đâu?",
                 ans: "Berlin, Deutschland",
                 options: ["Berlin, Deutschland", "Wien, Österreich", "Moskau, Russland", "Pisa, Italien"],
-                expl: "'das Brandenburger Tor' nằm tại thủ đô Berlin, nước Đức (Deutschland).",
+                expl: "`das Brandenburger Tor` nằm tại thủ đô `Berlin`, nước Đức (`Deutschland`).",
                 vi: "Cổng Brandenburg ở Berlin, nước Đức. (Das Brandenburger Tor ist in Berlin, Deutschland.)"
             },
             {
                 q: "'der Rote Platz' (Quảng trường Đỏ) nằm ở thành phố và quốc gia nào?",
                 ans: "Moskau, Russland",
                 options: ["Moskau, Russland", "Berlin, Deutschland", "Athen, Griechenland", "Wien, Österreich"],
-                expl: "'der Rote Platz' (Quảng trường Đỏ) nằm ở thủ đô Moskau, nước Nga (Russland).",
+                expl: "`der Rote Platz` (Quảng trường Đỏ) nằm ở thủ đô `Moskau`, nước Nga (`Russland`).",
                 vi: "Quảng trường Đỏ ở Moskva, nước Nga. (Der Rote Platz ist in Moskau, Russland.)"
             },
             {
                 q: "Danh thắng '___ Brandenburger Tor' ở Berlin mang mạo từ giống nào ở Nominativ?",
                 ans: "das (Giống trung - theo das Tor)",
                 options: ["das (Giống trung - theo das Tor)", "der (Giống đực)", "die (Giống cái)", "Không có mạo từ"],
-                expl: "Theo quy tắc danh từ ghép, 'das Brandenburger Tor' lấy giống trung 'das' theo từ gốc 'das Tor' (cái cổng).",
+                expl: "Theo quy tắc danh từ ghép, `das Brandenburger Tor` lấy giống trung `das` theo từ gốc `das Tor` (cái cổng).",
                 vi: "Cổng Brandenburg: das Brandenburger Tor."
             },
             {
                 q: "Hai danh thắng '___ Eiffelturm' và '___ Big Ben' cùng mang mạo từ nào ở Nominativ?",
                 ans: "der (Giống đực - theo der Turm)",
                 options: ["der (Giống đực - theo der Turm)", "die (Giống cái)", "das (Giống trung)", "die (Số nhiều)"],
-                expl: "'der Eiffelturm' và 'der Big Ben' đều mang giống đực 'der' (theo từ chỉ tháp 'der Turm').",
+                expl: "`der Eiffelturm` và `der Big Ben` đều mang giống đực `der` (theo từ chỉ tháp `der Turm`).",
                 vi: "Tháp Eiffel (der Eiffelturm) và Tháp Big Ben (der Big Ben)."
             },
             {
                 q: "Danh thắng '___ Akropolis' tại Athen mang mạo từ nào ở Nominativ?",
                 ans: "die (Giống cái)",
                 options: ["die (Giống cái)", "der (Giống đực)", "das (Giống trung)", "Không có mạo từ"],
-                expl: "Thành cổ Akropolis trong tiếng Đức mang giống cái: 'die Akropolis'.",
+                expl: "Thành cổ Akropolis trong tiếng Đức mang giống cái: `die Akropolis`.",
                 vi: "Thành cổ Akropolis: die Akropolis."
             }
         ];
@@ -2146,70 +2161,70 @@ function generateNewNumberData(ex, fallbackIndex = null, usedNumbers = null) {
                 verb: "haben",
                 tpl: "'___ du gestern Zeit? (haben)'",
                 ans: "Hattest",
-                expl: "Động từ 'haben' ở thì Präteritum cho ngôi 'du' chia là 'hattest' (đứng đầu câu hỏi Ja/Nein nên viết hoa 'Hattest').",
+                expl: "Động từ `haben` ở thì Präteritum cho ngôi `du` chia là `hattest` (đứng đầu câu hỏi Ja/Nein nên viết hoa `Hattest`).",
                 vi: "Hôm qua bạn có thời gian không? (Hattest du gestern Zeit?)"
             },
             {
                 verb: "haben",
                 tpl: "'Ich ___ gestern leider keine Zeit. (haben)'",
                 ans: "hatte",
-                expl: "Động từ 'haben' ở thì Präteritum cho ngôi 'ich' chia là 'hatte'.",
+                expl: "Động từ `haben` ở thì Präteritum cho ngôi `ich` chia là `hatte`.",
                 vi: "Hôm qua tiếc là tôi không có thời gian. (Ich hatte gestern leider keine Zeit.)"
             },
             {
                 verb: "haben",
                 tpl: "'Paula ___ viel Spaß im Theater. (haben)'",
                 ans: "hatte",
-                expl: "Chủ ngữ 'Paula' (= sie) đi với quá khứ Präteritum của 'haben' là 'hatte'.",
+                expl: "Chủ ngữ `Paula` (= `sie`) đi với quá khứ Präteritum của `haben` là `hatte`.",
                 vi: "Paula đã có nhiều niềm vui ở nhà hát. (Paula hatte viel Spaß im Theater.)"
             },
             {
                 verb: "haben",
                 tpl: "'Wir ___ letzte Woche gutes Wetter in Hai Phong. (haben)'",
                 ans: "hatten",
-                expl: "Chủ ngữ 'wir' đi với quá khứ Präteritum của 'haben' là 'hatten'.",
+                expl: "Chủ ngữ `wir` đi với quá khứ Präteritum của `haben` là `hatten`.",
                 vi: "Tuần trước chúng tôi có thời tiết đẹp ở Hải Phòng. (Wir hatten letzte Woche gutes Wetter in Hai Phong.)"
             },
             {
                 verb: "haben",
                 tpl: "'___ ihr viel Spaß auf dem Cat-Bi-Markt? (haben)'",
                 ans: "Hattet",
-                expl: "Chủ ngữ 'ihr' đi với quá khứ Präteritum của 'haben' là 'hattet' (viết hoa đầu câu: 'Hattet').",
+                expl: "Chủ ngữ `ihr` đi với quá khứ Präteritum của `haben` là `hattet` (viết hoa đầu câu: `Hattet`).",
                 vi: "Các bạn có vui ở chợ Cát Bi không? (Hattet ihr viel Spaß auf dem Cat-Bi-Markt?)"
             },
             {
                 verb: "haben",
                 tpl: "'Herr und Frau Müller ___ früher ein Haus in Wien. (haben)'",
                 ans: "hatten",
-                expl: "'Herr und Frau Müller' (số nhiều = sie) chia với 'haben' ở Präteritum là 'hatten'.",
+                expl: "`Herr und Frau Müller` (số nhiều = `sie`) chia với `haben` ở Präteritum là `hatten`.",
                 vi: "Ông bà Müller trước đây từng có một ngôi nhà ở Viên. (Herr und Frau Müller hatten früher ein Haus in Wien.)"
             },
             {
                 verb: "sein",
                 tpl: "'Gestern ___ Paula in Hai Phong. (sein)'",
                 ans: "war",
-                expl: "Chủ ngữ 'Paula' (= sie) đi với quá khứ Präteritum của 'sein' là 'war'.",
+                expl: "Chủ ngữ `Paula` (= `sie`) đi với quá khứ Präteritum của `sein` là `war`.",
                 vi: "Hôm qua Paula đã ở Hải Phòng. (Gestern war Paula in Hai Phong.)"
             },
             {
                 verb: "sein",
                 tpl: "'___ du schon einmal in der Schweiz? (sein)'",
                 ans: "Warst",
-                expl: "Chủ ngữ 'du' đi với quá khứ Präteritum của 'sein' là 'warst' (đứng đầu câu viết hoa 'Warst').",
+                expl: "Chủ ngữ `du` đi với quá khứ Präteritum của `sein` là `warst` (đứng đầu câu viết hoa `Warst`).",
                 vi: "Bạn đã từng đến Thụy Sỹ bao giờ chưa? (Warst du schon einmal in der Schweiz?)"
             },
             {
                 verb: "sein",
                 tpl: "'Letzte Woche ___ wir in Do Son am Meer. (sein)'",
                 ans: "waren",
-                expl: "Chủ ngữ 'wir' đi với quá khứ Präteritum của 'sein' là 'waren'.",
+                expl: "Chủ ngữ `wir` đi với quá khứ Präteritum của `sein` là `waren`.",
                 vi: "Tuần trước chúng tôi đã ở biển tại Đồ Sơn. (Letzte Woche waren wir in Do Son am Meer.)"
             },
             {
                 verb: "sein",
                 tpl: "'Wo ___ ihr vorgestern? (sein)'",
                 ans: "wart",
-                expl: "Chủ ngữ 'ihr' đi với quá khứ Präteritum của 'sein' là 'wart'.",
+                expl: "Chủ ngữ `ihr` đi với quá khứ Präteritum của `sein` là `wart`.",
                 vi: "Hôm kia các bạn đã ở đâu? (Wo wart ihr vorgestern?)"
             }
         ];
@@ -2258,18 +2273,19 @@ function generateNewNumberData(ex, fallbackIndex = null, usedNumbers = null) {
             if (useAus) {
                 ex.question = `[Giới từ 'aus' với Quốc gia có mạo từ (Random)]: Điền cụm giới từ 'đến từ' cho quốc gia '${chosen.country}': "Frau Müller kommt ___."`;
                 ex.correct_answer = chosen.aus;
-                ex.explanation = `'${chosen.country}' là quốc gia có mạo từ, khi kết hợp với 'aus' ở Dativ phải đổi thành '${chosen.aus}'.`;
+                ex.explanation = `\`${chosen.country}\` là quốc gia có mạo từ, khi kết hợp với \`aus\` ở Dativ phải đổi thành \`${chosen.aus}\`.`;
                 extra.translation = `Bà Müller đến từ ${chosen.vi}.`;
             } else {
                 ex.question = `[Giới từ 'in' với Quốc gia có mạo từ (Random)]: Điền cụm giới từ 'ở tại' cho quốc gia '${chosen.country}': "Herr Meier wohnt ___."`;
                 ex.correct_answer = chosen.in;
-                ex.explanation = `'${chosen.country}' ở Dativ khi đi với giới từ 'in' là '${chosen.in}'.`;
+                ex.explanation = `\`${chosen.country}\` ở Dativ khi đi với giới từ \`in\` là \`${chosen.in}\`.`;
                 extra.translation = `Ông Meier sống ở ${chosen.vi}.`;
             }
         } else {
+            const langPills = chosen.lang.split(',').map(s => `\`${s.trim()}\``).join(', ');
             ex.question = `[Ngôn ngữ Quốc gia (Random)]: Ngôn ngữ chính được nói tại '${chosen.country}' là gì? (Ví dụ: Deutsch, Französisch, Spanisch...):`;
             ex.correct_answer = chosen.lang;
-            ex.explanation = `Tại '${chosen.country}', ngôn ngữ chính là: '${chosen.lang}'.`;
+            ex.explanation = `Tại \`${chosen.country}\`, ngôn ngữ chính là: ${langPills}.`;
             extra.translation = `Tại ${chosen.vi}, ngôn ngữ chính là tiếng ${chosen.lang}.`;
         }
         ex.extra_data = JSON.stringify(extra);
@@ -2290,8 +2306,8 @@ function generateNewNumberData(ex, fallbackIndex = null, usedNumbers = null) {
                 wSilent: ["Wo ist denn die Akropolis?", "Wo liegt die Akropolis?", "Wo liegt denn die Akropolis?"],
                 jnQuestion: "Ist die Akropolis in Athen?",
                 jnSilent: ["Liegt die Akropolis in Athen?"],
-                wExpl: "Đặt từ để hỏi địa điểm 'Wo' ở vị trí 1, động từ 'ist' (hoặc 'liegt') ở vị trí 2, chủ ngữ 'die Akropolis' ở vị trí 3.",
-                jnExpl: "Đảo động từ 'ist' lên đầu câu để tạo câu hỏi Có/Không: 'Ist die Akropolis in Athen?'.",
+                wExpl: "Đặt từ để hỏi địa điểm `Wo` ở vị trí 1, động từ `ist` (hoặc `liegt`) ở vị trí 2, chủ ngữ `die Akropolis` ở vị trí 3.",
+                jnExpl: "Đảo động từ `ist` lên đầu câu để tạo câu hỏi Có/Không: `Ist die Akropolis in Athen?`.",
                 wMeaning: "Thành cổ Akropolis nằm ở đâu? (Wo ist die Akropolis?)",
                 jnMeaning: "Thành cổ Akropolis ở Athen phải không? (Ist die Akropolis in Athen?)"
             },
@@ -2302,8 +2318,8 @@ function generateNewNumberData(ex, fallbackIndex = null, usedNumbers = null) {
                 wSilent: ["Wo ist der Eiffelturm?", "Wo liegt der Eiffelturm?", "Wo steht denn der Eiffelturm?"],
                 jnQuestion: "Steht der Eiffelturm in Paris?",
                 jnSilent: ["Ist der Eiffelturm in Paris?"],
-                wExpl: "Dùng từ để hỏi vị trí 'Wo' (vị trí 1) + động từ 'steht' (vị trí 2) + chủ ngữ 'der Eiffelturm'.",
-                jnExpl: "Đảo động từ 'steht' lên vị trí 1 để tạo Ja/Nein-Frage: 'Steht der Eiffelturm in Paris?'.",
+                wExpl: "Dùng từ để hỏi vị trí `Wo` (vị trí 1) + động từ `steht` (vị trí 2) + chủ ngữ `der Eiffelturm`.",
+                jnExpl: "Đảo động từ `steht` lên vị trí 1 để tạo `Ja/Nein-Frage`: `Steht der Eiffelturm in Paris?`.",
                 wMeaning: "Tháp Eiffel tọa lạc ở đâu? (Wo steht der Eiffelturm?)",
                 jnMeaning: "Tháp Eiffel ở Paris phải không? (Steht der Eiffelturm in Paris?)"
             },
@@ -2314,8 +2330,8 @@ function generateNewNumberData(ex, fallbackIndex = null, usedNumbers = null) {
                 wSilent: ["Was spricht man in Österreich?"],
                 jnQuestion: "Spricht man Deutsch in Österreich?",
                 jnSilent: ["Spricht man in Österreich Deutsch?"],
-                wExpl: "Đặt cụm từ để hỏi 'Welche Sprache' ở vị trí 1 + động từ 'spricht' ở vị trí 2 + chủ ngữ 'man'.",
-                jnExpl: "Đảo động từ 'spricht' lên đầu câu: 'Spricht man Deutsch in Österreich?'.",
+                wExpl: "Đặt cụm từ để hỏi `Welche Sprache` ở vị trí 1 + động từ `spricht` ở vị trí 2 + chủ ngữ `man`.",
+                jnExpl: "Đảo động từ `spricht` lên đầu câu: `Spricht man Deutsch in Österreich?`.",
                 wMeaning: "Ở Áo người ta nói ngôn ngữ nào? (Welche Sprache spricht man in Österreich?)",
                 jnMeaning: "Ở Áo người ta nói tiếng Đức phải không? (Spricht man Deutsch in Österreich?)"
             },
@@ -2326,8 +2342,8 @@ function generateNewNumberData(ex, fallbackIndex = null, usedNumbers = null) {
                 wSilent: ["Woher kommt sie?"],
                 jnQuestion: "Kommt Frau Müller aus der Schweiz?",
                 jnSilent: ["Kommt sie aus der Schweiz?"],
-                wExpl: "Hỏi nguồn gốc/quê quán với 'Woher' (vị trí 1) + động từ 'kommt' (vị trí 2) + chủ ngữ 'Frau Müller'.",
-                jnExpl: "Đảo động từ 'kommt' lên vị trí 1: 'Kommt Frau Müller aus der Schweiz?'.",
+                wExpl: "Hỏi nguồn gốc/quê quán với `Woher` (vị trí 1) + động từ `kommt` (vị trí 2) + chủ ngữ `Frau Müller`.",
+                jnExpl: "Đảo động từ `kommt` lên vị trí 1: `Kommt Frau Müller aus der Schweiz?`.",
                 wMeaning: "Bà Müller đến từ đâu? (Woher kommt Frau Müller?)",
                 jnMeaning: "Bà Müller đến từ Thụy Sỹ phải không? (Kommt Frau Müller aus der Schweiz?)"
             },
@@ -2338,8 +2354,8 @@ function generateNewNumberData(ex, fallbackIndex = null, usedNumbers = null) {
                 wSilent: [],
                 jnQuestion: "War der Cat-Bi-Markt sehr interessant?",
                 jnSilent: ["War der Cat-Bi-Markt interessant?"],
-                wExpl: "Dùng từ để hỏi 'Wie' (Như thế nào?) ở vị trí 1 + động từ quá khứ 'war' (vị trí 2).",
-                jnExpl: "Đảo động từ quá khứ 'war' lên vị trí 1: 'War der Cat-Bi-Markt sehr interessant?'.",
+                wExpl: "Dùng từ để hỏi `Wie` (Như thế nào?) ở vị trí 1 + động từ quá khứ `war` (vị trí 2).",
+                jnExpl: "Đảo động từ quá khứ `war` lên vị trí 1: `War der Cat-Bi-Markt sehr interessant?`.",
                 wMeaning: "Chợ Cát Bi như thế nào? (Wie war der Cat-Bi-Markt?)",
                 jnMeaning: "Chợ Cát Bi đã rất thú vị phải không? (War der Cat-Bi-Markt sehr interessant?)"
             },
@@ -2350,8 +2366,8 @@ function generateNewNumberData(ex, fallbackIndex = null, usedNumbers = null) {
                 wSilent: ["Wo ist Hanoi?", "Wo liegt denn Hanoi?"],
                 jnQuestion: "Liegt Hanoi im Norden von Vietnam?",
                 jnSilent: ["Ist Hanoi im Norden von Vietnam?"],
-                wExpl: "Dùng từ để hỏi vị trí 'Wo' (vị trí 1) + động từ 'liegt' (vị trí 2) + 'Hanoi'.",
-                jnExpl: "Đảo động từ 'liegt' lên vị trí 1: 'Liegt Hanoi im Norden von Vietnam?'.",
+                wExpl: "Dùng từ để hỏi vị trí `Wo` (vị trí 1) + động từ `liegt` (vị trí 2) + `Hanoi`.",
+                jnExpl: "Đảo động từ `liegt` lên vị trí 1: `Liegt Hanoi im Norden von Vietnam?`.",
                 wMeaning: "Hà Nội nằm ở đâu? (Wo liegt Hanoi?)",
                 jnMeaning: "Hà Nội nằm ở miền Bắc Việt Nam phải không? (Liegt Hanoi im Norden von Vietnam?)"
             }
@@ -3117,7 +3133,7 @@ function generateNewNumberData(ex, fallbackIndex = null, usedNumbers = null) {
         ex.options = options;
         ex.options_json = JSON.stringify(options);
         ex.correct_answer = correct;
-        ex.explanation = `Số ${num} được ghép từ hàng đơn vị + und + hàng chục: ${correct}.`;
+        ex.explanation = `Số ${num} được ghép từ hàng đơn vị + \`und\` + hàng chục: \`${correct}\`.`;
         extra.translation = `Số ${num}: ${correct}`;
         ex.extra_data = JSON.stringify(extra);
         ex.translation = extra.translation;
@@ -3130,7 +3146,7 @@ function generateNewNumberData(ex, fallbackIndex = null, usedNumbers = null) {
         else if (min >= 100) deTag = '[Đức → Số (Random 3 chữ số)]';
         ex.question = `${deTag}: Đọc số viết bằng chữ tiếng Đức sau và nhập con số tương ứng: '${german}'`;
         ex.correct_answer = String(num);
-        ex.explanation = `'${german}' biểu thị con số tự nhiên ${num}.`;
+        ex.explanation = `\`${german}\` biểu thị con số tự nhiên ${num}.`;
         extra.translation = `Số ${num}: ${german}`;
         ex.extra_data = JSON.stringify(extra);
         ex.translation = extra.translation;
@@ -3142,7 +3158,7 @@ function generateNewNumberData(ex, fallbackIndex = null, usedNumbers = null) {
         extra.translation = `Số ${num}: ${german}`;
         ex.extra_data = JSON.stringify(extra);
         ex.correct_answer = String(num);
-        ex.explanation = `Âm thanh phát âm: '${german}' → Đáp án là số ${num}.`;
+        ex.explanation = `Âm thanh phát âm: \`${german}\` → Đáp án là số ${num}.`;
         ex.translation = extra.translation;
     }
     else if (mode === 'num_to_de') {
@@ -3162,7 +3178,7 @@ function generateNewNumberData(ex, fallbackIndex = null, usedNumbers = null) {
         }
         ex.question = `${tag}: Hãy viết số ${num} bằng chữ tiếng Đức${prefix}:`;
         ex.correct_answer = german;
-        ex.explanation = `Số ${num} viết bằng chữ tiếng Đức chuẩn là: ${german}.`;
+        ex.explanation = `Số ${num} viết bằng chữ tiếng Đức chuẩn là: \`${german}\`.`;
         extra.translation = `Số ${num}: ${german}`;
         ex.extra_data = JSON.stringify(extra);
         ex.translation = extra.translation;
@@ -3178,7 +3194,7 @@ function generateNewNumberData(ex, fallbackIndex = null, usedNumbers = null) {
         const german = numberToGerman(num);
         ex.question = `[Viết số tròn chục (Random)]: Hãy viết số ${num} bằng chữ tiếng Đức:`;
         ex.correct_answer = german;
-        ex.explanation = `Số tròn chục ${num} được viết là: ${german}${num === 30 ? ' (chú ý chữ ß)' : ''}.`;
+        ex.explanation = `Số tròn chục ${num} được viết là: \`${german}\`${num === 30 ? ' (chú ý chữ \`ß\`)' : ''}.`;
         extra.translation = `Số ${num}: ${german}`;
         ex.extra_data = JSON.stringify(extra);
         ex.translation = extra.translation;
@@ -3194,7 +3210,7 @@ function generateNewNumberData(ex, fallbackIndex = null, usedNumbers = null) {
         const german = numberToGerman(num);
         ex.question = `[Viết số 3 chữ số đặc biệt (Random)]: Hãy viết số ${num} bằng chữ tiếng Đức (viết liền không dấu cách):`;
         ex.correct_answer = german;
-        ex.explanation = `Số ${num} viết bằng chữ tiếng Đức là: ${german}.`;
+        ex.explanation = `Số ${num} viết bằng chữ tiếng Đức là: \`${german}\`.`;
         extra.translation = `Số ${num}: ${german}`;
         ex.extra_data = JSON.stringify(extra);
         ex.translation = extra.translation;
@@ -3209,7 +3225,7 @@ function generateNewNumberData(ex, fallbackIndex = null, usedNumbers = null) {
         const de2 = numberToGerman(n2);
         ex.question = `[Viết cặp 2 số (Random)]: Hãy viết số ${n1} và số ${n2} bằng chữ tiếng Đức (cách nhau bởi dấu phẩy):`;
         ex.correct_answer = `${de1}, ${de2}`;
-        ex.explanation = `${n1} = ${de1}; ${n2} = ${de2}.`;
+        ex.explanation = `${n1} = \`${de1}\`; ${n2} = \`${de2}\`.`;
         extra.translation = `Số ${n1} (${de1}) và số ${n2} (${de2})`;
         ex.extra_data = JSON.stringify(extra);
         ex.translation = extra.translation;
@@ -3223,7 +3239,7 @@ function generateNewNumberData(ex, fallbackIndex = null, usedNumbers = null) {
         ex.extra_data = JSON.stringify(extra);
         ex.question = `[Sắp xếp số tiếng Đức (Random)]: Hãy viết số ${num} bằng chữ tiếng Đức (viết liền thành một từ):`;
         ex.correct_answer = german;
-        ex.explanation = `Số ${num} trong tiếng Đức viết là: '${german}' (Hàng đơn vị + und + Hàng chục).`;
+        ex.explanation = `Số ${num} trong tiếng Đức viết là: \`${german}\` (Hàng đơn vị + \`und\` + Hàng chục).`;
     }
 
     return finalize(ex);

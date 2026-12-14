@@ -130,6 +130,7 @@ def ensure_db_initialized():
                         OR question LIKE '%Câu 49 [Viết số 4 chữ số (Random)]: Hãy viết số 1234%'
                         OR correct_answer LIKE '%Việt Nam%'
                         OR correct_answer LIKE '%Ich heiße Anna. / Ich bin Anna.%'
+                        OR explanation NOT LIKE '%`%'
                     );
                     """
                 )
@@ -196,6 +197,7 @@ def ensure_db_initialized():
                         OR (question LIKE '%Câu 32%' AND question LIKE '%(ví dụ: 4,50)%')
                         OR correct_answer LIKE '%Das macht 6,80 Euro.%'
                         OR correct_answer LIKE '%drei Euro neunundneunzig / 3,99%'
+                        OR explanation NOT LIKE '%`%'
                     );
                     """
                 )
@@ -227,6 +229,7 @@ def ensure_db_initialized():
                     OR question LIKE '%cây bút bi (Kuli) trên bàn%'
                     OR correct_answer LIKE '%Kannst du das bitte buchstabieren%'
                     OR correct_answer LIKE '%Tische, Stühle / Tische und Stühle / Stühle, Tische%'
+                    OR explanation NOT LIKE '%`%'
                 );
                 """,
                 (b2_id,),
@@ -301,6 +304,7 @@ def ensure_db_initialized():
                     OR correct_answer LIKE '%Đà Nẵng liegt%'
                     OR correct_answer LIKE '%Ist sie eine Lehrerin?%'
                     OR correct_answer LIKE '%Hai Phong liegt nordöstlich von Vietnam%'
+                    OR explanation NOT LIKE '%`%'
                 );
                 """,
                 (b3_id,),
@@ -357,7 +361,7 @@ def ensure_db_initialized():
             cursor.execute("SELECT COUNT(*) as cnt FROM exercises WHERE lesson_id = ?;", (b4_id,))
             if cursor.fetchone()["cnt"] != 125:
                 need_reseed_b4 = True
-            cursor.execute("SELECT id FROM exercises WHERE lesson_id = ? AND (question LIKE '%trước danh từ giống%' OR question LIKE '%(der Schlüssel)%' OR question LIKE '%„%' OR question LIKE '%“%') LIMIT 1;", (b4_id,))
+            cursor.execute("SELECT id FROM exercises WHERE lesson_id = ? AND (question LIKE '%trước danh từ giống%' OR question LIKE '%(der Schlüssel)%' OR question LIKE '%„%' OR question LIKE '%“%' OR explanation LIKE '%`ein →`%' OR explanation LIKE '%**ein**%') LIMIT 1;", (b4_id,))
             if cursor.fetchone():
                 need_reseed_b4 = True
             cursor.execute("SELECT COUNT(*) as cnt FROM vocabularies WHERE lesson_id = ? AND german_word = 'Stock' AND vietnamese_meaning LIKE '%die Stockwerke%';", (b4_id,))

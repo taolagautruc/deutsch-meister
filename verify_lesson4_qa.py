@@ -123,8 +123,20 @@ def verify_question(ex: dict, ctx: str, errors: list[str]) -> None:
 
     for label, txt in [("question", q), ("explanation", exp)]:
         rendered = render_md_like_ui(txt)
-        if "**" in rendered or "`" in rendered:
-            errors.append(f"{ctx} ({label}): Còn ký tự markdown thô: {rendered!r}")
+        if "**" in rendered or "`" in rendered or (label == "explanation" and "<em>" in rendered):
+            errors.append(f"{ctx} ({label}): Còn ký tự markdown thô hoặc thẻ nghiêng chưa chuyển sang inline-code: {rendered!r}")
+
+    # 2b. Kiểm tra quy chuẩn tô nền đen (inline code `...`) trong phần Giải thích
+    if "`" not in exp and ex_type not in ("hoi_thoai_sap_xep", "dich_cau_dv"):
+        errors.append(f"{ctx}: Giải thích thiếu tô nền đen (`...`) cho từ khóa tiếng Đức: {exp!r}")
+    for c_span in re.findall(r"`([^`]+)`", exp):
+        if any(arr in c_span for arr in ("→", "↔", "->")):
+            errors.append(f"{ctx}: Dấu mũi tên bị dính vào trong ô nền đen `{c_span}`: {exp!r}")
+        if VIET_CHAR_RE.search(re.sub(r"\bCafés?\b", "Cafe", c_span)):
+            errors.append(f"{ctx}: Tiếng Việt nằm nhầm trong ô nền đen tiếng Đức `{c_span}`: {exp!r}")
+    for b_span in re.findall(r"\*\*([^*]+)\*\*", exp):
+        if b_span not in ("1 → 2 → 3 → 4", "ga-ra") and not VIET_CHAR_RE.search(b_span):
+            errors.append(f"{ctx}: Từ khóa tiếng Đức chỉ in đậm mà thiếu nền đen (**{b_span}**): {exp!r}")
 
     # 3. Không lộ đáp án trong đề bài
     for m_ex in re.finditer(r"\(ví dụ:\s*([^)]+)\)", q, re.IGNORECASE):
@@ -270,6 +282,8 @@ def main() -> int:
         cur_lessons_sha = hashlib.sha256(json.dumps(raw_cur.execute("SELECT * FROM lessons ORDER BY id").fetchall(), ensure_ascii=False).encode("utf-8")).hexdigest()
         cur_vocabs_sha = hashlib.sha256(json.dumps(raw_cur.execute("SELECT lesson_id, german_word, article, vietnamese_meaning, example_sentence FROM vocabularies ORDER BY lesson_id, id").fetchall(), ensure_ascii=False).encode("utf-8")).hexdigest()
         cur_other_ex_sha = hashlib.sha256(json.dumps(raw_cur.execute("SELECT lesson_id, exercise_type, question, options_json, correct_answer, explanation, exp_reward, extra_data FROM exercises WHERE lesson_id != 18 ORDER BY id").fetchall(), ensure_ascii=False).encode("utf-8")).hexdigest()
+        cur_b5_to_b18_ex_sha = hashlib.sha256(json.dumps(raw_cur.execute("SELECT lesson_id, exercise_type, question, options_json, correct_answer, explanation, exp_reward, extra_data FROM exercises WHERE lesson_id >= 19 ORDER BY id").fetchall(), ensure_ascii=False).encode("utf-8")).hexdigest()
+        b1_to_b3_exps = raw_cur.execute("SELECT lesson_id, question, explanation FROM exercises WHERE lesson_id IN (14, 15, 16, 17) ORDER BY lesson_id, id").fetchall()
         raw_conn.close()
 
         if cur_levels_sha != baseline.get("db_levels_sha256"):
@@ -280,6 +294,18 @@ def main() -> int:
             reg_errors.append("Bảng vocabularies (bao gồm 59 từ vựng Bài 4 & các bài 1–18) bị thay đổi!")
         if cur_other_ex_sha != baseline.get("db_other_exercises_sha256"):
             reg_errors.append("Bài tập của các bài học khác (lesson_id != 18) bị thay đổi!")
+        if baseline.get("db_b5_to_b18_exercises_sha256") and cur_b5_to_b18_ex_sha != baseline.get("db_b5_to_b18_exercises_sha256"):
+            reg_errors.append("Bài tập từ Bài 5 trở đi (lesson_id >= 19) bị thay đổi!")
+        for lid_chk, q_chk, exp_chk in b1_to_b3_exps:
+            exp_s = str(exp_chk or "")
+            rendered_s = render_md_like_ui(exp_s)
+            if "`" not in exp_s or "`" in rendered_s or "**" in rendered_s:
+                errors.append(f"L{lid_chk} ({q_chk[:18]}): Lỗi cú pháp backtick trong explanation: {exp_s!r}")
+            for c_sp in re.findall(r"`([^`]+)`", exp_s):
+                if any(ar in c_sp for ar in ("→", "↔", "->")):
+                    errors.append(f"L{lid_chk} ({q_chk[:18]}): Dính mũi tên trong ô nền đen `{c_sp}`: {exp_s!r}")
+                if VIET_CHAR_RE.search(re.sub(r"\bCafés?\b", "Cafe", c_sp)):
+                    errors.append(f"L{lid_chk} ({q_chk[:18]}): Tiếng Việt nằm trong ô nền đen `{c_sp}`: {exp_s!r}")
 
     if os.path.isdir(os.path.join(BASE_DIR, ".git")):
         diff_shared = subprocess.check_output(

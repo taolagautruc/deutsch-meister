@@ -996,7 +996,7 @@ def seed_lesson_3():
             "Câu 1: Quốc gia nào dưới đây bắt buộc phải đi kèm mạo từ 'die' ở Nominativ?",
             json.dumps(["Schweiz", "Österreich", "Spanien", "Deutschland"]),
             "Schweiz",
-            "'die Schweiz' (Thụy Sỹ) là quốc gia mang giống cái, bắt buộc đi kèm mạo từ 'die' (khác với 85% quốc gia không dùng mạo từ như Deutschland, Österreich, Spanien).",
+            "`die Schweiz` (Thụy Sỹ) là quốc gia mang giống cái, bắt buộc đi kèm mạo từ `die` (khác với 85% quốc gia không dùng mạo từ như `Deutschland`, `Österreich`, `Spanien`).",
             15, None
         ),
         (
@@ -1004,7 +1004,7 @@ def seed_lesson_3():
             "Câu 2: Chọn mạo từ thích hợp đi với giới từ 'aus' vào chỗ trống: \"Frau Müller kommt aus ___ Schweiz.\"",
             json.dumps(["der", "die", "den", "dem"]),
             "der",
-            "'die Schweiz' là quốc gia có mạo từ giống cái, sau giới từ 'aus' (Dativ) mạo từ 'die' đổi thành 'der' → 'aus der Schweiz'.",
+            "`die Schweiz` là quốc gia có mạo từ giống cái, sau giới từ `aus` (Dativ) mạo từ `die` đổi thành `der` → `aus der Schweiz`.",
             15, None
         ),
         (
@@ -1012,7 +1012,7 @@ def seed_lesson_3():
             "Câu 3: Điền dạng quá khứ Präteritum của 'sein' cho ngôi 'ihr': \"Gestern ___ ihr im Theater, oder?\"",
             json.dumps(["wart", "warst", "waren", "war"]),
             "wart",
-            "Ngôi 'ihr' đi với thì quá khứ đơn (Präteritum) của động từ 'sein' được chia là 'wart'.",
+            "Ngôi `ihr` đi với thì quá khứ đơn (Präteritum) của động từ `sein` được chia là `wart`.",
             15, None
         ),
         (
@@ -1020,7 +1020,7 @@ def seed_lesson_3():
             "Câu 4: Cụm giới từ nào diễn đạt đúng quy tắc ngữ pháp khi nói 'ở tại Thổ Nhĩ Kỳ'?",
             json.dumps(["in der Türkei", "in die Türkei", "im Türkei", "in Türkei"]),
             "in der Türkei",
-            "'die Türkei' là quốc gia giống cái, khi kết hợp với giới từ chỉ vị trí 'in' (Dativ) mạo từ đổi thành 'in der Türkei'.",
+            "`die Türkei` là quốc gia giống cái, khi kết hợp với giới từ chỉ vị trí `in` (Dativ) mạo từ đổi thành `in der Türkei`.",
             15, None
         ),
         (
@@ -1028,7 +1028,7 @@ def seed_lesson_3():
             "Câu 5: Đâu là câu hỏi Có/Không (Ja/Nein-Frage) có trật tự từ đúng ngữ pháp (động từ đứng ở vị trí 1)?",
             json.dumps(["Wohnen Sie in Hai Phong?", "Sie wohnen in Hai Phong?", "Wo wohnen Sie in Hai Phong?", "In Hai Phong wohnen Sie?"]),
             "Wohnen Sie in Hai Phong?",
-            "Trong câu hỏi Có/Không (Ja/Nein-Frage), động từ bắt buộc phải đảo lên vị trí đầu tiên (vị trí 1) trong câu.",
+            "Trong câu hỏi Có/Không (`Ja/Nein-Frage`), động từ bắt buộc phải đảo lên vị trí đầu tiên (vị trí 1) trong câu.",
             15, None
         ),
         (
@@ -1036,7 +1036,7 @@ def seed_lesson_3():
             "Câu 6: Theo quy tắc phương hướng tiếng Đức, phía 'Đông Bắc' được ghép như thế nào?",
             json.dumps(["der Nordosten", "die Nordosten", "der Ostnord", "der Ostennorden"], ensure_ascii=False),
             "der Nordosten",
-            "Tiếng Đức đặt Bắc (Nord-) trước Đông (-osten) và danh từ chỉ hướng luôn mang giống đực 'der' → 'der Nordosten'.",
+            "Tiếng Đức đặt Bắc (`Nord-`) trước Đông (`-osten`) và danh từ chỉ hướng luôn mang giống đực `der` → `der Nordosten`.",
             15, None
         ),
         (
@@ -1044,7 +1044,7 @@ def seed_lesson_3():
             "Câu 7: Điền dạng quá khứ Präteritum của 'sein': 'Gestern ___ Paula und ich in Hai Phong.'",
             json.dumps(["waren", "war", "warst", "wart"]),
             "waren",
-            "Chủ ngữ 'Paula und ich' tương đương với ngôi 'wir' (chúng tôi) → chia là 'waren'.",
+            "Chủ ngữ `Paula und ich` tương đương với ngôi `wir` (chúng tôi) → chia là `waren`.",
             15, None
         ),
         (
@@ -1052,7 +1052,7 @@ def seed_lesson_3():
             "Câu 8: Ở thì Quá khứ đơn (Präteritum) của động từ 'haben', ngôi 'er/sie/es' được chia như thế nào?",
             json.dumps(["hatte", "hattest", "hatten", "hattet"]),
             "hatte",
-            "Giống như 'sein', ngôi 'ich' và 'er/sie/es' của 'haben' ở thì Präteritum chia giống hệt nhau: 'hatte'.",
+            "Giống như `sein`, ngôi `ich` và `er/sie/es` của `haben` ở thì Präteritum chia giống hệt nhau: `hatte`.",
             15, None
         ),
         (
@@ -1060,7 +1060,7 @@ def seed_lesson_3():
             "Câu 9: Chọn cụm từ đúng khi miêu tả vị trí: \"Köln liegt ___ von Deutschland.\"",
             json.dumps(["im Westen", "westlich", "im westlich", "am westlich"]),
             "im Westen",
-            "Vì Köln nằm BÊN TRONG nước Đức, ta bắt buộc dùng cụm danh từ 'im Westen von Deutschland' (không dùng 'westlich von' vì tính từ '-lich' chỉ vị trí nằm BÊN NGOÀI).",
+            "Vì Köln nằm BÊN TRONG nước Đức, ta bắt buộc dùng cụm danh từ `im Westen von Deutschland` (không dùng `westlich von` vì tính từ `-lich` chỉ vị trí nằm BÊN NGOÀI).",
             15, None
         ),
         (
@@ -1068,7 +1068,7 @@ def seed_lesson_3():
             "Câu 10 [Dynamic Danh thắng Châu Âu]: Công trình 'die Akropolis' (Thành cổ Akropolis) nằm ở thành phố và quốc gia nào?",
             json.dumps(["Athen, Griechenland", "Rom, Italien", "Wien, Österreich", "Paris, Frankreich"]),
             "Athen, Griechenland",
-            "'die Akropolis' (Thành cổ Akropolis) nằm ở thủ đô Athen, Hy Lạp (Griechenland).",
+            "`die Akropolis` (Thành cổ Akropolis) nằm ở thủ đô `Athen`, Hy Lạp (`Griechenland`).",
             15,
             json.dumps({"dynamic_landmark_quiz": True, "has_curated_default": True}, ensure_ascii=False)
         ),
@@ -1079,7 +1079,7 @@ def seed_lesson_3():
             "Câu 11: Điền giới từ rút gọn thích hợp (in + dem): 'Hanoi liegt ___ Norden von Vietnam.'",
             None,
             "im",
-            "Vì Hà Nội nằm BÊN TRONG Việt Nam và 'der Norden' mang giống đực, giới từ 'in + dem' rút gọn thành 'im': 'im Norden von Vietnam'.",
+            "Vì Hà Nội nằm BÊN TRONG Việt Nam và `der Norden` mang giống đực, giới từ `in + dem` rút gọn thành `im`: `im Norden von Vietnam`.",
             15, None
         ),
         (
@@ -1087,7 +1087,7 @@ def seed_lesson_3():
             "Câu 12: Điền tính từ phương hướng (-lich) chỉ vị trí nằm BÊN NGOÀI: 'Österreich liegt ___ von Deutschland.' (phía Nam)",
             None,
             "südlich",
-            "Vì Áo nằm BÊN NGOÀI nước Đức, ta dùng tính từ chỉ hướng 'südlich' + 'von' (không có 'im').",
+            "Vì Áo nằm BÊN NGOÀI nước Đức, ta dùng tính từ chỉ hướng `südlich` + `von` (không có `im`).",
             15, None
         ),
         (
@@ -1095,7 +1095,7 @@ def seed_lesson_3():
             "Câu 13: Điền cụm từ chỉ miền Trung: 'Da Nang liegt ___ Mitte von Vietnam.'",
             None,
             "in der",
-            "Vì 'die Mitte' mang giống cái nên ở Dativ phải dùng 'in der Mitte von Vietnam'.",
+            "Vì `die Mitte` mang giống cái nên ở Dativ phải dùng `in der Mitte von Vietnam`.",
             15, None
         ),
         (
@@ -1103,7 +1103,7 @@ def seed_lesson_3():
             "Câu 14: Điền dạng quá khứ của 'sein' cho ngôi 'du': '___ du schon in Athen?'",
             None,
             "Warst",
-            "Câu hỏi quá khứ với chủ ngữ 'du' đảo 'Warst' lên đầu câu.",
+            "Câu hỏi quá khứ với chủ ngữ `du` đảo `Warst` lên đầu câu.",
             15, None
         ),
         (
@@ -1111,7 +1111,7 @@ def seed_lesson_3():
             "Câu 15: Điền dạng quá khứ của 'sein' cho ngôi 'ich': 'Gestern ___ ich im Big-C-Supermarkt.'",
             None,
             "war",
-            "Chủ ngữ 'ich' đi với thì Präteritum của 'sein' là 'war'.",
+            "Chủ ngữ `ich` đi với thì Präteritum của `sein` là `war`.",
             15, None
         ),
         (
@@ -1119,7 +1119,7 @@ def seed_lesson_3():
             "Câu 16: Điền dạng quá khứ Präteritum của 'haben' cho ngôi 'wir': 'Gestern ___ wir viel Spaß in Berlin.'",
             None,
             "hatten",
-            "Chủ ngữ 'wir' đi với thì quá khứ đơn (Präteritum) của động từ 'haben' chia là 'hatten'.",
+            "Chủ ngữ `wir` đi với thì quá khứ đơn (Präteritum) của động từ `haben` chia là `hatten`.",
             15, None
         ),
         (
@@ -1127,7 +1127,7 @@ def seed_lesson_3():
             "Câu 17: Điền 2 dạng chia của động từ 'sprechen' (cách nhau bởi dấu phẩy): '___ du Deutsch? – Ja, ich ___ ein bisschen Deutsch.'",
             None,
             "Sprichst, spreche",
-            "Động từ 'sprechen' biến âm e → i ở ngôi 'du' ('sprichst', đứng đầu câu viết hoa 'Sprichst'), còn ngôi 'ich' giữ nguyên gốc e ('spreche').",
+            "Động từ `sprechen` biến âm `e` → `i` ở ngôi `du` (`sprichst`, đứng đầu câu viết hoa `Sprichst`), còn ngôi `ich` giữ nguyên gốc `e` (`spreche`).",
             15,
             json.dumps({"multi_slot_hint_type": "verb_pair"}, ensure_ascii=False)
         ),
@@ -1136,7 +1136,7 @@ def seed_lesson_3():
             "Câu 18: Điền mạo từ thích hợp vào chỗ trống: 'Mein Kollege kommt aus ___ Iran.'",
             None,
             "dem",
-            "'der Iran' là quốc gia mang giống đực, đi với giới từ 'aus' (Dativ) mạo từ 'der' đổi thành 'dem' → 'aus dem Iran'.",
+            "`der Iran` là quốc gia mang giống đực, đi với giới từ `aus` (Dativ) mạo từ `der` đổi thành `dem` → `aus dem Iran`.",
             15, None
         ),
         (
@@ -1144,7 +1144,7 @@ def seed_lesson_3():
             "Câu 19: Điền mạo từ thích hợp vào chỗ trống: 'New York liegt in ___ USA.'",
             None,
             "den",
-            "'die USA' là danh từ số nhiều, sau giới từ 'in' (Dativ số nhiều) mạo từ đổi thành 'den' → 'in den USA'.",
+            "`die USA` là danh từ số nhiều, sau giới từ `in` (Dativ số nhiều) mạo từ đổi thành `den` → `in den USA`.",
             15, None
         ),
         (
@@ -1152,7 +1152,7 @@ def seed_lesson_3():
             "Câu 20 [Dynamic Präteritum (sein / haben)]: Điền dạng quá khứ Präteritum của động từ trong ngoặc: '___ du gestern Zeit? (haben)'",
             None,
             "Hattest",
-            "Động từ 'haben' ở thì Präteritum cho ngôi 'du' chia là 'hattest' (đứng đầu câu hỏi Ja/Nein nên viết hoa 'Hattest').",
+            "Động từ `haben` ở thì Präteritum cho ngôi `du` chia là `hattest` (đứng đầu câu hỏi Ja/Nein nên viết hoa `Hattest`).",
             15,
             json.dumps({"dynamic_praeteritum_quiz": True, "has_curated_default": True}, ensure_ascii=False)
         ),
@@ -1163,7 +1163,7 @@ def seed_lesson_3():
             "Câu 21: Dịch câu sau sang tiếng Đức (dùng cụm danh từ 'im ... von'): 'Hải Phòng nằm ở phía Đông Bắc của Việt Nam.'",
             None,
             "Hai Phong liegt im Nordosten von Vietnam.",
-            "Vì Hải Phòng nằm BÊN TRONG Việt Nam, ta dùng cụm danh từ phương hướng: 'Hai Phong liegt im Nordosten von Vietnam.'",
+            "Vì Hải Phòng nằm BÊN TRONG Việt Nam, ta dùng cụm danh từ phương hướng: `Hai Phong liegt im Nordosten von Vietnam.`",
             20,
             json.dumps({
                 "silent_accepted_answers": [
@@ -1182,7 +1182,7 @@ def seed_lesson_3():
             "Câu 22: Dịch câu sau sang tiếng Đức: 'Đà Nẵng nằm ở miền Trung của Việt Nam.'",
             None,
             "Da Nang liegt in der Mitte von Vietnam.",
-            "Miền Trung dùng cụm cố định: 'Da Nang liegt in der Mitte von Vietnam.'",
+            "Miền Trung dùng cụm cố định: `Da Nang liegt in der Mitte von Vietnam.`",
             20,
             json.dumps({
                 "silent_accepted_answers": [
@@ -1201,7 +1201,7 @@ def seed_lesson_3():
             "Câu 23 [Dịch Đức → Việt]: Dịch câu sau sang tiếng Việt: 'Amsterdam liegt in den Niederlanden. Dort spricht man Niederländisch.'",
             None,
             "Amsterdam nằm ở Hà Lan. Ở đó người ta nói tiếng Hà Lan.",
-            "'die Niederlande' là quốc gia số nhiều → sau 'in' (Dativ) biến đổi thành 'in den Niederlanden'; 'Niederländisch' = tiếng Hà Lan.",
+            "`die Niederlande` là quốc gia số nhiều → sau `in` (Dativ) biến đổi thành `in den Niederlanden`; `Niederländisch` = tiếng Hà Lan.",
             20, None
         ),
         (
@@ -1209,7 +1209,7 @@ def seed_lesson_3():
             "Câu 24: Dịch câu sau sang tiếng Đức (câu hỏi trải nghiệm quá khứ thân mật 'du'): 'Bạn đã từng đến Hà Nội chưa?'",
             None,
             "Warst du schon in Hanoi? / Warst du schon mal in Hanoi?",
-            "Câu hỏi trải nghiệm quá khứ với ngôi thân mật 'du' và 'schon (mal)': 'Warst du schon in Hanoi?' (hoặc 'Warst du schon mal in Hanoi?').",
+            "Câu hỏi trải nghiệm quá khứ với ngôi thân mật `du` và `schon (mal)`: `Warst du schon in Hanoi?` (hoặc `Warst du schon mal in Hanoi?`).",
             20,
             json.dumps({
                 "silent_accepted_answers": [
@@ -1225,7 +1225,7 @@ def seed_lesson_3():
             "Câu 25: Dịch câu sau sang tiếng Đức: 'Hôm qua Paula và tôi đã ở Hải Phòng.'",
             None,
             "Gestern waren Paula und ich in Hai Phong. / Paula und ich waren gestern in Hai Phong.",
-            "Đưa trạng từ 'gestern' lên đầu hoặc đặt sau chủ ngữ: 'Gestern waren Paula und ich in Hai Phong.' / 'Paula und ich waren gestern in Hai Phong.'",
+            "Đưa trạng từ `gestern` lên đầu hoặc đặt sau chủ ngữ: `Gestern waren Paula und ich in Hai Phong.` / `Paula und ich waren gestern in Hai Phong.`",
             20,
             json.dumps({
                 "silent_accepted_answers": [
@@ -1243,7 +1243,7 @@ def seed_lesson_3():
             "Câu 26: Dịch câu sau sang tiếng Đức: 'Anh ấy đến từ Thụy Sỹ và nói tiếng Đức.'",
             None,
             "Er kommt aus der Schweiz und spricht Deutsch.",
-            "'die Schweiz' đi với 'aus' (Dativ) thành 'aus der Schweiz'; động từ 'sprechen' chia cho ngôi 'er' là 'spricht'.",
+            "`die Schweiz` đi với `aus` (Dativ) thành `aus der Schweiz`; động từ `sprechen` chia cho ngôi `er` là `spricht`.",
             20,
             json.dumps({
                 "silent_accepted_answers": [
@@ -1256,7 +1256,7 @@ def seed_lesson_3():
             "Câu 27: Dịch câu sau sang tiếng Đức: 'Ở Thụy Sỹ người ta nói tiếng Đức, tiếng Pháp và tiếng Ý.'",
             None,
             "In der Schweiz spricht man Deutsch, Französisch und Italienisch.",
-            "Ở Thụy Sỹ ('in der Schweiz') + động từ chia 'spricht' ở vị trí 2 + chủ ngữ phiếm chỉ 'man': 'In der Schweiz spricht man Deutsch, Französisch und Italienisch.'",
+            "Ở Thụy Sỹ (`in der Schweiz`) + động từ chia `spricht` ở vị trí 2 + chủ ngữ phiếm chỉ `man`: `In der Schweiz spricht man Deutsch, Französisch und Italienisch.`",
             20,
             json.dumps({"silent_accepted_answers": q27_silent}, ensure_ascii=False)
         ),
@@ -1265,7 +1265,7 @@ def seed_lesson_3():
             "Câu 28 [Dịch Đức → Việt]: Dịch câu sau sang tiếng Việt: 'Gestern hatten wir viel Spaß in Do Son am Meer.'",
             None,
             "Hôm qua chúng tôi đã có rất nhiều niềm vui ở biển tại Đồ Sơn.",
-            "'hatten' là quá khứ Präteritum của 'haben' (ngôi wir); 'am Meer' = ở biển.",
+            "`hatten` là quá khứ Präteritum của `haben` (ngôi `wir`); `am Meer` = ở biển.",
             20, None
         ),
 
@@ -1275,7 +1275,7 @@ def seed_lesson_3():
             "Câu 29: Nghe âm thanh chuẩn 1.0x / 0.65x và nhập lại câu nói tiếng Đức:",
             None,
             "Das Brandenburger Tor ist in Berlin.",
-            "Âm thanh phát âm: 'Das Brandenburger Tor ist in Berlin.' (Cổng Brandenburg ở Berlin).",
+            "Âm thanh phát âm: `Das Brandenburger Tor ist in Berlin.` (Cổng Brandenburg ở Berlin).",
             20,
             json.dumps({"audio_text": "Das Brandenburger Tor ist in Berlin.", "translation": "Cổng Brandenburg ở Berlin."}, ensure_ascii=False)
         ),
@@ -1284,7 +1284,7 @@ def seed_lesson_3():
             "Câu 30: Nghe âm thanh chuẩn 1.0x / 0.65x và nhập lại câu nói tiếng Đức:",
             None,
             "Gestern waren wir in Hai Phong. Es war super!",
-            "Âm thanh phát âm: 'Gestern waren wir in Hai Phong. Es war super!' (Hôm qua chúng tôi đã ở Hải Phòng. Thật tuyệt vời!)",
+            "Âm thanh phát âm: `Gestern waren wir in Hai Phong. Es war super!` (Hôm qua chúng tôi đã ở Hải Phòng. Thật tuyệt vời!)",
             20,
             json.dumps({
                 "audio_text": "Gestern waren wir in Hai Phong. Es war super!",
@@ -1297,7 +1297,7 @@ def seed_lesson_3():
             "Câu 31: Nghe âm thanh chuẩn 1.0x / 0.65x và nhập lại câu nói tiếng Đức:",
             None,
             "Athen ist in Griechenland.",
-            "Âm thanh phát âm: 'Athen ist in Griechenland.' (Athen nằm ở Hy Lạp).",
+            "Âm thanh phát âm: `Athen ist in Griechenland.` (Athen nằm ở Hy Lạp).",
             20,
             json.dumps({"audio_text": "Athen ist in Griechenland.", "translation": "Athen nằm ở Hy Lạp."}, ensure_ascii=False)
         ),
@@ -1306,7 +1306,7 @@ def seed_lesson_3():
             "Câu 32: Nghe âm thanh chuẩn 1.0x / 0.65x và nhập lại câu nói tiếng Đức:",
             None,
             "Der Cat-Bi-Markt war sehr interessant.",
-            "Âm thanh phát âm: 'Der Cat-Bi-Markt war sehr interessant.' (Chợ Cát Bi đã rất thú vị.)",
+            "Âm thanh phát âm: `Der Cat-Bi-Markt war sehr interessant.` (Chợ Cát Bi đã rất thú vị.)",
             20,
             json.dumps({"audio_text": "Der Cat-Bi-Markt war sehr interessant.", "translation": "Chợ Cát Bi đã rất thú vị."}, ensure_ascii=False)
         ),
@@ -1315,7 +1315,7 @@ def seed_lesson_3():
             "Câu 33: Nghe âm thanh chuẩn 1.0x / 0.65x và nhập lại câu nói tiếng Đức:",
             None,
             "Er kommt aus der Türkei und spricht Türkisch.",
-            "Âm thanh phát âm: 'Er kommt aus der Türkei und spricht Türkisch.' (Anh ấy đến từ Thổ Nhĩ Kỳ và nói tiếng Thổ Nhĩ Kỳ.)",
+            "Âm thanh phát âm: `Er kommt aus der Türkei und spricht Türkisch.` (Anh ấy đến từ Thổ Nhĩ Kỳ và nói tiếng Thổ Nhĩ Kỳ.)",
             20,
             json.dumps({"audio_text": "Er kommt aus der Türkei und spricht Türkisch.", "translation": "Anh ấy đến từ Thổ Nhĩ Kỳ và nói tiếng Thổ Nhĩ Kỳ."}, ensure_ascii=False)
         ),
@@ -1324,7 +1324,7 @@ def seed_lesson_3():
             "Câu 34: Nghe âm thanh chuẩn 1.0x / 0.65x và nhập lại câu nói tiếng Đức:",
             None,
             "Wien liegt in Österreich. Man spricht dort Deutsch.",
-            "Âm thanh phát âm: 'Wien liegt in Österreich. Man spricht dort Deutsch.' (Viên nằm ở Áo. Người ta nói tiếng Đức ở đó.)",
+            "Âm thanh phát âm: `Wien liegt in Österreich. Man spricht dort Deutsch.` (Viên nằm ở Áo. Người ta nói tiếng Đức ở đó.)",
             20,
             json.dumps({"audio_text": "Wien liegt in Österreich. Man spricht dort Deutsch.", "translation": "Viên nằm ở Áo. Người ta nói tiếng Đức ở đó."}, ensure_ascii=False)
         ),
@@ -1335,7 +1335,7 @@ def seed_lesson_3():
             "Câu 35 [Sắp xếp từ thành câu]: Sắp xếp các từ sau thành câu có nghĩa 'Tháp Eiffel là một danh lam thắng cảnh nổi tiếng ở Paris.': [eine / ist / Der Eiffelturm / berühmte / in / Sehenswürdigkeit / Paris / .]",
             None,
             "Der Eiffelturm ist eine berühmte Sehenswürdigkeit in Paris.",
-            "Chủ ngữ 'Der Eiffelturm' (vị trí 1) + động từ 'ist' (vị trí 2) + cụm danh từ 'eine berühmte Sehenswürdigkeit in Paris'.",
+            "Chủ ngữ `Der Eiffelturm` (vị trí 1) + động từ `ist` (vị trí 2) + cụm danh từ `eine berühmte Sehenswürdigkeit in Paris`.",
             20,
             json.dumps({
                 "audio_text": "Der Eiffelturm ist eine berühmte Sehenswürdigkeit in Paris.",
@@ -1347,7 +1347,7 @@ def seed_lesson_3():
             "Câu 36 [Sắp xếp từ thành câu]: Sắp xếp các từ sau thành câu có nghĩa 'Hôm qua tôi không có thời gian.' (đưa 'Gestern' lên đầu câu): [hatte / Gestern / keine / ich / Zeit / .]",
             None,
             "Gestern hatte ich keine Zeit.",
-            "Đưa trạng từ 'Gestern' lên vị trí 1 → động từ quá khứ 'hatte' giữ vững vị trí 2 → chủ ngữ 'ich' đứng vị trí 3.",
+            "Đưa trạng từ `Gestern` lên vị trí 1 → động từ quá khứ `hatte` giữ vững vị trí 2 → chủ ngữ `ich` đứng vị trí 3.",
             20,
             json.dumps({
                 "audio_text": "Gestern hatte ich keine Zeit.",
@@ -1360,7 +1360,7 @@ def seed_lesson_3():
             "Câu 37 [Sắp xếp câu hội thoại]: Sắp xếp câu hỏi trải nghiệm quá khứ và phản hồi: [in Athen / schon / Warst / ? / du / – / denn / wo / Nein, / das / ist / ?]",
             None,
             "Warst du schon in Athen? – Nein, wo ist denn das?",
-            "Câu hỏi quá khứ Präteritum của sein: 'Warst du schon in Athen?' và câu hỏi lại: 'Nein, wo ist denn das?'",
+            "Câu hỏi quá khứ Präteritum của `sein`: `Warst du schon in Athen?` và câu hỏi lại: `Nein, wo ist denn das?`",
             20,
             json.dumps({
                 "audio_text": "Warst du schon in Athen? – Nein, wo ist denn das?",
@@ -1378,7 +1378,7 @@ def seed_lesson_3():
             "Câu 38 [Sắp xếp từ thành câu]: Sắp xếp các từ sau thành câu hỏi 'Tháp nghiêng Pisa nằm ở quốc gia nào?': [ist / In / der Schiefe Turm / Land / welchem / von Pisa / ?]",
             None,
             "In welchem Land ist der Schiefe Turm von Pisa?",
-            "Cụm từ để hỏi 'In welchem Land' (Ở quốc gia nào) đứng vị trí 1 + động từ 'ist' vị trí 2 + chủ ngữ 'der Schiefe Turm von Pisa'.",
+            "Cụm từ để hỏi `In welchem Land` (Ở quốc gia nào) đứng vị trí 1 + động từ `ist` vị trí 2 + chủ ngữ `der Schiefe Turm von Pisa`.",
             20,
             json.dumps({
                 "audio_text": "In welchem Land ist der Schiefe Turm von Pisa?",
@@ -1390,7 +1390,7 @@ def seed_lesson_3():
             "Câu 39 [Sắp xếp từ thành câu]: Sắp xếp các từ sau thành câu có nghĩa 'Ở Iran người ta nói tiếng Ba Tư.': [spricht / Im Iran / Persisch / man / .]",
             None,
             "Im Iran spricht man Persisch.",
-            "Trạng ngữ địa điểm 'Im Iran' (in dem Iran) đứng đầu → động từ 'spricht' vị trí 2 → chủ ngữ phiếm chỉ 'man' → 'Persisch'.",
+            "Trạng ngữ địa điểm `Im Iran` (`in dem Iran`) đứng đầu → động từ `spricht` vị trí 2 → chủ ngữ phiếm chỉ `man` → `Persisch`.",
             20,
             json.dumps({
                 "audio_text": "Im Iran spricht man Persisch.",
@@ -1406,7 +1406,7 @@ def seed_lesson_3():
             "Câu 40 [Đọc hiểu Bưu thiếp]: Dựa vào bức thư của Paula & Peter, ai là người nhận bức thư bưu thiếp này?",
             json.dumps(["Anna", "Paula", "Peter", "Carlos"]),
             "Anna",
-            "Bức thư mở đầu bằng 'Liebe Anna,' → Người nhận thư là Anna.",
+            "Bức thư mở đầu bằng `Liebe Anna,` → Người nhận thư là `Anna`.",
             20, json.dumps({"passage": passage_b3_postcard}, ensure_ascii=False)
         ),
         (
@@ -1414,7 +1414,7 @@ def seed_lesson_3():
             "Câu 41 [Đọc hiểu Bưu thiếp]: Ngày hôm qua ('gestern'), Paula đã ở địa điểm nào?",
             json.dumps(["im Big-C-Supermarkt", "im Theater", "in Do Son am Meer", "in Hanoi"]),
             "im Theater",
-            "Bức thư nêu rõ: 'Ich war im Big-C-Supermarkt und Paula war im Theater.' → Paula đã ở trong nhà hát.",
+            "Bức thư nêu rõ: `Ich war im Big-C-Supermarkt und Paula war im Theater.` → Paula đã ở trong nhà hát.",
             20, json.dumps({"passage": passage_b3_postcard}, ensure_ascii=False)
         ),
         (
@@ -1422,7 +1422,7 @@ def seed_lesson_3():
             "Câu 42 [Đọc hiểu Bưu thiếp]: Chợ Cát Bi ('der Cat-Bi-Markt') được nhận xét như thế nào?",
             json.dumps(["sehr groß", "sehr interessant", "sehr teuer", "nicht schön"]),
             "sehr interessant",
-            "Bức thư viết: 'Der Cat-Bi-Markt war sehr interessant.' (Chợ Cát Bi rất thú vị).",
+            "Bức thư viết: `Der Cat-Bi-Markt war sehr interessant.` (Chợ Cát Bi rất thú vị).",
             20, json.dumps({"passage": passage_b3_postcard}, ensure_ascii=False)
         ),
         (
@@ -1430,7 +1430,7 @@ def seed_lesson_3():
             "Câu 43 [Đọc hiểu Bưu thiếp]: Ngày hôm nay ('heute'), Paula và Peter đang ở địa điểm nào?",
             json.dumps(["im Supermarkt", "im Theater", "auf dem Markt", "in Do Son am Meer"]),
             "in Do Son am Meer",
-            "Bức thư viết: 'Heute sind wir in Do Son am Meer.' (Hôm nay chúng mình đang ở biển tại Đồ Sơn).",
+            "Bức thư viết: `Heute sind wir in Do Son am Meer.` (Hôm nay chúng mình đang ở biển tại Đồ Sơn).",
             20, json.dumps({"passage": passage_b3_postcard}, ensure_ascii=False)
         ),
 
@@ -1440,7 +1440,7 @@ def seed_lesson_3():
             "Câu 44: Hãy chuyển câu trần thuật 'Ich heiße Anna.' sang câu hỏi có từ để hỏi (W-Frage - hỏi tên với động từ 'heißen'):",
             None,
             "Wie heißen Sie? / Wie heißt du?",
-            "Khi hỏi tên với động từ 'heißen', dùng từ để hỏi 'Wie': 'Wie heißen Sie?' (hoặc 'Wie heißt du?').",
+            "Khi hỏi tên với động từ `heißen`, dùng từ để hỏi `Wie`: `Wie heißen Sie?` (hoặc `Wie heißt du?`).",
             25,
             json.dumps({
                 "silent_accepted_answers": ["Wie ist Ihr Name?", "Wie ist dein Name?"]
@@ -1451,7 +1451,7 @@ def seed_lesson_3():
             "Câu 45: Hãy chuyển câu trần thuật 'Er wohnt in Berlin.' sang câu hỏi Có/Không (Ja/Nein-Frage):",
             None,
             "Wohnt er in Berlin?",
-            "Đẩy động từ 'wohnt' lên đầu câu (vị trí 1) để tạo câu hỏi Có/Không: 'Wohnt er in Berlin?'.",
+            "Đẩy động từ `wohnt` lên đầu câu (vị trí 1) để tạo câu hỏi Có/Không: `Wohnt er in Berlin?`.",
             25, None
         ),
         (
@@ -1459,7 +1459,7 @@ def seed_lesson_3():
             "Câu 46: Hãy chuyển câu trần thuật 'Er macht Hausaufgaben.' sang câu hỏi có từ để hỏi (W-Frage - hỏi về hành động anh ấy đang làm):",
             None,
             "Was macht er?",
-            "Hỏi về hành động dùng từ để hỏi 'Was': 'Was macht er?' (Anh ấy đang làm gì?).",
+            "Hỏi về hành động dùng từ để hỏi `Was`: `Was macht er?` (Anh ấy đang làm gì?).",
             25,
             json.dumps({
                 "silent_accepted_answers": ["Was tut er?", "Was macht er gerade?"]
@@ -1470,7 +1470,7 @@ def seed_lesson_3():
             "Câu 47: Hãy chuyển câu trần thuật 'Sie ist Lehrerin.' sang câu hỏi Có/Không (Ja/Nein-Frage):",
             None,
             "Ist sie Lehrerin?",
-            "Đảo động từ 'ist' lên đầu câu và không dùng mạo từ 'eine' trước danh từ chỉ nghề nghiệp sau 'sein': 'Ist sie Lehrerin?'.",
+            "Đảo động từ `ist` lên đầu câu và không dùng mạo từ `eine` trước danh từ chỉ nghề nghiệp sau `sein`: `Ist sie Lehrerin?`.",
             25, None
         ),
         (
@@ -1478,7 +1478,7 @@ def seed_lesson_3():
             "Câu 48: Hãy chuyển câu trần thuật 'Carlos kommt aus Wien.' sang câu hỏi có từ để hỏi (W-Frage - hỏi về quê quán / xuất xứ):",
             None,
             "Woher kommt Carlos?",
-            "Hỏi quê quán, nguồn gốc dùng từ để hỏi 'Woher': 'Woher kommt Carlos?'.",
+            "Hỏi quê quán, nguồn gốc dùng từ để hỏi `Woher`: `Woher kommt Carlos?`.",
             25,
             json.dumps({
                 "silent_accepted_answers": ["Woher kommt er?", "Aus welcher Stadt kommt Carlos?"]
@@ -1489,7 +1489,7 @@ def seed_lesson_3():
             "Câu 49 [Viết câu phương hướng (-lich von)]: Hãy viết câu tiếng Đức có nghĩa 'Hamburg nằm về phía Bắc của Berlin' (nằm BÊN NGOÀI Berlin, dùng tính từ phương hướng -lich):",
             None,
             "Hamburg liegt nördlich von Berlin.",
-            "Hamburg nằm BÊN NGOÀI Berlin nên ta dùng tính từ phương hướng 'nördlich von' (không có 'im').",
+            "`Hamburg` nằm BÊN NGOÀI `Berlin` nên ta dùng tính từ phương hướng `nördlich von` (không có `im`).",
             25,
             json.dumps({
                 "silent_accepted_answers": ["Hamburg ist nördlich von Berlin."]
@@ -1500,7 +1500,7 @@ def seed_lesson_3():
             "Câu 50 [Dynamic Chuyển đổi Câu]: Hãy chuyển câu trần thuật 'Die Akropolis ist in Athen.' sang câu hỏi W-Frage (hỏi vị trí địa điểm):",
             None,
             "Wo ist die Akropolis?",
-            "Đặt từ để hỏi địa điểm 'Wo' ở vị trí 1, động từ 'ist' (hoặc 'liegt') ở vị trí 2, chủ ngữ 'die Akropolis' ở vị trí 3.",
+            "Đặt từ để hỏi địa điểm `Wo` ở vị trí 1, động từ `ist` (hoặc `liegt`) ở vị trí 2, chủ ngữ `die Akropolis` ở vị trí 3.",
             25,
             json.dumps({
                 "dynamic_question_transform": True,

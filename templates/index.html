@@ -381,7 +381,7 @@
     <!-- JAVASCRIPT XỬ LÝ TƯƠNG TÁC, PHÁT ÂM & KẾT NỐI API PYTHON   -->
     <!-- ========================================================= -->
     <script src="/static/js/audio_tts.js?v=20261208_v6"></script>
-    <script src="/static/js/number_trainer.js?v=20261210_v1"></script>
+    <script src="/static/js/number_trainer.js?v=20261214_v1"></script>
     <script src="/static/js/city_map_svg.js?v=20261116_v4"></script>
     <script src="/static/js/perfekt_svg.js?v=20261116_v4"></script>
     <script src="/static/js/essen_svg.js?v=20261116_v4"></script>
@@ -393,7 +393,7 @@
     <script src="/static/js/on_tap_a1_b16_svg.js?v=20261203_v1"></script>
     <script src="/static/js/on_tap_a1_b17_svg.js?v=20261204_v1"></script>
     <script src="/static/js/on_tap_a1_b18_svg.js?v=20261206_v1"></script>
-    <script src="/static/js/b4_exercises_engine.js?v=20261213_v2"></script>
+    <script src="/static/js/b4_exercises_engine.js?v=20261214_v1"></script>
     <script src="/static/js/verbs_db.js?v=20261116_v4"></script>
     <script src="/static/js/lexikon_db.js?v=20261116_v4"></script>
     <script src="/static/js/arena_engine.js?v=20261208_v1"></script>
@@ -1896,7 +1896,13 @@
                     const txt = `${ex && ex.question ? ex.question : ''} ${ex && ex.explanation ? ex.explanation : ''} ${ex && ex.extra_data ? JSON.stringify(ex.extra_data) : ''}`;
                     return /[„“”]/.test(txt);
                 });
-                if (savedArrB4.length !== 125 || savedTypesB4.size < 16 || !savedTypesB4.has('viet_lai_cau') || !savedTypesB4.has('phan_loai_cach') || hasGermanQuotesB4) {
+                const hasOldHighlightB4 = savedArrB4.some(ex =>
+                    ex && ex.explanation && (
+                        / →`/.test(ex.explanation) ||
+                        /\*\*(?:ein|einen|den|die|keinen|keine|kein|zu|Richtig|Falsch|Nominativ|Akkusativ)\*\*/.test(ex.explanation)
+                    )
+                );
+                if (savedArrB4.length !== 125 || savedTypesB4.size < 16 || !savedTypesB4.has('viet_lai_cau') || !savedTypesB4.has('phan_loai_cach') || hasGermanQuotesB4 || hasOldHighlightB4) {
                     clearActiveLessonSession(lId);
                     activeSession = null;
                 }
@@ -2011,8 +2017,9 @@
                 if (freshList.length > 0 && freshList.length === savedList.length) {
                     currentLesson.allRenderExercises = freshList.map((freshEx, idx) => {
                         const savedEx = savedList[idx] || {};
-                        // Nếu là câu sinh số động (dynamic), giữ lại câu sinh số
-                        if (savedEx._isDynamicallyRandomized) {
+                        // Nếu là câu sinh số động (dynamic), giữ lại câu sinh số (trừ phiên cũ Bài 1–3 chưa có highlight backtick)
+                        const isStaleDynamicB1To3 = [14, 15, 16, 17].includes(Number(lId)) && (!savedEx.explanation || !savedEx.explanation.includes('`'));
+                        if (savedEx._isDynamicallyRandomized && !isStaleDynamicB1To3) {
                             return { ...freshEx, ...savedEx };
                         }
                         // Luôn lấy đề bài, đáp án đúng, giải thích, dữ liệu bổ sung mới nhất từ database
@@ -4777,6 +4784,16 @@
             );
         }
 
+        function isLesson1To4Exercise(ex) {
+            return Boolean(
+                (ex && ['14', '15', '16', '17', '18'].includes(String(ex.lesson_id))) ||
+                (typeof currentLesson !== 'undefined' && currentLesson && (
+                    ['14', '15', '16', '17', '18'].includes(String(currentLesson.id)) ||
+                    /bài (?:1\s*\(p[12]\)|[234])\b/i.test(currentLesson.title || '')
+                ))
+            );
+        }
+
         function isLesson4Exercise(ex) {
             return Boolean(
                 (ex && String(ex.lesson_id) === '18') ||
@@ -4808,7 +4825,8 @@
         function formatExerciseExplanation(explanation, ex, colorClass) {
             const cls = colorClass || 'text-emerald-900';
             let raw = String(explanation || '');
-            const isL15Or16 = isLesson4Exercise(ex) || isLesson15Exercise(ex) || isLesson16Exercise(ex) || isLesson17Exercise(ex) || isLesson18Exercise(ex);
+            const isL1To4 = isLesson1To4Exercise(ex);
+            const isL15Or16 = isL1To4 || isLesson15Exercise(ex) || isLesson16Exercise(ex) || isLesson17Exercise(ex) || isLesson18Exercise(ex);
             if (!isLesson10To14Exercise(ex) && !isL15Or16) {
                 return `<div class="${cls} leading-relaxed pt-1 whitespace-pre-line"><span class="font-bold">💡 Giải thích:</span> ${raw}</div>`;
             }
@@ -4816,7 +4834,7 @@
             if (isL15Or16) {
                 raw = formatMarkdownB15(raw);
             }
-            const cleanExp = (isL15Or16 && !isLesson4Exercise(ex)) ? raw.trim() : raw.replace(/[„“”]/g, '"').trim();
+            const cleanExp = (isL15Or16 && !isL1To4) ? raw.trim() : raw.replace(/[„“”]/g, '"').trim();
             const lines = cleanExp.split(/\n+/).map(s => s.trim()).filter(Boolean);
             if (lines.length <= 1) {
                 return `<div class="${cls} leading-relaxed pt-1"><span class="font-bold">💡 Giải thích:</span> ${lines[0] || ''}</div>`;

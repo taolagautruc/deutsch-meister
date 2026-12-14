@@ -282,9 +282,9 @@
             de: "Hallo Markus, wir wohnen jetzt in Hamburg. Unser Haus ist neu und modern. Es hat vier Zimmer, eine Küche und ein Bad. Unten gibt es eine Terrasse und einen Garten, aber leider keinen Keller. Mein Arbeitszimmer ist sehr ruhig und hell. Viele Grüße, Thomas",
             vi: "Chào Markus, bây giờ chúng mình sống ở Hamburg. Ngôi nhà của chúng mình mới và hiện đại. Nó có bốn phòng, một phòng bếp và một phòng tắm. Ở phía dưới có một sân hiên và một khu vườn, nhưng tiếc là không có tầng hầm. Phòng làm việc của mình rất yên tĩnh và sáng sủa. Thân ái, Thomas",
             stmts: [
-                ["Das Haus von Thomas in Hamburg ist neu und modern.", "Richtig", "Ngôi nhà của Thomas ở Hamburg mới và hiện đại.", "**Richtig** — đoạn văn ghi *Unser Haus ist neu und modern*."],
-                ["Unten hat das Haus einen großen Keller.", "Falsch", "Ở phía dưới ngôi nhà có một tầng hầm rộng.", "**Falsch** — đoạn văn ghi rõ *leider keinen Keller*."],
-                ["Sein Arbeitszimmer ist ruhig und hell.", "Richtig", "Phòng làm việc của anh ấy yên tĩnh và sáng sủa.", "**Richtig** — trùng khớp với *Mein Arbeitszimmer ist sehr ruhig und hell*."]
+                ["Das Haus von Thomas in Hamburg ist neu und modern.", "Richtig", "Ngôi nhà của Thomas ở Hamburg mới và hiện đại.", "`Richtig` — đoạn văn ghi `Unser Haus ist neu und modern`."],
+                ["Unten hat das Haus einen großen Keller.", "Falsch", "Ở phía dưới ngôi nhà có một tầng hầm rộng.", "`Falsch` — đoạn văn ghi rõ `leider keinen Keller`."],
+                ["Sein Arbeitszimmer ist ruhig und hell.", "Richtig", "Phòng làm việc của anh ấy yên tĩnh và sáng sủa.", "`Richtig` — trùng khớp với `Mein Arbeitszimmer ist sehr ruhig und hell`."]
             ]
         },
         {
@@ -292,9 +292,9 @@
             de: "Sabine und Max mieten eine Wohnung in Köln. Ihre Wohnung hat ein Wohnzimmer, ein Schlafzimmer und ein Kinderzimmer. Im Wohnzimmer gibt es ein Sofa, einen Teppich und einen Fernseher. Die Straße draußen ist ein bisschen laut, aber die Wohnung ist sehr günstig.",
             vi: "Sabine và Max thuê một căn hộ ở Köln. Căn hộ của họ có một phòng khách, một phòng ngủ và một phòng trẻ em. Trong phòng khách có một ghế sofa, một tấm thảm và một chiếc tivi. Con đường bên ngoài hơi ồn một chút, nhưng căn hộ có giá rất phải chăng.",
             stmts: [
-                ["Sabine und Max haben eine Wohnung mit Kinderzimmer.", "Richtig", "Sabine và Max có một căn hộ kèm phòng trẻ em.", "**Richtig** — đoạn văn nêu *ein Wohnzimmer, ein Schlafzimmer und ein Kinderzimmer*."],
-                ["Im Wohnzimmer gibt es keinen Fernseher.", "Falsch", "Trong phòng khách không có tivi.", "**Falsch** — đoạn văn viết *ein Sofa, einen Teppich und einen Fernseher*."],
-                ["Die Wohnung in Köln ist zu teuer.", "Falsch", "Căn hộ ở Köln quá đắt.", "**Falsch** — đoạn văn viết *die Wohnung ist sehr günstig*."]
+                ["Sabine und Max haben eine Wohnung mit Kinderzimmer.", "Richtig", "Sabine và Max có một căn hộ kèm phòng trẻ em.", "`Richtig` — đoạn văn nêu `ein Wohnzimmer, ein Schlafzimmer und ein Kinderzimmer`."],
+                ["Im Wohnzimmer gibt es keinen Fernseher.", "Falsch", "Trong phòng khách không có tivi.", "`Falsch` — đoạn văn viết `ein Sofa, einen Teppich und einen Fernseher`."],
+                ["Die Wohnung in Köln ist zu teuer.", "Falsch", "Căn hộ ở Köln quá đắt.", "`Falsch` — đoạn văn viết `die Wohnung ist sehr günstig`."]
             ]
         },
         {
@@ -302,9 +302,9 @@
             de: "Lukas studiert in Wien und wohnt im Wohnheim. Sein Zimmer ist klein, aber gemütlich und billig. Das Zimmer hat ein Bett, einen Tisch, einen Stuhl und ein Bücherregal. Einen Balkon hat sein Zimmer leider nicht, aber das Fenster ist groß und hell.",
             vi: "Lukas học đại học ở Viên và sống trong ký túc xá. Phòng của cậu ấy nhỏ, nhưng ấm cúng và rẻ. Căn phòng có một chiếc giường, một cái bàn, một cái ghế và một kệ sách. Tiếc là phòng cậu ấy không có ban công, nhưng cửa sổ thì rộng và sáng.",
             stmts: [
-                ["Lukas wohnt in einem großen Haus in Wien.", "Falsch", "Lukas sống trong một ngôi nhà lớn ở Viên.", "**Falsch** — đoạn văn viết *wohnt im Wohnheim* và *Sein Zimmer ist klein*."],
-                ["Sein Zimmer hat ein Bett und ein Bücherregal.", "Richtig", "Phòng của cậu ấy có một chiếc giường và một kệ sách.", "**Richtig** — khớp với *ein Bett, einen Tisch, einen Stuhl und ein Bücherregal*."],
-                ["Das Zimmer von Lukas hat einen Balkon.", "Falsch", "Phòng của Lukas có một ban công.", "**Falsch** — đoạn văn ghi *Einen Balkon hat sein Zimmer leider nicht*."]
+                ["Lukas wohnt in einem großen Haus in Wien.", "Falsch", "Lukas sống trong một ngôi nhà lớn ở Viên.", "`Falsch` — đoạn văn viết `wohnt im Wohnheim` và `Sein Zimmer ist klein`."],
+                ["Sein Zimmer hat ein Bett und ein Bücherregal.", "Richtig", "Phòng của cậu ấy có một chiếc giường và một kệ sách.", "`Richtig` — khớp với `ein Bett, einen Tisch, einen Stuhl und ein Bücherregal`."],
+                ["Das Zimmer von Lukas hat einen Balkon.", "Falsch", "Phòng của Lukas có một ban công.", "`Falsch` — đoạn văn ghi `Einen Balkon hat sein Zimmer leider nicht`."]
             ]
         }
     ];
@@ -414,7 +414,7 @@
             const opts = ["ein", "einen", "eine", "den"];
             const prm = `Chọn mạo từ đúng: "${tDe.replace("{n}", n)}"`;
             const aud = tDe.replace("{n}", n).replace("___", ans);
-            pushQ("trac_nghiem", prm, opts, ans, `${rule}; \`${art} ${n}\` dùng **${ans}**.`, { translation: tVi.replace("{vi}", vi), audio_text: aud });
+            pushQ("trac_nghiem", prm, opts, ans, `${rule}; \`${art} ${n}\` dùng \`${ans}\`.`, { translation: tVi.replace("{vi}", vi), audio_text: aud });
         });
 
         const possMc = [
@@ -440,7 +440,7 @@
             });
             while (uniq.length < 4) uniq.push(isStart ? "Deine" : "deinen");
             const viCap = vi.charAt(0).toUpperCase() + vi.slice(1);
-            pushQ("trac_nghiem", `Chọn mạo từ sở hữu đúng: "${tDe.replace("{n}", n)}"`, uniq, ans, `Ngôi \`${p}\` đi với \`${art} ${n}\` (${cMode}.) → **${ans}**.`, {
+            pushQ("trac_nghiem", `Chọn mạo từ sở hữu đúng: "${tDe.replace("{n}", n)}"`, uniq, ans, `Ngôi \`${p}\` đi với \`${art} ${n}\` (${cMode}.) → \`${ans}\`.`, {
                 translation: tVi.replace("{vi}", vi).replace("{viCap}", viCap),
                 audio_text: tDe.replace("{n}", n).replace("___", ans)
             });
@@ -453,7 +453,7 @@
             if (idx % 2 === 0) {
                 const ans = keinArt(art, "Akk");
                 const sDe = `Leider hat unsere Wohnung ___ ${n}.`;
-                pushQ("dien_khuyet", `Điền mạo từ phủ định (\`kein-\`): "${sDe}"`, null, ans, `\`${art} ${n}\` sau \`hat\` (Akkusativ) → **${ans}**.`, {
+                pushQ("dien_khuyet", `Điền mạo từ phủ định (\`kein-\`): "${sDe}"`, null, ans, `\`${art} ${n}\` sau \`hat\` (Akkusativ) → \`${ans}\`.`, {
                     translation: `Tiếc là căn hộ của chúng tôi không có ${vi}.`,
                     audio_text: sDe.replace("___", ans),
                     accepted_answers: [ans]
@@ -461,7 +461,7 @@
             } else {
                 const ans = indefArt(art, "Akk");
                 const sDe = `Für das Zimmer kaufen wir ___ ${n}.`;
-                pushQ("dien_khuyet", `Điền mạo từ bất định: "${sDe}"`, null, ans, `\`${art} ${n}\` sau \`kaufen\` (Akkusativ) → **${ans}**.`, {
+                pushQ("dien_khuyet", `Điền mạo từ bất định: "${sDe}"`, null, ans, `\`${art} ${n}\` sau \`kaufen\` (Akkusativ) → \`${ans}\`.`, {
                     translation: `Cho căn phòng, chúng tôi mua một ${vi}.`,
                     audio_text: sDe.replace("___", ans),
                     accepted_answers: [ans]
@@ -478,7 +478,7 @@
             if (buckets.dien_khuyet.length >= 14) return;
             const art = B4_NOUNS[n][0];
             const ans = possessivForm(p, art, cMode);
-            pushQ("dien_khuyet", `Điền mạo từ sở hữu của ngôi \`${p}\`: "${sDe}"`, null, ans, `Ngôi \`${p}\` + \`${art} ${n}\` (${cMode}.) → **${ans}**.`, {
+            pushQ("dien_khuyet", `Điền mạo từ sở hữu của ngôi \`${p}\`: "${sDe}"`, null, ans, `Ngôi \`${p}\` + \`${art} ${n}\` (${cMode}.) → \`${ans}\`.`, {
                 translation: tr, audio_text: sDe.replace("___", ans), accepted_answers: [ans]
             });
         });
@@ -490,7 +490,7 @@
             const [art, pl, vi] = ALL_B4_NOUNS[n];
             if (buckets.dich_nghia_vd.some(x => x.extra_data.translation.indexOf(vi + " =") === 0)) return;
             const ans = `${art} ${n}`;
-            pushQ("dich_nghia_vd", `Dịch sang tiếng Đức (kèm mạo từ \`der / die / das\`): "${vi}"`, null, ans, `Danh từ "${vi}" là **${ans}** (số nhiều: \`die ${pl}\`).`, {
+            pushQ("dich_nghia_vd", `Dịch sang tiếng Đức (kèm mạo từ \`der / die / das\`): "${vi}"`, null, ans, `Danh từ "${vi}" là \`${ans}\` (số nhiều: \`die ${pl}\`).`, {
                 translation: `${vi} = ${ans}`, audio_text: ans, accepted_answers: [ans]
             });
         });
@@ -511,7 +511,7 @@
         ]);
         dvPool.forEach(([deTerm, vi, syns]) => {
             if (buckets.dich_nghia_dv.length >= 6) return;
-            pushQ("dich_nghia_dv", `Dịch sang tiếng Việt: "${deTerm}"`, null, vi, `**${deTerm}** có nghĩa là **${vi}**.`, {
+            pushQ("dich_nghia_dv", `Dịch sang tiếng Việt: "${deTerm}"`, null, vi, `\`${deTerm}\` có nghĩa là **${vi}**.`, {
                 translation: `${deTerm} = ${vi}`, audio_text: deTerm, accepted_answers: syns
             });
         });
@@ -531,7 +531,8 @@
             const leftStr = pairs.map(p => p[0]).join(" | ");
             const rightStr = shuffleWith(rng, pairs.map(p => p[1])).join(" | ");
             const ans = pairs.map(p => `${p[0]} ↔ ${p[1]}`).join("; ");
-            const exp = "Các cặp đúng: " + pairs.map(p => `**${p[0]} ↔ ${p[1]}**`).join(", ") + ".";
+            const isViRight = titlePrm.indexOf("nghĩa tiếng Việt") !== -1;
+            const exp = "Các cặp đúng: " + pairs.map(p => isViRight ? `\`${p[0]}\` ↔ **${p[1]}**` : `\`${p[0]}\` ↔ \`${p[1]}\``).join(", ") + ".";
             pushQ("noi_o", `${titlePrm}. Cột trái: ${leftStr}. Cột phải: ${rightStr}.`, null, ans, exp, {
                 noi_o_pairs: pairs.map(p => ({ left: p[0], right: p[1] })),
                 translation: tr
@@ -542,7 +543,7 @@
         mascNouns.slice(0, 4).forEach(n => {
             const vi = B4_NOUNS[n][2];
             pushQ("dien_tao_cau", `Lần 1 bất định → Lần 2 xác định: "Julia kauft [1] ${n} und findet [2] ${n} sehr modern."`, null, "einen, den",
-                `\`der ${n}\` ở Akkusativ: nhắc lần 1 dùng **einen**, nhắc lần 2 dùng **den**.`, {
+                `\`der ${n}\` ở Akkusativ: nhắc lần 1 dùng \`einen\`, nhắc lần 2 dùng \`den\`.`, {
                     translation: `Julia mua một ${vi} và thấy ${vi} đó rất hiện đại.`,
                     audio_text: `Julia kauft einen ${n} und findet den ${n} sehr modern.`,
                     multi_slot_hint_type: "b4_two_words",
@@ -552,7 +553,7 @@
         neutNouns.slice(0, 3).forEach((n1, idx) => {
             const n2 = mascNouns[(idx + 4) % mascNouns.length];
             pushQ("dien_tao_cau", `Phân biệt Nominativ & Akkusativ: "Hier ist [1] ${n1}, und wir suchen noch [2] ${n2}."`, null, "ein, einen",
-                `\`das ${n1}\` sau \`ist\` là Nominativ (**ein**); \`der ${n2}\` sau \`suchen\` là Akkusativ (**einen**).`, {
+                `\`das ${n1}\` sau \`ist\` là Nominativ (\`ein\`); \`der ${n2}\` sau \`suchen\` là Akkusativ (\`einen\`).`, {
                     translation: `Ở đây là một ${B4_NOUNS[n1][2]}, và chúng tôi vẫn đang tìm một ${B4_NOUNS[n2][2]}.`,
                     audio_text: `Hier ist ein ${n1}, und wir suchen noch einen ${n2}.`,
                     multi_slot_hint_type: "b4_two_words",
@@ -562,7 +563,7 @@
         [["Zimmer", "Balkon"], ["Sofa", "Teppich"], ["Bad", "Spiegel"]].forEach(([nNeut, nMasc]) => {
             if (buckets.dien_tao_cau.length >= 10) return;
             pushQ("dien_tao_cau", `Ngôi \`ihr\` (giữ \`e\` vs. rụng \`e\`): "Freunde, ist das [1] ${nNeut}? Wir finden [2] ${nMasc} super!"`, null, "euer, euren",
-                `\`das ${nNeut}\` giữ nguyên **euer**; \`der ${nMasc}\` (Akk.) rụng \`e\` thành **euren**.`, {
+                `\`das ${nNeut}\` giữ nguyên \`euer\`; \`der ${nMasc}\` (Akk.) rụng \`e\` thành \`euren\`.`, {
                     translation: `Các bạn ơi, đó là ${B4_NOUNS[nNeut][2]} của các bạn à? Chúng mình thấy ${B4_NOUNS[nMasc][2]} của các bạn tuyệt lắm!`,
                     audio_text: `Freunde, ist das euer ${nNeut}? Wir finden euren ${nMasc} super!`,
                     multi_slot_hint_type: "b4_two_words",
@@ -575,7 +576,7 @@
             const fullS = `Im Wohnzimmer gibt es einen ${n}.`;
             const dispS = `Im Wohnzimmer gibt es ___ ${n}.`;
             pushQ("nghe_dien", `Nghe và điền mạo từ còn thiếu: "${dispS}"`, null, "einen",
-                `\`es gibt\` + Akkusativ giống đực \`der ${n}\` → **einen**.`, {
+                `\`es gibt\` + Akkusativ giống đực \`der ${n}\` → \`einen\`.`, {
                     audio_text: fullS, full_sentence: fullS, display_sentence: dispS,
                     translation: `Trong phòng khách có một ${B4_NOUNS[n][2]}.`, accepted_answers: ["einen"]
                 });
@@ -586,7 +587,7 @@
             const fullS = `Wir kaufen heute ${ia} ${n}.`;
             const dispS = `Wir kaufen heute ${ia} ___.`;
             pushQ("nghe_dien", `Nghe và điền danh từ: "${dispS}"`, null, n,
-                `Danh từ nghe được là **${n}** (\`${art} ${n}\` = ${vi}).`, {
+                `Danh từ nghe được là \`${n}\` (\`${art} ${n}\` = ${vi}).`, {
                     audio_text: fullS, full_sentence: fullS, display_sentence: dispS,
                     translation: `Hôm nay chúng tôi mua một ${vi}.`, accepted_answers: [n]
                 });
@@ -598,7 +599,7 @@
             ["Unten gibt es einen Keller und eine Toilette.", "Ở phía dưới có một tầng hầm và một nhà vệ sinh."]
         ]).forEach(([fullS, tr]) => {
             if (buckets.nghe_dien.length >= 10) return;
-            pushQ("nghe_dien", "Nghe và viết lại câu hoàn chỉnh bằng tiếng Đức:", null, fullS, `Câu hoàn chỉnh: **${fullS}**`, {
+            pushQ("nghe_dien", "Nghe và viết lại câu hoàn chỉnh bằng tiếng Đức:", null, fullS, `Câu hoàn chỉnh: \`${fullS}\``, {
                 audio_text: fullS, full_sentence: fullS, dictation_mode: true, translation: tr, accepted_answers: [fullS]
             });
         });
@@ -616,7 +617,7 @@
             ["Phòng ăn của anh ấy nhỏ nhưng rất ấm cúng.", "Sein Esszimmer ist klein, aber sehr gemütlich.", ["Sein Esszimmer ist klein, aber sehr gemütlich."]]
         ]).forEach(([viS, deS, acc]) => {
             if (buckets.dich_cau_vd.length >= 8) return;
-            pushQ("dich_cau_vd", `Dịch sang tiếng Đức: "${viS}"`, null, deS, `Câu tiếng Đức chuẩn: **${deS}**`, {
+            pushQ("dich_cau_vd", `Dịch sang tiếng Đức: "${viS}"`, null, deS, `Câu tiếng Đức chuẩn: \`${deS}\``, {
                 translation: viS, audio_text: deS, accepted_answers: acc
             }, 20);
         });
@@ -653,7 +654,7 @@
         ]).forEach(([toks, ans, tr]) => {
             if (buckets.sap_xep_cau.length >= 8) return;
             const shuf = shuffleWith(rng, toks);
-            pushQ("sap_xep_cau", `Sắp xếp (${tr}): [${shuf.join(" | ")}]`, null, ans, `Câu chuẩn: **${ans}**`, {
+            pushQ("sap_xep_cau", `Sắp xếp (${tr}): [${shuf.join(" | ")}]`, null, ans, `Câu chuẩn: \`${ans}\``, {
                 tokens: shuf, words: shuf, translation: tr, audio_text: ans, accepted_answers: [ans]
             });
         });
@@ -671,7 +672,7 @@
             const prm = "Xếp 6 danh từ vào đúng mạo từ: " + pick.join(" | ");
             const ans = pick.map(w => `${ALL_B4_NOUNS[w][0]} ${w}`).join(", ");
             const tr = pick.map(w => ALL_B4_NOUNS[w][2]).join("; ") + ".";
-            const exp = pick.map(w => `**${ALL_B4_NOUNS[w][0]} ${w}**`).join(", ") + ".";
+            const exp = pick.map(w => `\`${ALL_B4_NOUNS[w][0]} ${w}\``).join(", ") + ".";
             pushQ("phan_loai_giong", prm, null, ans, exp, {
                 items: pick.map(w => ({ word: w, article: ALL_B4_NOUNS[w][0], meaning_vi: ALL_B4_NOUNS[w][2] })),
                 instruction_vi: "Bấm chọn mạo từ (der / die / das) tương ứng cho 6 danh từ dưới đây:",
@@ -681,15 +682,15 @@
 
         // 12. tim_loi_sai (8)
         shuffleWith(rng, [
-            ["Das ist einen Tisch.", "Das ist ein Tisch.", "Đó là một cái bàn.", "Sau `sein` (`ist`) luôn là Nominativ → **Das ist ein Tisch.**"],
-            ["Hier steht einen Stuhl.", "Hier steht ein Stuhl.", "Ở đây có một cái ghế.", "Chủ ngữ của `steht` là Nominativ → **Hier steht ein Stuhl.**"],
-            ["Unten gibt es ein Keller.", "Unten gibt es einen Keller.", "Ở phía dưới có một tầng hầm.", "`es gibt` đi với Akkusativ → **Unten gibt es einen Keller.**"],
-            ["Im Bad gibt es ein Spiegel.", "Im Bad gibt es einen Spiegel.", "Trong phòng tắm có một chiếc gương.", "`es gibt` đi với Akkusativ → **Im Bad gibt es einen Spiegel.**"],
-            ["Wir kaufen der Teppich.", "Wir kaufen den Teppich.", "Chúng tôi mua tấm thảm đó.", "`kaufen` đi với Akkusativ (`der → den`) → **Wir kaufen den Teppich.**"],
-            ["Ist das euere Wohnung, Anna und Tom?", "Ist das eure Wohnung, Anna und Tom?", "Anna và Tom, đó có phải là căn hộ của hai bạn không?", "`euer-` + `-e` rụng chữ `e` ở giữa → **Ist das eure Wohnung, Anna und Tom?**"],
-            ["Wir finden eueren Balkon sehr schön.", "Wir finden euren Balkon sehr schön.", "Chúng tôi thấy ban công của các bạn rất đẹp.", "`euer-` + `-en` rụng chữ `e` ở giữa → **Wir finden euren Balkon sehr schön.**"],
-            ["Das Wohnzimmer ist moderne.", "Das Wohnzimmer ist modern.", "Phòng khách thì hiện đại.", "Tính từ sau `sein` giữ nguyên không chia đuôi → **Das Wohnzimmer ist modern.**"],
-            ["Das Zimmer hat keinen Fenster.", "Das Zimmer hat kein Fenster.", "Căn phòng không có cửa sổ.", "`das Fenster` giống trung nên phủ định là `kein` → **Das Zimmer hat kein Fenster.**"]
+            ["Das ist einen Tisch.", "Das ist ein Tisch.", "Đó là một cái bàn.", "Sau `sein` (`ist`) luôn là Nominativ → `Das ist ein Tisch.`"],
+            ["Hier steht einen Stuhl.", "Hier steht ein Stuhl.", "Ở đây có một cái ghế.", "Chủ ngữ của `steht` là Nominativ → `Hier steht ein Stuhl.`"],
+            ["Unten gibt es ein Keller.", "Unten gibt es einen Keller.", "Ở phía dưới có một tầng hầm.", "`es gibt` đi với Akkusativ → `Unten gibt es einen Keller.`"],
+            ["Im Bad gibt es ein Spiegel.", "Im Bad gibt es einen Spiegel.", "Trong phòng tắm có một chiếc gương.", "`es gibt` đi với Akkusativ → `Im Bad gibt es einen Spiegel.`"],
+            ["Wir kaufen der Teppich.", "Wir kaufen den Teppich.", "Chúng tôi mua tấm thảm đó.", "`kaufen` đi với Akkusativ (`der` → `den`) → `Wir kaufen den Teppich.`"],
+            ["Ist das euere Wohnung, Anna und Tom?", "Ist das eure Wohnung, Anna und Tom?", "Anna và Tom, đó có phải là căn hộ của hai bạn không?", "`euer-` + `-e` rụng chữ `e` ở giữa → `Ist das eure Wohnung, Anna und Tom?`"],
+            ["Wir finden eueren Balkon sehr schön.", "Wir finden euren Balkon sehr schön.", "Chúng tôi thấy ban công của các bạn rất đẹp.", "`euer-` + `-en` rụng chữ `e` ở giữa → `Wir finden euren Balkon sehr schön.`"],
+            ["Das Wohnzimmer ist moderne.", "Das Wohnzimmer ist modern.", "Phòng khách thì hiện đại.", "Tính từ sau `sein` giữ nguyên không chia đuôi → `Das Wohnzimmer ist modern.`"],
+            ["Das Zimmer hat keinen Fenster.", "Das Zimmer hat kein Fenster.", "Căn phòng không có cửa sổ.", "`das Fenster` giống trung nên phủ định là `kein` → `Das Zimmer hat kein Fenster.`"]
         ]).forEach(([wS, rS, tr, exp]) => {
             if (buckets.tim_loi_sai.length >= 8) return;
             pushQ("tim_loi_sai", `Câu sai: "${wS}" Hãy sửa lại.`, null, rS, exp, {
@@ -736,11 +737,11 @@
             const iAkk = indefArt(art, "Akk");
             clauses.push({
                 sentence: `${dNom} ${n} ist neu.`, disp: `**${dNom} ${n}** ist neu.`, target_phrase: `${dNom} ${n}`,
-                caseName: "Nominativ", vi: `${vi.charAt(0).toUpperCase() + vi.slice(1)} thì mới.`, reason: `Chủ ngữ trước \`ist\` → **Nominativ**.`
+                caseName: "Nominativ", vi: `${vi.charAt(0).toUpperCase() + vi.slice(1)} thì mới.`, reason: `Chủ ngữ trước \`ist\` → \`Nominativ\`.`
             });
             clauses.push({
                 sentence: `Wir kaufen ${iAkk} ${n}.`, disp: `Wir kaufen **${iAkk} ${n}**.`, target_phrase: `${iAkk} ${n}`,
-                caseName: "Akkusativ", vi: `Chúng tôi mua một ${vi}.`, reason: `Tân ngữ sau \`kaufen\` → **Akkusativ**.`
+                caseName: "Akkusativ", vi: `Chúng tôi mua một ${vi}.`, reason: `Tân ngữ sau \`kaufen\` → \`Akkusativ\`.`
             });
         });
         const shufClauses = shuffleWith(rng, clauses);
@@ -748,8 +749,9 @@
             const quad = shufClauses.slice(ci, ci + 4);
             const prm = quad.map((q, idx) => `${"abcd"[idx]}) ${q.disp}`).join(" · ");
             const ans = quad.map(q => q.caseName).join(", ");
+            const ansPills = quad.map(q => `\`${q.caseName}\``).join(", ");
             pushQ("phan_loai_cach", prm, null, ans,
-                `Chủ ngữ và vị ngữ sau \`sein\` là **Nominativ**; tân ngữ sau động từ hành động là **Akkusativ**. (Đáp án: **${ans}**.)`, {
+                `Chủ ngữ và vị ngữ sau \`sein\` là \`Nominativ\`; tân ngữ sau động từ hành động là \`Akkusativ\`. (Đáp án: ${ansPills}.)`, {
                     case_pair: "NomAkk",
                     items: quad.map(q => ({
                         sentence: q.sentence, target_phrase: q.target_phrase, case: q.caseName,
@@ -771,7 +773,7 @@
         ]);
         rwList.forEach(([src, ins, ans, tr]) => {
             if (buckets.viet_lai_cau.length >= 6) return;
-            pushQ("viet_lai_cau", `${ins}: "${src}"`, null, ans, `Câu biến đổi đúng: **${ans}**`, {
+            pushQ("viet_lai_cau", `${ins}: "${src}"`, null, ans, `Câu biến đổi đúng: \`${ans}\``, {
                 source_sentence: src, instruction_vi: ins, translation: tr, audio_text: ans, accepted_answers: [ans]
             }, 20);
         });

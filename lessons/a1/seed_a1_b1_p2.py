@@ -779,70 +779,70 @@ def seed_lesson_1_part_2():
             "Câu 1 [Đại từ nhân xưng]: Đại từ nào thay thế chính xác cho cụm chủ ngữ 'Anna und ich'?",
             json.dumps(["wir", "ihr", "sie", "Sie"]),
             "wir",
-            "Khi có 'ich' kết hợp với một người khác (Anna und ich), chủ ngữ tương đương với ngôi 'wir' (chúng tôi).", 15, None
+            "Khi có `ich` kết hợp với một người khác (`Anna und ich`), chủ ngữ tương đương với ngôi `wir` (chúng tôi).", 15, None
         ),
         (
             lesson_id, "trac_nghiem",
             "Câu 2 [Đại từ nhân xưng]: Khi hỏi trực tiếp hai người bạn 'Anna und Peter', bạn dùng đại từ nào?",
             json.dumps(["ihr", "wir", "sie", "Sie"]),
             "ihr",
-            "Khi hỏi trực tiếp nhiều người thân mật (nhiều ngôi 'du'), ta dùng đại từ số nhiều 'ihr' (các bạn).", 15, None
+            "Khi hỏi trực tiếp nhiều người thân mật (nhiều ngôi `du`), ta dùng đại từ số nhiều `ihr` (các bạn).", 15, None
         ),
         (
             lesson_id, "trac_nghiem",
             "Câu 3 [Giao tiếp lịch sự]: Khi xưng hô trang trọng với 'Herr Nguyen' hoặc 'Frau Bui', ta dùng đại từ nào?",
             json.dumps(["Sie", "er", "du", "ihr"]),
             "Sie",
-            "Ngôi 'Sie' (viết hoa chữ S) dùng để xưng hô lịch sự với người lớn tuổi, đối tác hoặc người lạ.", 15, None
+            "Ngôi `Sie` (viết hoa chữ `S`) dùng để xưng hô lịch sự với người lớn tuổi, đối tác hoặc người lạ.", 15, None
         ),
         (
             lesson_id, "trac_nghiem",
             "Câu 4 [Chia động từ gốc -ß]: Ngôi 'du' của động từ 'heißen' (tên là) được chia chính xác là gì?",
             json.dumps(["heißt", "heißest", "heißen", "heißst"]),
             "heißt",
-            "Vì gốc 'heiß-' kết thúc bằng âm xuýt -ß (/s/) nên ở ngôi 'du' ta chỉ thêm đuôi -t (không thêm -st): du heißt.", 15, None
+            "Vì gốc `heiß-` kết thúc bằng âm xuýt `-ß` (`/s/`) nên ở ngôi `du` ta chỉ thêm đuôi `-t` (không thêm `-st`): `du heißt`.", 15, None
         ),
         (
             lesson_id, "trac_nghiem",
             "Câu 5 [Chia động từ gốc -t]: Ngôi 'du' của động từ 'arbeiten' (làm việc) được chia như thế nào?",
             json.dumps(["arbeitest", "arbeits", "arbeitet", "arbeitst"]),
             "arbeitest",
-            "Gốc 'arbeit-' kết thúc bằng -t nên phải chèn thêm nguyên âm -e- trước đuôi -st: du arbeitest.", 15, None
+            "Gốc `arbeit-` kết thúc bằng `-t` nên phải chèn thêm nguyên âm `-e-` trước đuôi `-st`: `du arbeitest`.", 15, None
         ),
         (
             lesson_id, "trac_nghiem",
             "Câu 6 [Chia động từ gốc -t]: Ngôi 'ihr' của động từ 'mieten' (thuê) được chia là gì?",
             json.dumps(["mietet", "mietest", "mieten", "miet"]),
             "mietet",
-            "Gốc 'miet-' kết thúc bằng -t nên thêm -e- trước đuôi -t: ihr mietet.", 15, None
+            "Gốc `miet-` kết thúc bằng `-t` nên thêm `-e-` trước đuôi `-t`: `ihr mietet`.", 15, None
         ),
         (
             lesson_id, "trac_nghiem",
             "Câu 7 [Động từ biến âm]: Ngôi 'du' của động từ 'lesen' (đọc) chia dạng nào dưới đây?",
             json.dumps(["liest", "lesest", "leist", "lest"]),
             "liest",
-            "Động từ 'lesen' biến âm e → ie ở ngôi du và er/sie/es; đồng thời gốc 'les-' kết thúc bằng -s nên ngôi du chỉ thêm -t: du liest.", 15, None
+            "Động từ `lesen` biến âm `e` → `ie` ở ngôi `du` và `er/sie/es`; đồng thời gốc `les-` kết thúc bằng `-s` nên ngôi `du` chỉ thêm `-t`: `du liest`.", 15, None
         ),
         (
             lesson_id, "trac_nghiem",
             "Câu 8 [Động từ biến âm]: Ngôi 'er' của động từ 'nehmen' (chọn món/lấy) chia là gì?",
             json.dumps(["nimmt", "nehmt", "nimmst", "nahmt"]),
             "nimmt",
-            "Động từ 'nehmen' biến âm e → i, đồng thời bỏ 'h' và gấp đôi phụ âm 'm' ở ngôi du (nimmst) và er/sie/es (nimmt).", 15, None
+            "Động từ `nehmen` biến âm `e` → `i`, đồng thời bỏ `h` và gấp đôi phụ âm `m` ở ngôi `du` (`nimmst`) và `er/sie/es` (`nimmt`).", 15, None
         ),
         (
             lesson_id, "trac_nghiem",
             "Câu 9 [Khuyết thiếu möchten]: Dạng chia nào của 'möchten' đi đúng với chủ ngữ 'er'?",
             json.dumps(["möchte", "möchtet", "möchtest", "möchten"]),
             "möchte",
-            "Ngôi 'ich' và 'er/sie/es' của động từ khuyết thiếu chia giống nhau và KHÔNG có đuôi -t: er möchte.", 15, None
+            "Ngôi `ich` và `er/sie/es` của động từ khuyết thiếu chia giống nhau và KHÔNG có đuôi `-t`: `er möchte`.", 15, None
         ),
         (
             lesson_id, "trac_nghiem",
             "Câu 10 [Từ vựng thanh toán]: Khi bồi bàn hỏi 'Zusammen oder getrennt?', từ 'getrennt' có nghĩa là gì?",
             json.dumps(["Thanh toán riêng", "Thanh toán chung", "Thanh toán bằng thẻ", "Gói mang về"]),
             "Thanh toán riêng",
-            "'zusammen' là thanh toán chung gộp lại, 'getrennt' là thanh toán riêng phần của từng người.", 15, None
+            "`zusammen` là thanh toán chung gộp lại, `getrennt` là thanh toán riêng phần của từng người.", 15, None
         ),
 
         # ---------------------------------------------------------------------
@@ -852,61 +852,61 @@ def seed_lesson_1_part_2():
             lesson_id, "dien_khuyet",
             "Câu 11 [Điền khuyết sein]: Điền dạng đúng của 'sein': 'Hi, Anna und ich ___ im Café Kafka.'",
             None, "sind",
-            "'Anna und ich' tương đương với ngôi số nhiều 'wir' nên động từ sein chia là 'sind'.", 15, None
+            "`Anna und ich` tương đương với ngôi số nhiều `wir` nên động từ `sein` chia là `sind`.", 15, None
         ),
         (
             lesson_id, "dien_khuyet",
             "Câu 12 [Điền khuyết sein]: Điền dạng đúng của 'sein': 'Wo ___ du? Maria ist auch da.'",
             None, "bist",
-            "Ngôi 'du' của động từ bất quy tắc sein là 'bist' (Wo bist du?).", 15, None
+            "Ngôi `du` của động từ bất quy tắc `sein` là `bist` (`Wo bist du?`).", 15, None
         ),
         (
             lesson_id, "dien_khuyet",
             "Câu 13 [Điền khuyết haben]: Điền dạng đúng của 'haben': 'Er ___ heute keine Zeit.'",
             None, "hat",
-            "Ngôi 'er' của động từ haben lược bỏ phụ âm -b- thành 'hat'.", 15, None
+            "Ngôi `er` của động từ `haben` lược bỏ phụ âm `-b-` thành `hat`.", 15, None
         ),
         (
             lesson_id, "dien_khuyet",
             "Câu 14 [Điền khuyết wohnen]: Điền dạng đúng của 'wohnen': 'Und wo ___ ihr? - Wir wohnen in Berlin.'",
             None, "wohnt",
-            "Chủ ngữ 'ihr' đi với động từ wohnen thêm đuôi -t: 'wohnt'.", 15, None
+            "Chủ ngữ `ihr` đi với động từ `wohnen` thêm đuôi `-t`: `wohnt`.", 15, None
         ),
         (
             lesson_id, "dien_khuyet",
             "Câu 15 [Điền khuyết kommen]: Điền dạng đúng của 'kommen': 'Das ist mein Freund Peter, er ___ aus Russland.'",
             None, "kommt",
-            "Chủ ngữ 'er' đi với động từ kommen thêm đuôi -t: 'kommt'.", 15, None
+            "Chủ ngữ `er` đi với động từ `kommen` thêm đuôi `-t`: `kommt`.", 15, None
         ),
         (
             lesson_id, "dien_khuyet",
             "Câu 16 [Điền khuyết arbeiten]: Điền dạng đúng của 'arbeiten': 'Wo arbeitest du? - Ich ___ bei der Post.'",
             None, "arbeite",
-            "Chủ ngữ 'ich' đi với động từ arbeiten có đuôi -e: 'arbeite'.", 15, None
+            "Chủ ngữ `ich` đi với động từ `arbeiten` có đuôi `-e`: `arbeite`.", 15, None
         ),
         (
             lesson_id, "dien_khuyet",
             "Câu 17 [Điền khuyết trinken]: Điền dạng đúng của 'trinken': 'Was ___ Sie? - Ich trinke Kaffee mit Milch.'",
             None, "trinken",
-            "Với động từ có quy tắc, ngôi lịch sự 'Sie' chia đuôi -en (giống dạng nguyên mẫu): 'trinken'.", 15, None
+            "Với động từ có quy tắc, ngôi lịch sự `Sie` chia đuôi `-en` (giống dạng nguyên mẫu): `trinken`.", 15, None
         ),
         (
             lesson_id, "dien_khuyet",
             "Câu 18 [Điền khuyết nehmen]: Điền dạng đúng của 'nehmen': 'Was ___ du? - Ich nehme Tee.'",
             None, "nimmst",
-            "Động từ 'nehmen' ở ngôi 'du' biến âm e → i, bỏ 'h' và gấp đôi 'm' thành 'nimmst'.", 15, None
+            "Động từ `nehmen` ở ngôi `du` biến âm `e` → `i`, bỏ `h` và gấp đôi `m` thành `nimmst`.", 15, None
         ),
         (
             lesson_id, "dien_khuyet",
             "Câu 19 [Điền khuyết möchten]: Điền dạng đúng của 'möchten': 'Wir ___ bitte zahlen.'",
             None, "möchten",
-            "Ngôi 'wir' đi với möchten chia là 'möchten'.", 15, None
+            "Ngôi `wir` đi với `möchten` chia là `möchten`.", 15, None
         ),
         (
             lesson_id, "dien_khuyet",
             "Câu 20 [Điền khuyết machen]: Điền dạng đúng của 'machen': 'Das ___ 6,80 Euro.'",
             None, "macht",
-            "Cấu trúc báo tổng giá tiền: 'Das macht + [Số tiền] + Euro'.", 15, None
+            "Cấu trúc báo tổng giá tiền: `Das macht` + [Số tiền] + `Euro`.", 15, None
         ),
 
         # ---------------------------------------------------------------------
@@ -916,7 +916,7 @@ def seed_lesson_1_part_2():
             lesson_id, "dich",
             "Câu 21 [Dịch Việt → Đức]: Dịch câu sau sang tiếng Đức: 'Tôi uống cà phê với nhiều sữa.'",
             None, "Ich trinke Kaffee mit viel Milch.",
-            "Cấu trúc: Ich trinke (Tôi uống) + Kaffee (cà phê) + mit viel Milch (với nhiều sữa).", 20,
+            "Cấu trúc: `Ich trinke` (Tôi uống) + `Kaffee` (cà phê) + `mit viel Milch` (với nhiều sữa).", 20,
             json.dumps({
                 "silent_accepted_answers": [
                     "Ich nehme Kaffee mit viel Milch.",
@@ -929,7 +929,7 @@ def seed_lesson_1_part_2():
             lesson_id, "dich",
             "Câu 22 [Dịch Việt → Đức]: Dịch câu sau sang tiếng Đức: 'Làm ơn cho trà không đường.'",
             None, "Tee ohne Zucker, bitte.",
-            "Cấu trúc: Tee (trà) + ohne Zucker (không đường) + bitte (làm ơn/ạ).", 20,
+            "Cấu trúc: `Tee` (trà) + `ohne Zucker` (không đường) + `bitte` (làm ơn/ạ).", 20,
             json.dumps({
                 "silent_accepted_answers": [
                     "Einen Tee ohne Zucker, bitte.",
@@ -943,7 +943,7 @@ def seed_lesson_1_part_2():
             lesson_id, "dich",
             "Câu 23 [Dịch Việt → Đức]: Dịch câu sau sang tiếng Đức: 'Chúng tôi muốn thanh toán.'",
             None, "Wir möchten bitte zahlen. / Wir möchten zahlen.",
-            "Cấu trúc khung câu: Wir möchten (Chúng tôi muốn) + bitte + zahlen (thanh toán).", 20,
+            "Cấu trúc khung câu: `Wir möchten` (Chúng tôi muốn) + `bitte` + `zahlen` (thanh toán).", 20,
             json.dumps({
                 "silent_accepted_answers": [
                     "Wir möchten zahlen, bitte.",
@@ -958,7 +958,7 @@ def seed_lesson_1_part_2():
             lesson_id, "dich",
             "Câu 24 [Dịch Việt → Đức]: Dịch câu sau sang tiếng Đức: 'Thanh toán chung hay riêng?'",
             None, "Zusammen oder getrennt?",
-            "Câu hỏi quen thuộc của nhân viên phục vụ: Zusammen (chung) + oder (hay/hoặc) + getrennt (riêng)?", 20,
+            "Câu hỏi quen thuộc của nhân viên phục vụ: `Zusammen` (chung) + `oder` (hay/hoặc) + `getrennt` (riêng)?", 20,
             json.dumps({
                 "silent_accepted_answers": [
                     "Zusammen oder getrennt, bitte?"
@@ -969,7 +969,7 @@ def seed_lesson_1_part_2():
             lesson_id, "dich",
             "Câu 25 [Dịch Việt → Đức]: Dịch câu sau sang tiếng Đức (viết giá tiền hoàn toàn bằng chữ tiếng Đức, không dùng chữ số): 'Tổng cộng hết 6,80 Euro.'",
             None, "Das macht sechs Euro achtzig. / Das macht sechs Euro achtzig Cent.",
-            "Cấu trúc chuẩn khi báo tổng tiền bằng chữ tiếng Đức: 'Das macht sechs Euro achtzig.' (hoặc kèm 'Cent').", 20,
+            "Cấu trúc chuẩn khi báo tổng tiền bằng chữ tiếng Đức: `Das macht sechs Euro achtzig.` (hoặc kèm `Cent`).", 20,
             json.dumps({
                 "words_only_price": True,
                 "silent_accepted_answers": [
@@ -982,7 +982,7 @@ def seed_lesson_1_part_2():
             lesson_id, "dich",
             "Câu 26 [Dịch Đức → Việt]: Dịch câu sau sang tiếng Việt: 'Anna und ich sind im Café Kafka. Wo bist du?'",
             None, "Anna và tôi đang ở quán Café Kafka. Bạn đang ở đâu?",
-            "'Anna und ich' = wir → chia sein là 'sind'; 'Wo bist du?' = Bạn đang ở đâu?", 20,
+            "`Anna und ich` = `wir` → chia `sein` là `sind`; `Wo bist du?` = Bạn đang ở đâu?", 20,
             json.dumps({
                 "silent_accepted_answers": [
                     "Anna và mình đang ở quán Café Kafka. Bạn đang ở đâu?",
@@ -1003,7 +1003,7 @@ def seed_lesson_1_part_2():
             lesson_id, "dich",
             "Câu 27 [Dịch Đức → Việt]: Dịch câu sau sang tiếng Việt: 'Du liest ein deutsches Buch.'",
             None, "Bạn đang đọc một cuốn sách tiếng Đức. / Bạn đọc một cuốn sách tiếng Đức.",
-            "Động từ biến âm 'lesen' ở ngôi du chia là 'liest' (e → ie, chỉ thêm -t).", 20,
+            "Động từ biến âm `lesen` ở ngôi `du` chia là `liest` (`e` → `ie`, chỉ thêm `-t`).", 20,
             json.dumps({
                 "silent_accepted_answers": [
                     "Bạn đang đọc một quyển sách tiếng Đức.",
@@ -1021,7 +1021,7 @@ def seed_lesson_1_part_2():
             lesson_id, "dich",
             "Câu 28 [Đọc giá tiền Euro → Số (Random)]: Đọc giá tiền viết bằng chữ tiếng Đức sau và nhập số tiền tương ứng (ví dụ: 4,50): 'neun Euro sechsundachtzig'",
             None, "9,86",
-            "'neun Euro' (9 Euro) + 'sechsundachtzig' (86 Cent) = 9,86 €.", 20,
+            "`neun Euro` (9 Euro) + `sechsundachtzig` (86 Cent) = 9,86 €.", 20,
             json.dumps({"dynamic_price": True, "dynamic_mode": "de_price_to_num", "euros": 9, "cents": 86, "exclude_prices": ["4,50"]}, ensure_ascii=False)
         ),
 
@@ -1032,35 +1032,35 @@ def seed_lesson_1_part_2():
             lesson_id, "nghe",
             "Câu 29 [Luyện Nghe]: Nghe câu hỏi của nhân viên bồi bàn và viết lại chính xác:",
             None, "Was möchten Sie trinken?",
-            "Câu nghe được là: 'Was möchten Sie trinken?' (Quý khách muốn uống gì ạ?)", 20,
+            "Câu nghe được là: `Was möchten Sie trinken?` (Quý khách muốn uống gì ạ?)", 20,
             json.dumps({"audio_text": "Was möchten Sie trinken?", "translation": "Quý khách muốn uống gì ạ?"}, ensure_ascii=False)
         ),
         (
             lesson_id, "nghe",
             "Câu 30 [Luyện Nghe điền từ]: Nghe và điền động từ biến âm còn thiếu vào câu: 'Du ___ ein deutsches Buch.'",
             None, "liest",
-            "Âm thanh phát câu: 'Du liest ein deutsches Buch.' (Bạn đọc một quyển sách tiếng Đức.) → Động từ còn thiếu là 'liest' (động từ biến âm e → ie ở ngôi du).", 20,
+            "Âm thanh phát câu: `Du liest ein deutsches Buch.` (Bạn đọc một quyển sách tiếng Đức.) → Động từ còn thiếu là `liest` (động từ biến âm `e` → `ie` ở ngôi `du`).", 20,
             json.dumps({"audio_text": "Du liest ein deutsches Buch.", "translation": "Bạn đọc một quyển sách tiếng Đức."}, ensure_ascii=False)
         ),
         (
             lesson_id, "nghe",
             "Câu 31 [Luyện Nghe điền từ]: Nghe và điền động từ biến âm còn thiếu vào câu: 'Er ___ einen Tee mit Zitrone.'",
             None, "nimmt",
-            "Âm thanh phát câu: 'Er nimmt einen Tee mit Zitrone.' (Anh ấy dùng một cốc trà với chanh.) → Động từ còn thiếu là 'nimmt' (động từ biến âm e → i và gấp đôi m ở ngôi er).", 20,
+            "Âm thanh phát câu: `Er nimmt einen Tee mit Zitrone.` (Anh ấy dùng một cốc trà với chanh.) → Động từ còn thiếu là `nimmt` (động từ biến âm `e` → `i` và gấp đôi `m` ở ngôi `er`).", 20,
             json.dumps({"audio_text": "Er nimmt einen Tee mit Zitrone.", "translation": "Anh ấy dùng một cốc trà với chanh."}, ensure_ascii=False)
         ),
         (
             lesson_id, "nghe",
             "Câu 32 [Luyện Nghe giá tiền (Random)]: Nghe câu thông báo của bồi bàn và điền số tiền dạng số (ví dụ: 7,30):",
             None, "4,50",
-            "Bồi bàn thông báo 'Das macht vier Euro fünfzig.' (Tổng cộng hết 4,50 Euro.) → Số tiền là 4,50 (hoặc 4.50).", 20,
+            "Bồi bàn thông báo `Das macht vier Euro fünfzig.` (Tổng cộng hết 4,50 Euro.) → Số tiền là 4,50 (hoặc 4.50).", 20,
             json.dumps({"audio_text": "Das macht vier Euro fünfzig.", "translation": "Tổng cộng hết 4,50 Euro.", "dynamic_price": True, "dynamic_mode": "listen_price", "euros": 4, "cents": 50, "exclude_prices": ["7,30"]}, ensure_ascii=False)
         ),
         (
             lesson_id, "nghe",
             "Câu 33 [Luyện Nghe]: Nghe câu yêu cầu thanh toán và viết lại chính xác bằng tiếng Đức:",
             None, "Wir zahlen getrennt, bitte.",
-            "Âm thanh phát: 'Wir zahlen getrennt, bitte.' (getrennt = thanh toán riêng phần từng người).", 20,
+            "Âm thanh phát: `Wir zahlen getrennt, bitte.` (`getrennt` = thanh toán riêng phần từng người).", 20,
             json.dumps({
                 "audio_text": "Wir zahlen getrennt, bitte.",
                 "translation": "Làm ơn cho chúng tôi thanh toán riêng.",
@@ -1071,7 +1071,7 @@ def seed_lesson_1_part_2():
             lesson_id, "nghe",
             "Câu 34 [Luyện Nghe]: Nghe và viết lại câu trả lời thanh toán:",
             None, "Zusammen, bitte.",
-            "Âm thanh phát: 'Zusammen, bitte.' (Làm ơn thanh toán chung.)", 20,
+            "Âm thanh phát: `Zusammen, bitte.` (Làm ơn thanh toán chung.)", 20,
             json.dumps({
                 "audio_text": "Zusammen, bitte.",
                 "translation": "Làm ơn thanh toán chung.",
@@ -1086,28 +1086,28 @@ def seed_lesson_1_part_2():
             lesson_id, "sap_xep",
             "Câu 35 [Sắp xếp từ thành câu]: Sắp xếp các từ sau thành câu hỏi gọi đồ uống lịch sự: [trinken / möchten / Was / Sie / ?]",
             None, "Was möchten Sie trinken?",
-            "Câu hỏi W-Frage với động từ khuyết thiếu möchten: Từ để hỏi (Was) đứng vị trí 1, động từ khuyết thiếu chia theo Sie (möchten) đứng vị trí 2, động từ nguyên thể trinken về cuối câu.", 25,
+            "Câu hỏi W-Frage với động từ khuyết thiếu `möchten`: Từ để hỏi (`Was`) đứng vị trí 1, động từ khuyết thiếu chia theo `Sie` (`möchten`) đứng vị trí 2, động từ nguyên thể `trinken` về cuối câu.", 25,
             json.dumps({"audio_text": "Was möchten Sie trinken?", "translation": "Quý khách muốn uống gì ạ?"}, ensure_ascii=False)
         ),
         (
             lesson_id, "sap_xep",
             "Câu 36 [Sắp xếp từ thành câu]: Sắp xếp các từ sau thành câu gọi cà phê nhiều sữa: [Kaffee / trinke / Ich / viel / Milch / mit / .]",
             None, "Ich trinke Kaffee mit viel Milch.",
-            "Chủ ngữ Ich đứng vị trí 1, động từ trinke đứng vị trí 2, tân ngữ Kaffee và cụm giới từ mit viel Milch ở sau.", 25,
+            "Chủ ngữ `Ich` đứng vị trí 1, động từ `trinke` đứng vị trí 2, tân ngữ `Kaffee` và cụm giới từ `mit viel Milch` ở sau.", 25,
             json.dumps({"audio_text": "Ich trinke Kaffee mit viel Milch.", "translation": "Tôi uống cà phê với nhiều sữa."}, ensure_ascii=False)
         ),
         (
             lesson_id, "sap_xep",
             "Câu 37 [Sắp xếp từ thành câu]: Sắp xếp câu hỏi bồi bàn hỏi khách trả chung hay riêng: [getrennt / oder / Zusammen / ?]",
             None, "Zusammen oder getrennt?",
-            "Mẫu câu hỏi kinh điển khi thanh toán tại quán ăn/cafe ở Đức: Zusammen (chung) oder (hay) getrennt (riêng)?", 25,
+            "Mẫu câu hỏi kinh điển khi thanh toán tại quán ăn/cafe ở Đức: `Zusammen` (chung) `oder` (hay) `getrennt` (riêng)?", 25,
             json.dumps({"audio_text": "Zusammen oder getrennt?", "translation": "Thanh toán chung hay thanh toán riêng?"}, ensure_ascii=False)
         ),
         (
             lesson_id, "sap_xep",
             "Câu 38 [Sắp xếp từ thành câu]: Sắp xếp các từ sau thành câu có nghĩa 'Cô giáo rất tốt bụng, cô ấy đến từ nước Mỹ': [nett / ist / Die Lehrerin / sie / , / aus den USA / ist / .]",
             None, "Die Lehrerin ist nett, sie ist aus den USA.",
-            "Mệnh đề 1: Die Lehrerin ist nett. Mệnh đề 2: sie ist aus den USA (Đại từ sie thay thế cho Die Lehrerin).", 25,
+            "Mệnh đề 1: `Die Lehrerin ist nett.` Mệnh đề 2: `sie ist aus den USA` (Đại từ `sie` thay thế cho `Die Lehrerin`).", 25,
             json.dumps({
                 "audio_text": "Die Lehrerin ist nett, sie ist aus den USA.",
                 "translation": "Cô giáo rất tốt bụng, cô ấy đến từ nước Mỹ.",
@@ -1118,7 +1118,7 @@ def seed_lesson_1_part_2():
             lesson_id, "sap_xep",
             "Câu 39 [Sắp xếp hội thoại]: Sắp xếp câu hỏi và trả lời về nơi làm việc: [bei der Post / arbeitest / Wo / ? / Ich / du / arbeite / .]",
             None, "Wo arbeitest du? Ich arbeite bei der Post.",
-            "Câu hỏi: Wo arbeitest du? Trả lời: Ich arbeite bei der Post.", 25,
+            "Câu hỏi: `Wo arbeitest du?` Trả lời: `Ich arbeite bei der Post.`", 25,
             json.dumps({"audio_text": "Wo arbeitest du? Ich arbeite bei der Post.", "translation": "Bạn làm việc ở đâu? Tôi làm việc ở bưu điện."}, ensure_ascii=False)
         ),
 
@@ -1130,7 +1130,7 @@ def seed_lesson_1_part_2():
             "Câu 40 [Đọc hiểu 1]: Dựa vào đoạn hội thoại giữa Marc, Anna và Peter, Marc làm việc ở đâu?",
             json.dumps(["Tại bưu điện", "Tại quán cà phê", "Tại trường học", "Tại ngân hàng"]),
             "Tại bưu điện",
-            "Trong đoạn hội thoại, Marc nói: 'Ich arbeite bei der Post.' (tại bưu điện).", 20,
+            "Trong đoạn hội thoại, Marc nói: `Ich arbeite bei der Post.` (tại bưu điện).", 20,
             json.dumps({"passage": passage_doc_1})
         ),
         (
@@ -1138,7 +1138,7 @@ def seed_lesson_1_part_2():
             "Câu 41 [Đọc hiểu 2]: Dựa vào đoạn tin nhắn Café Kafka, Peter hiện đang ở đâu?",
             json.dumps(["Ở lớp học tiếng Đức", "Ở quán Café Kafka", "Ở bưu điện", "Ở ga tàu"]),
             "Ở lớp học tiếng Đức",
-            "Peter trả lời: 'Ich bin im Deutschkurs.' (Tôi đang ở lớp học tiếng Đức).", 20,
+            "Peter trả lời: `Ich bin im Deutschkurs.` (Tôi đang ở lớp học tiếng Đức).", 20,
             json.dumps({"passage": passage_doc_2})
         ),
         (
@@ -1146,7 +1146,7 @@ def seed_lesson_1_part_2():
             "Câu 42 [Đọc hiểu 3]: Theo lời của Peter, cô giáo dạy tiếng Đức đến từ quốc gia nào?",
             json.dumps(["Mỹ", "Nga", "Brazil", "Đức"]),
             "Mỹ",
-            "Peter nói: 'Die Lehrerin ist nett, sie ist aus den USA.' (cô giáo đến từ Mỹ).", 20,
+            "Peter nói: `Die Lehrerin ist nett, sie ist aus den USA.` (cô giáo đến từ Mỹ).", 20,
             json.dumps({"passage": passage_doc_2})
         ),
         (
@@ -1159,7 +1159,7 @@ def seed_lesson_1_part_2():
                 "Cả hai đều uống cà phê"
             ]),
             "Sophie uống trà và tổng tiền là 6,80 Euro",
-            "Sophie nói 'Ich nehme Tee, bitte.' và người bồi bàn báo 'Das macht 6,80 Euro.'", 20,
+            "Sophie nói `Ich nehme Tee, bitte.` và người bồi bàn báo `Das macht 6,80 Euro.`", 20,
             json.dumps({"passage": passage_doc_3})
         ),
 
@@ -1170,7 +1170,7 @@ def seed_lesson_1_part_2():
             lesson_id, "viet",
             "Câu 44 [Viết câu khung Satzklammer]: Hãy viết câu tiếng Đức có nghĩa: 'Tôi muốn uống ca cao.' (dùng động từ möchten)",
             None, "Ich möchte Kakao trinken.",
-            "Cấu trúc khung câu (Satzklammer): möchten chia theo ngôi ich đứng vị trí 2 (möchte), động từ chính trinken giữ nguyên mẫu ở cuối câu.", 25,
+            "Cấu trúc khung câu (Satzklammer): `möchten` chia theo ngôi `ich` đứng vị trí 2 (`möchte`), động từ chính `trinken` giữ nguyên mẫu ở cuối câu.", 25,
             json.dumps({
                 "audio_text": "Ich möchte Kakao trinken.",
                 "silent_accepted_answers": ["Ich möchte einen Kakao trinken."]
@@ -1180,7 +1180,7 @@ def seed_lesson_1_part_2():
             lesson_id, "viet",
             "Câu 45 [Viết câu hỏi giá]: Hãy viết câu hỏi bằng tiếng Đức: 'Cà phê này giá bao nhiêu?' (dùng động từ kosten)",
             None, "Wie viel kostet der Kaffee?",
-            "Mẫu câu hỏi giá một món đồ (số ít): 'Wie viel kostet + [Danh từ số ít]?'", 25,
+            "Mẫu câu hỏi giá một món đồ (số ít): `Wie viel kostet` + [Danh từ số ít]?", 25,
             json.dumps({
                 "audio_text": "Wie viel kostet der Kaffee?",
                 "silent_accepted_answers": ["Wieviel kostet der Kaffee?"]
@@ -1190,32 +1190,32 @@ def seed_lesson_1_part_2():
             lesson_id, "viet",
             "Câu 46 [Viết dạng chia động từ]: Hãy viết dạng chia của động từ 'sein' cho ngôi 'ihr':",
             None, "seid",
-            "Ngôi 'ihr' của động từ sein là: 'seid' (Wo seid ihr?).", 25, None
+            "Ngôi `ihr` của động từ `sein` là: `seid` (`Wo seid ihr?`).", 25, None
         ),
         (
             lesson_id, "viet",
             "Câu 47 [Viết dạng chia động từ]: Hãy viết dạng chia của động từ 'haben' cho ngôi 'du':",
             None, "hast",
-            "Ngôi 'du' của động từ haben là: 'hast' (Du hast Zeit).", 25, None
+            "Ngôi `du` của động từ `haben` là: `hast` (`Du hast Zeit`).", 25, None
         ),
         (
             lesson_id, "viet",
             "Câu 48 [Viết dạng chia động từ]: Hãy viết dạng chia của động từ 'tanzen' (gốc -z) cho ngôi 'du':",
             None, "tanzt",
-            "Gốc 'tanz-' kết thúc bằng âm xuýt -z nên ở ngôi 'du' chỉ thêm đuôi -t (không thêm -st): 'tanzt'.", 25, None
+            "Gốc `tanz-` kết thúc bằng âm xuýt `-z` nên ở ngôi `du` chỉ thêm đuôi `-t` (không thêm `-st`): `tanzt`.", 25, None
         ),
         (
             lesson_id, "viet",
             "Câu 49 [Rèn phản xạ Chia Động Từ (Random)]: Hãy chia động từ 'trinken' (uống) cho chủ ngữ 'er': 'er ___'",
             None, "trinkt",
-            "Động từ 'trinken' đi với chủ ngữ 'er' được chia là: 'trinkt' (er trinkt: Anh ấy uống).", 25,
+            "Động từ `trinken` đi với chủ ngữ `er` được chia là: `trinkt` (`er trinkt`: Anh ấy uống).", 25,
             json.dumps({"dynamic_conjugation": True, "verb": "trinken", "subject": "er", "translation": "Anh ấy uống."}, ensure_ascii=False)
         ),
         (
             lesson_id, "viet",
             "Câu 50 [Viết giá tiền Euro (Random)]: Hãy viết cách đọc giá tiền 3,99 € hoàn toàn bằng chữ tiếng Đức (không dùng chữ số, chấp nhận có hoặc không có chữ Cent):",
             None, "drei Euro neunundneunzig",
-            "3,99 € viết hoàn toàn bằng chữ tiếng Đức là: 'drei Euro neunundneunzig' (hoặc kèm 'Cent').", 30,
+            "3,99 € viết hoàn toàn bằng chữ tiếng Đức là: `drei Euro neunundneunzig` (hoặc kèm `Cent`).", 30,
             json.dumps({
                 "dynamic_price": True,
                 "dynamic_mode": "price_to_de",
