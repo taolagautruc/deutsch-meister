@@ -1123,6 +1123,19 @@ function checkGermanAnswerEquivalence(userAns, correctAns, options = {}) {
     userAns = String(userAns).replace(/\s+/g, ' ').trim();
     correctAns = String(correctAns).replace(/\s+/g, ' ').trim();
 
+    const optsObj = (options && typeof options === 'object') ? options : {};
+    const strictWordNumber = Boolean(
+        optsObj.strictWordNumber ||
+        optsObj.strict_word_number ||
+        optsObj.words_only_number ||
+        optsObj.disableNumberNormalization ||
+        ['num_to_de', 'tens_to_de', 'special_3digit_to_de', 'pair_num_to_de', 'speak_num', 'arrange_num'].includes(optsObj.dynamic_mode) ||
+        (optsObj.question && /\[(?:Sắp xếp số tiếng Đức|Viết số\b|Viết cặp 2 số)/i.test(optsObj.question))
+    );
+    if (strictWordNumber && /\d/.test(userAns)) {
+        return false;
+    }
+
     // So sánh bản dịch tiếng Việt (Đức -> Việt)
     const isViTarget = Boolean(options && (options.isDeToVi || options.isViTranslation)) ||
                        (options && options.question && /(?:sang tiếng việt|đức\s*→\s*việt|dịch câu sau sang tiếng việt)/i.test(options.question)) ||
@@ -1203,7 +1216,7 @@ function checkGermanAnswerEquivalence(userAns, correctAns, options = {}) {
         const uParts = userAns.split('/').map(p => p.trim());
         const cParts = correctAns.split('/').map(p => p.trim());
         if (uParts.length === cParts.length && uParts.length > 1) {
-            if (uParts.every((u, idx) => checkGermanAnswerEquivalence(u, cParts[idx]))) {
+            if (uParts.every((u, idx) => checkGermanAnswerEquivalence(u, cParts[idx], { ...optsObj, isMultiSlot: false }))) {
                 return true;
             }
             return false;
@@ -1243,7 +1256,7 @@ function checkGermanAnswerEquivalence(userAns, correctAns, options = {}) {
             }
 
             if (uParts.length === cParts.length) {
-                return uParts.every((u, idx) => checkGermanAnswerEquivalence(u, cParts[idx], { isMultiSlot: false }));
+                return uParts.every((u, idx) => checkGermanAnswerEquivalence(u, cParts[idx], { ...optsObj, isMultiSlot: false }));
             }
             // Người dùng thiếu slot (ví dụ chỉ điền 1 từ [1]): KHÔNG chấp nhận!
             return false;
@@ -1254,7 +1267,7 @@ function checkGermanAnswerEquivalence(userAns, correctAns, options = {}) {
     // LƯU Ý: Với dạng điền nhiều chỗ trống (isMultiSlotPattern), tuyệt đối không phân tách dấu / thành các phương án độc lập
     if (!isMultiSlotPattern && (correctAns.includes('/') || correctAns.includes('||') || correctAns.includes('\n') || /\s+hoặc\s+/i.test(correctAns))) {
         const alts = correctAns.split(/\/|\|\||\n|\s+hoặc\s+/i).map(a => a.trim()).filter(Boolean);
-        if (alts.some(alt => checkGermanAnswerEquivalence(userAns, alt, { isMultiSlot: false }))) {
+        if (alts.some(alt => checkGermanAnswerEquivalence(userAns, alt, { ...optsObj, isMultiSlot: false }))) {
             return true;
         }
     }
@@ -1295,75 +1308,77 @@ function checkGermanAnswerEquivalence(userAns, correctAns, options = {}) {
         .replace(/eintausend/g, 'tausend');
     if (normalizeHundredsThousands(uNoSpace) === normalizeHundredsThousands(cNoSpace)) return true;
 
-    // 6. Số tự nhiên <-> Chữ số tiếng Đức (0-9999 dùng numberToGerman)
-    const expandAllIntegersToWords = (str) => {
-        if (!str) return '';
-        return str.replace(/\b(\d{1,4})\b/g, (match, d) => {
-            const n = parseInt(d, 10);
-            const g = (typeof numberToGerman === 'function') ? numberToGerman(n) : '';
-            return g ? deGermanize(g) : match;
-        });
-    };
+    if (!strictWordNumber) {
+        // 6. Số tự nhiên <-> Chữ số tiếng Đức (0-9999 dùng numberToGerman)
+        const expandAllIntegersToWords = (str) => {
+            if (!str) return '';
+            return str.replace(/\b(\d{1,4})\b/g, (match, d) => {
+                const n = parseInt(d, 10);
+                const g = (typeof numberToGerman === 'function') ? numberToGerman(n) : '';
+                return g ? deGermanize(g) : match;
+            });
+        };
 
-    // 7. Chuẩn hóa giá tiền Euro: Chuyển đổi số tiền thập phân sang chữ (3,99 -> drei Euro neunundneunzig)
-    const expandPricesToGermanWords = (str) => {
-        if (!str) return '';
-        return str.replace(/(\d+)[.,](\d{1,2})(?:\s*(?:euro|€))?/gi, (match, euros, cents) => {
-            const e = parseInt(euros, 10);
-            let c = parseInt(cents, 10);
-            if (cents.length === 1) c = c * 10;
-            const pw = (typeof priceToGerman === 'function') ? priceToGerman(e, c) : '';
-            return pw ? deGermanize(pw) : match;
-        });
-    };
+        // 7. Chuẩn hóa giá tiền Euro: Chuyển đổi số tiền thập phân sang chữ (3,99 -> drei Euro neunundneunzig)
+        const expandPricesToGermanWords = (str) => {
+            if (!str) return '';
+            return str.replace(/(\d+)[.,](\d{1,2})(?:\s*(?:euro|€))?/gi, (match, euros, cents) => {
+                const e = parseInt(euros, 10);
+                let c = parseInt(cents, 10);
+                if (cents.length === 1) c = c * 10;
+                const pw = (typeof priceToGerman === 'function') ? priceToGerman(e, c) : '';
+                return pw ? deGermanize(pw) : match;
+            });
+        };
 
-    // So sánh sau khi đã mở rộng số và giá tiền sang chữ tiếng Đức
-    const uFullExp = deGermanize(baseClean(expandAllIntegersToWords(expandPricesToGermanWords(userAns))));
-    const cFullExp = deGermanize(baseClean(expandAllIntegersToWords(expandPricesToGermanWords(correctAns))));
-    if (uFullExp === cFullExp) return true;
-    if (uFullExp.replace(/\s+/g, '') === cFullExp.replace(/\s+/g, '')) return true;
+        // So sánh sau khi đã mở rộng số và giá tiền sang chữ tiếng Đức
+        const uFullExp = deGermanize(baseClean(expandAllIntegersToWords(expandPricesToGermanWords(userAns))));
+        const cFullExp = deGermanize(baseClean(expandAllIntegersToWords(expandPricesToGermanWords(correctAns))));
+        if (uFullExp === cFullExp) return true;
+        if (uFullExp.replace(/\s+/g, '') === cFullExp.replace(/\s+/g, '')) return true;
 
-    // Chuẩn hóa các cụm từ tính tiền / giá tiền tương đương:
-    const normalizePricePhrases = (s) => {
-        let res = s;
-        res = res.replace(/\b(das macht|das kostet|es macht|es kostet|zusammen macht das|zusammen kostet das|zusammen macht|zusammen kostet|zusammen ist das|zusammen)\b/g, '__PRICE_VERB__');
-        res = res.replace(/\bcent\b/g, '').replace(/\s+/g, ' ').trim();
-        res = res.replace(/\beins euro\b/g, 'ein euro');
-        return res;
-    };
-    const uP = normalizePricePhrases(uFullExp);
-    const cP = normalizePricePhrases(cFullExp);
-    if (uP === cP) return true;
-    if (uP.replace(/\s+/g, '') === cP.replace(/\s+/g, '')) return true;
+        // Chuẩn hóa các cụm từ tính tiền / giá tiền tương đương:
+        const normalizePricePhrases = (s) => {
+            let res = s;
+            res = res.replace(/\b(das macht|das kostet|es macht|es kostet|zusammen macht das|zusammen kostet das|zusammen macht|zusammen kostet|zusammen ist das|zusammen)\b/g, '__PRICE_VERB__');
+            res = res.replace(/\bcent\b/g, '').replace(/\s+/g, ' ').trim();
+            res = res.replace(/\beins euro\b/g, 'ein euro');
+            return res;
+        };
+        const uP = normalizePricePhrases(uFullExp);
+        const cP = normalizePricePhrases(cFullExp);
+        if (uP === cP) return true;
+        if (uP.replace(/\s+/g, '') === cP.replace(/\s+/g, '')) return true;
 
-    // Chấp nhận có hoặc không có từ "euro" khi đọc giá tiền:
-    const uNoEuro = uP.replace(/\beuro\b/g, '').replace(/\s+/g, ' ').trim();
-    const cNoEuro = cP.replace(/\beuro\b/g, '').replace(/\s+/g, ' ').trim();
-    if (uNoEuro === cNoEuro) return true;
-    if (uNoEuro.replace(/\s+/g, '') === cNoEuro.replace(/\s+/g, '')) return true;
+        // Chấp nhận có hoặc không có từ "euro" khi đọc giá tiền:
+        const uNoEuro = uP.replace(/\beuro\b/g, '').replace(/\s+/g, ' ').trim();
+        const cNoEuro = cP.replace(/\beuro\b/g, '').replace(/\s+/g, ' ').trim();
+        if (uNoEuro === cNoEuro) return true;
+        if (uNoEuro.replace(/\s+/g, '') === cNoEuro.replace(/\s+/g, '')) return true;
 
-    // Chấp nhận người học chỉ nhập giá tiền (bỏ qua động từ das macht/zusammen):
-    const uPNoVerb = uP.replace(/__PRICE_VERB__/g, '').replace(/\s+/g, ' ').trim();
-    const cPNoVerb = cP.replace(/__PRICE_VERB__/g, '').replace(/\s+/g, ' ').trim();
-    if (uPNoVerb && cPNoVerb) {
-        if (uPNoVerb === cPNoVerb) return true;
-        if (uPNoVerb.replace(/\s+/g, '') === cPNoVerb.replace(/\s+/g, '')) return true;
-        const uPVNoEuro = uPNoVerb.replace(/\beuro\b/g, '').replace(/\s+/g, ' ').trim();
-        const cPVNoEuro = cPNoVerb.replace(/\beuro\b/g, '').replace(/\s+/g, ' ').trim();
-        if (uPVNoEuro && cPVNoEuro) {
-            if (uPVNoEuro === cPVNoEuro) return true;
-            if (uPVNoEuro.replace(/\s+/g, '') === cPVNoEuro.replace(/\s+/g, '')) return true;
+        // Chấp nhận người học chỉ nhập giá tiền (bỏ qua động từ das macht/zusammen):
+        const uPNoVerb = uP.replace(/__PRICE_VERB__/g, '').replace(/\s+/g, ' ').trim();
+        const cPNoVerb = cP.replace(/__PRICE_VERB__/g, '').replace(/\s+/g, ' ').trim();
+        if (uPNoVerb && cPNoVerb) {
+            if (uPNoVerb === cPNoVerb) return true;
+            if (uPNoVerb.replace(/\s+/g, '') === cPNoVerb.replace(/\s+/g, '')) return true;
+            const uPVNoEuro = uPNoVerb.replace(/\beuro\b/g, '').replace(/\s+/g, ' ').trim();
+            const cPVNoEuro = cPNoVerb.replace(/\beuro\b/g, '').replace(/\s+/g, ' ').trim();
+            if (uPVNoEuro && cPVNoEuro) {
+                if (uPVNoEuro === cPVNoEuro) return true;
+                if (uPVNoEuro.replace(/\s+/g, '') === cPVNoEuro.replace(/\s+/g, '')) return true;
+            }
         }
-    }
 
-    // Chuẩn hóa giá tiền Euro số thuần: "4,50" <-> "4.50" <-> "4,50 euro" <-> "4,50 €"
-    const cleanPrice = (s) => String(s).toLowerCase()
-        .replace(/euro/g, '')
-        .replace(/€/g, '')
-        .replace(/\./g, ',')
-        .replace(/\s+/g, '')
-        .trim();
-    if (cleanPrice(userAns) === cleanPrice(correctAns) && cleanPrice(correctAns).includes(',')) return true;
+        // Chuẩn hóa giá tiền Euro số thuần: "4,50" <-> "4.50" <-> "4,50 euro" <-> "4,50 €"
+        const cleanPrice = (s) => String(s).toLowerCase()
+            .replace(/euro/g, '')
+            .replace(/€/g, '')
+            .replace(/\./g, ',')
+            .replace(/\s+/g, '')
+            .trim();
+        if (cleanPrice(userAns) === cleanPrice(correctAns) && cleanPrice(correctAns).includes(',')) return true;
+    }
 
     // Chuẩn hóa loại bỏ chữ "cent" ở cuối khi so sánh chữ đọc giá tiền
     const uNoCent = uDe.replace(/\s*cent$/g, '').replace(/eins euro/g, 'ein euro');
@@ -1694,8 +1709,9 @@ function checkGermanAnswerEquivalence(userAns, correctAns, options = {}) {
         const uParts = splitPairs(userAns);
         const cParts = splitPairs(correctAns);
         if (uParts.length === 2 && cParts.length === 2) {
-            const match1 = (checkGermanAnswerEquivalence(uParts[0], cParts[0]) && checkGermanAnswerEquivalence(uParts[1], cParts[1]));
-            const match2 = (checkGermanAnswerEquivalence(uParts[0], cParts[1]) && checkGermanAnswerEquivalence(uParts[1], cParts[0]));
+            const childOpts = { ...optsObj, isMultiSlot: false };
+            const match1 = (checkGermanAnswerEquivalence(uParts[0], cParts[0], childOpts) && checkGermanAnswerEquivalence(uParts[1], cParts[1], childOpts));
+            const match2 = (checkGermanAnswerEquivalence(uParts[0], cParts[1], childOpts) && checkGermanAnswerEquivalence(uParts[1], cParts[0], childOpts));
             if (match1 || match2) return true;
         }
     }
@@ -3179,6 +3195,9 @@ function generateNewNumberData(ex, fallbackIndex = null, usedNumbers = null) {
         ex.question = `${tag}: Hãy viết số ${num} bằng chữ tiếng Đức${prefix}:`;
         ex.correct_answer = german;
         ex.explanation = `Số ${num} viết bằng chữ tiếng Đức chuẩn là: \`${german}\`.`;
+        extra.strict_word_number = true;
+        if (Array.isArray(extra.accepted_answers)) extra.accepted_answers = extra.accepted_answers.filter(a => !/\d/.test(String(a)));
+        if (Array.isArray(extra.silent_accepted_answers)) extra.silent_accepted_answers = extra.silent_accepted_answers.filter(a => !/\d/.test(String(a)));
         extra.translation = `Số ${num}: ${german}`;
         ex.extra_data = JSON.stringify(extra);
         ex.translation = extra.translation;
@@ -3195,6 +3214,9 @@ function generateNewNumberData(ex, fallbackIndex = null, usedNumbers = null) {
         ex.question = `[Viết số tròn chục (Random)]: Hãy viết số ${num} bằng chữ tiếng Đức:`;
         ex.correct_answer = german;
         ex.explanation = `Số tròn chục ${num} được viết là: \`${german}\`${num === 30 ? ' (chú ý chữ \`ß\`)' : ''}.`;
+        extra.strict_word_number = true;
+        if (Array.isArray(extra.accepted_answers)) extra.accepted_answers = extra.accepted_answers.filter(a => !/\d/.test(String(a)));
+        if (Array.isArray(extra.silent_accepted_answers)) extra.silent_accepted_answers = extra.silent_accepted_answers.filter(a => !/\d/.test(String(a)));
         extra.translation = `Số ${num}: ${german}`;
         ex.extra_data = JSON.stringify(extra);
         ex.translation = extra.translation;
@@ -3211,6 +3233,9 @@ function generateNewNumberData(ex, fallbackIndex = null, usedNumbers = null) {
         ex.question = `[Viết số 3 chữ số đặc biệt (Random)]: Hãy viết số ${num} bằng chữ tiếng Đức (viết liền không dấu cách):`;
         ex.correct_answer = german;
         ex.explanation = `Số ${num} viết bằng chữ tiếng Đức là: \`${german}\`.`;
+        extra.strict_word_number = true;
+        if (Array.isArray(extra.accepted_answers)) extra.accepted_answers = extra.accepted_answers.filter(a => !/\d/.test(String(a)));
+        if (Array.isArray(extra.silent_accepted_answers)) extra.silent_accepted_answers = extra.silent_accepted_answers.filter(a => !/\d/.test(String(a)));
         extra.translation = `Số ${num}: ${german}`;
         ex.extra_data = JSON.stringify(extra);
         ex.translation = extra.translation;
@@ -3226,6 +3251,9 @@ function generateNewNumberData(ex, fallbackIndex = null, usedNumbers = null) {
         ex.question = `[Viết cặp 2 số (Random)]: Hãy viết số ${n1} và số ${n2} bằng chữ tiếng Đức (cách nhau bởi dấu phẩy):`;
         ex.correct_answer = `${de1}, ${de2}`;
         ex.explanation = `${n1} = \`${de1}\`; ${n2} = \`${de2}\`.`;
+        extra.strict_word_number = true;
+        if (Array.isArray(extra.accepted_answers)) extra.accepted_answers = extra.accepted_answers.filter(a => !/\d/.test(String(a)));
+        if (Array.isArray(extra.silent_accepted_answers)) extra.silent_accepted_answers = extra.silent_accepted_answers.filter(a => !/\d/.test(String(a)));
         extra.translation = `Số ${n1} (${de1}) và số ${n2} (${de2})`;
         ex.extra_data = JSON.stringify(extra);
         ex.translation = extra.translation;
@@ -3234,6 +3262,9 @@ function generateNewNumberData(ex, fallbackIndex = null, usedNumbers = null) {
         const num = pickUniqueInt(min, max);
         const german = numberToGerman(num);
         extra.audio_text = german;
+        extra.strict_word_number = true;
+        if (Array.isArray(extra.accepted_answers)) extra.accepted_answers = extra.accepted_answers.filter(a => !/\d/.test(String(a)));
+        if (Array.isArray(extra.silent_accepted_answers)) extra.silent_accepted_answers = extra.silent_accepted_answers.filter(a => !/\d/.test(String(a)));
         extra.translation = `Số ${num}`;
         ex.exercise_type = 'sap_xep';
         ex.extra_data = JSON.stringify(extra);

@@ -662,7 +662,7 @@ def seed_lesson_1_part_1():
             "Câu 38 [Sắp xếp số tiếng Đức]: Sắp xếp các thành tố sau thành cách viết đúng của số 21 (viết liền thành một từ): [zwanzig / und / ein]",
             None, "einundzwanzig",
             "Quy tắc số đếm tiếng Đức từ 21-99 (Hàng đơn vị + `und` + Hàng chục): Đơn vị đọc trước, nối bằng liên từ `und`, rồi đến hàng chục viết liền một từ: `ein` + `und` + `zwanzig` = `einundzwanzig`.", 25,
-            json.dumps({"audio_text": "einundzwanzig", "translation": "Số hai mươi mốt (21)"}, ensure_ascii=False)
+            json.dumps({"audio_text": "einundzwanzig", "translation": "Số hai mươi mốt (21)", "strict_word_number": True}, ensure_ascii=False)
         ),
 
         # =========================================================================
@@ -708,13 +708,13 @@ def seed_lesson_1_part_1():
             lesson_id, "viet",
             "Câu 43 [Viết số 11–19 (Random)]: Hãy viết số 16 bằng chữ tiếng Đức:",
             None, "sechzehn", "Số 16 lược bỏ chữ `s` ở `sechs` -> `sechzehn`.", 25,
-            json.dumps({"dynamic_number": True, "dynamic_mode": "num_to_de", "min": 11, "max": 19})
+            json.dumps({"dynamic_number": True, "dynamic_mode": "num_to_de", "min": 11, "max": 19, "strict_word_number": True})
         ),
         (
             lesson_id, "viet",
             "Câu 44 [Viết số tròn chục (Random)]: Hãy viết số 30 bằng chữ tiếng Đức:",
             None, "dreißig", "Số 30 viết với chữ `ß` -> `dreißig`.", 25,
-            json.dumps({"dynamic_number": True, "dynamic_mode": "tens_to_de"})
+            json.dumps({"dynamic_number": True, "dynamic_mode": "tens_to_de", "strict_word_number": True})
         ),
         (
             lesson_id, "viet",
@@ -735,25 +735,25 @@ def seed_lesson_1_part_1():
             lesson_id, "viet",
             "Câu 46 [Viết cặp 2 số (Random)]: Hãy viết số 83 và số 92 bằng chữ tiếng Đức (cách nhau bởi dấu phẩy):",
             None, "dreiundachtzig, zweiundneunzig", "83 = `dreiundachtzig`; 92 = `zweiundneunzig`.", 30,
-            json.dumps({"dynamic_number": True, "dynamic_mode": "pair_num_to_de", "min": 21, "max": 99})
+            json.dumps({"dynamic_number": True, "dynamic_mode": "pair_num_to_de", "min": 21, "max": 99, "strict_word_number": True})
         ),
         (
             lesson_id, "viet",
             "Câu 47 [Viết số 3 chữ số (Random)]: Hãy viết số 677 bằng chữ tiếng Đức (viết liền không dấu cách):",
             None, "sechshundertsiebenundsiebzig", "600 (`sechshundert`) + 77 (`siebenundsiebzig`) = `sechshundertsiebenundsiebzig`.", 30,
-            json.dumps({"dynamic_number": True, "dynamic_mode": "num_to_de", "min": 101, "max": 999})
+            json.dumps({"dynamic_number": True, "dynamic_mode": "num_to_de", "min": 101, "max": 999, "strict_word_number": True})
         ),
         (
             lesson_id, "viet",
             "Câu 48 [Viết số 3 chữ số đặc biệt (Random)]: Hãy viết số 912 bằng chữ tiếng Đức (viết liền không dấu cách):",
             None, "neunhundertzwölf", "900 (`neunhundert`) + 12 (`zwölf`) = `neunhundertzwölf`.", 30,
-            json.dumps({"dynamic_number": True, "dynamic_mode": "special_3digit_to_de"})
+            json.dumps({"dynamic_number": True, "dynamic_mode": "special_3digit_to_de", "strict_word_number": True})
         ),
         (
             lesson_id, "viet",
             "Câu 49 [Viết số 4 chữ số (Random)]: Hãy viết số 2546 bằng chữ tiếng Đức (viết liền không dấu cách):",
             None, "zweitausendfünfhundertsechsundvierzig", "2000 (`zweitausend`) + 500 (`fünfhundert`) + 46 (`sechsundvierzig`) = `zweitausendfünfhundertsechsundvierzig`.", 35,
-            json.dumps({"dynamic_number": True, "dynamic_mode": "num_to_de", "min": 1001, "max": 9999})
+            json.dumps({"dynamic_number": True, "dynamic_mode": "num_to_de", "min": 1001, "max": 9999, "strict_word_number": True})
         ),
         (
             lesson_id, "viet",

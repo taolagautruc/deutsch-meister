@@ -137,6 +137,40 @@ def ensure_db_initialized():
                 if cursor.fetchone()["cnt"] > 0:
                     from lessons.a1.seed_a1_b1_p1 import seed_lesson_1_part_1
                     seed_lesson_1_part_1()
+                else:
+                    cursor.execute(
+                        """
+                        SELECT id, extra_data FROM exercises
+                        WHERE lesson_id = 14 AND (
+                            question LIKE 'Câu 38 %'
+                            OR question LIKE 'Câu 43 %'
+                            OR question LIKE 'Câu 44 %'
+                            OR question LIKE 'Câu 46 %'
+                            OR question LIKE 'Câu 47 %'
+                            OR question LIKE 'Câu 48 %'
+                            OR question LIKE 'Câu 49 %'
+                        );
+                        """
+                    )
+                    b1_word_num_rows = cursor.fetchall()
+                    updated_b1_word_num = False
+                    for wn_row in b1_word_num_rows:
+                        try:
+                            wn_extra = json.loads(wn_row["extra_data"]) if wn_row["extra_data"] else {}
+                        except Exception:
+                            wn_extra = {}
+                        if not wn_extra.get("strict_word_number"):
+                            wn_extra["strict_word_number"] = True
+                            for acc_k in ("accepted_answers", "silent_accepted_answers"):
+                                if isinstance(wn_extra.get(acc_k), list):
+                                    wn_extra[acc_k] = [a for a in wn_extra[acc_k] if not re.search(r"\d", str(a))]
+                            cursor.execute(
+                                "UPDATE exercises SET extra_data = ? WHERE id = ?;",
+                                (json.dumps(wn_extra, ensure_ascii=False), wn_row["id"]),
+                            )
+                            updated_b1_word_num = True
+                    if updated_b1_word_num:
+                        conn.commit()
             
         cursor.execute("SELECT COUNT(*) as cnt FROM lessons WHERE title LIKE 'Bài 1 (P2)%';")
         has_b1_p2 = cursor.fetchone()["cnt"] > 0

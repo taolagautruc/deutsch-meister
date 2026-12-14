@@ -381,7 +381,7 @@
     <!-- JAVASCRIPT XỬ LÝ TƯƠNG TÁC, PHÁT ÂM & KẾT NỐI API PYTHON   -->
     <!-- ========================================================= -->
     <script src="/static/js/audio_tts.js?v=20261208_v6"></script>
-    <script src="/static/js/number_trainer.js?v=20261214_v1"></script>
+    <script src="/static/js/number_trainer.js?v=20261214_v2"></script>
     <script src="/static/js/city_map_svg.js?v=20261116_v4"></script>
     <script src="/static/js/perfekt_svg.js?v=20261116_v4"></script>
     <script src="/static/js/essen_svg.js?v=20261116_v4"></script>
@@ -2020,7 +2020,15 @@
                         // Nếu là câu sinh số động (dynamic), giữ lại câu sinh số (trừ phiên cũ Bài 1–3 chưa có highlight backtick)
                         const isStaleDynamicB1To3 = [14, 15, 16, 17].includes(Number(lId)) && (!savedEx.explanation || !savedEx.explanation.includes('`'));
                         if (savedEx._isDynamicallyRandomized && !isStaleDynamicB1To3) {
-                            return { ...freshEx, ...savedEx };
+                            const restoredDyn = { ...freshEx, ...savedEx };
+                            try {
+                                const rExtra = typeof restoredDyn.extra_data === 'string' ? JSON.parse(restoredDyn.extra_data) : (restoredDyn.extra_data || {});
+                                if (['num_to_de', 'tens_to_de', 'special_3digit_to_de', 'pair_num_to_de', 'speak_num', 'arrange_num'].includes(rExtra.dynamic_mode)) {
+                                    rExtra.strict_word_number = true;
+                                    restoredDyn.extra_data = JSON.stringify(rExtra);
+                                }
+                            } catch (e) {}
+                            return restoredDyn;
                         }
                         // Luôn lấy đề bài, đáp án đúng, giải thích, dữ liệu bổ sung mới nhất từ database
                         const merged = { ...freshEx };
@@ -5186,7 +5194,21 @@
                 ex._selectedOptIndex = chosenIdx;
                 ex._isUserCorrect = isCorrect;
             } else {
-                if (isMultiSlot) {
+                const isWordsOnlyNumber = Boolean(
+                    (extra && (
+                        extra.strict_word_number ||
+                        extra.strictWordNumber ||
+                        extra.words_only_number ||
+                        extra.disableNumberNormalization ||
+                        ['num_to_de', 'tens_to_de', 'special_3digit_to_de', 'pair_num_to_de', 'speak_num', 'arrange_num'].includes(extra.dynamic_mode)
+                    )) ||
+                    (ex && ex.question && /\[(?:Sắp xếp số tiếng Đức|Viết số\b|Viết cặp 2 số)/i.test(ex.question))
+                );
+
+                if (isWordsOnlyNumber && /\d/.test(String(userAnswer || ''))) {
+                    isCorrect = false;
+                    ex._vdHint = 'Đề bài yêu cầu viết số bằng chữ tiếng Đức (không dùng chữ số 0–9).';
+                } else if (isMultiSlot) {
                     const isLesson8 = Boolean(
                         (ex && ex.lesson_id)
                             ? (ex.lesson_id === 22)
@@ -5218,13 +5240,22 @@
                         }
                     } else {
                         // Khôi phục nguyên bản 100% như cũ cho Bài 5, Bài 6 và tất cả các bài khác:
-                        const candidates = [ex.correct_answer];
+                        const rawCandidates = [ex.correct_answer];
                         if (extra && Array.isArray(extra.accepted_answers)) {
-                            candidates.push(...extra.accepted_answers);
+                            rawCandidates.push(...extra.accepted_answers);
                         }
                         if (extra && Array.isArray(extra.silent_accepted_answers)) {
-                            candidates.push(...extra.silent_accepted_answers);
+                            rawCandidates.push(...extra.silent_accepted_answers);
                         }
+                        const candidates = isWordsOnlyNumber
+                            ? rawCandidates.filter(c => c && !/\d/.test(String(c)))
+                            : rawCandidates;
+                        const multiEquivOpts = {
+                            isMultiSlot: false,
+                            strictWordNumber: isWordsOnlyNumber,
+                            dynamic_mode: extra ? extra.dynamic_mode : null,
+                            question: ex ? ex.question : ''
+                        };
                         const rawUser = String(userAnswer || '').trim();
                         let uParts = [];
                         if (rawUser.includes('/')) {
@@ -5257,7 +5288,7 @@
                             isCorrect = expandedCandidates.some(cand => {
                                 if (!cand) return false;
                                 // 1. Kiểm tra khớp toàn chuỗi trước (nếu người dùng gõ trực tiếp tương đương)
-                                if (!isLesson4Multi && typeof checkGermanAnswerEquivalence === 'function' && checkGermanAnswerEquivalence(rawUser, cand, { isMultiSlot: false })) {
+                                if (!isLesson4Multi && typeof checkGermanAnswerEquivalence === 'function' && checkGermanAnswerEquivalence(rawUser, cand, multiEquivOpts)) {
                                     return true;
                                 }
                                 // 2. Tách từng slot của đáp án mẫu
@@ -5276,7 +5307,7 @@
                                             return b4CheckStrictGerman(u, cParts[idx]);
                                         }
                                         return (typeof checkGermanAnswerEquivalence === 'function')
-                                            ? checkGermanAnswerEquivalence(u, cParts[idx], { isMultiSlot: false })
+                                            ? checkGermanAnswerEquivalence(u, cParts[idx], multiEquivOpts)
                                             : normalizeAnswer(u) === normalizeAnswer(cParts[idx]);
                                     });
                                     if (allMatch) return true;
@@ -5288,10 +5319,10 @@
                                         const w1 = cParts[i];
                                         const w2 = cParts[i + 1];
                                         const m1 = (typeof checkGermanAnswerEquivalence === 'function')
-                                            ? checkGermanAnswerEquivalence(uParts[0], w1, { isMultiSlot: false })
+                                            ? checkGermanAnswerEquivalence(uParts[0], w1, multiEquivOpts)
                                             : normalizeAnswer(uParts[0]) === normalizeAnswer(w1);
                                         const m2 = (typeof checkGermanAnswerEquivalence === 'function')
-                                            ? checkGermanAnswerEquivalence(uParts[1], w2, { isMultiSlot: false })
+                                            ? checkGermanAnswerEquivalence(uParts[1], w2, multiEquivOpts)
                                             : normalizeAnswer(uParts[1]) === normalizeAnswer(w2);
                                         if (m1 && m2) return true;
                                     }
@@ -5299,10 +5330,10 @@
                                         const pTokens = cParts[i].split(/\s+/).filter(Boolean);
                                         if (pTokens.length === 2) {
                                             const m1 = (typeof checkGermanAnswerEquivalence === 'function')
-                                                ? checkGermanAnswerEquivalence(uParts[0], pTokens[0], { isMultiSlot: false })
+                                                ? checkGermanAnswerEquivalence(uParts[0], pTokens[0], multiEquivOpts)
                                                 : normalizeAnswer(uParts[0]) === normalizeAnswer(pTokens[0]);
                                             const m2 = (typeof checkGermanAnswerEquivalence === 'function')
-                                                ? checkGermanAnswerEquivalence(uParts[1], pTokens[1], { isMultiSlot: false })
+                                                ? checkGermanAnswerEquivalence(uParts[1], pTokens[1], multiEquivOpts)
                                                 : normalizeAnswer(uParts[1]) === normalizeAnswer(pTokens[1]);
                                             if (m1 && m2) return true;
                                         }
@@ -5429,13 +5460,16 @@
                     } else if (l3DVMatch && typeof evaluateLesson3DVTranslation === 'function' && evaluateLesson3DVTranslation(userAnswer, parseInt(l3DVMatch[1], 10))) {
                         isCorrect = true;
                     } else {
-                        const candidates = [ex.correct_answer];
+                        const rawCandidates = [ex.correct_answer];
                         if (extra && Array.isArray(extra.accepted_answers)) {
-                            candidates.push(...extra.accepted_answers);
+                            rawCandidates.push(...extra.accepted_answers);
                         }
                         if (extra && Array.isArray(extra.silent_accepted_answers)) {
-                            candidates.push(...extra.silent_accepted_answers);
+                            rawCandidates.push(...extra.silent_accepted_answers);
                         }
+                        const candidates = isWordsOnlyNumber
+                            ? rawCandidates.filter(c => c && !/\d/.test(String(c)))
+                            : rawCandidates;
                         // Tách các phương án độc lập nếu ngăn cách bởi /, ||, \n, hoặc
                         const expandedCandidates = [];
                         candidates.forEach(cand => {
@@ -5548,6 +5582,8 @@
                             return (typeof checkGermanAnswerEquivalence === 'function')
                                 ? checkGermanAnswerEquivalence(userAnswer, cand, {
                                     isMultiSlot: false,
+                                    strictWordNumber: isWordsOnlyNumber,
+                                    dynamic_mode: extra ? extra.dynamic_mode : null,
                                     question: ex.question,
                                     lesson_id: (ex && ex.lesson_id) ? ex.lesson_id : (currentLesson ? currentLesson.id : null),
                                     lesson_title: currentLesson ? currentLesson.title : '',

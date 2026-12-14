@@ -17,7 +17,7 @@
     "lessons/a1/seed_a1_b16.py": "825761f50059000f20a37a7d7c59d9c2350f9408a1b4509b08d9355bb1371222",
     "lessons/a1/seed_a1_b17.py": "112774fabe4f6da52cca19bba5e5e12282fef9306e6564b950961e29238bf372",
     "lessons/a1/seed_a1_b18.py": "9e0a3f365853686fea7713c2250699d2dfed497bf7119e349be0b03539054ab9",
-    "lessons/a1/seed_a1_b1_p1.py": "f7a496ed188de7901f56a5462de6b398a9534eff405a398b9a4a5c430d42a1e5",
+    "lessons/a1/seed_a1_b1_p1.py": "4cd1473afda6732247f0149e4c01d009a8d3c7731886e7d33c1fe0293e39780e",
     "lessons/a1/seed_a1_b1_p2.py": "d884088b3125cc801570a16da377aa82bc88966b561c9c74b55530ecdded1b7b",
     "lessons/a1/seed_a1_b2.py": "28531cb53693f1b51942eb78680444880e99804b8a3f4d2c7a0ec937192afa37",
     "lessons/a1/seed_a1_b3.py": "47ba747d55465c692eea196ed89d064acac9f88b2579107a80e85fa5f1f7c0dd",
@@ -34,7 +34,7 @@
     "static/js/gesundheit_svg.js": "f2cff8cc3a694184c099ccf892392b95bdc57f3e109dd0cee567ed2e8c3c8d95",
     "static/js/kleidung_svg.js": "2cf76144cd9b1f3fbbbc1c5c0eb6765e5f6572df214a14f16b0f62a753bad009",
     "static/js/lexikon_db.js": "82641c16c1f9faf4cfa764985c54e679a6d35fdd19126d249bca6644eec88208",
-    "static/js/number_trainer.js": "8c41cb83681f80f8dad891f1f6813f22c65617a50fb341665a8f8ed18443db8a",
+    "static/js/number_trainer.js": "dd8ca73df67811acf2cb499b89bbf8823a719f8bff34432b6eabda851343083b",
     "static/js/on_tap_a1_b13_svg.js": "c00f480b4bb5aa5c68127283a6194ed7094d03bf82184124adc9b35ab5626f90",
     "static/js/on_tap_a1_b15_svg.js": "643a285a5c7b888a767eb146b2d39b55acf9fef307ebea3941c71bf9a11f61a7",
     "static/js/on_tap_a1_b16_svg.js": "e911daf2744388c6c8923a4e444bb03d3c306db7dd3e28d8a73b2c6ad30fd9c3",
@@ -50,6 +50,6 @@
   "db_levels_sha256": "eb275c50300683e91f5eaf456324bda351818e5fa52b085475a13246ff733a6e",
   "db_all_lessons_sha256": "c21d4631e86decc63f1eb95556afd666a97431a64cfd88f822529e4a2740630f",
   "db_all_vocabularies_sha256": "66af407fe3d345f76dd842208966042f28018a58c12457a7c2ace9909a787afc",
-  "db_other_exercises_sha256": "572252707510c0fc99822215bb9fe9d5604688b6fd48d17a0febd0cb9ba3e5bf",
+  "db_other_exercises_sha256": "17484fce814b9ffa98ec642f2e1dc4645ec15fbed293f17fb2f5d4e7d208739e",
   "db_b5_to_b18_exercises_sha256": "065d77568de71eff2a6f78b306c650218ee2e0da869939d72302a72b97a0abb0"
 }
