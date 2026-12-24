@@ -395,8 +395,11 @@ def ensure_db_initialized():
             cursor.execute("SELECT COUNT(*) as cnt FROM exercises WHERE lesson_id = ?;", (b4_id,))
             if cursor.fetchone()["cnt"] != 125:
                 need_reseed_b4 = True
-            cursor.execute("SELECT id FROM exercises WHERE lesson_id = ? AND (question LIKE '%trước danh từ giống%' OR question LIKE '%(der Schlüssel)%' OR question LIKE '%„%' OR question LIKE '%“%' OR explanation LIKE '%`ein →`%' OR explanation LIKE '%**ein**%') LIMIT 1;", (b4_id,))
+            cursor.execute("SELECT id FROM exercises WHERE lesson_id = ? AND (question LIKE '%trước danh từ giống%' OR question LIKE '%(der Schlüssel)%' OR question LIKE '%„%' OR question LIKE '%“%' OR explanation LIKE '%`ein →`%' OR explanation LIKE '%**ein**%' OR question LIKE '%Bẫy giữ `e` (`euer`)%' OR (exercise_type = 'phan_loai_cach' AND question LIKE '%a) **%')) LIMIT 1;", (b4_id,))
             if cursor.fetchone():
+                need_reseed_b4 = True
+            cursor.execute("SELECT COUNT(*) as cnt FROM exercises WHERE lesson_id = ? AND question LIKE 'Câu 28:%' AND extra_data NOT LIKE '%strict_case%';", (b4_id,))
+            if cursor.fetchone()["cnt"] > 0:
                 need_reseed_b4 = True
             cursor.execute("SELECT COUNT(*) as cnt FROM vocabularies WHERE lesson_id = ? AND german_word = 'Stock' AND vietnamese_meaning LIKE '%die Stockwerke%';", (b4_id,))
             if cursor.fetchone()["cnt"] == 0:

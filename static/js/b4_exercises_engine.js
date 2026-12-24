@@ -194,31 +194,70 @@
 
     // -------------------------------------------------------------------------
     // CHẤM DỊCH ĐỨC → VIỆT LINH HOẠT CHO BÀI 4 (Câu 35–40 & Câu 75–82)
+    // Dùng lookaround Unicode (?\p{L}\p{N}) thay vì \b để khớp chính xác tiếng Việt có dấu!
     // -------------------------------------------------------------------------
+    function replaceViPhrase(text, pattern, replacement) {
+        const re = new RegExp(`(?<![\\p{L}\\p{N}])(?:${pattern})(?![\\p{L}\\p{N}])`, "giu");
+        return text.replace(re, replacement);
+    }
+
+    function normalizeViIY(str) {
+        // Chuẩn hóa tương đương i/y trong các âm tiết tiếng Việt phổ biến (lí↔lý, kí↔ký, mĩ↔mỹ, kĩ↔kỹ, tỉ↔tỷ, sĩ↔sỹ, quí↔quý...)
+        const yToI = { "y": "i", "ỳ": "ì", "ý": "í", "ỷ": "ỉ", "ỹ": "ĩ", "ỵ": "ị" };
+        return str.replace(
+            /(?<![\p{L}\p{N}])(k|l|m|h|s|t|qu)([yỳýỷỹỵ])(?![\p{L}\p{N}])/giu,
+            (_, cons, vowel) => cons + (yToI[vowel.toLowerCase()] || vowel)
+        );
+    }
+
     function normViB4(str) {
         let s = String(str || "").normalize("NFC").toLowerCase();
-        s = s.replace(/ga-ra|ga ra|gara|nhà để xe/g, "gara");
-        s = s.replace(/ghế sô-pha|ghế sô pha|sô-pha|sô pha|ghế sofa/g, "sofa");
-        s = s.replace(/[.,!?;:"'„“”‚‘«»()\[\]–—\-/]+/g, " ");
+        s = s.replace(/[.,!?;:"'„“”‚‘«»()\[\]–—/]+/g, " ");
+        // Giữ nguyên ga-ra trước khi xóa dấu gạch nối đơn lẻ
+        s = s.replace(/ga\s*-\s*ra/gi, "gara");
+        s = s.replace(/-/g, " ");
         s = s.replace(/\s+/g, " ").trim();
-        s = s.replace(/\b(chúng mình|chúng ta|tụi mình|nhà mình)\b/g, "chúng tôi");
-        s = s.replace(/\b(mình|tớ)\b/g, "tôi");
-        s = s.replace(/\b(cậu ấy|anh ta|ông ấy)\b/g, "anh ấy");
-        s = s.replace(/\b(nhà bếp|căn bếp|bếp)\b/g, "phòng bếp");
-        s = s.replace(/\b(giá sách|tủ sách|kệ để sách)\b/g, "kệ sách");
-        s = s.replace(/\b(hiên nhà)\b/g, "sân hiên");
-        s = s.replace(/\b(cái thảm|chiếc thảm|thảm)\b/g, "tấm thảm");
-        s = s.replace(/\b(nội thất|đồ đạc trong nhà|đồ đạc)\b/g, "đồ nội thất");
-        s = s.replace(/\b(kiểu cũ|cũ kỹ|cổ lỗ)\b/g, "lỗi thời");
-        s = s.replace(/\b(giá hợp lý|hợp lý|phải chăng|giá rẻ|rẻ|vừa túi tiền)\b/g, "giá phải chăng");
-        s = s.replace(/\b(rộng lớn|to lớn|rộng|to|lớn)\b/g, "rộng");
-        s = s.replace(/\b(nhỏ nhắn|bé|hẹp)\b/g, "nhỏ");
-        s = s.replace(/\b(ồn|ầm ĩ)\b/g, "ồn ào");
-        s = s.replace(/\b(sáng sủa)\b/g, "sáng");
-        s = s.replace(/\b(tối tăm)\b/g, "tối");
-        s = s.replace(/\b(thoải mái)\b/g, "ấm cúng");
-        s = s.replace(/\b(lầu một|lầu 1|tầng hai|tầng 2)\b/g, "lầu 1");
-        s = s.replace(/\b(thì|là|một chiếc|một cái|một cây|một tấm|một khu|một căn|một ngôi|chiếc|cái|cây|căn|ngôi|đó|ấy|này)\b/g, " ");
+
+        // Chuẩn hóa i/y (lí↔lý, kí↔ký, mĩ↔mỹ...)
+        s = normalizeViIY(s);
+
+        // Cụm từ ghép (thực hiện TRƯỚC khi chuẩn hóa từ đơn như "nhà")
+        s = replaceViPhrase(s, "nhà để xe|ga ra|gara", "gara");
+        s = replaceViPhrase(s, "nhà vệ sinh|phòng vệ sinh|toilet", "nhà vệ sinh");
+        s = replaceViPhrase(s, "nhà bếp|phòng bếp|căn bếp|bếp", "phòng bếp");
+        s = replaceViPhrase(s, "ghế sô pha|sô pha|ghế sofa|sofa", "sofa");
+        s = replaceViPhrase(s, "giá sách|tủ sách|kệ để sách|kệ sách", "kệ sách");
+        s = replaceViPhrase(s, "sân hiên|hiên nhà|hiên", "sân hiên");
+        s = replaceViPhrase(s, "cái thảm|chiếc thảm|tấm thảm|thảm", "tấm thảm");
+        s = replaceViPhrase(s, "đồ nội thất|đồ đạc trong nhà|đồ đạc|nội thất", "đồ nội thất");
+
+        // Đại từ
+        s = replaceViPhrase(s, "chúng mình|chúng ta|tụi mình|nhà mình", "chúng tôi");
+        s = replaceViPhrase(s, "mình|tớ", "tôi");
+        s = replaceViPhrase(s, "cậu ấy|anh ta|ông ấy", "anh ấy");
+
+        // Động từ, giới từ & cụm giá cả / tính từ đồng nghĩa (giữ chặt phòng khách, lầu 1/tầng 2, lỗi thời/kiểu cũ)
+        s = replaceViPhrase(s, "kiểu cũ|cũ kỹ|cổ lỗ|lỗi thời", "lỗi thời");
+        s = replaceViPhrase(s, "có giá cả phải chăng|có giá phải chăng|có giá hợp lí|có giá rẻ|giá cả phải chăng|giá phải chăng|giá hợp lí|hợp lí|phải chăng|giá rẻ|vừa túi tiền|rẻ", "giá phải chăng");
+        s = replaceViPhrase(s, "đắt đỏ|đắt|mắc", "đắt");
+        s = replaceViPhrase(s, "rộng lớn|to lớn|rộng|to|lớn", "rộng");
+        s = replaceViPhrase(s, "nhỏ nhắn|nhỏ|bé|hẹp", "nhỏ");
+        s = replaceViPhrase(s, "ồn ào|ồn|ầm ĩ", "ồn ào");
+        s = replaceViPhrase(s, "sáng sủa|sáng", "sáng");
+        s = replaceViPhrase(s, "tối tăm|tối", "tối");
+        s = replaceViPhrase(s, "thoải mái|ấm cúng", "ấm cúng");
+        s = replaceViPhrase(s, "lầu một|lầu 1|tầng hai|tầng 2", "lầu 1");
+        s = replaceViPhrase(s, "ăn cơm|dùng bữa|ăn", "ăn");
+        s = replaceViPhrase(s, "ở trong|trong|ở", "ở");
+        s = replaceViPhrase(s, "ở ngoài|ngoài|ở trên|trên", "trên");
+        s = replaceViPhrase(s, "ở phía dưới|phía dưới|bên dưới", "phía dưới");
+        s = replaceViPhrase(s, "ở phía trên|phía trên|bên trên", "phía trên");
+        s = replaceViPhrase(s, "căn nhà|ngôi nhà|nhà", "nhà");
+        s = replaceViPhrase(s, "đường phố|con đường", "con đường");
+        s = replaceViPhrase(s, "một chiếc|một cái|một cây|một tấm|một khu|một căn|một ngôi|một", " ");
+        s = replaceViPhrase(s, "thì|là|chiếc|cái|cây|tấm|khu|căn|ngôi|đó|ấy|này", " ");
+        s = replaceViPhrase(s, "ở sân hiên|trên sân hiên", "trên sân hiên");
+        s = replaceViPhrase(s, "ở phòng ăn|trong phòng ăn", "ở phòng ăn");
         s = s.replace(/\s+/g, " ").trim();
         return s;
     }
@@ -744,10 +783,29 @@
                 caseName: "Akkusativ", vi: `Chúng tôi mua một ${vi}.`, reason: `Tân ngữ sau \`kaufen\` → \`Akkusativ\`.`
             });
         });
-        const shufClauses = shuffleWith(rng, clauses);
-        for (let ci = 0; ci + 4 <= shufClauses.length && buckets.phan_loai_cach.length < 6; ci += 4) {
-            const quad = shufClauses.slice(ci, ci + 4);
-            const prm = quad.map((q, idx) => `${"abcd"[idx]}) ${q.disp}`).join(" · ");
+        const nomClauses = shuffleWith(rng, clauses.filter(q => q.caseName === "Nominativ"));
+        const akkClauses = shuffleWith(rng, clauses.filter(q => q.caseName === "Akkusativ"));
+        const plcPatterns = shuffleWith(rng, [
+            "NAAN", "AANN", "NNAA", "ANNA",
+            "NNAN", "NANN", "NNNA", "AANA",
+            "ANAA", "AAAN", "NAAA", "ANNN"
+        ]);
+        let nomI = 0;
+        let akkI = 0;
+        for (let pi = 0; pi < plcPatterns.length && buckets.phan_loai_cach.length < 6; pi++) {
+            const pat = plcPatterns[pi];
+            const needN = (pat.match(/N/g) || []).length;
+            const needA = (pat.match(/A/g) || []).length;
+            if (nomI + needN > nomClauses.length || akkI + needA > akkClauses.length) continue;
+            const quad = [];
+            for (let j = 0; j < 4; j++) {
+                if (pat[j] === "N") {
+                    quad.push(nomClauses[nomI++]);
+                } else {
+                    quad.push(akkClauses[akkI++]);
+                }
+            }
+            const prm = "Phân loại Nominativ / Akkusativ cho 4 cụm từ được gạch chân:";
             const ans = quad.map(q => q.caseName).join(", ");
             const ansPills = quad.map(q => `\`${q.caseName}\``).join(", ");
             pushQ("phan_loai_cach", prm, null, ans,

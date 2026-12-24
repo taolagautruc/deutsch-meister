@@ -393,7 +393,7 @@
     <script src="/static/js/on_tap_a1_b16_svg.js?v=20261203_v1"></script>
     <script src="/static/js/on_tap_a1_b17_svg.js?v=20261204_v1"></script>
     <script src="/static/js/on_tap_a1_b18_svg.js?v=20261206_v1"></script>
-    <script src="/static/js/b4_exercises_engine.js?v=20261214_v1"></script>
+    <script src="/static/js/b4_exercises_engine.js?v=20261224_v1"></script>
     <script src="/static/js/verbs_db.js?v=20261116_v4"></script>
     <script src="/static/js/lexikon_db.js?v=20261116_v4"></script>
     <script src="/static/js/arena_engine.js?v=20261208_v1"></script>
@@ -1897,9 +1897,15 @@
                     return /[„“”]/.test(txt);
                 });
                 const hasOldHighlightB4 = savedArrB4.some(ex =>
-                    ex && ex.explanation && (
-                        / →`/.test(ex.explanation) ||
-                        /\*\*(?:ein|einen|den|die|keinen|keine|kein|zu|Richtig|Falsch|Nominativ|Akkusativ)\*\*/.test(ex.explanation)
+                    ex && (
+                        (ex.explanation && (
+                            / →`/.test(ex.explanation) ||
+                            /\*\*(?:ein|einen|den|die|keinen|keine|kein|zu|Richtig|Falsch|Nominativ|Akkusativ)\*\*/.test(ex.explanation)
+                        )) ||
+                        (ex.question && (
+                            /Bẫy giữ `e` \(`euer`\)/.test(ex.question) ||
+                            (ex.exercise_type === 'phan_loai_cach' && /a\)\s*\*\*/.test(ex.question))
+                        ))
                     )
                 );
                 if (savedArrB4.length !== 125 || savedTypesB4.size < 16 || !savedTypesB4.has('viet_lai_cau') || !savedTypesB4.has('phan_loai_cach') || hasGermanQuotesB4 || hasOldHighlightB4) {
@@ -3141,7 +3147,7 @@
                     const headerCaseText = isThreeCase
                         ? '🏷️ Xác định cụm in đậm/gạch chân trong 4 câu dưới đây là Nominativ, Akkusativ hay Dativ:'
                         : (isNomAkk
-                            ? '🏷️ Xác định cụm từ được in đậm trong 4 câu dưới đây là Nominativ hay Akkusativ:'
+                            ? '🏷️ Xác định cụm từ được gạch chân trong 4 câu dưới đây là Nominativ hay Akkusativ:'
                             : '🏷️ Xác định từ được gạch chân trong 4 câu dưới đây là Akkusativ hay Dativ:');
                     extraHtml += `
                         <div class="my-3 p-4 rounded-2xl bg-indigo-50/80 border border-indigo-200 space-y-3">
@@ -3616,7 +3622,15 @@
                                <span>${multiSlotGuideText}</span>
                            </div>`
                         : '';
+                    const isB4InlineGermanKb = Boolean(isLesson4 && !isDeToVi && ['dien_khuyet', 'dich_nghia_vd', 'dien_tao_cau', 'dich_cau_vd', 'sap_xep_cau', 'tim_loi_sai', 'nghe_dien', 'viet_lai_cau'].includes(ex.exercise_type));
+                    const b4InlineKbHtml = isB4InlineGermanKb
+                        ? `<div class="flex flex-wrap items-center gap-1 mt-2" data-b4-inline-kb="${i}">
+                               <span class="text-[11px] font-semibold text-slate-500 mr-1">Phím Đức:</span>
+                               ${['Ä', 'Ö', 'Ü', 'ä', 'ö', 'ü', 'ß'].map(ch => `<button type="button" onmousedown="event.preventDefault()" onclick="insertGermanCharFor(${i}, '${ch}')" class="px-2 py-0.5 bg-white hover:bg-indigo-50 rounded-md text-slate-800 font-bold text-xs shadow-2xs border border-slate-200 hover:border-indigo-300 cursor-pointer transition">${ch}</button>`).join('')}
+                           </div>`
+                        : '';
                     inputHtml = isDictation13Input ? `
+                        ${b4InlineKbHtml}
                         <div class="flex flex-col sm:flex-row gap-2.5 mt-3">
                             <input id="ex-input-${i}" value="${cleanAns.replace(/"/g, '&quot;')}" oninput="handleExerciseInputChange(${i})" onfocus="handleExerciseInputFocus(${i})" onkeydown="handleExerciseInputKeydown(event, ${i})" type="text" placeholder="${placeholderText}" class="w-full flex-1 px-4 py-3 rounded-xl ${isDone ? 'bg-emerald-50/40 border-2 border-emerald-400 font-bold text-emerald-950' : 'bg-white border-2 border-indigo-200'} text-sm sm:text-base focus:outline-none focus:border-indigo-500 shadow-xs" spellcheck="false" autocorrect="off" autocapitalize="off" autocomplete="off">
                             <button id="ex-btn-${i}" onclick="checkExerciseAnswer(${i}, document.getElementById('ex-input-${i}').value)" class="px-6 py-3 rounded-xl ${isDone ? 'bg-emerald-600 hover:bg-emerald-700' : 'bg-indigo-600 hover:bg-indigo-500'} cursor-pointer text-white font-bold text-sm shadow-sm transition shrink-0">
@@ -3625,6 +3639,7 @@
                         </div>
                     ` : `
                         ${multiSlotHintHtml}
+                        ${b4InlineKbHtml}
                         <div class="flex gap-2 mt-2">
                             <input id="ex-input-${i}" value="${cleanAns.replace(/"/g, '&quot;')}" oninput="handleExerciseInputChange(${i})" onfocus="handleExerciseInputFocus(${i})" onkeydown="handleExerciseInputKeydown(event, ${i})" type="text" placeholder="${placeholderText}" class="flex-1 px-4 py-2.5 rounded-xl ${isDone ? 'bg-emerald-50/40 border-2 border-emerald-400 font-bold text-emerald-950' : 'bg-white border border-slate-200'} text-sm focus:outline-none focus:border-indigo-500" spellcheck="false" autocorrect="off" autocapitalize="off" autocomplete="off">
                             <button id="ex-btn-${i}" onclick="checkExerciseAnswer(${i}, document.getElementById('ex-input-${i}').value)" class="px-5 py-2.5 rounded-xl ${isDone ? 'bg-emerald-600 hover:bg-emerald-700' : 'bg-indigo-600 hover:bg-indigo-500'} cursor-pointer text-white font-bold text-sm shadow-sm transition shrink-0">
@@ -4864,6 +4879,22 @@
                 input.value += ch;
                 input.focus();
             }
+        }
+
+        function insertGermanCharFor(index, ch) {
+            const targetId = `ex-input-${index}`;
+            activeInputId = targetId;
+            const input = document.getElementById(targetId);
+            if (!input) return;
+            const start = (typeof input.selectionStart === 'number') ? input.selectionStart : input.value.length;
+            const end = (typeof input.selectionEnd === 'number') ? input.selectionEnd : input.value.length;
+            input.value = input.value.slice(0, start) + ch + input.value.slice(end);
+            const nextPos = start + ch.length;
+            if (typeof input.setSelectionRange === 'function') {
+                input.setSelectionRange(nextPos, nextPos);
+            }
+            input.focus();
+            if (typeof handleExerciseInputChange === 'function') handleExerciseInputChange(index);
         }
 
         async function checkExerciseAnswer(index, userAnswer, selectedOptIndex = null) {
@@ -6328,7 +6359,16 @@
                         } else {
                             let altAnswersHtml = '';
                             if (extra && Array.isArray(extra.accepted_answers) && extra.accepted_answers.length > 0) {
-                                const alts = extra.accepted_answers.filter(a => a && normalizeAnswer(a) !== normalizeAnswer(displayAns) && normalizeAnswer(a) !== normalizeAnswer(ex.correct_answer));
+                                const shownNorms = new Set();
+                                [displayAns, ex.correct_answer].forEach(src => {
+                                    if (!src) return;
+                                    shownNorms.add(normalizeAnswer(src));
+                                    String(src).split(/\s*\/\s*|\s*\|\|\s*/).forEach(part => {
+                                        const trimmed = part.trim();
+                                        if (trimmed) shownNorms.add(normalizeAnswer(trimmed));
+                                    });
+                                });
+                                const alts = extra.accepted_answers.filter(a => a && !shownNorms.has(normalizeAnswer(a)));
                                 const uniqueAlts = [];
                                 alts.forEach(a => {
                                     if (!uniqueAlts.some(u => normalizeAnswer(u) === normalizeAnswer(a)) && uniqueAlts.length < 3) {
@@ -6336,9 +6376,12 @@
                                     }
                                 });
                                 if (uniqueAlts.length > 0) {
+                                    const altLabel = (isDeToVi || isViToDe)
+                                        ? 'Các cách dịch khác cũng được chấp nhận:'
+                                        : 'Các đáp án hợp lệ khác:';
                                     altAnswersHtml = `
                                         <div class="text-xs text-rose-800 pt-1">
-                                            <span class="font-bold">Các cách dịch khác cũng được chấp nhận:</span>
+                                            <span class="font-bold">${altLabel}</span>
                                             <ul class="list-disc list-inside mt-0.5 space-y-0.5 text-rose-900">
                                                 ${uniqueAlts.map(u => `<li>${u}</li>`).join('')}
                                             </ul>

@@ -1090,16 +1090,34 @@ def generate_random_125_b4(seed: int = 1, forbidden_pairs: set[tuple[str, str]] 
             "reason_vi": f"Cấu trúc `es gibt` luôn đòi hỏi `Akkusativ`.",
         })
 
-    rng.shuffle(clause_pool)
-    idx_c = 0
-    while len(result_by_type["phan_loai_cach"]) < 6 and idx_c + 4 <= len(clause_pool):
-        quad = clause_pool[idx_c:idx_c + 4]
-        idx_c += 4
-        # Đảm bảo có cả Nominativ và Akkusativ trong 4 mệnh đề
-        cases_in_quad = {q["case"] for q in quad}
-        if len(cases_in_quad) < 2:
+    nom_clauses = [q for q in clause_pool if q["case"] == "Nominativ"]
+    akk_clauses = [q for q in clause_pool if q["case"] == "Akkusativ"]
+    rng.shuffle(nom_clauses)
+    rng.shuffle(akk_clauses)
+    plc_patterns = [
+        "NAAN", "AANN", "NNAA", "ANNA",
+        "NNAN", "NANN", "NNNA", "AANA",
+        "ANAA", "AAAN", "NAAA", "ANNN",
+    ]
+    rng.shuffle(plc_patterns)
+    nom_i = 0
+    akk_i = 0
+    for pat in plc_patterns:
+        if len(result_by_type["phan_loai_cach"]) >= 6:
+            break
+        need_n = pat.count("N")
+        need_a = pat.count("A")
+        if nom_i + need_n > len(nom_clauses) or akk_i + need_a > len(akk_clauses):
             continue
-        prm = " · ".join(f"{'abcd'[j]}) {quad[j]['disp_md']}" for j in range(4))
+        quad = []
+        for ch_p in pat:
+            if ch_p == "N":
+                quad.append(nom_clauses[nom_i])
+                nom_i += 1
+            else:
+                quad.append(akk_clauses[akk_i])
+                akk_i += 1
+        prm = "Phân loại Nominativ / Akkusativ cho 4 cụm từ được gạch chân:"
         ans = ", ".join(q["case"] for q in quad)
         labeled_ans = "; ".join(f"{'abcd'[j]}) {quad[j]['case']}" for j in range(4))
         ans_pills = ", ".join(f"`{q['case']}`" for q in quad)

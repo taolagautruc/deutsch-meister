@@ -856,9 +856,11 @@ def build_b4_exercises_125(lesson_id: int) -> list[tuple]:
          "Frau Schiller, ist das Ihr Arbeitszimmer?"),
     ]
     for qn, prm, ans, tr, exp, spk in dk_specs:
-        add_ex(qn, "dien_khuyet", prm, None, ans, exp, {
-            "translation": tr, "audio_text": spk, "accepted_answers": [ans],
-        })
+        ext_dk = {"translation": tr, "audio_text": spk, "accepted_answers": [ans]}
+        if qn == 28:
+            ext_dk["strict_case"] = True
+            ext_dk["case_note"] = "Ngôi lịch sự Sie bắt buộc viết hoa 'Ihr' (của Ngài/ông/bà); 'ihr' viết thường nghĩa là 'của cô ấy / của họ'."
+        add_ex(qn, "dien_khuyet", prm, None, ans, exp, ext_dk)
 
     # =========================================================================
     # NHÓM 3: DỊCH TỪ: VIỆT → ĐỨC (dich_nghia_vd — Câu 29 -> 34)
@@ -988,7 +990,7 @@ def build_b4_exercises_125(lesson_id: int) -> list[tuple]:
          "Phòng bếp của tôi nhỏ, nhưng nó có một chiếc tủ lạnh.",
          "`die Küche` (giống cái, Nom.) → `Meine`; `der Kühlschrank` (giống đực, Akk.) → `einen`.",
          "Meine Küche ist klein, aber sie hat einen Kühlschrank."),
-        (51, "Bẫy giữ `e` (`euer`) vs. rụng `e` (`euren`) của ngôi `ihr`: \"Maria und Lukas, ist das [1] Haus? Ich finde [2] Garten sehr schön!\"",
+        (51, "Mạo từ sở hữu của ngôi `ihr` (các bạn): \"Maria und Lukas, ist das [1] Haus? Ich finde [2] Garten sehr schön!\"",
          "euer", "euren",
          "Maria và Lukas, đó là nhà của hai bạn à? Mình thấy khu vườn của hai bạn rất đẹp!",
          "`das Haus` không thêm đuôi nên giữ nguyên `euer`; `der Garten` (Akk.) thêm `-en` rụng `e` thành `euren`.",
@@ -1536,60 +1538,60 @@ def build_b4_exercises_125(lesson_id: int) -> list[tuple]:
     # NHÓM 15: PHÂN LOẠI NOMINATIV / AKKUSATIV (phan_loai_cach — Câu 114 -> 119)
     # =========================================================================
     plc_specs = [
-        (114, "a) **Der Garten** ist groß. · b) Ich finde **den Garten** schön. · c) Das ist **ein Balkon**. · d) Oben gibt es **einen Balkon**.",
+        (114, "Phân loại Nominativ / Akkusativ cho 4 cụm từ được gạch chân:",
          [
              ("Der Garten ist groß.", "Der Garten", "Nominativ", "Khu vườn rộng.", "`Der Garten` làm chủ ngữ đứng trước `ist` → `Nominativ`."),
              ("Ich finde den Garten schön.", "den Garten", "Akkusativ", "Tôi thấy khu vườn đẹp.", "`den Garten` là tân ngữ sau `finde` → `Akkusativ`."),
-             ("Das ist ein Balkon.", "ein Balkon", "Nominativ", "Đó là ban công.", "Đứng sau động từ `sein` (`ist`) luôn là `Nominativ`."),
              ("Oben gibt es einen Balkon.", "einen Balkon", "Akkusativ", "Phía trên có ban công.", "Cấu trúc `es gibt` luôn đòi hỏi `Akkusativ`."),
+             ("Das ist ein Balkon.", "ein Balkon", "Nominativ", "Đó là ban công.", "Đứng sau động từ `sein` (`ist`) luôn là `Nominativ`."),
          ],
-         "Khu vườn rộng; Tôi thấy khu vườn đẹp; Đó là ban công; Phía trên có ban công.",
-         "Chủ ngữ và sau `sein` là `Nominativ`; sau `finden` và `es gibt` là `Akkusativ`. (Đáp án: `Nominativ`, `Akkusativ`, `Nominativ`, `Akkusativ`.)"),
-        (115, "a) **Unser Haus** ist alt. · b) Wir haben **ein Haus**. · c) **Die Küche** ist hell. · d) Ich finde **die Küche** zu klein.",
+         "Khu vườn rộng; Tôi thấy khu vườn đẹp; Phía trên có ban công; Đó là ban công.",
+         "Chủ ngữ và sau `sein` là `Nominativ`; sau `finden` và `es gibt` là `Akkusativ`. (Đáp án: `Nominativ`, `Akkusativ`, `Akkusativ`, `Nominativ`.)"),
+        (115, "Phân loại Nominativ / Akkusativ cho 4 cụm từ được gạch chân:",
          [
-             ("Unser Haus ist alt.", "Unser Haus", "Nominativ", "Nhà chúng tôi cũ.", "`Unser Haus` làm chủ ngữ đứng trước `ist` → `Nominativ`."),
              ("Wir haben ein Haus.", "ein Haus", "Akkusativ", "Chúng tôi có một ngôi nhà.", "`ein Haus` là tân ngữ trực tiếp sau `haben` → `Akkusativ`."),
-             ("Die Küche ist hell.", "Die Küche", "Nominativ", "Phòng bếp sáng.", "`Die Küche` làm chủ ngữ của câu → `Nominativ`."),
              ("Ich finde die Küche zu klein.", "die Küche", "Akkusativ", "Tôi thấy phòng bếp quá nhỏ.", "`die Küche` là tân ngữ trực tiếp sau `finde` → `Akkusativ`."),
+             ("Unser Haus ist alt.", "Unser Haus", "Nominativ", "Nhà chúng tôi cũ.", "`Unser Haus` làm chủ ngữ đứng trước `ist` → `Nominativ`."),
+             ("Die Küche ist hell.", "Die Küche", "Nominativ", "Phòng bếp sáng.", "`Die Küche` làm chủ ngữ của câu → `Nominativ`."),
          ],
-         "Nhà chúng tôi cũ; Chúng tôi có một ngôi nhà; Phòng bếp sáng; Tôi thấy phòng bếp quá nhỏ.",
-         "Dù `ein Haus` và `die Küche` không đổi hình thức, đứng sau `haben` / `finden` chúng vẫn là `Akkusativ`. (Đáp án: `Nominativ`, `Akkusativ`, `Nominativ`, `Akkusativ`.)"),
-        (116, "a) **Mein Wohnzimmer** ist modern. · b) Es hat **einen Fernseher**. · c) Das ist **kein Keller**. · d) Die Wohnung hat **keinen Keller**.",
+         "Chúng tôi có một ngôi nhà; Tôi thấy phòng bếp quá nhỏ; Nhà chúng tôi cũ; Phòng bếp sáng.",
+         "Dù `ein Haus` và `die Küche` không đổi hình thức, đứng sau `haben` / `finden` chúng vẫn là `Akkusativ`. (Đáp án: `Akkusativ`, `Akkusativ`, `Nominativ`, `Nominativ`.)"),
+        (116, "Phân loại Nominativ / Akkusativ cho 4 cụm từ được gạch chân:",
          [
              ("Mein Wohnzimmer ist modern.", "Mein Wohnzimmer", "Nominativ", "Phòng khách hiện đại.", "`Mein Wohnzimmer` là chủ ngữ trước `ist` → `Nominativ`."),
-             ("Es hat einen Fernseher.", "einen Fernseher", "Akkusativ", "Nó có tivi.", "`einen Fernseher` đứng sau `hat` → `Akkusativ`."),
              ("Das ist kein Keller.", "kein Keller", "Nominativ", "Đó không phải tầng hầm.", "Vị ngữ danh từ sau `ist` là `Nominativ`."),
+             ("Es hat einen Fernseher.", "einen Fernseher", "Akkusativ", "Nó có tivi.", "`einen Fernseher` đứng sau `hat` → `Akkusativ`."),
              ("Die Wohnung hat keinen Keller.", "keinen Keller", "Akkusativ", "Căn hộ không có tầng hầm.", "`keinen Keller` đứng sau `hat` → `Akkusativ`."),
          ],
-         "Phòng khách hiện đại; Nó có tivi; Đó không phải tầng hầm; Căn hộ không có tầng hầm.",
-         "Sau `ist` là `Nominativ`; sau `hat` là `Akkusativ`. (Đáp án: `Nominativ`, `Akkusativ`, `Nominativ`, `Akkusativ`.)"),
-        (117, "a) **Die Möbel** sind neu. · b) Wir kaufen **einen Schrank**. · c) **Der Flur** ist lang. · d) Das Haus hat **einen Flur**.",
+         "Phòng khách hiện đại; Đó không phải tầng hầm; Nó có tivi; Căn hộ không có tầng hầm.",
+         "Sau `ist` là `Nominativ`; sau `hat` là `Akkusativ`. (Đáp án: `Nominativ`, `Nominativ`, `Akkusativ`, `Akkusativ`.)"),
+        (117, "Phân loại Nominativ / Akkusativ cho 4 cụm từ được gạch chân:",
          [
-             ("Die Möbel sind neu.", "Die Möbel", "Nominativ", "Đồ nội thất mới.", "`Die Möbel` là chủ ngữ trước `sind` → `Nominativ`."),
              ("Wir kaufen einen Schrank.", "einen Schrank", "Akkusativ", "Chúng tôi mua tủ.", "`einen Schrank` là tân ngữ sau `kaufen` → `Akkusativ`."),
+             ("Die Möbel sind neu.", "Die Möbel", "Nominativ", "Đồ nội thất mới.", "`Die Möbel` là chủ ngữ trước `sind` → `Nominativ`."),
              ("Der Flur ist lang.", "Der Flur", "Nominativ", "Hành lang dài.", "`Der Flur` là chủ ngữ trước `ist` → `Nominativ`."),
              ("Das Haus hat einen Flur.", "einen Flur", "Akkusativ", "Ngôi nhà có hành lang.", "`einen Flur` là tân ngữ sau `hat` → `Akkusativ`."),
          ],
-         "Đồ nội thất mới; Chúng tôi mua tủ; Hành lang dài; Ngôi nhà có hành lang.",
-         "`Die Möbel`, `Der Flur` làm chủ ngữ (`Nominativ`); sau `kaufen`, `hat` là `Akkusativ`. (Đáp án: `Nominativ`, `Akkusativ`, `Nominativ`, `Akkusativ`.)"),
-        (118, "a) Ist das **dein Bett**? · b) Ich brauche **ein Bett**. · c) **Seine Wohnung** ist ruhig. · d) Er sucht **eine Wohnung**.",
+         "Chúng tôi mua tủ; Đồ nội thất mới; Hành lang dài; Ngôi nhà có hành lang.",
+         "`Die Möbel`, `Der Flur` làm chủ ngữ (`Nominativ`); sau `kaufen`, `hat` là `Akkusativ`. (Đáp án: `Akkusativ`, `Nominativ`, `Nominativ`, `Akkusativ`.)"),
+        (118, "Phân loại Nominativ / Akkusativ cho 4 cụm từ được gạch chân:",
          [
+             ("Seine Wohnung ist ruhig.", "Seine Wohnung", "Nominativ", "Căn hộ anh ấy yên tĩnh.", "`Seine Wohnung` là chủ ngữ của `ist` → `Nominativ`."),
              ("Ist das dein Bett?", "dein Bett", "Nominativ", "Đó là giường bạn à?", "Bổ ngữ sau `sein` (`Ist das ...`) luôn ở `Nominativ`."),
              ("Ich brauche ein Bett.", "ein Bett", "Akkusativ", "Tôi cần một cái giường.", "`ein Bett` là tân ngữ trực tiếp sau `brauche` → `Akkusativ`."),
-             ("Seine Wohnung ist ruhig.", "Seine Wohnung", "Nominativ", "Căn hộ anh ấy yên tĩnh.", "`Seine Wohnung` là chủ ngữ của `ist` → `Nominativ`."),
-             ("Er sucht eine Wohnung.", "eine Wohnung", "Akkusativ", "Anh ấy tìm căn hộ.", "`eine Wohnung` là tân ngữ trực tiếp sau `sucht` → `Akkusativ`."),
+             ("Das Bett ist gemütlich.", "Das Bett", "Nominativ", "Chiếc giường ấm cúng.", "`Das Bett` là chủ ngữ đứng trước `ist` → `Nominativ`."),
          ],
-         "Đó là giường bạn à?; Tôi cần một cái giường; Căn hộ anh ấy yên tĩnh; Anh ấy tìm căn hộ.",
-         "Sau `ist` và chủ ngữ là `Nominativ`; sau `brauche`, `sucht` là `Akkusativ`. (Đáp án: `Nominativ`, `Akkusativ`, `Nominativ`, `Akkusativ`.)"),
-        (119, "a) Hier gibt es **keine Toiletten**. · b) Sind das **eure Kinder**? · c) Ich finde **euren Garten** schön. · d) **Ihr Spiegel** ist groß.",
+         "Căn hộ anh ấy yên tĩnh; Đó là giường bạn à?; Tôi cần một cái giường; Chiếc giường ấm cúng.",
+         "Sau `ist` và chủ ngữ là `Nominativ`; sau `brauche` là `Akkusativ`. (Đáp án: `Nominativ`, `Nominativ`, `Akkusativ`, `Nominativ`.)"),
+        (119, "Phân loại Nominativ / Akkusativ cho 4 cụm từ được gạch chân:",
          [
              ("Hier gibt es keine Toiletten.", "keine Toiletten", "Akkusativ", "Ở đây không có nhà vệ sinh.", "Sau `gibt es` luôn là `Akkusativ`."),
              ("Sind das eure Kinder?", "eure Kinder", "Nominativ", "Đó là con các bạn à?", "Sau `sein` (`Sind das ...`) luôn là `Nominativ`."),
              ("Ich finde euren Garten schön.", "euren Garten", "Akkusativ", "Tôi thấy vườn các bạn đẹp.", "`euren Garten` là tân ngữ sau `finde` → `Akkusativ`."),
-             ("Ihr Spiegel ist groß.", "Ihr Spiegel", "Nominativ", "Gương của ngài to.", "`Ihr Spiegel` làm chủ ngữ trước `ist` → `Nominativ`."),
+             ("Wir kaufen einen Spiegel.", "einen Spiegel", "Akkusativ", "Chúng tôi mua một chiếc gương.", "`einen Spiegel` là tân ngữ sau `kaufen` → `Akkusativ`."),
          ],
-         "Ở đây không có nhà vệ sinh; Đó là con các bạn à?; Tôi thấy vườn các bạn đẹp; Gương của ngài to.",
-         "Sau `gibt es` và `finde` là `Akkusativ`; sau `sind` và chủ ngữ là `Nominativ`. (Đáp án: `Akkusativ`, `Nominativ`, `Akkusativ`, `Nominativ`.)"),
+         "Ở đây không có nhà vệ sinh; Đó là con các bạn à?; Tôi thấy vườn các bạn đẹp; Chúng tôi mua một chiếc gương.",
+         "Sau `gibt es`, `finde`, `kaufen` là `Akkusativ`; sau `sind` là `Nominativ`. (Đáp án: `Akkusativ`, `Nominativ`, `Akkusativ`, `Akkusativ`.)"),
     ]
     for qn, prm, rows_c, tr, exp in plc_specs:
         ans = ", ".join(r[2] for r in rows_c)

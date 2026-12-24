@@ -101,7 +101,7 @@ def verify_question(ex: dict, ctx: str, errors: list[str]) -> None:
     body_after_num = re.sub(r"^Câu\s+\d+\s*:\s*", "", q).strip()
     if len(body_after_num) < 12:
         errors.append(f"{ctx}: Đề bài quá ngắn hoặc bị trống: {q!r}")
-    if ex_type != "nghe_dien" and body_after_num.endswith(":"):
+    if ex_type not in ("nghe_dien", "phan_loai_cach") and body_after_num.endswith(":"):
         errors.append(f"{ctx}: Đề bài kết thúc cụt bằng dấu ':' (nghi mất câu gốc): {q!r}")
     if re.search(r"\b(?:hatten|Schlüssel)\b", q) or re.search(r"\b(?:hatten|Schlüssel)\b", ans):
         errors.append(f"{ctx}: Chứa kiến thức lạc bài (hatten/Schlüssel): {q!r} / {ans!r}")
@@ -371,6 +371,16 @@ def main() -> int:
         if et == "phan_loai_giong":
             ext_d = json.loads(ex["extra_data"] or "{}")
             plg_all_30_nouns.extend(it["word"] for it in ext_d.get("items", []))
+        elif et == "phan_loai_cach":
+            pat_c = "".join(p.strip()[0] for p in ex["correct_answer"].split(",") if p.strip())
+            if pat_c in ("NANA", "ANAN"):
+                qa_item_errors.append(f"Fixed Q{idx} (phan_loai_cach): Lặp khuôn xen kẽ {pat_c} dễ đoán mò!")
+            if "a) **" in q_str:
+                qa_item_errors.append(f"Fixed Q{idx} (phan_loai_cach): Tiêu đề còn in lặp nguyên văn 4 câu a)..d)!")
+        if idx == 51 and ("euer" in q_str.lower() or "euren" in q_str.lower()):
+            qa_item_errors.append(f"Fixed Q51: Lộ đáp án euer/euren trong đề bài: {q_str!r}")
+        if idx == 28 and not json.loads(ex["extra_data"] or "{}").get("strict_case"):
+            qa_item_errors.append("Fixed Q28: Thiếu cờ strict_case để bắt buộc viết hoa 'Ihr'!")
 
     if list(dist_counts.items()) != EXPECTED_DIST:
         dist_errors.append(f"Phân bổ 16 dạng sai: {list(dist_counts.items())} != {EXPECTED_DIST}")
@@ -433,6 +443,12 @@ def main() -> int:
 
     if "Đủ ${realTypeCount} Dạng" not in html and "Đủ ${numTypes} Dạng" not in html:
         ui_errors.append("Thiếu nhãn 'Đủ 16 Dạng' tính động trên tab Bài tập")
+    if "Xác định cụm từ được gạch chân trong 4 câu dưới đây là Nominativ hay Akkusativ:" not in html:
+        ui_errors.append("Hướng dẫn phan_loai_cach Bài 4 chưa đổi sang 'cụm từ được gạch chân'")
+    if "Các đáp án hợp lệ khác:" not in html:
+        ui_errors.append("Thiếu nhãn 'Các đáp án hợp lệ khác:' cho các dạng bài không phải dịch (như Dạng 16)")
+    if "data-b4-inline-kb" not in html or "insertGermanCharFor" not in html:
+        ui_errors.append("Thiếu thanh phím ảo ký tự đặc biệt tiếng Đức phía trên ô nhập cho Bài 4")
 
     scripts = re.findall(r"<script[^>]*>(.*?)</script>", html, re.S)
     tmp_js = "/tmp/verify_b4_inline.js"
@@ -474,6 +490,36 @@ def main() -> int:
     if (globalThis.b4CheckStrictGerman('das kinderzimmer ist gross und hell', 'Das Kinderzimmer ist groß und hell.')) throw new Error('ss for ß must be rejected');
     if (!globalThis.b4CheckStrictGerman('das kinderzimmer ist groß und hell', 'Das Kinderzimmer ist groß und hell.')) throw new Error('Valid ß sentence rejected');
     if (!globalThis.evaluateLesson4DVTranslation('Căn hộ ở tầng 2 và không có nhà để xe.', base[77])) throw new Error('DV synonym evaluation failed for Q78');
+    // Test nâng cấp chấm tiếng Việt linh hoạt Bài 4 (Câu 40, 76-82)
+    if (!globalThis.evaluateLesson4DVTranslation('giá hợp lí', base[39])) throw new Error('Q40 giá hợp lí failed');
+    if (!globalThis.evaluateLesson4DVTranslation('hợp lí', base[39])) throw new Error('Q40 hợp lí failed');
+    if (!globalThis.evaluateLesson4DVTranslation('giá cả phải chăng', base[39])) throw new Error('Q40 giá cả phải chăng failed');
+    if (!globalThis.evaluateLesson4DVTranslation('Phòng khách to nhưng tôi thấy bếp quá nhỏ.', base[75])) throw new Error('Q76 phòng khách to failed');
+    if (globalThis.evaluateLesson4DVTranslation('Phòng ngủ rộng nhưng tôi thấy bếp quá nhỏ.', base[75])) throw new Error('Q76 must require phòng khách');
+    if (!globalThis.evaluateLesson4DVTranslation('David sống ở kí túc xá sinh viên. Phòng của anh ấy thì nhỏ nhưng yên tĩnh.', base[76])) throw new Error('Q77 kí túc xá + thì failed');
+    if (!globalThis.evaluateLesson4DVTranslation('Căn hộ nằm ở tầng 2 và không có ga ra.', base[77])) throw new Error('Q78 tầng 2 + ga ra failed');
+    if (!globalThis.evaluateLesson4DVTranslation('Căn hộ nằm ở lầu 1 và không có nhà để xe.', base[77])) throw new Error('Q78 lầu 1 + nhà để xe failed');
+    if (globalThis.evaluateLesson4DVTranslation('Căn hộ nằm ở tầng 1 và không có gara.', base[77])) throw new Error('Q78 must reject tầng 1');
+    if (!globalThis.evaluateLesson4DVTranslation('Tôi thấy ghế sofa hơi kiểu cũ và quá mắc.', base[78])) throw new Error('Q79 kiểu cũ + mắc failed');
+    if (globalThis.evaluateLesson4DVTranslation('Tôi thấy ghế sofa hơi hiện đại và quá đắt.', base[78])) throw new Error('Q79 must reject hiện đại');
+    if (!globalThis.evaluateLesson4DVTranslation('Con đường thì rất ồn, nhưng nhà của chúng tôi thì yên tĩnh và ấm cúng.', base[79])) throw new Error('Q80 ồn + thì + nhà failed');
+    if (!globalThis.evaluateLesson4DVTranslation('Đồ nội thất mới và giá cả phải chăng.', base[80])) throw new Error('Q81 giá cả phải chăng failed');
+    if (!globalThis.evaluateLesson4DVTranslation('Đồ nội thất thì mới và hợp lí.', base[80])) throw new Error('Q81 hợp lí failed');
+    if (!globalThis.evaluateLesson4DVTranslation('Chúng tôi ăn ở phòng ăn và ngồi ở ngoài hiên nhà.', base[81])) throw new Error('Q82 ở phòng ăn + ở ngoài hiên nhà failed');
+    if (!globalThis.evaluateLesson4DVTranslation('chúng tôi ăn ở phòng ăn và ngồi ở ngoài hiên nhà', base[81])) throw new Error('Q82 lowercase failed');
+    // Test Câu 84 ghép thẻ '.' (checkSapXepAnswer)
+    const sxMatch = fs.readFileSync('templates/index.html', 'utf8').match(/function checkSapXepAnswer[\\s\\S]*?\\n        \\}}/);
+    const checkSxFn = new Function(sxMatch[0] + '; return checkSapXepAnswer;')();
+    if (!checkSxFn('Das Haus hat einen Flur . Er ist lang und dunkel', [base[83].correct_answer], {{ strictUmlaut: true }})) throw new Error('Q84 token . failed');
+    if (!checkSxFn('Das Haus hat einen Flur. Er ist lang und dunkel.', [base[83].correct_answer], {{ strictUmlaut: true }})) throw new Error('Q84 glued . failed');
+    // Test Dạng 15 random không lặp khuôn xen kẽ NANA/ANAN
+    for (let s = 1; s <= 10; s++) {{
+        const r = globalThis.b4_generateRandomSet(base, s * 31);
+        r.questions.filter(q => q.exercise_type === 'phan_loai_cach').forEach(q => {{
+            const pat = q.correct_answer.split(',').map(x => x.trim()[0]).join('');
+            if (pat === 'NANA' || pat === 'ANAN') throw new Error('JS random phan_loai_cach used alternating ' + pat);
+        }});
+    }}
     """
     subprocess.check_call(["node", "-e", js_test])
 
