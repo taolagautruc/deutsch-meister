@@ -1764,8 +1764,25 @@ function generateNewNumberData(ex, fallbackIndex = null, usedNumbers = null) {
 
     // 1. Xử lý câu hỏi Giá tiền Euro (dynamic_price)
     if (extra.dynamic_price) {
+        const prevEuros = Number(extra.euros);
+        const prevCents = Number(extra.cents);
+        const prevFormatted = (!Number.isNaN(prevEuros) && !Number.isNaN(prevCents))
+            ? `${prevEuros},${prevCents < 10 ? '0' + prevCents : prevCents}`
+            : String(ex.correct_answer || '').trim().replace('.', ',');
+        delete ex._userAnswer;
+        delete ex._isUserCorrect;
+        delete ex._selectedOptIndex;
+        delete ex._capWarning;
+        delete ex._capWarningText;
+        delete ex._capWarningTitle;
+        delete ex._vdHint;
+        ex._isDynamicallyRandomized = true;
+
         const centsList = [0, 10, 15, 20, 25, 30, 45, 50, 60, 75, 80, 85, 89, 90, 95, 99];
         const excludedPrices = new Set();
+        if (prevFormatted && /^\d+,\d{2}$/.test(prevFormatted)) {
+            excludedPrices.add(prevFormatted);
+        }
         if (Array.isArray(extra.exclude_prices)) {
             extra.exclude_prices.forEach(p => excludedPrices.add(String(p).trim().replace('.', ',')));
         }
@@ -1791,6 +1808,8 @@ function generateNewNumberData(ex, fallbackIndex = null, usedNumbers = null) {
         if (usedNumbers && usedNumbers instanceof Set) {
             usedNumbers.add(`price:${formattedPrice}`);
         }
+        extra.euros = euros;
+        extra.cents = cents;
         const dePrice = priceToGerman(euros, cents);
 
         if (extra.dynamic_mode === 'listen_price') {
@@ -1810,19 +1829,30 @@ function generateNewNumberData(ex, fallbackIndex = null, usedNumbers = null) {
             ex.explanation = `\`${dePrice}\` = ${formattedPrice} €.`;
         } else {
             extra.words_only_price = true;
-            extra.silent_accepted_answers = [`${dePrice} Cent`];
+            extra.silent_accepted_answers = cents > 0 ? [`${dePrice} Cent`] : [];
             extra.translation = `Giá tiền: ${formattedPrice} € (${dePrice}).`;
             ex.extra_data = JSON.stringify(extra);
             ex.translation = extra.translation;
             ex.question = `[Viết giá tiền Euro (Random)]: Hãy viết cách đọc giá tiền ${formattedPrice} € hoàn toàn bằng chữ tiếng Đức (không dùng chữ số, chấp nhận có hoặc không có chữ Cent):`;
             ex.correct_answer = dePrice;
-            ex.explanation = `Giá tiền ${formattedPrice} € viết hoàn toàn bằng chữ tiếng Đức là: \`${dePrice}\` (hoặc kèm \`Cent\`).`;
+            ex.explanation = `Giá tiền ${formattedPrice} € viết hoàn toàn bằng chữ tiếng Đức là: \`${dePrice}\`${cents > 0 ? ' (hoặc kèm \`Cent\`)' : ''}.`;
         }
         return finalize(ex);
     }
 
     // 2. Xử lý câu hỏi Chia động từ theo ngôi (dynamic_conjugation)
     if (extra.dynamic_conjugation) {
+        const prevVerb = extra.verb || '';
+        const prevSubject = extra.subject || '';
+        delete ex._userAnswer;
+        delete ex._isUserCorrect;
+        delete ex._selectedOptIndex;
+        delete ex._capWarning;
+        delete ex._capWarningText;
+        delete ex._capWarningTitle;
+        delete ex._vdHint;
+        ex._isDynamicallyRandomized = true;
+
         const verbsDb = (typeof GERMAN_VERBS_DB !== 'undefined') ? GERMAN_VERBS_DB : [
             { infinitiv: "machen", meaning: "làm", forms: { ich: "mache", du: "machst", er_sie_es: "macht", wir: "machen", ihr: "macht", sie_Sie: "machen" } },
             { infinitiv: "wohnen", meaning: "sống", forms: { ich: "wohne", du: "wohnst", er_sie_es: "wohnt", wir: "wohnen", ihr: "wohnt", sie_Sie: "wohnen" } },
@@ -1841,7 +1871,7 @@ function generateNewNumberData(ex, fallbackIndex = null, usedNumbers = null) {
 
         const targetVerbs = ["machen", "wohnen", "kommen", "heißen", "mieten", "arbeiten", "trinken", "nehmen", "lesen", "sein", "haben", "möchten", "zahlen"];
         const pool = verbsDb.filter(v => targetVerbs.includes(v.infinitiv));
-        const chosenVerb = pool[Math.floor(Math.random() * pool.length)];
+        let chosenVerb = pool[Math.floor(Math.random() * pool.length)];
 
         const subjects = [
             { label: "ich", personKey: "ich", pronoun: "ich", vi: "Tôi" },
@@ -1859,8 +1889,15 @@ function generateNewNumberData(ex, fallbackIndex = null, usedNumbers = null) {
             { label: "Mein Freund", personKey: "er_sie_es", pronoun: "Mein Freund", vi: "Bạn của tôi" }
         ];
 
-        const chosenSubject = subjects[Math.floor(Math.random() * subjects.length)];
+        let chosenSubject = subjects[Math.floor(Math.random() * subjects.length)];
+        for (let attempt = 0; attempt < 30; attempt++) {
+            if (!(chosenVerb.infinitiv === prevVerb && chosenSubject.label === prevSubject)) break;
+            chosenVerb = pool[Math.floor(Math.random() * pool.length)];
+            chosenSubject = subjects[Math.floor(Math.random() * subjects.length)];
+        }
         const correctForm = chosenVerb.forms[chosenSubject.personKey];
+        extra.verb = chosenVerb.infinitiv;
+        extra.subject = chosenSubject.label;
 
         const subjPill = chosenSubject.label.includes(' (')
             ? `\`${chosenSubject.pronoun}\` (${chosenSubject.label.split(' (')[1]}`

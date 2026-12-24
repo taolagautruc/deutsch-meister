@@ -747,7 +747,7 @@ def seed_lesson_1_part_2():
     "27": "Bạn đang đọc một cuốn sách tiếng Đức.",
     "28": "Giá tiền: 9,86 € (neun Euro sechsundachtzig).",
     "29": "Quý khách muốn uống gì ạ? (Was möchten Sie trinken?)",
-    "30": "Bạn đọc một quyển sách tiếng Đức. (Du liest ein deutsches Buch.)",
+    "30": "Bạn đọc báo. (Du liest die Zeitung.)",
     "31": "Anh ấy dùng một cốc trà với chanh. (Er nimmt einen Tee mit Zitrone.)",
     "32": "Tổng cộng hết 4,50 Euro. (Das macht vier Euro fünfzig.)",
     "33": "Làm ơn cho chúng tôi thanh toán riêng. (Wir zahlen getrennt, bitte.)",
@@ -755,11 +755,11 @@ def seed_lesson_1_part_2():
     "35": "Quý khách muốn uống gì ạ? (Was möchten Sie trinken?)",
     "36": "Tôi uống cà phê với nhiều sữa. (Ich trinke Kaffee mit viel Milch.)",
     "37": "Thanh toán chung hay thanh toán riêng? (Zusammen oder getrennt?)",
-    "38": "Cô giáo rất tốt bụng, cô ấy đến từ nước Mỹ. (Die Lehrerin ist nett, sie ist aus den USA.)",
+    "38": "Cô giáo dễ mến, cô ấy đến từ nước Mỹ. (Die Lehrerin ist nett, sie ist aus den USA.)",
     "39": "Bạn làm việc ở đâu? Tôi làm việc ở bưu điện. (Wo arbeitest du? Ich arbeite bei der Post.)",
-    "40": "Đoạn hội thoại:\nMarc: Bạn đến từ đâu?\nAnna: Mình đến từ Brazil. Đây là bạn của mình, Peter, anh ấy đến từ Nga.\nMarc: Và các bạn sống ở đâu?\nAnna: Chúng mình sống ở Berlin. Cậu làm việc ở đâu?\nMarc: Mình làm việc ở bưu điện.",
-    "41": "Tin nhắn Café Kafka:\nMarc: Chào bạn, Anna và mình đang ở quán Café Kafka. Cậu ở đâu thế? Maria cũng ở đây. Cậu đến không?\nPeter: Ôi, các cậu đang ở Café Kafka à! Mình đang ở lớp học tiếng Đức. Cô giáo rất tốt bụng, cô ấy đến từ Mỹ.",
-    "42": "Tin nhắn Café Kafka:\nMarc: Chào bạn, Anna và mình đang ở quán Café Kafka. Cậu ở đâu thế? Maria cũng ở đây. Cậu đến không?\nPeter: Ôi, các cậu đang ở Café Kafka à! Mình đang ở lớp học tiếng Đức. Cô giáo rất tốt bụng, cô ấy đến từ Mỹ.",
+    "40": "Đoạn hội thoại:\nMarc: Bạn đến từ đâu?\nAnna: Mình đến từ Brazil. Đây là bạn của mình, Peter, anh ấy đến từ Nga.\nMarc: Và các bạn sống ở đâu?\nAnna: Chúng mình sống ở Berlin. Bạn làm việc ở đâu?\nMarc: Mình làm việc ở bưu điện.",
+    "41": "Tin nhắn Café Kafka:\nMarc: Chào bạn, Anna và mình đang ở quán Café Kafka. Bạn ở đâu thế? Maria cũng ở đây. Bạn đến không?\nPeter: Ôi, các bạn đang ở Café Kafka à! Mình đang ở lớp học tiếng Đức. Cô giáo dễ mến, cô ấy đến từ Mỹ.",
+    "42": "Tin nhắn Café Kafka:\nMarc: Chào bạn, Anna và mình đang ở quán Café Kafka. Bạn ở đâu thế? Maria cũng ở đây. Bạn đến không?\nPeter: Ôi, các bạn đang ở Café Kafka à! Mình đang ở lớp học tiếng Đức. Cô giáo dễ mến, cô ấy đến từ Mỹ.",
     "43": "Hội thoại tại quán cà phê:\nBồi bàn: Quý khách muốn dùng đồ uống gì ạ?\nAnna: Tôi uống cà phê nhiều sữa.\nSophie: Làm ơn cho tôi trà.\n...\nAnna và Sophie: Làm ơn cho chúng tôi thanh toán ạ.\nBồi bàn: Thanh toán chung hay riêng ạ?\nAnna: Làm ơn tính chung ạ.\nBồi bàn: Tổng cộng hết 6,80 Euro.",
     "44": "Tôi muốn uống ca cao. (Ich möchte Kakao trinken.)",
     "45": "Cà phê này giá bao nhiêu? (Wie viel kostet der Kaffee?)",
@@ -888,7 +888,7 @@ def seed_lesson_1_part_2():
             lesson_id, "dien_khuyet",
             "Câu 17 [Điền khuyết trinken]: Điền dạng đúng của 'trinken': 'Was ___ Sie? - Ich trinke Kaffee mit Milch.'",
             None, "trinken",
-            "Với động từ có quy tắc, ngôi lịch sự `Sie` chia đuôi `-en` (giống dạng nguyên mẫu): `trinken`.", 15, None
+            "Ngôi `Sie` chia giống dạng nguyên mẫu (trừ `sein` → `Sie sind`): `trinken`.", 15, None
         ),
         (
             lesson_id, "dien_khuyet",
@@ -931,11 +931,16 @@ def seed_lesson_1_part_2():
             None, "Tee ohne Zucker, bitte.",
             "Cấu trúc: `Tee` (trà) + `ohne Zucker` (không đường) + `bitte` (làm ơn/ạ).", 20,
             json.dumps({
+                "accepted_answers": [
+                    "Einen Tee ohne Zucker, bitte."
+                ],
                 "silent_accepted_answers": [
-                    "Einen Tee ohne Zucker, bitte.",
+                    "Einen Tee ohne Zucker bitte.",
                     "Tee ohne Zucker bitte.",
                     "Ich möchte Tee ohne Zucker, bitte.",
-                    "Ich nehme Tee ohne Zucker, bitte."
+                    "Ich möchte einen Tee ohne Zucker, bitte.",
+                    "Ich nehme Tee ohne Zucker, bitte.",
+                    "Ich nehme einen Tee ohne Zucker, bitte."
                 ]
             }, ensure_ascii=False)
         ),
@@ -945,10 +950,13 @@ def seed_lesson_1_part_2():
             None, "Wir möchten bitte zahlen. / Wir möchten zahlen.",
             "Cấu trúc khung câu: `Wir möchten` (Chúng tôi muốn) + `bitte` + `zahlen` (thanh toán).", 20,
             json.dumps({
+                "accepted_answers": [
+                    "Wir möchten bitte bezahlen.",
+                    "Wir möchten bezahlen."
+                ],
                 "silent_accepted_answers": [
                     "Wir möchten zahlen, bitte.",
-                    "Wir möchten bitte bezahlen.",
-                    "Wir möchten bezahlen.",
+                    "Wir möchten bezahlen, bitte.",
                     "Zahlen, bitte!",
                     "Zahlen bitte!"
                 ]
@@ -1030,23 +1038,23 @@ def seed_lesson_1_part_2():
         # ---------------------------------------------------------------------
         (
             lesson_id, "nghe",
-            "Câu 29 [Luyện Nghe]: Nghe câu hỏi của nhân viên bồi bàn và viết lại chính xác:",
+            "Câu 29 [Luyện Nghe]: Nghe câu hỏi của nhân viên phục vụ và viết lại chính xác:",
             None, "Was möchten Sie trinken?",
             "Câu nghe được là: `Was möchten Sie trinken?` (Quý khách muốn uống gì ạ?)", 20,
             json.dumps({"audio_text": "Was möchten Sie trinken?", "translation": "Quý khách muốn uống gì ạ?"}, ensure_ascii=False)
         ),
         (
             lesson_id, "nghe",
-            "Câu 30 [Luyện Nghe điền từ]: Nghe và điền động từ biến âm còn thiếu vào câu: 'Du ___ ein deutsches Buch.'",
+            "Câu 30 [Luyện Nghe điền từ]: Nghe và điền động từ biến âm còn thiếu vào câu: 'Du ___ die Zeitung.'",
             None, "liest",
-            "Âm thanh phát câu: `Du liest ein deutsches Buch.` (Bạn đọc một quyển sách tiếng Đức.) → Động từ còn thiếu là `liest` (động từ biến âm `e` → `ie` ở ngôi `du`).", 20,
-            json.dumps({"audio_text": "Du liest ein deutsches Buch.", "translation": "Bạn đọc một quyển sách tiếng Đức."}, ensure_ascii=False)
+            "Âm thanh phát câu: `Du liest die Zeitung.` (Bạn đọc báo.) → Động từ còn thiếu là `liest` (động từ `lesen` biến âm `e` → `ie`, gốc kết thúc bằng `-s` nên ngôi `du` chỉ thêm `-t`).", 20,
+            json.dumps({"audio_text": "Du liest die Zeitung.", "translation": "Bạn đọc báo."}, ensure_ascii=False)
         ),
         (
             lesson_id, "nghe",
             "Câu 31 [Luyện Nghe điền từ]: Nghe và điền động từ biến âm còn thiếu vào câu: 'Er ___ einen Tee mit Zitrone.'",
             None, "nimmt",
-            "Âm thanh phát câu: `Er nimmt einen Tee mit Zitrone.` (Anh ấy dùng một cốc trà với chanh.) → Động từ còn thiếu là `nimmt` (động từ biến âm `e` → `i` và gấp đôi `m` ở ngôi `er`).", 20,
+            "Âm thanh phát câu: `Er nimmt einen Tee mit Zitrone.` (Anh ấy dùng một cốc trà với chanh.) → Động từ còn thiếu là `nimmt` (động từ `nehmen` biến âm `e` → `i`, bỏ `h` và gấp đôi `m` ở ngôi `er`).", 20,
             json.dumps({"audio_text": "Er nimmt einen Tee mit Zitrone.", "translation": "Anh ấy dùng một cốc trà với chanh."}, ensure_ascii=False)
         ),
         (
@@ -1105,12 +1113,12 @@ def seed_lesson_1_part_2():
         ),
         (
             lesson_id, "sap_xep",
-            "Câu 38 [Sắp xếp từ thành câu]: Sắp xếp các từ sau thành câu có nghĩa 'Cô giáo rất tốt bụng, cô ấy đến từ nước Mỹ': [nett / ist / Die Lehrerin / sie / , / aus den USA / ist / .]",
+            "Câu 38 [Sắp xếp từ thành câu]: Sắp xếp các từ sau thành câu có nghĩa 'Cô giáo dễ mến, cô ấy đến từ nước Mỹ': [nett / ist / Die Lehrerin / sie / , / aus den USA / ist / .]",
             None, "Die Lehrerin ist nett, sie ist aus den USA.",
             "Mệnh đề 1: `Die Lehrerin ist nett.` Mệnh đề 2: `sie ist aus den USA` (Đại từ `sie` thay thế cho `Die Lehrerin`).", 25,
             json.dumps({
                 "audio_text": "Die Lehrerin ist nett, sie ist aus den USA.",
-                "translation": "Cô giáo rất tốt bụng, cô ấy đến từ nước Mỹ.",
+                "translation": "Cô giáo dễ mến, cô ấy đến từ nước Mỹ.",
                 "silent_accepted_answers": ["Die Lehrerin ist aus den USA, sie ist nett."]
             }, ensure_ascii=False)
         ),
@@ -1156,7 +1164,7 @@ def seed_lesson_1_part_2():
                 "Sophie uống trà và tổng tiền là 6,80 Euro",
                 "Sophie uống cà phê và tổng tiền là 6,80 Euro",
                 "Anna uống trà và tổng tiền là 4,50 Euro",
-                "Cả hai đều uống cà phê"
+                "Cả hai đều uống cà phê và tổng tiền là 6,80 Euro"
             ]),
             "Sophie uống trà và tổng tiền là 6,80 Euro",
             "Sophie nói `Ich nehme Tee, bitte.` và người bồi bàn báo `Das macht 6,80 Euro.`", 20,
@@ -1173,7 +1181,7 @@ def seed_lesson_1_part_2():
             "Cấu trúc khung câu (Satzklammer): `möchten` chia theo ngôi `ich` đứng vị trí 2 (`möchte`), động từ chính `trinken` giữ nguyên mẫu ở cuối câu.", 25,
             json.dumps({
                 "audio_text": "Ich möchte Kakao trinken.",
-                "silent_accepted_answers": ["Ich möchte einen Kakao trinken."]
+                "accepted_answers": ["Ich möchte einen Kakao trinken."]
             }, ensure_ascii=False)
         ),
         (
@@ -1183,7 +1191,15 @@ def seed_lesson_1_part_2():
             "Mẫu câu hỏi giá một món đồ (số ít): `Wie viel kostet` + [Danh từ số ít]?", 25,
             json.dumps({
                 "audio_text": "Wie viel kostet der Kaffee?",
-                "silent_accepted_answers": ["Wieviel kostet der Kaffee?"]
+                "accepted_answers": [
+                    "Wie viel kostet dieser Kaffee?",
+                    "Was kostet der Kaffee?",
+                    "Was kostet dieser Kaffee?"
+                ],
+                "silent_accepted_answers": [
+                    "Wieviel kostet der Kaffee?",
+                    "Wieviel kostet dieser Kaffee?"
+                ]
             }, ensure_ascii=False)
         ),
         (
