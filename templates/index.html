@@ -279,13 +279,13 @@
                         <!-- Bàn phím ảo tiếng Đức -->
                         <div class="flex flex-wrap items-center gap-1.5 bg-slate-100 p-1.5 rounded-xl border border-slate-200">
                             <span class="text-xs font-semibold text-slate-500 px-2">Phím Đức:</span>
-                            <button onclick="insertGermanChar('Ä')" class="px-2.5 py-1 bg-white hover:bg-indigo-50 rounded-lg text-slate-800 font-bold text-sm shadow-sm border border-slate-200">Ä</button>
-                            <button onclick="insertGermanChar('Ö')" class="px-2.5 py-1 bg-white hover:bg-indigo-50 rounded-lg text-slate-800 font-bold text-sm shadow-sm border border-slate-200">Ö</button>
-                            <button onclick="insertGermanChar('Ü')" class="px-2.5 py-1 bg-white hover:bg-indigo-50 rounded-lg text-slate-800 font-bold text-sm shadow-sm border border-slate-200">Ü</button>
-                            <button onclick="insertGermanChar('ä')" class="px-2.5 py-1 bg-white hover:bg-indigo-50 rounded-lg text-slate-800 font-bold text-sm shadow-sm border border-slate-200">ä</button>
-                            <button onclick="insertGermanChar('ö')" class="px-2.5 py-1 bg-white hover:bg-indigo-50 rounded-lg text-slate-800 font-bold text-sm shadow-sm border border-slate-200">ö</button>
-                            <button onclick="insertGermanChar('ü')" class="px-2.5 py-1 bg-white hover:bg-indigo-50 rounded-lg text-slate-800 font-bold text-sm shadow-sm border border-slate-200">ü</button>
-                            <button onclick="insertGermanChar('ß')" class="px-2.5 py-1 bg-white hover:bg-indigo-50 rounded-lg text-slate-800 font-bold text-sm shadow-sm border border-slate-200">ß</button>
+                            <button type="button" onmousedown="event.preventDefault()" onclick="insertGermanChar('Ä')" class="px-2.5 py-1 bg-white hover:bg-indigo-50 rounded-lg text-slate-800 font-bold text-sm shadow-sm border border-slate-200 cursor-pointer">Ä</button>
+                            <button type="button" onmousedown="event.preventDefault()" onclick="insertGermanChar('Ö')" class="px-2.5 py-1 bg-white hover:bg-indigo-50 rounded-lg text-slate-800 font-bold text-sm shadow-sm border border-slate-200 cursor-pointer">Ö</button>
+                            <button type="button" onmousedown="event.preventDefault()" onclick="insertGermanChar('Ü')" class="px-2.5 py-1 bg-white hover:bg-indigo-50 rounded-lg text-slate-800 font-bold text-sm shadow-sm border border-slate-200 cursor-pointer">Ü</button>
+                            <button type="button" onmousedown="event.preventDefault()" onclick="insertGermanChar('ä')" class="px-2.5 py-1 bg-white hover:bg-indigo-50 rounded-lg text-slate-800 font-bold text-sm shadow-sm border border-slate-200 cursor-pointer">ä</button>
+                            <button type="button" onmousedown="event.preventDefault()" onclick="insertGermanChar('ö')" class="px-2.5 py-1 bg-white hover:bg-indigo-50 rounded-lg text-slate-800 font-bold text-sm shadow-sm border border-slate-200 cursor-pointer">ö</button>
+                            <button type="button" onmousedown="event.preventDefault()" onclick="insertGermanChar('ü')" class="px-2.5 py-1 bg-white hover:bg-indigo-50 rounded-lg text-slate-800 font-bold text-sm shadow-sm border border-slate-200 cursor-pointer">ü</button>
+                            <button type="button" onmousedown="event.preventDefault()" onclick="insertGermanChar('ß')" class="px-2.5 py-1 bg-white hover:bg-indigo-50 rounded-lg text-slate-800 font-bold text-sm shadow-sm border border-slate-200 cursor-pointer">ß</button>
                         </div>
                     </div>
 
@@ -3641,9 +3641,9 @@
                     const showInlineGermanKb = isB4InlineGermanKb || isB1ToB3InlineGermanKb;
                     const inlineKbTopMargin = (ex.exercise_type === 'nghe' || ex.exercise_type === 'nghe_dien') ? 'mt-2.5' : 'mt-2';
                     const b4InlineKbHtml = showInlineGermanKb
-                        ? `<div class="flex flex-wrap items-center gap-1 ${inlineKbTopMargin} ${isDone ? 'opacity-60' : ''}" data-inline-german-kb="${i}"${isB4InlineGermanKb ? ` data-b4-inline-kb="${i}"` : ''}>
+                        ? `<div class="flex flex-wrap items-center gap-1 ${inlineKbTopMargin}" data-inline-german-kb="${i}"${isB4InlineGermanKb ? ` data-b4-inline-kb="${i}"` : ''}>
                                <span class="text-[11px] font-semibold text-slate-500 mr-1">Phím Đức:</span>
-                               ${['Ä', 'Ö', 'Ü', 'ä', 'ö', 'ü', 'ß'].map(ch => `<button type="button" ${isDone ? 'disabled' : ''} onmousedown="event.preventDefault()" onclick="insertGermanCharFor(${i}, '${ch}')" class="px-2 py-0.5 bg-white hover:bg-indigo-50 rounded-md text-slate-800 font-bold text-xs shadow-2xs border border-slate-200 hover:border-indigo-300 ${isDone ? 'cursor-not-allowed' : 'cursor-pointer'} transition">${ch}</button>`).join('')}
+                               ${['Ä', 'Ö', 'Ü', 'ä', 'ö', 'ü', 'ß'].map(ch => `<button type="button" onmousedown="event.preventDefault()" onclick="insertGermanCharFor(${i}, '${ch}')" class="px-2 py-0.5 bg-white hover:bg-indigo-50 rounded-md text-slate-800 font-bold text-xs shadow-2xs border border-slate-200 hover:border-indigo-300 cursor-pointer transition">${ch}</button>`).join('')}
                            </div>`
                         : '';
                     inputHtml = isDictation13Input ? `
@@ -4509,34 +4509,76 @@
             activeInputId = `ex-input-${index}`;
         }
 
+        function isLesson1To4Context(ex) {
+            const lid = Number((ex && ex.lesson_id) ? ex.lesson_id : (currentLesson ? currentLesson.id : 0));
+            if ([14, 15, 16, 17, 18].includes(lid)) return true;
+            const title = String((currentLesson && currentLesson.title) || '').trim();
+            return /^(?:bài 1\s*\(p[12]\)|bài [234])(?:\s|:|$)/i.test(title);
+        }
+
         function handleExerciseInputChange(index) {
             const inputEl = document.getElementById(`ex-input-${index}`);
             if (!inputEl) return;
             const ex = currentLesson && currentLesson.allRenderExercises ? currentLesson.allRenderExercises[index] : null;
             const curLId = currentLesson ? currentLesson.id : null;
-            const isDone = Boolean(ex && ex._isUserCorrect) || Boolean(curLId && userLessonsProgress[curLId] && Array.isArray(userLessonsProgress[curLId].correct_exercises) && userLessonsProgress[curLId].correct_exercises.includes(index));
+            const wasPreviouslyDone = Boolean(curLId && userLessonsProgress[curLId] && Array.isArray(userLessonsProgress[curLId].correct_exercises) && userLessonsProgress[curLId].correct_exercises.includes(index));
+            const isDone = Boolean(ex && ex._isUserCorrect) || wasPreviouslyDone;
+            const isB1To4Text = Boolean(isLesson1To4Context(ex) && inputEl.type !== 'hidden');
 
             if (isDone && !(ex && ex._retrying)) {
-                const checkBtn = document.getElementById(`ex-btn-${index}`) || inputEl.nextElementSibling;
-                if (checkBtn) {
-                    checkBtn.className = "px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-sm transition shrink-0 cursor-pointer";
-                    checkBtn.innerText = "✓ Đã xong";
+                if (isB1To4Text) {
+                    if (ex) {
+                        ex._retrying = true;
+                        delete ex._isUserCorrect;
+                    }
+                    const feedbackEl = document.getElementById(`ex-feedback-${index}`);
+                    if (feedbackEl && feedbackEl.classList) {
+                        feedbackEl.classList.add('hidden');
+                    }
+                    const cardEl = document.getElementById(`ex-card-${index}`);
+                    if (cardEl) {
+                        cardEl.className = "p-5 rounded-2xl bg-white border border-slate-200 space-y-2 transition-all";
+                        const statusBadgeEl = cardEl.querySelector ? cardEl.querySelector('[data-ex-status-badge]') : null;
+                        if (statusBadgeEl && wasPreviouslyDone) {
+                            statusBadgeEl.className = "px-2 py-0.5 rounded-md bg-slate-100 text-slate-600 font-bold text-[11px] flex items-center gap-1 border border-slate-300";
+                            statusBadgeEl.innerText = "Đã từng đạt";
+                        }
+                    }
+                } else {
+                    const checkBtn = document.getElementById(`ex-btn-${index}`) || inputEl.nextElementSibling;
+                    if (checkBtn) {
+                        checkBtn.className = "px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-sm transition shrink-0 cursor-pointer";
+                        checkBtn.innerText = "✓ Đã xong";
+                    }
+                    return;
                 }
-                return;
             }
 
             const card = document.getElementById(`ex-card-${index}`);
             const checkBtn = document.getElementById(`ex-btn-${index}`) || inputEl.nextElementSibling;
+            const hasCls = (el, c) => Boolean(el && ((el.classList && el.classList.contains && el.classList.contains(c)) || (typeof el.className === 'string' && el.className.includes(c))));
+
+            let isDictationBox = false;
+            if (ex && ex.exercise_type === 'nghe_dien') {
+                try {
+                    const ext = typeof ex.extra_data === 'string' ? JSON.parse(ex.extra_data) : (ex.extra_data || {});
+                    isDictationBox = Boolean(ext && ext.dictation_mode) || Number(curLId) === 28;
+                } catch (e) {}
+            }
 
             // Nếu thẻ hoặc ô input đang ở trạng thái báo đỏ hoặc xanh trước đó
-            if (card && (card.classList.contains('border-rose-300') || card.classList.contains('border-emerald-400'))) {
+            if (card && (hasCls(card, 'border-rose-300') || hasCls(card, 'border-emerald-400'))) {
                 card.className = "p-5 rounded-2xl bg-white border border-slate-200 space-y-2 transition-all";
             }
-            if (inputEl.classList.contains('border-rose-400') || inputEl.classList.contains('bg-rose-50/40') || inputEl.classList.contains('border-emerald-400') || inputEl.classList.contains('bg-emerald-50/40')) {
-                inputEl.className = "flex-1 px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 focus:border-indigo-500 focus:bg-white text-sm font-semibold text-slate-800 focus:outline-none transition";
+            if (inputEl.type !== 'hidden' && (hasCls(inputEl, 'border-rose-400') || hasCls(inputEl, 'bg-rose-50/40') || hasCls(inputEl, 'border-emerald-400') || hasCls(inputEl, 'bg-emerald-50/40'))) {
+                inputEl.className = isDictationBox
+                    ? "w-full flex-1 px-4 py-3 rounded-xl bg-white border-2 border-indigo-200 text-sm sm:text-base focus:outline-none focus:border-indigo-500 shadow-xs transition"
+                    : "flex-1 px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 focus:border-indigo-500 focus:bg-white text-sm font-semibold text-slate-800 focus:outline-none transition";
             }
             if (checkBtn) {
-                checkBtn.className = "px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-sm transition cursor-pointer shrink-0";
+                checkBtn.className = isDictationBox
+                    ? "px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-sm shadow-sm transition cursor-pointer shrink-0"
+                    : "px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-sm transition cursor-pointer shrink-0";
                 checkBtn.innerText = "Kiểm tra";
                 checkBtn.disabled = false;
             }
@@ -4889,37 +4931,44 @@
             `;
         }
 
+        function insertCharAtInputCursor(input, ch, index = null) {
+            if (!input || input.disabled || input.readOnly || input.type === 'hidden') return;
+            const val = String(input.value || '');
+            const start = (typeof input.selectionStart === 'number') ? input.selectionStart : val.length;
+            const end = (typeof input.selectionEnd === 'number') ? input.selectionEnd : val.length;
+            input.value = val.slice(0, start) + ch + val.slice(end);
+            const nextPos = start + ch.length;
+            if (typeof input.setSelectionRange === 'function') {
+                try { input.setSelectionRange(nextPos, nextPos); } catch (e) {}
+            }
+            input.focus();
+            let firedNativeInput = false;
+            if (typeof Event === 'function' && typeof input.dispatchEvent === 'function') {
+                try {
+                    input.dispatchEvent(new Event('input', { bubbles: true }));
+                    firedNativeInput = true;
+                } catch (e) {}
+            }
+            if (index !== null && index !== undefined && typeof handleExerciseInputChange === 'function') {
+                handleExerciseInputChange(index);
+            } else if (!firedNativeInput && typeof input.oninput === 'function') {
+                input.oninput();
+            }
+        }
+
         function insertGermanChar(ch) {
             if (!activeInputId) return;
             const input = document.getElementById(activeInputId);
-            if (input) {
-                input.value += ch;
-                input.focus();
-            }
+            const m = String(activeInputId).match(/^ex-input-(\d+)$/);
+            const idx = m ? parseInt(m[1], 10) : null;
+            insertCharAtInputCursor(input, ch, idx);
         }
 
         function insertGermanCharFor(index, ch) {
             const targetId = `ex-input-${index}`;
             activeInputId = targetId;
             const input = document.getElementById(targetId);
-            if (!input || input.disabled || input.readOnly) return;
-            const ex = (currentLesson && Array.isArray(currentLesson.allRenderExercises)) ? currentLesson.allRenderExercises[index] : null;
-            const curLId = currentLesson ? currentLesson.id : null;
-            const isRetake = Boolean(window.lessonPracticeMode && curLId && window.lessonPracticeMode[curLId] === 'retake');
-            const isCompletedLocked = Boolean(ex && !ex._retrying && (
-                ex._isUserCorrect === true ||
-                (!isRetake && curLId && userLessonsProgress && userLessonsProgress[curLId] && Array.isArray(userLessonsProgress[curLId].correct_exercises) && userLessonsProgress[curLId].correct_exercises.includes(index))
-            ));
-            if (isCompletedLocked) return;
-            const start = (typeof input.selectionStart === 'number') ? input.selectionStart : input.value.length;
-            const end = (typeof input.selectionEnd === 'number') ? input.selectionEnd : input.value.length;
-            input.value = input.value.slice(0, start) + ch + input.value.slice(end);
-            const nextPos = start + ch.length;
-            if (typeof input.setSelectionRange === 'function') {
-                input.setSelectionRange(nextPos, nextPos);
-            }
-            input.focus();
-            if (typeof handleExerciseInputChange === 'function') handleExerciseInputChange(index);
+            insertCharAtInputCursor(input, ch, index);
         }
 
         async function checkExerciseAnswer(index, userAnswer, selectedOptIndex = null) {
@@ -6148,15 +6197,6 @@
                         inputEl.disabled = false;
                         inputEl.readOnly = false;
                     }
-                    const inlineKbEl = card ? card.querySelector(`[data-inline-german-kb="${index}"]`) : null;
-                    if (inlineKbEl) {
-                        inlineKbEl.classList.add('opacity-60');
-                        inlineKbEl.querySelectorAll('button').forEach(btn => {
-                            btn.disabled = true;
-                            btn.classList.remove('cursor-pointer');
-                            btn.classList.add('cursor-not-allowed');
-                        });
-                    }
                     const checkBtn = document.getElementById(`ex-btn-${index}`) || (inputEl ? inputEl.nextElementSibling : null);
                     if (checkBtn) {
                         checkBtn.className = "px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-sm transition shrink-0 cursor-pointer";
@@ -6238,12 +6278,7 @@
                         checkBtn.disabled = false;
                     }
                     inputEl.oninput = function() {
-                        inputEl.className = "flex-1 px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 focus:border-indigo-500 focus:bg-white text-sm font-semibold text-slate-800 focus:outline-none transition";
-                        if (checkBtn) {
-                            checkBtn.className = "px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-sm transition cursor-pointer shrink-0";
-                            checkBtn.innerText = "Kiểm tra";
-                            checkBtn.disabled = false;
-                        }
+                        handleExerciseInputChange(index);
                     };
                 } else if (checkBtn) {
                     checkBtn.className = "px-6 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-sm shadow-sm transition cursor-pointer shrink-0";
@@ -6537,6 +6572,9 @@
             delete ex._selectedOptIndex;
             delete ex._isUserCorrect;
             delete ex._userAnswer;
+            delete ex._capWarning;
+            delete ex._capWarningText;
+            delete ex._vdHint;
             if (typeof generateNewNumberData === 'function') {
                 generateNewNumberData(ex, index + 1);
             }
@@ -6616,9 +6654,22 @@
                 updateLessonProgressUI();
             }
             filterExercises(currentFilterType);
+            const freshInput = document.getElementById(`ex-input-${index}`);
+            if (freshInput && freshInput.type !== 'hidden') {
+                freshInput.value = '';
+                freshInput.disabled = false;
+                freshInput.readOnly = false;
+                activeInputId = `ex-input-${index}`;
+                freshInput.focus();
+            }
+            const freshFeedback = document.getElementById(`ex-feedback-${index}`);
+            if (freshFeedback && freshFeedback.classList) {
+                freshFeedback.classList.add('hidden');
+            }
             setTimeout(() => {
                 const input = document.getElementById(`ex-input-${index}`);
-                if (input) {
+                if (input && input.type !== 'hidden') {
+                    activeInputId = `ex-input-${index}`;
                     input.focus();
                 }
             }, 60);
