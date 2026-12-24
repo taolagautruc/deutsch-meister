@@ -1226,12 +1226,14 @@ function checkGermanAnswerEquivalence(userAns, correctAns, options = {}) {
     // 0b. Dạng điền nhiều chỗ trống (CHỈ kích hoạt khi isMultiSlot rõ ràng hoặc câu hỏi có dạng [1] ... [2] hoặc ghi chú ngăn cách):
     // Tuyệt đối không tự suy đoán chỉ vì correctAns chứa dấu / vì dấu / thường là dấu phân cách các phương án tương đương (ví dụ die Stühle / Stühle, câu dịch / câu dịch...)
     const isMultiSlotPattern = isMultiSlot || 
+        Boolean(options && options.dynamic_mode === 'pair_num_to_de') ||
         (Boolean(options && options.question) && (
             options.question.includes('[1]') || 
             options.question.includes('ngăn cách bởi dấu /') ||
             options.question.includes('cách nhau bởi dấu /') ||
             options.question.includes('ngăn cách bởi dấu phẩy') ||
             options.question.includes('cách nhau bởi dấu phẩy') ||
+            options.question.includes('cách nhau bằng dấu phẩy') ||
             /điền\s+[2-9]\s+từ/i.test(options.question)
         ));
 
@@ -3097,6 +3099,14 @@ function generateNewNumberData(ex, fallbackIndex = null, usedNumbers = null) {
 
     if (!extra.dynamic_number && !extra.dynamic_mode) return finalize(ex);
 
+    delete ex._userAnswer;
+    delete ex._isUserCorrect;
+    delete ex._selectedOptIndex;
+    delete ex._capWarning;
+    delete ex._capWarningText;
+    delete ex._vdHint;
+    ex._isDynamicallyRandomized = true;
+
     const mode = extra.dynamic_mode;
     const min = extra.min || 21;
     const max = extra.max || 99;
@@ -3145,7 +3155,7 @@ function generateNewNumberData(ex, fallbackIndex = null, usedNumbers = null) {
         }
 
         const options = Array.from(distractors).sort(() => Math.random() - 0.5);
-        ex.question = `[Random Đọc Số]: Cách viết tiếng Đức chính xác của số ${num} là gì?`;
+        ex.question = `Cách viết tiếng Đức chính xác của số ${num} là gì?`;
         ex.options = options;
         ex.options_json = JSON.stringify(options);
         ex.correct_answer = correct;
@@ -3222,7 +3232,7 @@ function generateNewNumberData(ex, fallbackIndex = null, usedNumbers = null) {
         ex.translation = extra.translation;
     }
     else if (mode === 'special_3digit_to_de') {
-        const specials = [912, 815, 716, 617, 511, 418, 319, 212, 116, 707, 808, 909];
+        const specials = [912, 815, 716, 617, 511, 418, 319, 212, 116, 313, 414, 619];
         let num = specials[Math.floor(Math.random() * specials.length)];
         if (usedNumbers && usedNumbers instanceof Set) {
             const avail = specials.filter(s => !usedNumbers.has(s));
@@ -3230,7 +3240,7 @@ function generateNewNumberData(ex, fallbackIndex = null, usedNumbers = null) {
             usedNumbers.add(num);
         }
         const german = numberToGerman(num);
-        ex.question = `[Viết số 3 chữ số đặc biệt (Random)]: Hãy viết số ${num} bằng chữ tiếng Đức (viết liền không dấu cách):`;
+        ex.question = `[Viết số 3 chữ số có đuôi 11–19 (Random)]: Hãy viết số ${num} bằng chữ tiếng Đức (viết liền không dấu cách):`;
         ex.correct_answer = german;
         ex.explanation = `Số ${num} viết bằng chữ tiếng Đức là: \`${german}\`.`;
         extra.strict_word_number = true;
@@ -3248,7 +3258,7 @@ function generateNewNumberData(ex, fallbackIndex = null, usedNumbers = null) {
 
         const de1 = numberToGerman(n1);
         const de2 = numberToGerman(n2);
-        ex.question = `[Viết cặp 2 số (Random)]: Hãy viết số ${n1} và số ${n2} bằng chữ tiếng Đức (cách nhau bởi dấu phẩy):`;
+        ex.question = `[Viết cặp 2 số (Random)]: Hãy viết số ${n1} và số ${n2} bằng chữ tiếng Đức (cách nhau bằng dấu phẩy hoặc khoảng trắng):`;
         ex.correct_answer = `${de1}, ${de2}`;
         ex.explanation = `${n1} = \`${de1}\`; ${n2} = \`${de2}\`.`;
         extra.strict_word_number = true;

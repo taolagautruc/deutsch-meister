@@ -381,7 +381,7 @@
     <!-- JAVASCRIPT XỬ LÝ TƯƠNG TÁC, PHÁT ÂM & KẾT NỐI API PYTHON   -->
     <!-- ========================================================= -->
     <script src="/static/js/audio_tts.js?v=20261208_v6"></script>
-    <script src="/static/js/number_trainer.js?v=20261214_v2"></script>
+    <script src="/static/js/number_trainer.js?v=20261224_b1p1"></script>
     <script src="/static/js/city_map_svg.js?v=20261116_v4"></script>
     <script src="/static/js/perfekt_svg.js?v=20261116_v4"></script>
     <script src="/static/js/essen_svg.js?v=20261116_v4"></script>
@@ -491,6 +491,11 @@
             "sap_xep": "5. Sắp xếp câu",
             "doc": "6. Đọc hiểu",
             "viet": "7. Viết câu & số"
+        };
+
+        const B1P1_TYPE_LABELS = {
+            ...TYPE_LABELS,
+            "dich": "3. DỊCH & ĐỌC SỐ"
         };
 
         const B11_ORDER = [
@@ -1362,8 +1367,12 @@
                 sessionSet.forEach(idx => activeDoneSet.add(idx));
                 let hasActiveUnfinished = false;
                 if (currentLesson && currentLesson.id === lId && Array.isArray(currentLesson.allRenderExercises)) {
+                    const isB1P1Prog = Boolean(Number(lId) === 14 || /^bài 1\s*\(p1\)/i.test((currentLesson.title || '').trim()));
                     currentLesson.allRenderExercises.forEach((exItem, idx) => {
                         if (exItem && (exItem._retrying || exItem._isUserCorrect === false)) {
+                            if (isB1P1Prog && idx >= 6 && (savedSet.has(idx) || isLifetimeCompleted)) {
+                                return;
+                            }
                             activeDoneSet.delete(idx);
                             hasActiveUnfinished = true;
                         }
@@ -2021,17 +2030,85 @@
                 const savedList = Array.isArray(activeSession.allRenderExercises) ? activeSession.allRenderExercises : [];
 
                 if (freshList.length > 0 && freshList.length === savedList.length) {
+                    const isB1P1Session = Boolean(Number(lId) === 14 || (currentLesson && /^bài 1\s*\(p1\)/i.test((currentLesson.title || '').trim())));
+                    const b1p1AllDone = Boolean((userLessonsProgress[lId] || {}).practice_completed);
+                    const b1p1CorrSet = new Set(Array.isArray((userLessonsProgress[lId] || {}).correct_exercises) ? userLessonsProgress[lId].correct_exercises.map(Number) : []);
+                    const doesB1P1AnswerMatchEx = (ans, targetEx, targetExtra) => {
+                        if (ans === undefined || ans === null || String(ans).trim() === '') return false;
+                        const rawAns = String(ans).trim();
+                        const ext = targetExtra || {};
+                        if (ext.dynamic_mode === 'de_to_num' || ext.dynamic_mode === 'listen_num') {
+                            return rawAns === String(targetEx.correct_answer || '').trim();
+                        }
+                        const isWordsOnly = Boolean(ext.strict_word_number || ['num_to_de', 'tens_to_de', 'special_3digit_to_de', 'pair_num_to_de', 'speak_num', 'arrange_num'].includes(ext.dynamic_mode));
+                        if (isWordsOnly && /\d/.test(rawAns)) return false;
+                        const cands = [
+                            targetEx.correct_answer,
+                            ...(Array.isArray(ext.accepted_answers) ? ext.accepted_answers : []),
+                            ...(Array.isArray(ext.silent_accepted_answers) ? ext.silent_accepted_answers : [])
+                        ].filter(Boolean);
+                        const isMulti = Boolean(ext.dynamic_mode === 'pair_num_to_de' || (targetEx.question && (targetEx.question.includes('cách nhau bằng dấu phẩy') || targetEx.question.includes('cách nhau bởi dấu phẩy'))));
+                        return cands.some(cand => {
+                            if (normalizeAnswer(rawAns) === normalizeAnswer(cand)) return true;
+                            if (typeof checkGermanAnswerEquivalence === 'function') {
+                                return checkGermanAnswerEquivalence(rawAns, cand, {
+                                    isMultiSlot: isMulti,
+                                    strictWordNumber: isWordsOnly,
+                                    dynamic_mode: ext.dynamic_mode || null,
+                                    question: targetEx.question || '',
+                                    lesson_id: 14
+                                });
+                            }
+                            return false;
+                        });
+                    };
                     currentLesson.allRenderExercises = freshList.map((freshEx, idx) => {
                         const savedEx = savedList[idx] || {};
+                        let fExtra = {};
+                        try {
+                            fExtra = typeof freshEx.extra_data === 'string' ? JSON.parse(freshEx.extra_data) : (freshEx.extra_data || {});
+                        } catch (e) {}
                         // Nếu là câu sinh số động (dynamic), giữ lại câu sinh số (trừ phiên cũ Bài 1–3 chưa có highlight backtick)
                         const isStaleDynamicB1To3 = [14, 15, 16, 17].includes(Number(lId)) && (!savedEx.explanation || !savedEx.explanation.includes('`'));
-                        if (savedEx._isDynamicallyRandomized && !isStaleDynamicB1To3) {
+                        let invalidB1P1Special3Digit = false;
+                        if (isB1P1Session && savedEx._isDynamicallyRandomized && fExtra.dynamic_mode === 'special_3digit_to_de') {
+                            const numM = String(savedEx.question || '').match(/số\s+(\d{3})\b/i);
+                            if (numM) {
+                                const tail = parseInt(numM[1], 10) % 100;
+                                if (tail < 11 || tail > 19) invalidB1P1Special3Digit = true;
+                            }
+                        }
+                        if (savedEx._isDynamicallyRandomized && !isStaleDynamicB1To3 && !invalidB1P1Special3Digit) {
                             const restoredDyn = { ...freshEx, ...savedEx };
                             try {
                                 const rExtra = typeof restoredDyn.extra_data === 'string' ? JSON.parse(restoredDyn.extra_data) : (restoredDyn.extra_data || {});
                                 if (['num_to_de', 'tens_to_de', 'special_3digit_to_de', 'pair_num_to_de', 'speak_num', 'arrange_num'].includes(rExtra.dynamic_mode)) {
                                     rExtra.strict_word_number = true;
                                     restoredDyn.extra_data = JSON.stringify(rExtra);
+                                }
+                                if (isB1P1Session && typeof restoredDyn.question === 'string') {
+                                    if (rExtra.dynamic_mode === 'mcq_num_to_de') {
+                                        restoredDyn.question = restoredDyn.question.replace(/^(Câu\s+\d+)\s*(?::\s*)?\[Random Đọc Số\]:\s*/i, '$1: ');
+                                    } else if (rExtra.dynamic_mode === 'special_3digit_to_de') {
+                                        restoredDyn.question = restoredDyn.question.replace(/\[Viết số 3 chữ số đặc biệt \(Random\)\]/g, '[Viết số 3 chữ số có đuôi 11–19 (Random)]');
+                                    } else if (rExtra.dynamic_mode === 'pair_num_to_de') {
+                                        restoredDyn.question = restoredDyn.question.replace(/\(cách nhau bởi dấu phẩy\)/g, '(cách nhau bằng dấu phẩy hoặc khoảng trắng)');
+                                    }
+                                }
+                                if (isB1P1Session && idx >= 6 && restoredDyn._retrying && restoredDyn._isUserCorrect !== false && (b1p1CorrSet.has(idx) || b1p1AllDone)) {
+                                    delete restoredDyn._retrying;
+                                    if (window.sessionPracticeAnswers && window.sessionPracticeAnswers[lId]) {
+                                        window.sessionPracticeAnswers[lId].add(idx);
+                                    }
+                                }
+                                if (isB1P1Session && restoredDyn._userAnswer !== undefined) {
+                                    const wasDoneDyn = restoredDyn._isUserCorrect === true || (restoredDyn._isUserCorrect !== false && (b1p1CorrSet.has(idx) || b1p1AllDone));
+                                    if (wasDoneDyn && !doesB1P1AnswerMatchEx(restoredDyn._userAnswer, restoredDyn, rExtra)) {
+                                        delete restoredDyn._userAnswer;
+                                        delete restoredDyn._capWarning;
+                                        delete restoredDyn._capWarningText;
+                                        delete restoredDyn._capWarningTitle;
+                                    }
                                 }
                             } catch (e) {}
                             return restoredDyn;
@@ -2043,18 +2120,70 @@
                         merged.explanation = freshEx.explanation;
                         merged.extra_data = freshEx.extra_data;
 
+                        const isB1P1Dynamic = Boolean(isB1P1Session && (fExtra.dynamic_number || fExtra.dynamic_mode));
+                        const savedTargetDiffers = Boolean(
+                            isB1P1Dynamic &&
+                            savedEx.correct_answer !== undefined &&
+                            normalizeAnswer(String(savedEx.correct_answer)) !== normalizeAnswer(String(freshEx.correct_answer || ''))
+                        );
+
                         // Bảo toàn các trạng thái tương tác của người dùng
-                        if (savedEx.options && Array.isArray(savedEx.options)) {
+                        let optionsRestored = false;
+                        if (savedEx.options && Array.isArray(savedEx.options) && !savedTargetDiffers) {
                             const freshNorm = (freshEx.options || []).map(o => normalizeAnswer(o)).sort().join('||');
                             const savedNorm = savedEx.options.map(o => normalizeAnswer(o)).sort().join('||');
                             if (freshNorm === savedNorm) {
                                 merged.options = savedEx.options;
+                                optionsRestored = true;
+                            } else if (isB1P1Session && Array.isArray(freshEx.options) && savedEx.options.length === freshEx.options.length) {
+                                const freshNormSet = new Set(freshEx.options.map(o => normalizeAnswer(o)));
+                                const savedNormSet = new Set(savedEx.options.map(o => normalizeAnswer(o)));
+                                const missingFromSaved = freshEx.options.filter(o => !savedNormSet.has(normalizeAnswer(o)));
+                                const staleInSaved = savedEx.options.filter(o => !freshNormSet.has(normalizeAnswer(o)));
+                                if (missingFromSaved.length === 1 && staleInSaved.length === 1) {
+                                    const staleNorm = normalizeAnswer(staleInSaved[0]);
+                                    merged.options = savedEx.options.map(o => normalizeAnswer(o) === staleNorm ? missingFromSaved[0] : o);
+                                    optionsRestored = true;
+                                }
                             }
                         }
-                        if (savedEx._selectedOptIndex !== undefined) merged._selectedOptIndex = savedEx._selectedOptIndex;
-                        if (savedEx._isUserCorrect === true) merged._isUserCorrect = true;
-                        if (savedEx._userAnswer !== undefined) merged._userAnswer = savedEx._userAnswer;
-                        if (savedEx._retrying !== undefined) merged._retrying = savedEx._retrying;
+                        if (!savedTargetDiffers) {
+                            if (savedEx._selectedOptIndex !== undefined && (!Array.isArray(merged.options) || merged.options.length === 0 || optionsRestored)) {
+                                merged._selectedOptIndex = savedEx._selectedOptIndex;
+                            }
+                            if (savedEx._isUserCorrect === true) merged._isUserCorrect = true;
+                            else if (isB1P1Session && savedEx._isUserCorrect === false) merged._isUserCorrect = false;
+                            if (savedEx._userAnswer !== undefined) merged._userAnswer = savedEx._userAnswer;
+                            if (savedEx._retrying !== undefined) merged._retrying = savedEx._retrying;
+                            if (isB1P1Session && savedEx._capWarning) {
+                                merged._capWarning = savedEx._capWarning;
+                                merged._capWarningText = savedEx._capWarningText;
+                                if (savedEx._capWarningTitle) merged._capWarningTitle = savedEx._capWarningTitle;
+                            }
+                        }
+                        if (isB1P1Session) {
+                            if (idx >= 6 && merged._retrying && merged._isUserCorrect !== false && (b1p1CorrSet.has(idx) || b1p1AllDone)) {
+                                delete merged._retrying;
+                                if (window.sessionPracticeAnswers && window.sessionPracticeAnswers[lId]) {
+                                    window.sessionPracticeAnswers[lId].add(idx);
+                                }
+                            }
+                            if (Array.isArray(merged.options) && merged.options.length > 0 && merged._isUserCorrect === true) {
+                                const cIdx = getCorrectOptionIndex(merged);
+                                if (cIdx !== -1) {
+                                    merged._selectedOptIndex = cIdx;
+                                    merged._userAnswer = merged.options[cIdx];
+                                }
+                            } else if (merged._userAnswer !== undefined && (!Array.isArray(merged.options) || merged.options.length === 0)) {
+                                const wasDoneStatic = merged._isUserCorrect === true || (merged._isUserCorrect !== false && (b1p1CorrSet.has(idx) || b1p1AllDone));
+                                if (wasDoneStatic && !doesB1P1AnswerMatchEx(merged._userAnswer, merged, fExtra)) {
+                                    delete merged._userAnswer;
+                                    delete merged._capWarning;
+                                    delete merged._capWarningText;
+                                    delete merged._capWarningTitle;
+                                }
+                            }
+                        }
                         return merged;
                     });
                 } else if (savedList.length > 0) {
@@ -2588,6 +2717,10 @@
 
             const correctExercisesSet = new Set(Array.isArray(currentProgress.correct_exercises) ? currentProgress.correct_exercises : []);
 
+            const isLesson1P1 = Boolean(currentLesson && (
+                Number(currentLesson.id) === 14 ||
+                /^bài 1\s*\(p1\)/i.test((currentLesson.title || '').trim())
+            ));
             const isLesson1To3 = Boolean(currentLesson && (
                 [14, 15, 16, 17].includes(Number(currentLesson.id)) ||
                 /^(?:bài 1\s*\(p[12]\)|bài [23])(?:\s|:|$)/i.test((currentLesson.title || '').trim())
@@ -2609,7 +2742,7 @@
                 }
             }
             const chipKeys = isLesson4 ? ['all', ...B4_ORDER] : (isLesson18 ? ['all', ...B18_ORDER] : (isLesson17 ? ['all', ...B17_ORDER] : (isLesson16 ? ['all', ...B16_ORDER] : (isLesson15 ? ['all', ...B15_ORDER] : (isLesson14 ? ['all', ...B14_ORDER] : (isLesson13 ? ['all', ...B13_ORDER] : (isLesson12 ? ['all', ...B12_ORDER] : (isLesson11 ? ['all', ...B11_ORDER] : Object.keys(TYPE_LABELS)))))))));
-            const getLabel = (k) => isLesson4 ? (B4_TYPE_LABELS[k] || TYPE_LABELS[k] || k) : (isLesson18 ? (B18_TYPE_LABELS[k] || TYPE_LABELS[k] || k) : (isLesson17 ? (B17_TYPE_LABELS[k] || TYPE_LABELS[k] || k) : (isLesson16 ? (B16_TYPE_LABELS[k] || TYPE_LABELS[k] || k) : (isLesson15 ? (B15_TYPE_LABELS[k] || TYPE_LABELS[k] || k) : (isLesson14 ? (B14_TYPE_LABELS[k] || TYPE_LABELS[k] || k) : (isLesson13 ? (B13_TYPE_LABELS[k] || TYPE_LABELS[k] || k) : (isLesson12 ? (B12_TYPE_LABELS[k] || TYPE_LABELS[k] || k) : (isLesson11 ? (B11_TYPE_LABELS[k] || TYPE_LABELS[k] || k) : (TYPE_LABELS[k] || k)))))))));
+            const getLabel = (k) => isLesson4 ? (B4_TYPE_LABELS[k] || TYPE_LABELS[k] || k) : (isLesson18 ? (B18_TYPE_LABELS[k] || TYPE_LABELS[k] || k) : (isLesson17 ? (B17_TYPE_LABELS[k] || TYPE_LABELS[k] || k) : (isLesson16 ? (B16_TYPE_LABELS[k] || TYPE_LABELS[k] || k) : (isLesson15 ? (B15_TYPE_LABELS[k] || TYPE_LABELS[k] || k) : (isLesson14 ? (B14_TYPE_LABELS[k] || TYPE_LABELS[k] || k) : (isLesson13 ? (B13_TYPE_LABELS[k] || TYPE_LABELS[k] || k) : (isLesson12 ? (B12_TYPE_LABELS[k] || TYPE_LABELS[k] || k) : (isLesson11 ? (B11_TYPE_LABELS[k] || TYPE_LABELS[k] || k) : (isLesson1P1 ? (B1P1_TYPE_LABELS[k] || TYPE_LABELS[k] || k) : (TYPE_LABELS[k] || k))))))))));
 
             const filterBarHtml = `
                 <div class="flex flex-wrap gap-2 pb-3 border-b border-slate-100">
@@ -3500,7 +3633,12 @@
                                         </button>
                                     `;
                                 } else {
-                                    return `
+                                    return (isLesson1P1 && i >= 6) ? `
+                                        <button onclick="selectMultipleChoice(${i}, ${optIdx})" class="text-left px-4 py-3 rounded-xl bg-white hover:bg-indigo-50 border border-slate-200 hover:border-indigo-300 text-sm font-bold text-slate-800 shadow-sm transition flex items-start gap-2.5 group cursor-pointer opacity-80">
+                                            <span class="w-6 h-6 rounded-lg bg-slate-100 group-hover:bg-indigo-100 text-slate-700 group-hover:text-indigo-700 font-extrabold text-xs flex items-center justify-center shrink-0 border border-slate-200 group-hover:border-indigo-300 transition">${letter}</span>
+                                            <span class="pt-0.5">${opt}</span>
+                                        </button>
+                                    ` : `
                                         <button onclick="selectMultipleChoice(${i}, ${optIdx})" class="text-left px-4 py-3 rounded-xl bg-white/70 border border-slate-200 text-sm font-medium text-slate-500 shadow-sm transition flex items-start gap-2.5 opacity-60 cursor-pointer">
                                             <span class="w-6 h-6 rounded-lg bg-slate-100 text-slate-500 font-extrabold text-xs flex items-center justify-center shrink-0 border border-slate-200 transition">${letter}</span>
                                             <span class="pt-0.5">${opt}</span>
@@ -3518,6 +3656,15 @@
                                             <span class="pt-0.5">${opt}</span>
                                         </div>
                                         <span class="text-emerald-700 font-extrabold text-xs px-2 py-0.5 rounded-md bg-emerald-100 border border-emerald-300 shrink-0">✓ Đã chọn</span>
+                                    </button>
+                                `;
+                            }
+
+                            if (isLesson1P1 && i >= 6 && isDone) {
+                                return `
+                                    <button onclick="selectMultipleChoice(${i}, ${optIdx})" class="text-left px-4 py-3 rounded-xl bg-white hover:bg-indigo-50 border border-slate-200 hover:border-indigo-300 text-sm font-bold text-slate-800 shadow-sm transition flex items-start gap-2.5 group cursor-pointer opacity-80">
+                                        <span class="w-6 h-6 rounded-lg bg-slate-100 group-hover:bg-indigo-100 text-slate-700 group-hover:text-indigo-700 font-extrabold text-xs flex items-center justify-center shrink-0 border border-slate-200 group-hover:border-indigo-300 transition">${letter}</span>
+                                        <span class="pt-0.5">${opt}</span>
                                     </button>
                                 `;
                             }
@@ -3549,9 +3696,10 @@
                         </div>
                     `;
                 } else {
-                    const isMultiSlot = (ex.exercise_type === 'dien_tao_cau') || 
-                                        (Boolean(ex.question) && (ex.question.includes('[1]') || ex.question.includes('ngăn cách bởi dấu /') || ex.question.includes('cách nhau bởi dấu /') || ex.question.includes('ngăn cách bởi dấu phẩy') || ex.question.includes('cách nhau bởi dấu phẩy') || /điền\s+[2-9]\s+(?:từ|mạo từ|danh từ)/i.test(ex.question)));
                     const isPairNumToDe = Boolean(extra && extra.dynamic_mode === 'pair_num_to_de');
+                    const isMultiSlot = (ex.exercise_type === 'dien_tao_cau') ||
+                                        isPairNumToDe ||
+                                        (Boolean(ex.question) && (ex.question.includes('[1]') || ex.question.includes('ngăn cách bởi dấu /') || ex.question.includes('cách nhau bởi dấu /') || ex.question.includes('ngăn cách bởi dấu phẩy') || ex.question.includes('cách nhau bởi dấu phẩy') || ex.question.includes('cách nhau bằng dấu phẩy') || /điền\s+[2-9]\s+(?:từ|mạo từ|danh từ)/i.test(ex.question)));
                     const isPluralPairSlot = Boolean((extra && extra.multi_slot_hint_type === 'plural_pair') || (ex.question && /điền\s+2\s+danh\s+từ\s+số\s+nhiều/i.test(ex.question)));
                     const isArticlePairSlot = Boolean((extra && (extra.multi_slot_hint_type === 'article_pair' || extra.dynamic_article_quiz || extra.dynamic_possessive_article)) || (ex.question && /điền\s+2\s+(?:từ\s+)?mạo\s+từ/i.test(ex.question)));
                     const isVerbPairSlot = Boolean(extra && extra.multi_slot_hint_type === 'verb_pair');
@@ -3564,7 +3712,7 @@
                         ? (ex._userAnswer || (isMultiSlot ? String(ex.correct_answer || '').trim() : String(ex.correct_answer || '').split('/')[0].trim())) 
                         : (ex._userAnswer || '');
                     const multiSlotPlaceholder = isPairNumToDe
-                        ? 'Viết 2 số bằng chữ tiếng Đức, ngăn cách bằng dấu phẩy...'
+                        ? 'Viết 2 số bằng chữ tiếng Đức, cách nhau bằng dấu phẩy hoặc khoảng trắng...'
                         : isPluralPairSlot
                             ? 'Điền 2 danh từ số nhiều theo thứ tự nghe được, ngăn cách bằng dấu phẩy...'
                             : isArticlePairSlot
@@ -3577,7 +3725,7 @@
                                             ? 'Điền các từ theo thứ tự, ngăn cách bằng dấu phẩy...'
                                             : 'Điền từ vào các chỗ trống theo thứ tự, ngăn cách bằng dấu /...';
                     const multiSlotGuideText = isPairNumToDe
-                        ? 'Viết 2 số bằng chữ tiếng Đức, ngăn cách bằng dấu phẩy (ví dụ: einundzwanzig, dreißig)'
+                        ? 'Viết 2 số bằng chữ tiếng Đức, cách nhau bằng dấu phẩy hoặc khoảng trắng (ví dụ: einundzwanzig, dreißig)'
                         : isPluralPairSlot
                             ? 'Điền 2 danh từ số nhiều theo đúng thứ tự nghe được, ngăn cách bằng dấu phẩy (ví dụ: Bücher, Hefte)'
                             : isArticlePairSlot
@@ -3676,7 +3824,11 @@
                 }
 
                 const translation = getExerciseTranslation(ex, extra);
-                const translationHtml = formatExerciseTranslation(translation, ex);
+                const rawTranslationHtml = formatExerciseTranslation(translation, ex);
+                const isB1P1DocCard = Boolean(isLesson1P1 && ex.exercise_type === 'doc');
+                const translationHtml = isB1P1DocCard
+                    ? `<div data-b1p1-doc-trans="${i}">${areAllB1P1DocAnswered() ? rawTranslationHtml : ''}</div>`
+                    : rawTranslationHtml;
 
                 const cardBorder = isDone
                     ? 'bg-white border-2 border-emerald-400 shadow-md ring-1 ring-emerald-300/40'
@@ -3686,20 +3838,24 @@
                 const statusBadge = isDone
                     ? `<span data-ex-status-badge="${i}" class="px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-700 font-black text-[11px] flex items-center gap-1 border border-emerald-300">✓ ĐÃ HOÀN THÀNH</span>
                        <button data-ex-retry-btn="${i}" onclick="refreshSingleExercise(${i})" title="Làm lại câu này" class="px-2 py-0.5 rounded-md bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold text-[11px] flex items-center gap-1 transition cursor-pointer">🔄 Làm lại</button>`
-                    : ((ex && ex._isUserCorrect === false && wasPreviouslyAchieved)
-                        ? `<span data-ex-status-badge="${i}" class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-600 font-bold text-[11px] flex items-center gap-1 border border-slate-300">Đã từng đạt</span>`
-                        : '');
+                    : ((isLesson1P1 && i >= 6 && wasPreviouslyAchieved)
+                        ? `<span data-ex-status-badge="${i}" class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-600 font-bold text-[11px] flex items-center gap-1 border border-slate-300">Đã từng đạt</span>
+                           <button data-ex-retry-btn="${i}" onclick="refreshSingleExercise(${i})" title="Làm lại câu này" class="px-2 py-0.5 rounded-md bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold text-[11px] flex items-center gap-1 transition cursor-pointer">🔄 Làm lại</button>`
+                        : ((ex && ex._isUserCorrect === false && wasPreviouslyAchieved)
+                            ? `<span data-ex-status-badge="${i}" class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-600 font-bold text-[11px] flex items-center gap-1 border border-slate-300">Đã từng đạt</span>`
+                            : ''));
 
-                const expBadge = isDone
+                const expBadge = (isDone || (isLesson1P1 && i >= 6 && wasPreviouslyAchieved))
                     ? `<span data-ex-exp-badge="${i}" class="text-emerald-700 font-extrabold flex items-center gap-1">⚡ +${ex.exp_reward} EXP <span class="text-[11px] px-1.5 py-0.2 rounded bg-emerald-100 text-emerald-800 font-bold">(Đã nhận)</span></span>`
                     : `<span data-ex-exp-badge="${i}" class="text-amber-600 font-extrabold">⚡ +${ex.exp_reward} EXP</span>`;
 
                 const isLesson2StaticCap = Boolean(currentLesson && (String(currentLesson.id) === '16' || String(currentLesson.id) === '17' || /bài (?:2|3)\b/i.test(currentLesson.title || '')));
+                const staticCapTitle = isLesson2StaticCap ? 'Lưu ý chính tả:' : (isLesson1P1 ? ((ex && ex._capWarningTitle) || 'Lưu ý viết hoa:') : 'Tuy nhiên cần chú ý:');
                 const capWarningStaticHtml = (ex && ex._capWarning) ? `
                     <div class="mt-2 p-3 rounded-xl bg-amber-50 border border-amber-300 text-amber-900 text-xs leading-relaxed flex items-start gap-2 shadow-xs">
                         <span class="text-base leading-none">${isLesson2StaticCap ? '💡' : '⚠️'}</span>
                         <div>
-                            <span class="font-extrabold text-amber-950">${isLesson2StaticCap ? 'Lưu ý chính tả:' : 'Tuy nhiên cần chú ý:'}</span> ${ex._capWarningText || 'Danh từ tiếng Đức bắt buộc phải viết hoa chữ cái đầu (VD: die Jacke, der Schnee).'}
+                            <span class="font-extrabold text-amber-950">${staticCapTitle}</span> ${ex._capWarningText || 'Danh từ tiếng Đức bắt buộc phải viết hoa chữ cái đầu (VD: die Jacke, der Schnee).'}
                         </div>
                     </div>
                 ` : '';
@@ -3750,7 +3906,9 @@
                                 ? (B12_TYPE_LABELS[ex.exercise_type] || TYPE_LABELS[ex.exercise_type] || ex.exercise_type)
                                 : (isLesson11
                                     ? (B11_TYPE_LABELS[ex.exercise_type] || TYPE_LABELS[ex.exercise_type] || ex.exercise_type)
-                                    : (TYPE_LABELS[ex.exercise_type] || ex.exercise_type)))))))));
+                                    : (isLesson1P1
+                                        ? (B1P1_TYPE_LABELS[ex.exercise_type] || TYPE_LABELS[ex.exercise_type] || ex.exercise_type)
+                                        : (TYPE_LABELS[ex.exercise_type] || ex.exercise_type))))))))));
 
                 return `
                     <div id="ex-card-${i}" class="p-5 rounded-2xl ${cardBorder} space-y-2 transition-all">
@@ -4543,6 +4701,16 @@
                             statusBadgeEl.className = "px-2 py-0.5 rounded-md bg-slate-100 text-slate-600 font-bold text-[11px] flex items-center gap-1 border border-slate-300";
                             statusBadgeEl.innerText = "Đã từng đạt";
                         }
+                        if (isLesson1P1Exercise(ex) && index >= 6 && wasPreviouslyDone) {
+                            if (statusBadgeEl && cardEl.querySelector && !cardEl.querySelector('[data-ex-retry-btn]')) {
+                                statusBadgeEl.insertAdjacentHTML('afterend', ` <button data-ex-retry-btn="${index}" onclick="refreshSingleExercise(${index})" title="Làm lại câu này" class="px-2 py-0.5 rounded-md bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold text-[11px] flex items-center gap-1 transition cursor-pointer">🔄 Làm lại</button>`);
+                            }
+                            const expBadgeEl = cardEl.querySelector ? cardEl.querySelector('[data-ex-exp-badge]') : null;
+                            if (expBadgeEl && ex) {
+                                expBadgeEl.className = "text-emerald-700 font-extrabold flex items-center gap-1";
+                                expBadgeEl.innerHTML = `⚡ +${ex.exp_reward} EXP <span class="text-[11px] px-1.5 py-0.2 rounded bg-emerald-100 text-emerald-800 font-bold">(Đã nhận)</span>`;
+                            }
+                        }
                     }
                 } else {
                     const checkBtn = document.getElementById(`ex-btn-${index}`) || inputEl.nextElementSibling;
@@ -4866,6 +5034,60 @@
             );
         }
 
+        function isLesson1P1Exercise(ex) {
+            return Boolean(
+                (ex && String(ex.lesson_id) === '14') ||
+                (typeof currentLesson !== 'undefined' && currentLesson && (
+                    String(currentLesson.id) === '14' ||
+                    /^bài 1\s*\(p1\)/i.test((currentLesson.title || '').trim())
+                ))
+            );
+        }
+
+        function areAllB1P1DocAnswered(justAnsweredIdx = null) {
+            if (!currentLesson || !Array.isArray(currentLesson.allRenderExercises)) return true;
+            const lId = currentLesson.id;
+            const prog = (lId && userLessonsProgress[lId]) ? userLessonsProgress[lId] : {};
+            const isAllDone = Boolean(prog.practice_completed);
+            const isRetake = Boolean(window.lessonPracticeMode && window.lessonPracticeMode[lId] === 'retake');
+            const sessSet = (window.sessionPracticeAnswers && window.sessionPracticeAnswers[lId]) ? window.sessionPracticeAnswers[lId] : new Set();
+            const corrSet = new Set(Array.isArray(prog.correct_exercises) ? prog.correct_exercises : []);
+            const docIndices = [];
+            currentLesson.allRenderExercises.forEach((item, idx) => {
+                if (item && item.exercise_type === 'doc') docIndices.push(idx);
+            });
+            if (docIndices.length === 0) return true;
+            return docIndices.every(idx => {
+                if (idx === justAnsweredIdx) return true;
+                const item = currentLesson.allRenderExercises[idx];
+                if (!item || item._retrying) return false;
+                if (item._selectedOptIndex !== undefined || item._isUserCorrect !== undefined) return true;
+                if (isRetake) return sessSet.has(idx);
+                return isAllDone || sessSet.has(idx) || corrSet.has(idx);
+            });
+        }
+
+        function syncB1P1DocTranslationsUI(justAnsweredIdx = null) {
+            if (!currentLesson || !Array.isArray(currentLesson.allRenderExercises)) return;
+            const showAll = areAllB1P1DocAnswered(justAnsweredIdx);
+            const nodes = document.querySelectorAll ? document.querySelectorAll('[data-b1p1-doc-trans]') : [];
+            nodes.forEach(node => {
+                const idx = parseInt(node.getAttribute('data-b1p1-doc-trans'), 10);
+                if (Number.isNaN(idx)) return;
+                if (!showAll) {
+                    node.innerHTML = '';
+                    return;
+                }
+                const docEx = currentLesson.allRenderExercises[idx];
+                if (!docEx) return;
+                let docExtra = {};
+                try {
+                    docExtra = typeof docEx.extra_data === 'string' ? JSON.parse(docEx.extra_data) : (docEx.extra_data || {});
+                } catch (e) {}
+                node.innerHTML = formatExerciseTranslation(getExerciseTranslation(docEx, docExtra), docEx);
+            });
+        }
+
         function isLesson1To4Exercise(ex) {
             return Boolean(
                 (ex && ['14', '15', '16', '17', '18'].includes(String(ex.lesson_id))) ||
@@ -4991,12 +5213,14 @@
             let chosenIdx = selectedOptIndex;
 
             const isMultiSlot = (ex.exercise_type === 'dien_tao_cau') || 
+                                Boolean(extra && extra.dynamic_mode === 'pair_num_to_de') ||
                                 (Boolean(ex.question) && (
                                     ex.question.includes('[1]') || 
                                     ex.question.includes('ngăn cách bởi dấu /') || 
                                     ex.question.includes('cách nhau bởi dấu /') || 
                                     ex.question.includes('ngăn cách bởi dấu phẩy') || 
                                     ex.question.includes('cách nhau bởi dấu phẩy') || 
+                                    ex.question.includes('cách nhau bằng dấu phẩy') || 
                                     /điền\s+[2-9]\s+(?:từ|mạo từ|danh từ)/i.test(ex.question)
                                 ));
 
@@ -5810,7 +6034,9 @@
                         promptMsg = "🎯 Tuyệt vời! Bạn muốn rèn thêm số nhiều danh từ?";
                         btnLabel = "🔄 Đổi từ khác để luyện số nhiều";
                     } else if (extra.dynamic_number || extra.dynamic_mode) {
-                        promptMsg = "🎯 Tuyệt vời! Bạn muốn rèn thêm phản xạ số này?";
+                        promptMsg = isLesson1P1Exercise(ex)
+                            ? "🎯 Tuyệt vời! Bạn muốn luyện thêm với số khác không?"
+                            : "🎯 Tuyệt vời! Bạn muốn rèn thêm phản xạ số này?";
                         btnLabel = "🔄 Đổi số khác để luyện tiếp";
                     }
                     nextDynamicHtml = `
@@ -5823,7 +6049,14 @@
                     `;
                 }
                 const curLId = currentLesson ? currentLesson.id : null;
-                const isAlreadyCompleted = Boolean(ex && ex._isUserCorrect) || Boolean(curLId && userLessonsProgress[curLId] && Array.isArray(userLessonsProgress[curLId].correct_exercises) && userLessonsProgress[curLId].correct_exercises.includes(index));
+                const isB1P1Q7To50 = Boolean(isLesson1P1Exercise(ex) && index >= 6);
+                const isAlreadyCompleted = Boolean(ex && ex._isUserCorrect) ||
+                    Boolean(isB1P1Q7To50 && curLId && userLessonsProgress[curLId] && userLessonsProgress[curLId].practice_completed) ||
+                    Boolean(curLId && userLessonsProgress[curLId] && Array.isArray(userLessonsProgress[curLId].correct_exercises) && (
+                        isB1P1Q7To50
+                            ? userLessonsProgress[curLId].correct_exercises.map(Number).includes(Number(index))
+                            : userLessonsProgress[curLId].correct_exercises.includes(index)
+                    ));
                 const earnedExp = (isAlreadyCompleted || ex._hasBeenWrong) ? 0 : ex.exp_reward;
                 const correctPairsHtml = '';
                 let dialogueGermanHtml = '';
@@ -5877,6 +6110,7 @@
                     )
                 );
                 const isLesson1P1ExCap = Boolean(
+                    index >= 6 &&
                     ex && (
                         String(ex.lesson_id) === '14' ||
                         (typeof currentLesson !== 'undefined' && currentLesson && (
@@ -5926,11 +6160,23 @@
                             }
                         });
                         const deGCap = (s) => normalizeAnswer(s).replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss');
-                        const matchedCand = flatPool.find(c => {
-                            if (!c) return false;
-                            const cClean = String(c).replace(/[,;/]+/g, ' ').trim();
-                            return normalizeAnswer(uCleanCap) === normalizeAnswer(cClean) || deGCap(uCleanCap) === deGCap(cClean);
-                        });
+                        const cleanCandStr = (c) => String(c || '').replace(/[,;/]+/g, ' ').replace(/\s+/g, ' ').trim();
+                        if (isLesson1P1GermanInput) {
+                            const umlautForms = flatPool.filter(c => /[äöüÄÖÜß]/.test(c)).map(c => deGCap(cleanCandStr(c)));
+                            for (let fi = flatPool.length - 1; fi >= 0; fi--) {
+                                if (!/[äöüÄÖÜß]/.test(flatPool[fi]) && umlautForms.includes(deGCap(cleanCandStr(flatPool[fi])))) flatPool.splice(fi, 1);
+                            }
+                        }
+                        const uCleanNormSpace = uCleanCap.replace(/\s+/g, ' ');
+                        const matchedCand = (isLesson1P1GermanInput
+                            ? (flatPool.find(c => c && cleanCandStr(c) === uCleanNormSpace) ||
+                               flatPool.find(c => c && normalizeAnswer(cleanCandStr(c)) === normalizeAnswer(uCleanCap)) ||
+                               flatPool.find(c => c && deGCap(cleanCandStr(c)) === deGCap(uCleanCap)))
+                            : flatPool.find(c => {
+                                if (!c) return false;
+                                const cClean = String(c).replace(/[,;/]+/g, ' ').trim();
+                                return normalizeAnswer(uCleanCap) === normalizeAnswer(cClean) || deGCap(uCleanCap) === deGCap(cClean);
+                            }));
                         if (matchedCand) targetSentence = String(matchedCand);
                         else targetSentence = String(flatPool[0] || targetSentence);
                     }
@@ -5938,28 +6184,128 @@
                     const userWords = String(userAnswer || '').replace(/[\/,;]+/g, ' ').trim().split(/\s+/).map(stripPunct).filter(Boolean);
                     const deGWord = (s) => normalizeAnswer(s).replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss');
                     const capMismatches = [];
-                    correctWords.forEach((cw, wIdx) => {
-                        if (/^[A-ZÄÖÜ]/.test(cw)) {
-                            const uw = (userWords[wIdx] && deGWord(userWords[wIdx]) === deGWord(cw))
-                                ? userWords[wIdx]
-                                : userWords.find(w => deGWord(w) === deGWord(cw));
-                            if (uw && !/^[A-ZÄÖÜ]/.test(uw) && !capMismatches.includes(cw)) {
-                                capMismatches.push(cw);
+                    const b1p1CapPairs = [];
+                    if (isLesson1P1GermanInput) {
+                        const toAsciiKeepCase = (w) => String(w || '')
+                            .replace(/Ä(?=[A-ZÄÖÜ])/g, 'AE').replace(/Ä/g, 'Ae')
+                            .replace(/Ö(?=[A-ZÄÖÜ])/g, 'OE').replace(/Ö/g, 'Oe')
+                            .replace(/Ü(?=[A-ZÄÖÜ])/g, 'UE').replace(/Ü/g, 'Ue')
+                            .replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss');
+                        const normEinHT = (s) => String(s || '').replace(/eintausend/g, 'tausend').replace(/einhundert/g, 'hundert');
+                        const alignCwEinToUw = (cwStr, uwDeGStr) => {
+                            let res = cwStr;
+                            if (/^eintausend/i.test(res) && !uwDeGStr.startsWith('eintausend') && uwDeGStr.startsWith('tausend')) {
+                                res = res.replace(/^eintausend/i, 'tausend');
                             }
+                            if (/(^|tausend)einhundert/i.test(res)) {
+                                const checkDeG = deGWord(res).replace(/(^|tausend)einhundert/, '$1hundert');
+                                if (uwDeGStr === checkDeG) {
+                                    res = res.replace(/(^|tausend)einhundert/i, '$1hundert');
+                                }
+                            }
+                            return res;
+                        };
+                        const usedUserIdx = new Set();
+                        correctWords.forEach((cw, wIdx) => {
+                            let matchIdx = -1;
+                            const cwDeG = deGWord(cw);
+                            const cwDeGNormHT = normEinHT(cwDeG);
+                            if (userWords[wIdx] && !usedUserIdx.has(wIdx)) {
+                                const uwDeG = deGWord(userWords[wIdx]);
+                                if (uwDeG === cwDeG || normEinHT(uwDeG) === cwDeGNormHT) {
+                                    matchIdx = wIdx;
+                                }
+                            }
+                            if (matchIdx === -1) {
+                                matchIdx = userWords.findIndex((w, uIdx) => {
+                                    if (usedUserIdx.has(uIdx)) return false;
+                                    const uwDeG = deGWord(w);
+                                    return uwDeG === cwDeG || normEinHT(uwDeG) === cwDeGNormHT;
+                                });
+                            }
+                            if (matchIdx !== -1) {
+                                usedUserIdx.add(matchIdx);
+                                const uw = userWords[matchIdx];
+                                const cwExpected = alignCwEinToUw(cw, deGWord(uw));
+                                const hasCaseErr = (uw !== cwExpected);
+                                if (hasCaseErr) {
+                                    const nextCw = correctWords[wIdx + 1] || '';
+                                    if (!b1p1CapPairs.some(p => p.uw === uw && p.cw === cwExpected)) {
+                                        b1p1CapPairs.push({ uw, cw: cwExpected, nextCw });
+                                    }
+                                    if (!capMismatches.includes(cwExpected)) capMismatches.push(cwExpected);
+                                }
+                            }
+                        });
+                        const isB1P1NumberWords = Boolean(
+                            extra && (
+                                extra.strict_word_number ||
+                                ['num_to_de', 'tens_to_de', 'special_3digit_to_de', 'pair_num_to_de', 'speak_num', 'arrange_num'].includes(extra.dynamic_mode)
+                            )
+                        );
+                        if (b1p1CapPairs.length === 0 && isB1P1NumberWords) {
+                            userWords.forEach(uw => {
+                                if (/[A-ZÄÖÜ]/.test(uw)) {
+                                    const cwLower = uw.toLowerCase();
+                                    if (!b1p1CapPairs.some(p => p.uw === uw && p.cw === cwLower)) {
+                                        b1p1CapPairs.push({ uw, cw: cwLower, nextCw: '' });
+                                    }
+                                    if (!capMismatches.includes(cwLower)) capMismatches.push(cwLower);
+                                }
+                            });
                         }
-                    });
+                    } else {
+                        correctWords.forEach((cw, wIdx) => {
+                            if (/^[A-ZÄÖÜ]/.test(cw)) {
+                                const uw = (userWords[wIdx] && deGWord(userWords[wIdx]) === deGWord(cw))
+                                    ? userWords[wIdx]
+                                    : userWords.find(w => deGWord(w) === deGWord(cw));
+                                if (uw && !/^[A-ZÄÖÜ]/.test(uw) && !capMismatches.includes(cw)) {
+                                    capMismatches.push(cw);
+                                }
+                            }
+                        });
+                    }
                     const displaySample = String(targetSentence || ex.correct_answer || '').split('/')[0].trim();
                     const usedDigraphForUmlaut = Boolean(extra && extra.strict_umlaut && /[äöüÄÖÜ]/.test(displaySample) && !/[äöüÄÖÜ]/.test(userAnswer));
                     if (capMismatches.length > 0) {
                         ex._capWarning = true;
+                        let b1p1CapHtml = '';
+                        if (isLesson1P1GermanInput) {
+                            const escCap = (s) => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+                            const pairTexts = b1p1CapPairs.map(p => `Bạn viết "<b>${escCap(p.uw)}</b>", viết đúng là "<b>${escCap(p.cw)}</b>".`);
+                            const meaningNotes = [];
+                            if (b1p1CapPairs.some(p => p.cw.toLowerCase() === 'sie')) {
+                                meaningNotes.push('<code class="px-1 py-0.5 rounded bg-amber-100 text-amber-950 font-semibold text-[11px]">sie</code> = cô ấy/họ, <code class="px-1 py-0.5 rounded bg-amber-100 text-amber-950 font-semibold text-[11px]">Sie</code> = cách gọi lịch sự.');
+                            }
+                            if (b1p1CapPairs.some(p => p.cw.toLowerCase() === 'ihr' && (p.nextCw === 'Name' || /\bName\b/.test(targetSentence) || /\bName\b/.test(ex.question || '')))) {
+                                meaningNotes.push('<code class="px-1 py-0.5 rounded bg-amber-100 text-amber-950 font-semibold text-[11px]">ihr Name</code> = tên của cô ấy/họ, <code class="px-1 py-0.5 rounded bg-amber-100 text-amber-950 font-semibold text-[11px]">Ihr Name</code> = tên của Ngài.');
+                            }
+                            if (b1p1CapPairs.some(p => p.cw.toLowerCase() === 'morgen')) {
+                                meaningNotes.push('<code class="px-1 py-0.5 rounded bg-amber-100 text-amber-950 font-semibold text-[11px]">morgen</code> = ngày mai, <code class="px-1 py-0.5 rounded bg-amber-100 text-amber-950 font-semibold text-[11px]">Morgen</code> = buổi sáng.');
+                            }
+                            b1p1CapHtml = pairTexts.join(' ') + (meaningNotes.length > 0
+                                ? `<div class="mt-1 space-y-0.5">${meaningNotes.map(n => `<div>• ${n}</div>`).join('')}</div>`
+                                : '');
+                            const hasRealCaseDiff = b1p1CapPairs.some(p => {
+                                if (p.uw.toLowerCase() === p.cw.toLowerCase()) return p.uw !== p.cw;
+                                const cwAsc = String(p.cw || '')
+                                    .replace(/Ä(?=[A-ZÄÖÜ])/g, 'AE').replace(/Ä/g, 'Ae')
+                                    .replace(/Ö(?=[A-ZÄÖÜ])/g, 'OE').replace(/Ö/g, 'Oe')
+                                    .replace(/Ü(?=[A-ZÄÖÜ])/g, 'UE').replace(/Ü/g, 'Ue')
+                                    .replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss');
+                                return p.uw !== cwAsc;
+                            });
+                            ex._capWarningTitle = hasRealCaseDiff ? 'Lưu ý viết hoa:' : 'Lưu ý cách viết:';
+                        }
                         ex._capWarningText = isLesson2GermanInput
                             ? `Trong tiếng Đức, luôn viết hoa đầu câu, danh từ và đại từ lịch sự "Sie" (cần viết hoa: <b>${capMismatches.join(', ')}</b> • Mẫu chuẩn: <b>"${displaySample}"</b>).`
                             : (isLesson1P1GermanInput
-                                ? `✓ Đúng từ vựng, nhưng lưu ý viết hoa chuẩn tiếng Đức: <b>"${displaySample}"</b> (cần viết hoa: <b>${capMismatches.join(', ')}</b>).`
+                                ? b1p1CapHtml
                                 : `Trong tiếng Đức, chữ cái đầu câu, tên riêng và mọi danh từ đều bắt buộc phải viết hoa (cần viết hoa: <b>${capMismatches.join(', ')}</b> • Mẫu chuẩn: <b>${ex.correct_answer}</b>).`);
                         const capTitle = isLesson2GermanInput
                             ? 'Lưu ý chính tả:'
-                            : (isLesson1P1GermanInput ? 'Lưu ý viết hoa:' : 'Tuy nhiên cần chú ý:');
+                            : (isLesson1P1GermanInput ? (ex._capWarningTitle || 'Lưu ý viết hoa:') : 'Tuy nhiên cần chú ý:');
                         const capIcon = isLesson2GermanInput ? '💡' : '⚠️';
                         capitalizationWarningHtml = `
                             <div class="mt-2 p-3 rounded-xl bg-amber-50 border border-amber-300 text-amber-900 text-xs leading-relaxed flex items-start gap-2 shadow-xs">
@@ -6046,7 +6392,10 @@
                         }
                     }
                 }
-                const effectiveTranslationHtml = translationHtml;
+                const isB1P1DocFeedback = Boolean(isLesson1P1ExCap && ex.exercise_type === 'doc');
+                const effectiveTranslationHtml = isB1P1DocFeedback
+                    ? `<div data-b1p1-doc-trans="${index}">${areAllB1P1DocAnswered(index) ? translationHtml : ''}</div>`
+                    : translationHtml;
 
                 let fullSentenceHtml = '';
                 if ((ex.exercise_type === 'nghe_dien' || ex.exercise_type === 'nghe') && extra && extra.full_sentence) {
@@ -6218,13 +6567,24 @@
                                     <span class="text-emerald-700 font-extrabold text-xs px-2 py-0.5 rounded-md bg-emerald-100 border border-emerald-300 shrink-0">✓ Đã chọn</span>
                                 `;
                             } else {
-                                btn.className = "text-left px-4 py-3 rounded-xl bg-white/70 border border-slate-200 text-sm font-medium text-slate-500 shadow-sm transition flex items-start gap-2.5 opacity-60 cursor-pointer";
-                                btn.innerHTML = `
-                                    <span class="w-6 h-6 rounded-lg bg-slate-100 text-slate-500 font-extrabold text-xs flex items-center justify-center shrink-0 border border-slate-200 transition">${letter}</span>
-                                    <span class="pt-0.5">${optText}</span>
-                                `;
+                                if (isLesson1P1Exercise(ex) && index >= 6) {
+                                    btn.className = "text-left px-4 py-3 rounded-xl bg-white hover:bg-indigo-50 border border-slate-200 hover:border-indigo-300 text-sm font-bold text-slate-800 shadow-sm transition flex items-start gap-2.5 group cursor-pointer opacity-80";
+                                    btn.innerHTML = `
+                                        <span class="w-6 h-6 rounded-lg bg-slate-100 group-hover:bg-indigo-100 text-slate-700 group-hover:text-indigo-700 font-extrabold text-xs flex items-center justify-center shrink-0 border border-slate-200 group-hover:border-indigo-300 transition">${letter}</span>
+                                        <span class="pt-0.5">${optText}</span>
+                                    `;
+                                } else {
+                                    btn.className = "text-left px-4 py-3 rounded-xl bg-white/70 border border-slate-200 text-sm font-medium text-slate-500 shadow-sm transition flex items-start gap-2.5 opacity-60 cursor-pointer";
+                                    btn.innerHTML = `
+                                        <span class="w-6 h-6 rounded-lg bg-slate-100 text-slate-500 font-extrabold text-xs flex items-center justify-center shrink-0 border border-slate-200 transition">${letter}</span>
+                                        <span class="pt-0.5">${optText}</span>
+                                    `;
+                                }
                             }
                         });
+                    }
+                    if (isB1P1DocFeedback) {
+                        syncB1P1DocTranslationsUI(index);
                     }
 
                     updateLessonProgressUI();
@@ -6255,7 +6615,7 @@
                 // Cập nhật thẻ câu hỏi và ô input sang màu đỏ khi làm sai
                 if (card) {
                     card.className = "p-5 rounded-2xl bg-white border-2 border-rose-300 shadow-md ring-1 ring-rose-200/40 space-y-2 transition-all";
-                    const existingStatusBadge = card.querySelector('[data-ex-status-badge]');
+                    let existingStatusBadge = card.querySelector('[data-ex-status-badge]');
                     const wasPreviouslyDone = Boolean(currentLesson && userLessonsProgress[currentLesson.id] && Array.isArray(userLessonsProgress[currentLesson.id].correct_exercises) && userLessonsProgress[currentLesson.id].correct_exercises.includes(index));
                     if (existingStatusBadge) {
                         if (wasPreviouslyDone) {
@@ -6263,6 +6623,23 @@
                             existingStatusBadge.innerText = "Đã từng đạt";
                         } else {
                             existingStatusBadge.remove();
+                            existingStatusBadge = null;
+                        }
+                    } else if (isLesson1P1Exercise(ex) && index >= 6 && wasPreviouslyDone) {
+                        const typeTag = card.querySelector('.uppercase');
+                        if (typeTag) {
+                            typeTag.insertAdjacentHTML('afterend', ` <span data-ex-status-badge="${index}" class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-600 font-bold text-[11px] flex items-center gap-1 border border-slate-300">Đã từng đạt</span>`);
+                            existingStatusBadge = card.querySelector('[data-ex-status-badge]');
+                        }
+                    }
+                    if (isLesson1P1Exercise(ex) && index >= 6 && wasPreviouslyDone) {
+                        if (existingStatusBadge && !card.querySelector('[data-ex-retry-btn]')) {
+                            existingStatusBadge.insertAdjacentHTML('afterend', ` <button data-ex-retry-btn="${index}" onclick="refreshSingleExercise(${index})" title="Làm lại câu này" class="px-2 py-0.5 rounded-md bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold text-[11px] flex items-center gap-1 transition cursor-pointer">🔄 Làm lại</button>`);
+                        }
+                        const expBadgeEl = card.querySelector('[data-ex-exp-badge]');
+                        if (expBadgeEl) {
+                            expBadgeEl.className = "text-emerald-700 font-extrabold flex items-center gap-1";
+                            expBadgeEl.innerHTML = `⚡ +${ex.exp_reward} EXP <span class="text-[11px] px-1.5 py-0.2 rounded bg-emerald-100 text-emerald-800 font-bold">(Đã nhận)</span>`;
                         }
                     }
                 }
@@ -6310,11 +6687,19 @@
                                 <span class="text-emerald-700 font-extrabold text-xs px-2 py-0.5 rounded-md bg-emerald-100 border border-emerald-300 shrink-0">✓ Đáp án đúng</span>
                             `;
                         } else {
-                            btn.className = "text-left px-4 py-3 rounded-xl bg-white/70 border border-slate-200 text-sm font-medium text-slate-500 shadow-sm transition flex items-start gap-2.5 opacity-60 cursor-pointer";
-                            btn.innerHTML = `
-                                <span class="w-6 h-6 rounded-lg bg-slate-100 text-slate-500 font-extrabold text-xs flex items-center justify-center shrink-0 border border-slate-200 transition">${letter}</span>
-                                <span class="pt-0.5">${optText}</span>
-                            `;
+                            if (isLesson1P1Exercise(ex) && index >= 6) {
+                                btn.className = "text-left px-4 py-3 rounded-xl bg-white hover:bg-indigo-50 border border-slate-200 hover:border-indigo-300 text-sm font-bold text-slate-800 shadow-sm transition flex items-start gap-2.5 group cursor-pointer opacity-80";
+                                btn.innerHTML = `
+                                    <span class="w-6 h-6 rounded-lg bg-slate-100 group-hover:bg-indigo-100 text-slate-700 group-hover:text-indigo-700 font-extrabold text-xs flex items-center justify-center shrink-0 border border-slate-200 group-hover:border-indigo-300 transition">${letter}</span>
+                                    <span class="pt-0.5">${optText}</span>
+                                `;
+                            } else {
+                                btn.className = "text-left px-4 py-3 rounded-xl bg-white/70 border border-slate-200 text-sm font-medium text-slate-500 shadow-sm transition flex items-start gap-2.5 opacity-60 cursor-pointer";
+                                btn.innerHTML = `
+                                    <span class="w-6 h-6 rounded-lg bg-slate-100 text-slate-500 font-extrabold text-xs flex items-center justify-center shrink-0 border border-slate-200 transition">${letter}</span>
+                                    <span class="pt-0.5">${optText}</span>
+                                `;
+                            }
                         }
                     });
                 }
@@ -6396,7 +6781,7 @@
                             const uPartsCount = rawUser.includes('/') ? rawUser.split('/').filter(p => p.trim()).length : (rawUser.includes(',') || rawUser.includes(';')) ? rawUser.split(/[,;]/).filter(p => p.trim()).length : rawUser.split(/\s+/).filter(Boolean).length;
                             if (uPartsCount < 2) {
                                 wrongTitle = isPairNumErr
-                                    ? "❌ Chưa chính xác (bạn cần điền đủ cả 2 số bằng chữ, ngăn cách bởi dấu phẩy)."
+                                    ? "❌ Chưa chính xác (bạn cần điền đủ cả 2 số bằng chữ, cách nhau bằng dấu phẩy hoặc khoảng trắng)."
                                     : isPluralPairErr
                                         ? "❌ Chưa chính xác (bạn cần điền đủ cả 2 danh từ số nhiều theo đúng thứ tự nghe được, ngăn cách bởi dấu phẩy)."
                                         : isArticlePairErr
@@ -6498,6 +6883,10 @@
                             }
                         }
                     }
+                    const isB1P1DocWrong = Boolean(isLesson1P1Exercise(ex) && ex.exercise_type === 'doc');
+                    const wrongTranslationHtml = isB1P1DocWrong
+                        ? `<div data-b1p1-doc-trans="${index}">${areAllB1P1DocAnswered(index) ? translationHtml : ''}</div>`
+                        : translationHtml;
                     feedback.innerHTML = `
                         <div class="space-y-1.5">
                             <div class="flex items-center gap-2">
@@ -6505,10 +6894,13 @@
                             </div>
                             ${ansBlockHtml}
                             ${hintErrorHtml}
-                            ${!isViToDe ? translationHtml : ''}
+                            ${!isViToDe ? wrongTranslationHtml : ''}
                             ${(ex.explanation && ex.explanation.trim()) ? formatExerciseExplanation(ex.explanation, ex, 'text-rose-950') : ''}
                         </div>
                     `;
+                    if (isB1P1DocWrong) {
+                        syncB1P1DocTranslationsUI(index);
+                    }
                 } catch (err) {
                     console.error("Error rendering feedback:", err);
                     const isDeToVi = (ex && (ex.exercise_type === 'dich_nghia_dv' || ex.exercise_type === 'dich_cau_dv' || ex.exercise_type === 'dich')) &&

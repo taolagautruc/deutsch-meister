@@ -337,11 +337,11 @@ def seed_lesson_1_part_1():
     passage_translation_vi = (
         "Hội thoại tại quầy lễ tân trung tâm tiếng Đức:\n"
         "- Lễ tân: Chào buổi sáng! Chị tên là gì ạ?\n"
-        "- Cô/Chị Nguyen: Chào buổi sáng! Tôi tên là Lan Nguyen.\n"
-        "- Lễ tân: Chị đến từ đâu ạ, chị Nguyen?\n"
-        "- Cô/Chị Nguyen: Tôi đến từ Việt Nam.\n"
+        "- Chị Nguyễn: Chào buổi sáng! Tôi tên là Lan Nguyen.\n"
+        "- Lễ tân: Chị đến từ đâu ạ, chị Nguyễn?\n"
+        "- Chị Nguyễn: Tôi đến từ Việt Nam.\n"
         "- Lễ tân: Và chị đang sống ở đâu ạ?\n"
-        "- Cô/Chị Nguyen: Tôi sống ở Hải Phòng. Số nhà của tôi là 34."
+        "- Chị Nguyễn: Tôi sống ở Hải Phòng. Số nhà của tôi là 34."
     )
 
     EXERCISE_TRANSLATIONS = {
@@ -351,7 +351,7 @@ def seed_lesson_1_part_1():
     "4": "Phát âm tổ hợp nguyên âm 'eu' và 'äu': đọc là âm 'oi' (/ɔʏ̯/).",
     "5": "Phát âm tổ hợp 'ch' sau a, o, u, au: đọc như âm 'kh' ở cuống họng (/x/).",
     "6": "Phát âm 'sp' và 'st' ở đầu từ: chữ 's' đọc như âm 'sch' nặng (/ʃ/).",
-    "7": "Chào hỏi lịch sự khi mới gặp: Xin chào! (Hallo! / Guten Tag!).",
+    "7": "Chào hỏi lịch sự khi mới gặp: Xin chào! (Guten Tag!).",
     "8": "Cách viết số 16 và 17: sechzehn (16) và siebzehn (17).",
     "9": "Cách viết các số tròn chục: dreißig (30), sechzig (60), siebzig (70).",
     "10": "Số 48: achtundvierzig.",
@@ -452,9 +452,9 @@ def seed_lesson_1_part_1():
         (
             lesson_id, "trac_nghiem",
             "Câu 7: Khi mới gặp một người lạ hoặc cần chào hỏi lịch sự, bạn nên dùng câu nào?",
-            json.dumps(["Hallo! hoặc Guten Tag!", "Hi!", "Hallöchen!", "Grüß dich!"]),
-            "Hallo! hoặc Guten Tag!",
-            "`Hi`, `Hallöchen`, `Grüß dich` chỉ dùng cho bạn bè thân thiết; với người mới quen ta dùng `Hallo` hoặc `Guten Tag`.",
+            json.dumps(["Guten Tag!", "Hi!", "Hallöchen!", "Grüß dich!"]),
+            "Guten Tag!",
+            "`Guten Tag` là lời chào lịch sự với người lạ. `Hallo` trung tính, hơi thân mật. `Hi`, `Hallöchen`, `Grüß dich` thân mật, dùng với bạn bè, người quen.",
             15, None
         ),
         (
@@ -475,7 +475,7 @@ def seed_lesson_1_part_1():
         ),
         (
             lesson_id, "trac_nghiem",
-            "Câu 10 [Random Đọc Số]: Cách viết tiếng Đức chính xác của số 48 là gì?",
+            "Câu 10: Cách viết tiếng Đức chính xác của số 48 là gì?",
             json.dumps(["achtundvierzig", "vierundachtzig", "achtzigundvier", "achtvierzig"]),
             "achtundvierzig",
             "Hàng đơn vị đọc trước + `und` + hàng chục: `acht` (8) + `und` + `vierzig` (40) = `achtundvierzig`.",
@@ -489,7 +489,7 @@ def seed_lesson_1_part_1():
         (
             lesson_id, "dien_khuyet",
             "Câu 11: Điền từ để hỏi còn thiếu: '___ sind Sie? -> Ich bin Anna.' (Ngài là ai?)",
-            None, "Wer", "`Wer sind Sie?` = Ngài là ai?", 15, None
+            None, "Wer", "`Wer sind Sie?` = Ngài là ai? Trong giao tiếp nên hỏi `Wie heißen Sie?`, vì `Wer sind Sie?` dễ nghe cộc.", 15, None
         ),
         (
             lesson_id, "dien_khuyet",
@@ -508,12 +508,12 @@ def seed_lesson_1_part_1():
         (
             lesson_id, "dien_khuyet",
             "Câu 14: Điền giới từ chỉ quê hương/xuất xứ: 'Woher kommen Sie? -> Ich komme ___ Vietnam.'",
-            None, "aus", "Đi với động từ `kommen` chỉ xuất xứ, ta luôn dùng giới từ `aus`.", 15, None
+            None, "aus", "Khi nói mình đến từ nước hoặc thành phố nào, dùng `kommen aus`.", 15, None
         ),
         (
             lesson_id, "dien_khuyet",
             "Câu 15: Điền giới từ chỉ nơi cư trú: 'Wo wohnen Sie? -> Ich wohne ___ Hai Phong.'",
-            None, "in", "Đi với động từ `wohnen` (sống ở đâu), ta dùng giới từ `in`.", 15, None
+            None, "in", "Khi nói sống ở thành phố hoặc đất nước nào, dùng `wohnen in`.", 15, None
         ),
         (
             lesson_id, "dien_khuyet",
@@ -528,7 +528,7 @@ def seed_lesson_1_part_1():
         (
             lesson_id, "dien_khuyet",
             "Câu 18: Điền từ nối giữa hàng đơn vị và hàng chục trong số 34: 'vier___dreißig'",
-            None, "und", "Quy tắc ghép số 21-99: [Đơn vị] + `und` + [Chục] -> `vierunddreißig`.", 20, None
+            None, "und", "Quy tắc ghép số 21–99 (trừ số tròn chục): [Đơn vị] + `und` + [Chục] -> `vierunddreißig`.", 20, None
         ),
 
         # =========================================================================
@@ -548,7 +548,7 @@ def seed_lesson_1_part_1():
             lesson_id, "dich",
             "Câu 21 [Việt → Đức]: Dịch sang tiếng Đức: 'Tôi đến từ Việt Nam.'",
             None, "Ich komme aus Vietnam.", "Mẫu câu chuẩn: `Ich komme aus Vietnam.`", 20,
-            json.dumps({"silent_accepted_answers": ["Ich komme aus Viet Nam.", "Ich komme aus Viet Nam"]}, ensure_ascii=False)
+            json.dumps({"silent_accepted_answers": ["Ich komme aus Viet Nam.", "Ich komme aus Viet Nam", "Ich bin aus Vietnam.", "Ich bin aus Vietnam", "Ich bin aus Viet Nam."]}, ensure_ascii=False)
         ),
         (
             lesson_id, "dich",
@@ -586,14 +586,14 @@ def seed_lesson_1_part_1():
         (
             lesson_id, "nghe",
             "Câu 27 [Nghe từ vựng có Umlaut]: Bấm nút Nghe và gõ lại chính xác danh từ tiếng Đức bạn nghe được (Gợi ý: Trường đại học):",
-            None, "Universität / Universitaet", "Từ phát âm là `Universität` (Trường đại học).", 20,
+            None, "Universität / Universitaet", "Từ bạn nghe là `die Universität` (trường đại học).", 20,
             json.dumps({"audio_text": "Universität", "translation": "Trường đại học"}, ensure_ascii=False)
         ),
         (
             lesson_id, "nghe",
             "Câu 28 [Nghe từ vựng]: Bấm nút Nghe và gõ lại lời chào tạm biệt thân mật trong tiếng Đức:",
-            None, "Tschüss / Tschuess", "Từ phát âm là `Tschüss` `[tʃʏs]` (Tạm biệt).", 20,
-            json.dumps({"audio_text": "Tschüss", "translation": "Tạm biệt"}, ensure_ascii=False)
+            None, "Tschüss", "Từ phát âm là `Tschüss` `[tʃʏs]` (Tạm biệt).", 20,
+            json.dumps({"audio_text": "Tschüss", "translation": "Tạm biệt", "silent_accepted_answers": ["Tschüs", "Tschuess", "tschuess"]}, ensure_ascii=False)
         ),
         (
             lesson_id, "nghe",
@@ -633,7 +633,7 @@ def seed_lesson_1_part_1():
             lesson_id, "sap_xep",
             "Câu 34 [Sắp xếp từ thành câu]: Sắp xếp các từ sau thành câu hoàn chỉnh: [freundlich. / ist / Der / Verkäufer]",
             None, "Der Verkäufer ist freundlich.",
-            "Câu trần thuật chuẩn vị trí động từ V2: Chủ ngữ (`Der Verkäufer`) + Động từ (`ist`) + Tính từ (`freundlich`).", 25,
+            "Câu trần thuật: động từ đứng ở vị trí thứ 2. `Der Verkäufer` + `ist` + `freundlich`.", 25,
             json.dumps({"audio_text": "Der Verkäufer ist freundlich.", "translation": "Người bán hàng thân thiện."}, ensure_ascii=False)
         ),
         (
@@ -647,8 +647,8 @@ def seed_lesson_1_part_1():
             lesson_id, "sap_xep",
             "Câu 36 [Sắp xếp đoạn giới thiệu]: Sắp xếp các câu sau thành đoạn giới thiệu bản thân 4 câu mạch lạc: [Ich komme aus Vietnam. / Ich heiße Anna. / Guten Tag! / Ich wohne in Hai Phong.]",
             None, "Guten Tag! Ich heiße Anna. Ich komme aus Vietnam. Ich wohne in Hai Phong.",
-            "Trật tự giới thiệu chuẩn văn phong Đức: Lời chào (`Guten Tag!`) -> Tên (`Ich heiße Anna.`) -> Quê hương (`Ich komme aus Vietnam.`) -> Nơi ở (`Ich wohne in Hai Phong.`).", 30,
-            json.dumps({"audio_text": "Guten Tag! Ich heiße Anna. Ich komme aus Vietnam. Ich wohne in Hai Phong.", "translation": "Xin chào! Tôi tên là Anna. Tôi đến từ Việt Nam. Tôi sống ở Hải Phòng."}, ensure_ascii=False)
+            "Một trật tự giới thiệu thường gặp: Lời chào (`Guten Tag!`) -> Tên (`Ich heiße Anna.`) -> Quê hương (`Ich komme aus Vietnam.`) -> Nơi ở (`Ich wohne in Hai Phong.`).", 30,
+            json.dumps({"audio_text": "Guten Tag! Ich heiße Anna. Ich komme aus Vietnam. Ich wohne in Hai Phong.", "translation": "Xin chào! Tôi tên là Anna. Tôi đến từ Việt Nam. Tôi sống ở Hải Phòng.", "accepted_answers": ["Guten Tag! Ich heiße Anna. Ich komme aus Vietnam. Ich wohne in Hai Phong.", "Guten Tag! Ich heiße Anna. Ich wohne in Hai Phong. Ich komme aus Vietnam."]}, ensure_ascii=False)
         ),
         (
             lesson_id, "sap_xep",
@@ -661,7 +661,7 @@ def seed_lesson_1_part_1():
             lesson_id, "sap_xep",
             "Câu 38 [Sắp xếp số tiếng Đức]: Sắp xếp các thành tố sau thành cách viết đúng của số 21 (viết liền thành một từ): [zwanzig / und / ein]",
             None, "einundzwanzig",
-            "Quy tắc số đếm tiếng Đức từ 21-99 (Hàng đơn vị + `und` + Hàng chục): Đơn vị đọc trước, nối bằng liên từ `und`, rồi đến hàng chục viết liền một từ: `ein` + `und` + `zwanzig` = `einundzwanzig`.", 25,
+            "Quy tắc số đếm tiếng Đức từ 21–99 (trừ số tròn chục) (Hàng đơn vị + `und` + Hàng chục): Đơn vị đọc trước (`eins` bỏ `s` thành `ein`), nối bằng liên từ `und`, rồi đến hàng chục viết liền một từ: `ein` + `und` + `zwanzig` = `einundzwanzig`.", 25,
             json.dumps({"audio_text": "einundzwanzig", "translation": "Số hai mươi mốt (21)", "strict_word_number": True}, ensure_ascii=False)
         ),
 
@@ -733,7 +733,7 @@ def seed_lesson_1_part_1():
         ),
         (
             lesson_id, "viet",
-            "Câu 46 [Viết cặp 2 số (Random)]: Hãy viết số 83 và số 92 bằng chữ tiếng Đức (cách nhau bởi dấu phẩy):",
+            "Câu 46 [Viết cặp 2 số (Random)]: Hãy viết số 83 và số 92 bằng chữ tiếng Đức (cách nhau bằng dấu phẩy hoặc khoảng trắng):",
             None, "dreiundachtzig, zweiundneunzig", "83 = `dreiundachtzig`; 92 = `zweiundneunzig`.", 30,
             json.dumps({"dynamic_number": True, "dynamic_mode": "pair_num_to_de", "min": 21, "max": 99, "strict_word_number": True})
         ),
@@ -745,7 +745,7 @@ def seed_lesson_1_part_1():
         ),
         (
             lesson_id, "viet",
-            "Câu 48 [Viết số 3 chữ số đặc biệt (Random)]: Hãy viết số 912 bằng chữ tiếng Đức (viết liền không dấu cách):",
+            "Câu 48 [Viết số 3 chữ số có đuôi 11–19 (Random)]: Hãy viết số 912 bằng chữ tiếng Đức (viết liền không dấu cách):",
             None, "neunhundertzwölf", "900 (`neunhundert`) + 12 (`zwölf`) = `neunhundertzwölf`.", 30,
             json.dumps({"dynamic_number": True, "dynamic_mode": "special_3digit_to_de", "strict_word_number": True})
         ),
