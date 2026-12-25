@@ -1234,7 +1234,7 @@ function checkGermanAnswerEquivalence(userAns, correctAns, options = {}) {
             options.question.includes('ngăn cách bởi dấu phẩy') ||
             options.question.includes('cách nhau bởi dấu phẩy') ||
             options.question.includes('cách nhau bằng dấu phẩy') ||
-            /điền\s+[2-9]\s+(?:từ|mạo từ|danh từ)/i.test(options.question)
+            /điền\s+[2-9]\s+(?:từ|mạo từ|danh từ|dạng)/i.test(options.question)
         ));
 
     if (isMultiSlotPattern) {
@@ -2195,7 +2195,7 @@ function generateNewNumberData(ex, fallbackIndex = null, usedNumbers = null) {
         }
         const shuffled = [...chosen.options].sort(() => Math.random() - 0.5);
 
-        ex.question = `[Dynamic Danh thắng Châu Âu]: ${chosen.q}`;
+        ex.question = `[Danh thắng Châu Âu]: ${chosen.q}`;
         ex.correct_answer = chosen.ans;
         ex.options = shuffled;
         ex.options_json = JSON.stringify(shuffled);
@@ -2292,7 +2292,7 @@ function generateNewNumberData(ex, fallbackIndex = null, usedNumbers = null) {
 
         delete ex.options;
         ex.options_json = null;
-        ex.question = `[Dynamic Präteritum (sein / haben)]: Điền dạng quá khứ Präteritum của động từ trong ngoặc: ${chosen.tpl}`;
+        ex.question = `[Präteritum (sein / haben)]: Điền dạng quá khứ Präteritum của động từ trong ngoặc: ${chosen.tpl}`;
         ex.correct_answer = chosen.ans;
         ex.explanation = chosen.expl;
         extra.translation = chosen.vi;
@@ -2358,6 +2358,7 @@ function generateNewNumberData(ex, fallbackIndex = null, usedNumbers = null) {
                 statement: "Die Akropolis ist in Athen.",
                 wTarget: "hỏi vị trí địa điểm",
                 wQuestion: "Wo ist die Akropolis?",
+                wAccepted: ["Wo liegt die Akropolis?"],
                 wSilent: ["Wo ist denn die Akropolis?", "Wo liegt die Akropolis?", "Wo liegt denn die Akropolis?"],
                 jnQuestion: "Ist die Akropolis in Athen?",
                 jnSilent: ["Liegt die Akropolis in Athen?"],
@@ -2436,14 +2437,16 @@ function generateNewNumberData(ex, fallbackIndex = null, usedNumbers = null) {
         const askW = Math.random() > 0.5;
 
         if (askW) {
-            ex.question = `[Dynamic Chuyển đổi Câu]: Hãy chuyển câu trần thuật '${chosen.statement}' sang câu hỏi W-Frage (${chosen.wTarget}):`;
+            ex.question = `[Chuyển đổi Câu]: Hãy chuyển câu trần thuật '${chosen.statement}' sang câu hỏi W-Frage (${chosen.wTarget}):`;
             ex.correct_answer = chosen.wQuestion;
+            extra.accepted_answers = chosen.wAccepted || [];
             extra.silent_accepted_answers = chosen.wSilent || [];
             ex.explanation = chosen.wExpl;
             extra.translation = chosen.wMeaning;
         } else {
-            ex.question = `[Dynamic Chuyển đổi Câu]: Hãy chuyển câu trần thuật '${chosen.statement}' sang câu hỏi Có/Không (Ja/Nein-Frage):`;
+            ex.question = `[Chuyển đổi Câu]: Hãy chuyển câu trần thuật '${chosen.statement}' sang câu hỏi Có/Không (Ja/Nein-Frage):`;
             ex.correct_answer = chosen.jnQuestion;
+            extra.accepted_answers = chosen.jnAccepted || [];
             extra.silent_accepted_answers = chosen.jnSilent || [];
             ex.explanation = chosen.jnExpl;
             extra.translation = chosen.jnMeaning;

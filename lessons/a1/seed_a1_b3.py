@@ -972,7 +972,7 @@ def seed_lesson_3():
     "46": "Anh ấy đang làm gì? (Was macht er?)",
     "47": "Cô ấy là giáo viên phải không? (Ist sie Lehrerin?)",
     "48": "Carlos đến từ đâu? (Woher kommt Carlos?)",
-    "49": "Hamburg nằm về phía Bắc của Berlin. (Hamburg liegt nördlich von Berlin.)",
+    "49": "Hamburg nằm về phía Tây Bắc của Berlin. (Hamburg liegt nordwestlich von Berlin.)",
     "50": "Thành cổ Akropolis nằm ở đâu? (Wo ist die Akropolis?)"
 }
 
@@ -996,7 +996,7 @@ def seed_lesson_3():
             "Câu 1: Quốc gia nào dưới đây bắt buộc phải đi kèm mạo từ 'die' ở Nominativ?",
             json.dumps(["Schweiz", "Österreich", "Spanien", "Deutschland"]),
             "Schweiz",
-            "`die Schweiz` (Thụy Sỹ) là quốc gia mang giống cái, bắt buộc đi kèm mạo từ `die` (khác với 85% quốc gia không dùng mạo từ như `Deutschland`, `Österreich`, `Spanien`).",
+            "`die Schweiz` (Thụy Sỹ) là quốc gia mang giống cái, bắt buộc đi kèm mạo từ `die` (khác với đa số tên nước không dùng mạo từ như `Deutschland`, `Österreich`, `Spanien`).",
             15, None
         ),
         (
@@ -1017,7 +1017,7 @@ def seed_lesson_3():
         ),
         (
             lesson_id, "trac_nghiem",
-            "Câu 4: Cụm giới từ nào diễn đạt đúng quy tắc ngữ pháp khi nói 'ở tại Thổ Nhĩ Kỳ'?",
+            "Câu 4: Cụm giới từ nào diễn đạt đúng quy tắc ngữ pháp khi nói 'ở Thổ Nhĩ Kỳ'?",
             json.dumps(["in der Türkei", "in die Türkei", "im Türkei", "in Türkei"]),
             "in der Türkei",
             "`die Türkei` là quốc gia giống cái, khi kết hợp với giới từ chỉ vị trí `in` (Dativ) mạo từ đổi thành `in der Türkei`.",
@@ -1065,7 +1065,7 @@ def seed_lesson_3():
         ),
         (
             lesson_id, "trac_nghiem",
-            "Câu 10 [Dynamic Danh thắng Châu Âu]: Công trình 'die Akropolis' (Thành cổ Akropolis) nằm ở thành phố và quốc gia nào?",
+            "Câu 10 [Danh thắng Châu Âu]: Công trình 'die Akropolis' (Thành cổ Akropolis) nằm ở thành phố và quốc gia nào?",
             json.dumps(["Athen, Griechenland", "Rom, Italien", "Wien, Österreich", "Paris, Frankreich"]),
             "Athen, Griechenland",
             "`die Akropolis` (Thành cổ Akropolis) nằm ở thủ đô `Athen`, Hy Lạp (`Griechenland`).",
@@ -1076,7 +1076,7 @@ def seed_lesson_3():
         # --- DẠNG 2: ĐIỀN KHUYẾT (10 CÂU) ---
         (
             lesson_id, "dien_khuyet",
-            "Câu 11: Điền giới từ rút gọn thích hợp (in + dem): 'Hanoi liegt ___ Norden von Vietnam.'",
+            "Câu 11: Điền dạng rút gọn của giới từ và mạo từ: 'Hanoi liegt ___ Norden von Vietnam.'",
             None,
             "im",
             "Vì Hà Nội nằm BÊN TRONG Việt Nam và `der Norden` mang giống đực, giới từ `in + dem` rút gọn thành `im`: `im Norden von Vietnam`.",
@@ -1124,7 +1124,7 @@ def seed_lesson_3():
         ),
         (
             lesson_id, "dien_khuyet",
-            "Câu 17: Điền 2 dạng chia của động từ 'sprechen' (cách nhau bởi dấu phẩy): '___ du Deutsch? – Ja, ich ___ ein bisschen Deutsch.'",
+            "Câu 17: Điền 2 dạng chia của động từ 'sprechen': '___ du Deutsch? – Ja, ich ___ ein bisschen Deutsch.'",
             None,
             "Sprichst, spreche",
             "Động từ `sprechen` biến âm `e` → `i` ở ngôi `du` (`sprichst`, đứng đầu câu viết hoa `Sprichst`), còn ngôi `ich` giữ nguyên gốc `e` (`spreche`).",
@@ -1149,7 +1149,7 @@ def seed_lesson_3():
         ),
         (
             lesson_id, "dien_khuyet",
-            "Câu 20 [Dynamic Präteritum (sein / haben)]: Điền dạng quá khứ Präteritum của động từ trong ngoặc: '___ du gestern Zeit? (haben)'",
+            "Câu 20 [Präteritum (sein / haben)]: Điền dạng quá khứ Präteritum của động từ trong ngoặc: '___ du gestern Zeit? (haben)'",
             None,
             "Hattest",
             "Động từ `haben` ở thì Präteritum cho ngôi `du` chia là `hattest` (đứng đầu câu hỏi Ja/Nein nên viết hoa `Hattest`).",
@@ -1225,7 +1225,7 @@ def seed_lesson_3():
             "Câu 25: Dịch câu sau sang tiếng Đức: 'Hôm qua Paula và tôi đã ở Hải Phòng.'",
             None,
             "Gestern waren Paula und ich in Hai Phong. / Paula und ich waren gestern in Hai Phong.",
-            "Đưa trạng từ `gestern` lên đầu hoặc đặt sau chủ ngữ: `Gestern waren Paula und ich in Hai Phong.` / `Paula und ich waren gestern in Hai Phong.`",
+            "Đưa trạng từ `gestern` lên đầu hoặc đặt sau động từ: `Gestern waren Paula und ich in Hai Phong.` / `Paula und ich waren gestern in Hai Phong.`",
             20,
             json.dumps({
                 "silent_accepted_answers": [
@@ -1258,7 +1258,12 @@ def seed_lesson_3():
             "In der Schweiz spricht man Deutsch, Französisch und Italienisch.",
             "Ở Thụy Sỹ (`in der Schweiz`) + động từ chia `spricht` ở vị trí 2 + chủ ngữ phiếm chỉ `man`: `In der Schweiz spricht man Deutsch, Französisch und Italienisch.`",
             20,
-            json.dumps({"silent_accepted_answers": q27_silent}, ensure_ascii=False)
+            json.dumps({
+                "accepted_answers": [
+                    "Man spricht in der Schweiz Deutsch, Französisch und Italienisch."
+                ],
+                "silent_accepted_answers": q27_silent
+            }, ensure_ascii=False)
         ),
         (
             lesson_id, "dich",
@@ -1403,7 +1408,7 @@ def seed_lesson_3():
 
         (
             lesson_id, "doc",
-            "Câu 40 [Đọc hiểu Bưu thiếp]: Dựa vào bức thư của Paula & Peter, ai là người nhận bức thư bưu thiếp này?",
+            "Câu 40 [Đọc hiểu Bưu thiếp]: Dựa vào bưu thiếp của Peter và Paula, ai là người nhận?",
             json.dumps(["Anna", "Paula", "Peter", "Carlos"]),
             "Anna",
             "Bức thư mở đầu bằng `Liebe Anna,` → Người nhận thư là `Anna`.",
@@ -1486,18 +1491,18 @@ def seed_lesson_3():
         ),
         (
             lesson_id, "viet",
-            "Câu 49 [Viết câu phương hướng (-lich von)]: Hãy viết câu tiếng Đức có nghĩa 'Hamburg nằm về phía Bắc của Berlin' (nằm BÊN NGOÀI Berlin, dùng tính từ phương hướng -lich):",
+            "Câu 49 [Viết câu phương hướng (-lich von)]: Hãy viết câu tiếng Đức có nghĩa 'Hamburg nằm về phía Tây Bắc của Berlin' (nằm BÊN NGOÀI Berlin, dùng tính từ phương hướng -lich):",
             None,
-            "Hamburg liegt nördlich von Berlin.",
-            "`Hamburg` nằm BÊN NGOÀI `Berlin` nên ta dùng tính từ phương hướng `nördlich von` (không có `im`).",
+            "Hamburg liegt nordwestlich von Berlin.",
+            "`Hamburg` nằm BÊN NGOÀI `Berlin` nên ta dùng tính từ phương hướng `nordwestlich von` (không có `im`).",
             25,
             json.dumps({
-                "silent_accepted_answers": ["Hamburg ist nördlich von Berlin."]
+                "silent_accepted_answers": ["Hamburg ist nordwestlich von Berlin."]
             }, ensure_ascii=False)
         ),
         (
             lesson_id, "viet",
-            "Câu 50 [Dynamic Chuyển đổi Câu]: Hãy chuyển câu trần thuật 'Die Akropolis ist in Athen.' sang câu hỏi W-Frage (hỏi vị trí địa điểm):",
+            "Câu 50 [Chuyển đổi Câu]: Hãy chuyển câu trần thuật 'Die Akropolis ist in Athen.' sang câu hỏi W-Frage (hỏi vị trí địa điểm):",
             None,
             "Wo ist die Akropolis?",
             "Đặt từ để hỏi địa điểm `Wo` ở vị trí 1, động từ `ist` (hoặc `liegt`) ở vị trí 2, chủ ngữ `die Akropolis` ở vị trí 3.",
@@ -1505,6 +1510,9 @@ def seed_lesson_3():
             json.dumps({
                 "dynamic_question_transform": True,
                 "has_curated_default": True,
+                "accepted_answers": [
+                    "Wo liegt die Akropolis?"
+                ],
                 "silent_accepted_answers": [
                     "Wo ist denn die Akropolis?",
                     "Wo liegt die Akropolis?",

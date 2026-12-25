@@ -503,6 +503,11 @@
             "viet": "7. VIẾT CÂU & SỐ NHIỀU"
         };
 
+        const B3_TYPE_LABELS = {
+            ...TYPE_LABELS,
+            "viet": "7. VIẾT CÂU"
+        };
+
         const B11_ORDER = [
             "trac_nghiem", "dien_khuyet", "dien_duoi_tinh_tu", "dich_nghia_vd", "dich_nghia_dv",
             "noi_o", "dien_tao_cau", "nghe_dien", "dich_cau_vd", "dich_cau_dv",
@@ -2042,6 +2047,7 @@
                     const isB1P1Session = Boolean(Number(lId) === 14 || (currentLesson && /^bài 1\s*\(p1\)/i.test((currentLesson.title || '').trim())));
                     const isB1P2Session = Boolean(Number(lId) === 15 || (currentLesson && /^bài 1\s*\(p2\)/i.test((currentLesson.title || '').trim())));
                     const isB2Session = Boolean(Number(lId) === 16 || (currentLesson && /^bài 2(?:\s|:|$)/i.test((currentLesson.title || '').trim())));
+                    const isB3Session = Boolean(Number(lId) === 17 || (currentLesson && /^bài 3(?:\s|:|$)/i.test((currentLesson.title || '').trim())));
                     const b1p1AllDone = Boolean((userLessonsProgress[lId] || {}).practice_completed);
                     const b1p1CorrSet = new Set(Array.isArray((userLessonsProgress[lId] || {}).correct_exercises) ? userLessonsProgress[lId].correct_exercises.map(Number) : []);
                     const doesB1P2AnswerMatchEx = (ans, targetEx, targetExtra) => {
@@ -2185,6 +2191,9 @@
                                         }
                                     }
                                 }
+                                if (isB3Session && typeof restoredDyn.question === 'string') {
+                                    restoredDyn.question = restoredDyn.question.replace(/\[Dynamic\s+/g, '[');
+                                }
                             } catch (e) {}
                             return restoredDyn;
                         }
@@ -2198,7 +2207,7 @@
                         const isB1P1Dynamic = Boolean(isB1P1Session && (fExtra.dynamic_number || fExtra.dynamic_mode));
                         const isB1P2Dynamic = Boolean(isB1P2Session && (fExtra.dynamic_price || fExtra.dynamic_conjugation || fExtra.dynamic_mode));
                         const savedTargetDiffers = Boolean(
-                            (isB1P1Dynamic || isB1P2Dynamic || ((isB1P2Session || isB2Session) && savedEx.question && freshEx.question && savedEx.question !== freshEx.question && !Array.isArray(freshEx.options))) &&
+                            (isB1P1Dynamic || isB1P2Dynamic || ((isB1P2Session || isB2Session || isB3Session) && savedEx.question && freshEx.question && savedEx.question !== freshEx.question && !Array.isArray(freshEx.options))) &&
                             savedEx.correct_answer !== undefined &&
                             (normalizeAnswer(String(savedEx.correct_answer)) !== normalizeAnswer(String(freshEx.correct_answer || '')) ||
                              (isB1P2Session && savedEx.question && freshEx.question && normalizeAnswer(savedEx.question) !== normalizeAnswer(freshEx.question)))
@@ -2232,8 +2241,8 @@
                             else if ((isB1P1Session || isB1P2Session) && savedEx._isUserCorrect === false) merged._isUserCorrect = false;
                             if (savedEx._userAnswer !== undefined) merged._userAnswer = savedEx._userAnswer;
                             if (savedEx._retrying !== undefined) merged._retrying = savedEx._retrying;
-                            if ((isB1P1Session || isB1P2Session || isB2Session) && savedEx._capWarning) {
-                                if (!(isB2Session && typeof savedEx._capWarningText === 'string' && savedEx._capWarningText.startsWith('Trong tiếng Đức, luôn viết hoa'))) {
+                            if ((isB1P1Session || isB1P2Session || isB2Session || isB3Session) && savedEx._capWarning) {
+                                if (!((isB2Session || isB3Session) && typeof savedEx._capWarningText === 'string' && savedEx._capWarningText.startsWith('Trong tiếng Đức, luôn viết hoa'))) {
                                     merged._capWarning = savedEx._capWarning;
                                     merged._capWarningText = savedEx._capWarningText;
                                     if (savedEx._capWarningTitle) merged._capWarningTitle = savedEx._capWarningTitle;
@@ -2835,6 +2844,10 @@
                 Number(currentLesson.id) === 16 ||
                 /^bài 2(?:\s|:|$)/i.test((currentLesson.title || '').trim())
             ));
+            const isLesson3 = Boolean(currentLesson && (
+                Number(currentLesson.id) === 17 ||
+                /^bài 3(?:\s|:|$)/i.test((currentLesson.title || '').trim())
+            ));
             const isLesson1To3 = Boolean(currentLesson && (
                 [14, 15, 16, 17].includes(Number(currentLesson.id)) ||
                 /^(?:bài 1\s*\(p[12]\)|bài [23])(?:\s|:|$)/i.test((currentLesson.title || '').trim())
@@ -2856,7 +2869,7 @@
                 }
             }
             const chipKeys = isLesson4 ? ['all', ...B4_ORDER] : (isLesson18 ? ['all', ...B18_ORDER] : (isLesson17 ? ['all', ...B17_ORDER] : (isLesson16 ? ['all', ...B16_ORDER] : (isLesson15 ? ['all', ...B15_ORDER] : (isLesson14 ? ['all', ...B14_ORDER] : (isLesson13 ? ['all', ...B13_ORDER] : (isLesson12 ? ['all', ...B12_ORDER] : (isLesson11 ? ['all', ...B11_ORDER] : Object.keys(TYPE_LABELS)))))))));
-            const getLabel = (k) => isLesson4 ? (B4_TYPE_LABELS[k] || TYPE_LABELS[k] || k) : (isLesson18 ? (B18_TYPE_LABELS[k] || TYPE_LABELS[k] || k) : (isLesson17 ? (B17_TYPE_LABELS[k] || TYPE_LABELS[k] || k) : (isLesson16 ? (B16_TYPE_LABELS[k] || TYPE_LABELS[k] || k) : (isLesson15 ? (B15_TYPE_LABELS[k] || TYPE_LABELS[k] || k) : (isLesson14 ? (B14_TYPE_LABELS[k] || TYPE_LABELS[k] || k) : (isLesson13 ? (B13_TYPE_LABELS[k] || TYPE_LABELS[k] || k) : (isLesson12 ? (B12_TYPE_LABELS[k] || TYPE_LABELS[k] || k) : (isLesson11 ? (B11_TYPE_LABELS[k] || TYPE_LABELS[k] || k) : (isLesson2 ? (B2_TYPE_LABELS[k] || TYPE_LABELS[k] || k) : ((isLesson1P1 || isLesson1P2) ? (B1P1_TYPE_LABELS[k] || TYPE_LABELS[k] || k) : (TYPE_LABELS[k] || k)))))))))));
+            const getLabel = (k) => isLesson4 ? (B4_TYPE_LABELS[k] || TYPE_LABELS[k] || k) : (isLesson18 ? (B18_TYPE_LABELS[k] || TYPE_LABELS[k] || k) : (isLesson17 ? (B17_TYPE_LABELS[k] || TYPE_LABELS[k] || k) : (isLesson16 ? (B16_TYPE_LABELS[k] || TYPE_LABELS[k] || k) : (isLesson15 ? (B15_TYPE_LABELS[k] || TYPE_LABELS[k] || k) : (isLesson14 ? (B14_TYPE_LABELS[k] || TYPE_LABELS[k] || k) : (isLesson13 ? (B13_TYPE_LABELS[k] || TYPE_LABELS[k] || k) : (isLesson12 ? (B12_TYPE_LABELS[k] || TYPE_LABELS[k] || k) : (isLesson11 ? (B11_TYPE_LABELS[k] || TYPE_LABELS[k] || k) : (isLesson3 ? (B3_TYPE_LABELS[k] || TYPE_LABELS[k] || k) : (isLesson2 ? (B2_TYPE_LABELS[k] || TYPE_LABELS[k] || k) : ((isLesson1P1 || isLesson1P2) ? (B1P1_TYPE_LABELS[k] || TYPE_LABELS[k] || k) : (TYPE_LABELS[k] || k))))))))))));
 
             const filterBarHtml = `
                 <div class="flex flex-wrap gap-2 pb-3 border-b border-slate-100">
@@ -3747,7 +3760,7 @@
                                         </button>
                                     `;
                                 } else {
-                                    return ((isLesson1P1 && i >= 6) || isLesson1P2 || isLesson2) ? `
+                                    return ((isLesson1P1 && i >= 6) || isLesson1P2 || isLesson2 || isLesson3) ? `
                                         <button onclick="selectMultipleChoice(${i}, ${optIdx})" class="text-left px-4 py-3 rounded-xl bg-white hover:bg-indigo-50 border border-slate-200 hover:border-indigo-300 text-sm font-bold text-slate-800 shadow-sm transition flex items-start gap-2.5 group cursor-pointer opacity-80">
                                             <span class="w-6 h-6 rounded-lg bg-slate-100 group-hover:bg-indigo-100 text-slate-700 group-hover:text-indigo-700 font-extrabold text-xs flex items-center justify-center shrink-0 border border-slate-200 group-hover:border-indigo-300 transition">${letter}</span>
                                             <span class="pt-0.5">${opt}</span>
@@ -3774,7 +3787,7 @@
                                 `;
                             }
 
-                            if (((isLesson1P1 && i >= 6) || isLesson1P2 || isLesson2) && isDone) {
+                            if (((isLesson1P1 && i >= 6) || isLesson1P2 || isLesson2 || isLesson3) && isDone) {
                                 return `
                                     <button onclick="selectMultipleChoice(${i}, ${optIdx})" class="text-left px-4 py-3 rounded-xl bg-white hover:bg-indigo-50 border border-slate-200 hover:border-indigo-300 text-sm font-bold text-slate-800 shadow-sm transition flex items-start gap-2.5 group cursor-pointer opacity-80">
                                         <span class="w-6 h-6 rounded-lg bg-slate-100 group-hover:bg-indigo-100 text-slate-700 group-hover:text-indigo-700 font-extrabold text-xs flex items-center justify-center shrink-0 border border-slate-200 group-hover:border-indigo-300 transition">${letter}</span>
@@ -3813,12 +3826,13 @@
                     const isPairNumToDe = Boolean(extra && extra.dynamic_mode === 'pair_num_to_de');
                     const isPluralPairSlot = Boolean((extra && extra.multi_slot_hint_type === 'plural_pair') || (ex.question && /điền\s+2\s+danh\s+từ\s+số\s+nhiều/i.test(ex.question)));
                     const isArticlePairSlot = Boolean((extra && (extra.multi_slot_hint_type === 'article_pair' || extra.dynamic_article_quiz || extra.dynamic_possessive_article)) || (ex.question && /điền\s+2\s+(?:từ\s+)?mạo\s+từ/i.test(ex.question)));
+                    const isVerbPairSlot = Boolean(extra && extra.multi_slot_hint_type === 'verb_pair');
                     const isMultiSlot = (ex.exercise_type === 'dien_tao_cau') ||
                                         isPairNumToDe ||
                                         isPluralPairSlot ||
                                         isArticlePairSlot ||
-                                        (Boolean(ex.question) && (ex.question.includes('[1]') || ex.question.includes('ngăn cách bởi dấu /') || ex.question.includes('cách nhau bởi dấu /') || ex.question.includes('ngăn cách bởi dấu phẩy') || ex.question.includes('cách nhau bởi dấu phẩy') || ex.question.includes('cách nhau bằng dấu phẩy') || /điền\s+[2-9]\s+(?:từ|mạo từ|danh từ)/i.test(ex.question)));
-                    const isVerbPairSlot = Boolean(extra && extra.multi_slot_hint_type === 'verb_pair');
+                                        isVerbPairSlot ||
+                                        (Boolean(ex.question) && (ex.question.includes('[1]') || ex.question.includes('ngăn cách bởi dấu /') || ex.question.includes('cách nhau bởi dấu /') || ex.question.includes('ngăn cách bởi dấu phẩy') || ex.question.includes('cách nhau bởi dấu phẩy') || ex.question.includes('cách nhau bằng dấu phẩy') || /điền\s+[2-9]\s+(?:từ|mạo từ|danh từ|dạng)/i.test(ex.question)));
                     const isB4TwoWordSlot = Boolean((isLesson4 && ex.exercise_type === 'dien_tao_cau') || (extra && extra.multi_slot_hint_type === 'b4_two_words'));
                     const isGenericCommaSlot = Boolean(!isPairNumToDe && !isPluralPairSlot && !isArticlePairSlot && !isVerbPairSlot && !isB4TwoWordSlot && ex.question && /(?:ngăn cách bởi dấu phẩy|cách nhau bởi dấu phẩy)/i.test(ex.question));
                     const isDeToVi = (ex && (ex.exercise_type === 'dich_nghia_dv' || ex.exercise_type === 'dich_cau_dv' || ex.exercise_type === 'dich')) &&
@@ -3834,7 +3848,7 @@
                             : isArticlePairSlot
                                 ? 'Điền 2 mạo từ theo thứ tự chỗ trống, cách nhau bằng dấu phẩy hoặc khoảng trắng...'
                                 : isVerbPairSlot
-                                    ? 'Điền 2 dạng chia động từ theo thứ tự chỗ trống, ngăn cách bằng dấu phẩy...'
+                                    ? 'Điền 2 dạng chia động từ theo thứ tự chỗ trống, cách nhau bằng dấu phẩy hoặc khoảng trắng...'
                                     : isB4TwoWordSlot
                                         ? 'Điền 2 từ theo thứ tự chỗ trống, ngăn cách bằng dấu phẩy (ví dụ: das, neu)...'
                                         : isGenericCommaSlot
@@ -3847,7 +3861,7 @@
                             : isArticlePairSlot
                                 ? 'Điền 2 mạo từ theo đúng thứ tự chỗ trống, cách nhau bằng dấu phẩy hoặc khoảng trắng (ví dụ: mạo từ 1, mạo từ 2)'
                                 : isVerbPairSlot
-                                    ? 'Điền 2 dạng chia động từ theo đúng thứ tự chỗ trống, ngăn cách bằng dấu phẩy (ví dụ: Sprichst, spreche)'
+                                    ? 'Điền 2 dạng chia động từ theo đúng thứ tự chỗ trống, cách nhau bằng dấu phẩy hoặc khoảng trắng (ví dụ: dạng 1, dạng 2)'
                                     : isB4TwoWordSlot
                                         ? 'Điền 2 từ theo đúng thứ tự chỗ trống, ngăn cách bằng dấu phẩy (ví dụ: das, neu)'
                                         : isGenericCommaSlot
@@ -3945,16 +3959,20 @@
                 const isB1P1DocCard = Boolean(isLesson1P1 && ex.exercise_type === 'doc');
                 const isB1P2Doc4142Card = Boolean(isLesson1P2 && ex.exercise_type === 'doc' && (i === 40 || i === 41));
                 const isB2DocCard = Boolean(isLesson2 && ex.exercise_type === 'doc');
+                const isB3DocCard = Boolean(isLesson3 && ex.exercise_type === 'doc');
                 const translationHtml = isB1P1DocCard
                     ? `<div data-b1p1-doc-trans="${i}">${areAllB1P1DocAnswered() ? rawTranslationHtml : ''}</div>`
                     : (isB1P2Doc4142Card
                         ? `<div data-b1p2-doc4142-trans="${i}">${areB1P2Doc4142Answered() ? rawTranslationHtml : ''}</div>`
                         : (isB2DocCard
                             ? `<div data-b2-doc-trans="${i}">${areAllB2DocAnswered() ? rawTranslationHtml : ''}</div>`
-                            : rawTranslationHtml));
+                            : (isB3DocCard
+                                ? `<div data-b3-doc-trans="${i}">${areAllB3DocAnswered() ? rawTranslationHtml : ''}</div>`
+                                : rawTranslationHtml)));
 
                 const isB1P2DynamicCard = Boolean(isLesson1P2 && extra && (extra.dynamic_price || extra.dynamic_conjugation));
                 const isB2DynamicCard = Boolean(isLesson2 && extra && (extra.dynamic_possessive_article || extra.dynamic_plural_quiz || extra.dynamic_article_quiz));
+                const isB3Dynamic2050Card = Boolean(isLesson3 && extra && (extra.dynamic_praeteritum_quiz || extra.dynamic_question_transform));
                 const isB1P2PersistedWrong = Boolean(isLesson1P2 && !isDone && ex && ex._isUserCorrect === false);
 
                 const cardBorder = isDone
@@ -3981,12 +3999,11 @@
                     ? `<span data-ex-exp-badge="${i}" class="text-emerald-700 font-extrabold flex items-center gap-1">⚡ +${ex.exp_reward} EXP <span class="text-[11px] px-1.5 py-0.2 rounded bg-emerald-100 text-emerald-800 font-bold">(Đã nhận)</span></span>`
                     : `<span data-ex-exp-badge="${i}" class="text-amber-600 font-extrabold">⚡ +${ex.exp_reward} EXP</span>`;
 
-                const isLesson3StaticCap = Boolean(currentLesson && (String(currentLesson.id) === '17' || /^bài 3(?:\s|:|$)/i.test((currentLesson.title || '').trim())));
                 const isUmlautTipStatic = Boolean(ex && ex._capWarningTitle === 'Mẹo gõ dấu Umlaut:');
-                const staticCapTitle = isUmlautTipStatic ? 'Mẹo gõ dấu Umlaut:' : (isLesson3StaticCap ? 'Lưu ý chính tả:' : ((isLesson1P1 || isLesson1P2 || isLesson2) ? ((ex && ex._capWarningTitle) || 'Lưu ý viết hoa:') : 'Tuy nhiên cần chú ý:'));
+                const staticCapTitle = isUmlautTipStatic ? 'Mẹo gõ dấu Umlaut:' : ((isLesson1P1 || isLesson1P2 || isLesson2 || isLesson3) ? ((ex && ex._capWarningTitle) || 'Lưu ý viết hoa:') : 'Tuy nhiên cần chú ý:');
                 const capWarningStaticHtml = (ex && ex._capWarning) ? `
                     <div class="mt-2 p-3 rounded-xl bg-amber-50 border border-amber-300 text-amber-900 text-xs leading-relaxed flex items-start gap-2 shadow-xs">
-                        <span class="text-base leading-none">${(isUmlautTipStatic || isLesson3StaticCap) ? '💡' : '⚠️'}</span>
+                        <span class="text-base leading-none">${isUmlautTipStatic ? '💡' : '⚠️'}</span>
                         <div>
                             <span class="font-extrabold text-amber-950">${staticCapTitle}</span> ${ex._capWarningText || 'Danh từ tiếng Đức bắt buộc phải viết hoa chữ cái đầu (VD: die Jacke, der Schnee).'}
                         </div>
@@ -4007,7 +4024,14 @@
                             ${extra.dynamic_possessive_article ? '🔄 Đổi câu sở hữu khác' : (extra.dynamic_plural_quiz ? '🔄 Đổi từ khác để luyện số nhiều' : '🔄 Đổi cặp từ khác để luyện tiếp')}
                         </button>
                     </div>
-                ` : '');
+                ` : (isB3Dynamic2050Card ? `
+                    <div class="mt-2.5 pt-2 border-t border-emerald-200/80 flex items-center justify-between flex-wrap gap-2">
+                        <span class="text-emerald-700 font-semibold">🎯 Tuyệt vời! Bạn muốn luyện thêm câu khác không?</span>
+                        <button onclick="refreshSingleExercise(${i})" class="px-3.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white font-bold text-xs shadow-xs transition flex items-center gap-1 cursor-pointer">
+                            ${extra.dynamic_praeteritum_quiz ? '🔄 Đổi câu Präteritum khác' : '🔄 Đổi câu chuyển đổi khác'}
+                        </button>
+                    </div>
+                ` : ''));
 
                 const b1p2PersistedWrongFeedbackHtml = (() => {
                     if (!isB1P2PersistedWrong) return '';
@@ -4078,11 +4102,13 @@
                                 ? (B12_TYPE_LABELS[ex.exercise_type] || TYPE_LABELS[ex.exercise_type] || ex.exercise_type)
                                 : (isLesson11
                                     ? (B11_TYPE_LABELS[ex.exercise_type] || TYPE_LABELS[ex.exercise_type] || ex.exercise_type)
-                                    : (isLesson2
-                                        ? (B2_TYPE_LABELS[ex.exercise_type] || TYPE_LABELS[ex.exercise_type] || ex.exercise_type)
-                                        : ((isLesson1P1 || isLesson1P2)
-                                            ? (B1P1_TYPE_LABELS[ex.exercise_type] || TYPE_LABELS[ex.exercise_type] || ex.exercise_type)
-                                            : (TYPE_LABELS[ex.exercise_type] || ex.exercise_type)))))))))));
+                                    : (isLesson3
+                                        ? (B3_TYPE_LABELS[ex.exercise_type] || TYPE_LABELS[ex.exercise_type] || ex.exercise_type)
+                                        : (isLesson2
+                                            ? (B2_TYPE_LABELS[ex.exercise_type] || TYPE_LABELS[ex.exercise_type] || ex.exercise_type)
+                                            : ((isLesson1P1 || isLesson1P2)
+                                                ? (B1P1_TYPE_LABELS[ex.exercise_type] || TYPE_LABELS[ex.exercise_type] || ex.exercise_type)
+                                                : (TYPE_LABELS[ex.exercise_type] || ex.exercise_type))))))))))));
 
                 return `
                     <div id="ex-card-${i}" class="p-5 rounded-2xl ${cardBorder} space-y-2 transition-all">
@@ -5282,6 +5308,60 @@
             });
         }
 
+        function isLesson3Exercise(ex) {
+            return Boolean(
+                (ex && String(ex.lesson_id) === '17') ||
+                (typeof currentLesson !== 'undefined' && currentLesson && (
+                    String(currentLesson.id) === '17' ||
+                    /^bài 3(?:\s|:|$)/i.test((currentLesson.title || '').trim())
+                ))
+            );
+        }
+
+        function areAllB3DocAnswered(justAnsweredIdx = null) {
+            if (!currentLesson || !Array.isArray(currentLesson.allRenderExercises)) return true;
+            const lId = currentLesson.id;
+            const prog = (lId && userLessonsProgress[lId]) ? userLessonsProgress[lId] : {};
+            const isAllDone = Boolean(prog.practice_completed);
+            const isRetake = Boolean(window.lessonPracticeMode && window.lessonPracticeMode[lId] === 'retake');
+            const sessSet = (window.sessionPracticeAnswers && window.sessionPracticeAnswers[lId]) ? window.sessionPracticeAnswers[lId] : new Set();
+            const corrSet = new Set(Array.isArray(prog.correct_exercises) ? prog.correct_exercises.map(Number) : []);
+            const docIndices = [];
+            currentLesson.allRenderExercises.forEach((item, idx) => {
+                if (item && item.exercise_type === 'doc') docIndices.push(idx);
+            });
+            if (docIndices.length === 0) return true;
+            return docIndices.every(idx => {
+                if (idx === justAnsweredIdx) return true;
+                const item = currentLesson.allRenderExercises[idx];
+                if (!item || item._retrying) return false;
+                if (item._selectedOptIndex !== undefined || item._isUserCorrect !== undefined) return true;
+                if (isRetake) return sessSet.has(idx);
+                return isAllDone || sessSet.has(idx) || corrSet.has(idx);
+            });
+        }
+
+        function syncB3DocTranslationsUI(justAnsweredIdx = null) {
+            if (!currentLesson || !Array.isArray(currentLesson.allRenderExercises)) return;
+            const showAll = areAllB3DocAnswered(justAnsweredIdx);
+            const nodes = document.querySelectorAll ? document.querySelectorAll('[data-b3-doc-trans]') : [];
+            nodes.forEach(node => {
+                const idx = parseInt(node.getAttribute('data-b3-doc-trans'), 10);
+                if (Number.isNaN(idx)) return;
+                if (!showAll) {
+                    node.innerHTML = '';
+                    return;
+                }
+                const docEx = currentLesson.allRenderExercises[idx];
+                if (!docEx) return;
+                let docExtra = {};
+                try {
+                    docExtra = typeof docEx.extra_data === 'string' ? JSON.parse(docEx.extra_data) : (docEx.extra_data || {});
+                } catch (e) {}
+                node.innerHTML = formatExerciseTranslation(getExerciseTranslation(docEx, docExtra), docEx);
+            });
+        }
+
         function areB1P2Doc4142Answered(justAnsweredIdx = null) {
             if (!currentLesson || !Array.isArray(currentLesson.allRenderExercises)) return true;
             const lId = currentLesson.id;
@@ -5490,7 +5570,7 @@
             let chosenIdx = selectedOptIndex;
 
             const isMultiSlot = (ex.exercise_type === 'dien_tao_cau') || 
-                                Boolean(extra && extra.dynamic_mode === 'pair_num_to_de') ||
+                                Boolean(extra && (extra.dynamic_mode === 'pair_num_to_de' || extra.multi_slot_hint_type === 'plural_pair' || extra.multi_slot_hint_type === 'article_pair' || extra.multi_slot_hint_type === 'verb_pair' || extra.dynamic_article_quiz || extra.dynamic_possessive_article)) ||
                                 (Boolean(ex.question) && (
                                     ex.question.includes('[1]') || 
                                     ex.question.includes('ngăn cách bởi dấu /') || 
@@ -5498,7 +5578,7 @@
                                     ex.question.includes('ngăn cách bởi dấu phẩy') || 
                                     ex.question.includes('cách nhau bởi dấu phẩy') || 
                                     ex.question.includes('cách nhau bằng dấu phẩy') || 
-                                    /điền\s+[2-9]\s+(?:từ|mạo từ|danh từ)/i.test(ex.question)
+                                    /điền\s+[2-9]\s+(?:từ|mạo từ|danh từ|dạng)/i.test(ex.question)
                                 ));
 
             let isCorrect = false;
@@ -6290,13 +6370,17 @@
                         promptMsg = "🎯 Xuất sắc! Bạn muốn rèn thêm danh thắng Châu Âu?";
                         btnLabel = "🔄 Đổi danh thắng khác";
                     } else if (extra.dynamic_praeteritum_quiz) {
-                        promptMsg = "🎯 Tuyệt vời! Bạn muốn rèn thêm chia động từ ở quá khứ Präteritum?";
+                        promptMsg = isLesson3Exercise(ex)
+                            ? "🎯 Tuyệt vời! Bạn muốn luyện thêm câu khác không?"
+                            : "🎯 Tuyệt vời! Bạn muốn rèn thêm chia động từ ở quá khứ Präteritum?";
                         btnLabel = "🔄 Đổi câu Präteritum khác";
                     } else if (extra.dynamic_country_language_quiz) {
                         promptMsg = "🎯 Chuẩn xác! Bạn muốn rèn thêm quốc gia & ngôn ngữ?";
                         btnLabel = "🔄 Đổi quốc gia khác";
                     } else if (extra.dynamic_question_transform) {
-                        promptMsg = "🎯 Xuất sắc! Bạn muốn rèn thêm chuyển đổi câu hỏi?";
+                        promptMsg = isLesson3Exercise(ex)
+                            ? "🎯 Tuyệt vời! Bạn muốn luyện thêm câu khác không?"
+                            : "🎯 Xuất sắc! Bạn muốn rèn thêm chuyển đổi câu hỏi?";
                         btnLabel = "🔄 Đổi câu chuyển đổi khác";
                     } else if (extra.dynamic_price) {
                         promptMsg = isLesson1P2Exercise(ex)
@@ -6410,14 +6494,7 @@
                     )
                 );
                 const isLesson2ExCap = isLesson2Exercise(ex);
-                const isLesson3ExCap = Boolean(
-                    ex && (
-                        String(ex.lesson_id) === '17' ||
-                        (typeof currentLesson !== 'undefined' && currentLesson && (
-                            String(currentLesson.id) === '17' || /^bài 3(?:\s|:|$)/i.test((currentLesson.title || '').trim())
-                        ))
-                    )
-                );
+                const isLesson3ExCap = isLesson3Exercise(ex);
                 const isGenericDeToViCap = Boolean(ex && ex.exercise_type === 'dich' && ex.question && /(?:sang tiếng việt|đức\s*→\s*việt)/i.test(ex.question));
                 const isLesson1P1Numeric = Boolean(extra && (extra.dynamic_mode === 'de_to_num' || extra.dynamic_mode === 'listen_num'));
                 const isLesson1P2ExCap = isLesson1P2Exercise(ex);
@@ -6456,7 +6533,7 @@
                             }
                         }
                         const uCleanNormSpace = uCleanCap.replace(/\s+/g, ' ');
-                        const matchedCand = ((isLesson1P1GermanInput || isLesson1P2GermanInput || isLesson2OnlyGermanInput)
+                        const matchedCand = ((isLesson1P1GermanInput || isLesson1P2GermanInput || isLesson2OnlyGermanInput || isLesson3GermanInput)
                             ? (flatPool.find(c => c && cleanCandStr(c) === uCleanNormSpace) ||
                                flatPool.find(c => c && normalizeAnswer(cleanCandStr(c)) === normalizeAnswer(uCleanCap)) ||
                                flatPool.find(c => c && deGCap(cleanCandStr(c)) === deGCap(uCleanCap)))
@@ -6474,6 +6551,9 @@
                     const capMismatches = [];
                     const b1p1CapPairs = [];
                     const b1p2CapPairs = [];
+                    const b3NeedUpper = [];
+                    const b3NeedLower = [];
+                    const b3HyphenPairs = [];
                     if (isLesson1P1GermanInput) {
                         const toAsciiKeepCase = (w) => String(w || '')
                             .replace(/Ä(?=[A-ZÄÖÜ])/g, 'AE').replace(/Ä/g, 'Ae')
@@ -6576,6 +6656,78 @@
                                 }
                             }
                         });
+                    } else if (isLesson3GermanInput) {
+                        const toAsciiKeepCase3 = (w) => String(w || '')
+                            .replace(/Ä(?=[A-ZÄÖÜ])/g, 'AE').replace(/Ä/g, 'Ae')
+                            .replace(/Ö(?=[A-ZÄÖÜ])/g, 'OE').replace(/Ö/g, 'Oe')
+                            .replace(/Ü(?=[A-ZÄÖÜ])/g, 'UE').replace(/Ü/g, 'Ue')
+                            .replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss');
+                        const recordB3CaseDiff = (uw, cw) => {
+                            let hasCaseErr3 = false;
+                            if (uw.toLowerCase() === cw.toLowerCase()) {
+                                hasCaseErr3 = (uw !== cw);
+                            } else if (deGWord(uw) === deGWord(cw)) {
+                                hasCaseErr3 = (uw !== toAsciiKeepCase3(cw));
+                            }
+                            if (!hasCaseErr3) return;
+                            const isExtraUpper = (/^[a-zäöüß]/.test(cw) && /[A-ZÄÖÜ]/.test(uw)) ||
+                                (/^[A-ZÄÖÜ]/.test(cw) && /^[A-ZÄÖÜ]/.test(uw) && /[A-ZÄÖÜ]/.test(uw.slice(1)) && !/[A-ZÄÖÜ]/.test(cw.slice(1)));
+                            if (isExtraUpper) {
+                                if (!b3NeedLower.some(p => p.uw === uw && p.cw === cw)) b3NeedLower.push({ uw, cw });
+                            } else {
+                                if (!b3NeedUpper.some(p => p.uw === uw && p.cw === cw)) b3NeedUpper.push({ uw, cw });
+                            }
+                            if (!capMismatches.includes(cw)) capMismatches.push(cw);
+                        };
+                        const usedUserIdx3 = new Set();
+                        correctWords.forEach((cw, wIdx) => {
+                            const cwDeG = deGWord(cw);
+                            let matchIdx = -1;
+                            if (userWords[wIdx] && !usedUserIdx3.has(wIdx) && deGWord(userWords[wIdx]) === cwDeG) {
+                                matchIdx = wIdx;
+                            }
+                            if (matchIdx === -1) {
+                                matchIdx = userWords.findIndex((w, uIdx) => !usedUserIdx3.has(uIdx) && deGWord(w) === cwDeG);
+                            }
+                            if (matchIdx !== -1) {
+                                usedUserIdx3.add(matchIdx);
+                                recordB3CaseDiff(userWords[matchIdx], cw);
+                            } else if (cw.includes('-')) {
+                                const cwParts = cw.split('-').filter(Boolean);
+                                let spanStart = -1;
+                                let spanEnd = -1;
+                                for (let s = 0; s < userWords.length; s++) {
+                                    if (usedUserIdx3.has(s)) continue;
+                                    let acc = [];
+                                    for (let e = s; e < Math.min(userWords.length, s + cwParts.length); e++) {
+                                        if (usedUserIdx3.has(e)) break;
+                                        acc.push(userWords[e]);
+                                        if (acc.length > 1 && deGWord(acc.join(' ')) === cwDeG) {
+                                            spanStart = s;
+                                            spanEnd = e + 1;
+                                            break;
+                                        }
+                                    }
+                                    if (spanStart !== -1) break;
+                                }
+                                if (spanStart !== -1) {
+                                    const spanTokens = [];
+                                    for (let k = spanStart; k < spanEnd; k++) {
+                                        usedUserIdx3.add(k);
+                                        spanTokens.push(userWords[k]);
+                                    }
+                                    const uwSpan = spanTokens.join(' ');
+                                    if (!b3HyphenPairs.some(p => p.uw === uwSpan && p.cw === cw)) {
+                                        b3HyphenPairs.push({ uw: uwSpan, cw });
+                                    }
+                                    if (!capMismatches.includes(cw)) capMismatches.push(cw);
+                                    const uSubParts = uwSpan.split(/[-\s]+/).filter(Boolean);
+                                    if (uSubParts.length === cwParts.length) {
+                                        cwParts.forEach((cp, pIdx) => recordB3CaseDiff(uSubParts[pIdx], cp));
+                                    }
+                                }
+                            }
+                        });
                     } else {
                         correctWords.forEach((cw, wIdx) => {
                             if (/^[A-ZÄÖÜ]/.test(cw)) {
@@ -6640,17 +6792,49 @@
                                 : '');
                             ex._capWarningTitle = 'Lưu ý viết hoa:';
                         }
+                        let b3CapHtml = '';
+                        if (isLesson3GermanInput) {
+                            const escCap3 = (s) => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+                            const mainParts3 = [];
+                            if (b3NeedUpper.length === 1 && b3NeedLower.length === 0) {
+                                mainParts3.push(`Bạn viết "<b>${escCap3(b3NeedUpper[0].uw)}</b>", viết đúng là "<b>${escCap3(b3NeedUpper[0].cw)}</b>".`);
+                            } else if (b3NeedUpper.length > 0) {
+                                mainParts3.push(`Cần viết hoa: ${b3NeedUpper.map(p => `<b>${escCap3(p.uw)}</b> → <b>${escCap3(p.cw)}</b>`).join(', ')}.`);
+                            }
+                            if (b3NeedLower.length > 0) {
+                                mainParts3.push(`Cần viết thường: ${b3NeedLower.map(p => `<b>${escCap3(p.uw)}</b> → <b>${escCap3(p.cw)}</b>`).join(', ')}.`);
+                            }
+                            const extraBullets3 = [];
+                            if ([...b3NeedUpper, ...b3NeedLower].some(p => p.cw.toLowerCase() === 'sie')) {
+                                extraBullets3.push('<code class="px-1 py-0.5 rounded bg-amber-100 text-amber-950 font-semibold text-[11px]">sie</code> = cô ấy/họ, <code class="px-1 py-0.5 rounded bg-amber-100 text-amber-950 font-semibold text-[11px]">Sie</code> = cách gọi lịch sự.');
+                            }
+                            if (b3HyphenPairs.length > 0) {
+                                if (mainParts3.length === 0) {
+                                    b3HyphenPairs.forEach(hp => {
+                                        mainParts3.push(`Bạn viết "<b>${escCap3(hp.uw)}</b>", cách viết chuẩn có dấu gạch nối là "<b>${escCap3(hp.cw)}</b>".`);
+                                    });
+                                } else {
+                                    b3HyphenPairs.forEach(hp => {
+                                        extraBullets3.push(`Cách viết chuẩn có dấu gạch nối: "<b>${escCap3(hp.cw)}</b>".`);
+                                    });
+                                }
+                            }
+                            b3CapHtml = mainParts3.join(' ') + (extraBullets3.length > 0
+                                ? `<div class="mt-1 space-y-0.5">${extraBullets3.map(n => `<div>• ${n}</div>`).join('')}</div>`
+                                : '');
+                            ex._capWarningTitle = (b3NeedUpper.length > 0 || b3NeedLower.length > 0) ? 'Lưu ý viết hoa:' : 'Lưu ý cách viết:';
+                        }
                         ex._capWarningText = isLesson3GermanInput
-                            ? `Trong tiếng Đức, luôn viết hoa đầu câu, danh từ và đại từ lịch sự "Sie" (cần viết hoa: <b>${capMismatches.join(', ')}</b> • Mẫu chuẩn: <b>"${displaySample}"</b>).`
+                            ? b3CapHtml
                             : (isLesson1P1GermanInput
                                 ? b1p1CapHtml
                                 : ((isLesson1P2GermanInput || isLesson2OnlyGermanInput)
                                     ? b1p2CapHtml
                                     : `Trong tiếng Đức, chữ cái đầu câu, tên riêng và mọi danh từ đều bắt buộc phải viết hoa (cần viết hoa: <b>${capMismatches.join(', ')}</b> • Mẫu chuẩn: <b>${ex.correct_answer}</b>).`));
-                        const capTitle = isLesson3GermanInput
-                            ? 'Lưu ý chính tả:'
-                            : ((isLesson1P1GermanInput || isLesson1P2GermanInput || isLesson2OnlyGermanInput) ? (ex._capWarningTitle || 'Lưu ý viết hoa:') : 'Tuy nhiên cần chú ý:');
-                        const capIcon = isLesson3GermanInput ? '💡' : '⚠️';
+                        const capTitle = (isLesson1P1GermanInput || isLesson1P2GermanInput || isLesson2OnlyGermanInput || isLesson3GermanInput)
+                            ? (ex._capWarningTitle || 'Lưu ý viết hoa:')
+                            : 'Tuy nhiên cần chú ý:';
+                        const capIcon = '⚠️';
                         capitalizationWarningHtml = `
                             <div class="mt-2 p-3 rounded-xl bg-amber-50 border border-amber-300 text-amber-900 text-xs leading-relaxed flex items-start gap-2 shadow-xs">
                                 <span class="text-base leading-none">${capIcon}</span>
@@ -6741,13 +6925,16 @@
                 const isB1P1DocFeedback = Boolean(isLesson1P1ExCap && ex.exercise_type === 'doc');
                 const isB1P2Doc4142Feedback = Boolean(isB1P2Ex && ex.exercise_type === 'doc' && (index === 40 || index === 41));
                 const isB2DocFeedback = Boolean(isLesson2ExCap && ex.exercise_type === 'doc');
+                const isB3DocFeedback = Boolean(isLesson3ExCap && ex.exercise_type === 'doc');
                 const effectiveTranslationHtml = isB1P1DocFeedback
                     ? `<div data-b1p1-doc-trans="${index}">${areAllB1P1DocAnswered(index) ? translationHtml : ''}</div>`
                     : (isB1P2Doc4142Feedback
                         ? `<div data-b1p2-doc4142-trans="${index}">${areB1P2Doc4142Answered(index) ? translationHtml : ''}</div>`
                         : (isB2DocFeedback
                             ? `<div data-b2-doc-trans="${index}">${areAllB2DocAnswered(index) ? translationHtml : ''}</div>`
-                            : translationHtml));
+                            : (isB3DocFeedback
+                                ? `<div data-b3-doc-trans="${index}">${areAllB3DocAnswered(index) ? translationHtml : ''}</div>`
+                                : translationHtml)));
 
                 let fullSentenceHtml = '';
                 if ((ex.exercise_type === 'nghe_dien' || ex.exercise_type === 'nghe') && extra && extra.full_sentence) {
@@ -6919,7 +7106,7 @@
                                     <span class="text-emerald-700 font-extrabold text-xs px-2 py-0.5 rounded-md bg-emerald-100 border border-emerald-300 shrink-0">✓ Đã chọn</span>
                                 `;
                             } else {
-                                if ((isLesson1P1Exercise(ex) && index >= 6) || isLesson1P2Exercise(ex) || isLesson2Exercise(ex)) {
+                                if ((isLesson1P1Exercise(ex) && index >= 6) || isLesson1P2Exercise(ex) || isLesson2Exercise(ex) || isLesson3Exercise(ex)) {
                                     btn.className = "text-left px-4 py-3 rounded-xl bg-white hover:bg-indigo-50 border border-slate-200 hover:border-indigo-300 text-sm font-bold text-slate-800 shadow-sm transition flex items-start gap-2.5 group cursor-pointer opacity-80";
                                     btn.innerHTML = `
                                         <span class="w-6 h-6 rounded-lg bg-slate-100 group-hover:bg-indigo-100 text-slate-700 group-hover:text-indigo-700 font-extrabold text-xs flex items-center justify-center shrink-0 border border-slate-200 group-hover:border-indigo-300 transition">${letter}</span>
@@ -6943,6 +7130,9 @@
                     }
                     if (isB2DocFeedback) {
                         syncB2DocTranslationsUI(index);
+                    }
+                    if (isB3DocFeedback) {
+                        syncB3DocTranslationsUI(index);
                     }
 
                     updateLessonProgressUI();
@@ -7050,7 +7240,7 @@
                                 <span class="text-emerald-700 font-extrabold text-xs px-2 py-0.5 rounded-md bg-emerald-100 border border-emerald-300 shrink-0">✓ Đáp án đúng</span>
                             `;
                         } else {
-                            if ((isLesson1P1Exercise(ex) && index >= 6) || isLesson1P2Exercise(ex) || isLesson2Exercise(ex)) {
+                            if ((isLesson1P1Exercise(ex) && index >= 6) || isLesson1P2Exercise(ex) || isLesson2Exercise(ex) || isLesson3Exercise(ex)) {
                                 btn.className = "text-left px-4 py-3 rounded-xl bg-white hover:bg-indigo-50 border border-slate-200 hover:border-indigo-300 text-sm font-bold text-slate-800 shadow-sm transition flex items-start gap-2.5 group cursor-pointer opacity-80";
                                 btn.innerHTML = `
                                     <span class="w-6 h-6 rounded-lg bg-slate-100 group-hover:bg-indigo-100 text-slate-700 group-hover:text-indigo-700 font-extrabold text-xs flex items-center justify-center shrink-0 border border-slate-200 group-hover:border-indigo-300 transition">${letter}</span>
@@ -7150,7 +7340,7 @@
                                         : isArticlePairErr
                                             ? "❌ Chưa chính xác (bạn cần điền đủ cả 2 mạo từ theo đúng thứ tự chỗ trống, cách nhau bằng dấu phẩy hoặc khoảng trắng)."
                                             : isVerbPairErr
-                                                ? "❌ Chưa chính xác (bạn cần điền đủ cả 2 dạng chia động từ theo đúng thứ tự chỗ trống, ngăn cách bởi dấu phẩy)."
+                                                ? "❌ Chưa chính xác (bạn cần điền đủ cả 2 dạng chia động từ theo đúng thứ tự chỗ trống, cách nhau bằng dấu phẩy hoặc khoảng trắng)."
                                                 : isGenericCommaErr
                                                     ? "❌ Chưa chính xác (bạn cần điền đủ các từ theo thứ tự, ngăn cách bởi dấu phẩy)."
                                                     : "❌ Chưa chính xác (bạn cần điền đủ cả 2 từ ngăn cách bởi dấu /).";
@@ -7249,13 +7439,16 @@
                     const isB1P1DocWrong = Boolean(isLesson1P1Exercise(ex) && ex.exercise_type === 'doc');
                     const isB1P2Doc4142Wrong = Boolean(isLesson1P2Exercise(ex) && ex.exercise_type === 'doc' && (index === 40 || index === 41));
                     const isB2DocWrong = Boolean(isLesson2Exercise(ex) && ex.exercise_type === 'doc');
+                    const isB3DocWrong = Boolean(isLesson3Exercise(ex) && ex.exercise_type === 'doc');
                     const wrongTranslationHtml = isB1P1DocWrong
                         ? `<div data-b1p1-doc-trans="${index}">${areAllB1P1DocAnswered(index) ? translationHtml : ''}</div>`
                         : (isB1P2Doc4142Wrong
                             ? `<div data-b1p2-doc4142-trans="${index}">${areB1P2Doc4142Answered(index) ? translationHtml : ''}</div>`
                             : (isB2DocWrong
                                 ? `<div data-b2-doc-trans="${index}">${areAllB2DocAnswered(index) ? translationHtml : ''}</div>`
-                                : translationHtml));
+                                : (isB3DocWrong
+                                    ? `<div data-b3-doc-trans="${index}">${areAllB3DocAnswered(index) ? translationHtml : ''}</div>`
+                                    : translationHtml)));
                     feedback.innerHTML = `
                         <div class="space-y-1.5">
                             <div class="flex items-center gap-2">
@@ -7275,6 +7468,9 @@
                     }
                     if (isB2DocWrong) {
                         syncB2DocTranslationsUI(index);
+                    }
+                    if (isB3DocWrong) {
+                        syncB3DocTranslationsUI(index);
                     }
                 } catch (err) {
                     console.error("Error rendering feedback:", err);
