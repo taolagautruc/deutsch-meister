@@ -1234,7 +1234,7 @@ function checkGermanAnswerEquivalence(userAns, correctAns, options = {}) {
             options.question.includes('ngăn cách bởi dấu phẩy') ||
             options.question.includes('cách nhau bởi dấu phẩy') ||
             options.question.includes('cách nhau bằng dấu phẩy') ||
-            /điền\s+[2-9]\s+từ/i.test(options.question)
+            /điền\s+[2-9]\s+(?:từ|mạo từ|danh từ)/i.test(options.question)
         ));
 
     if (isMultiSlotPattern) {
@@ -1947,7 +1947,7 @@ function generateNewNumberData(ex, fallbackIndex = null, usedNumbers = null) {
         const m1 = cleanViMeaning(item1.meaning) || item1.word;
         const m2 = cleanViMeaning(item2.meaning) || item2.word;
 
-        ex.question = `[Mạo từ & Phủ định (Random)]: Hoàn thành câu trả lời phủ định: "Ist das ${qIndefinite} ${item1.word}?" → "Nein, das ist ___ ${item1.word}. Das ist ___ ${item2.word}." (Điền 2 mạo từ cách nhau bởi dấu phẩy):`;
+        ex.question = `[Mạo từ & Phủ định (Random)]: Hoàn thành câu trả lời phủ định: "Ist das ${qIndefinite} ${item1.word}?" → "Nein, das ist ___ ${item1.word}. Das ist ___ ${item2.word}." (Điền 2 mạo từ: chỗ 1 là mạo từ phủ định, chỗ 2 là mạo từ bất định):`;
         ex.correct_answer = `${negWord}, ${indWord}`;
         ex.explanation = `\`${item1.word}\` mang giống \`${item1.article}\` nên phủ định dùng \`${negWord}\`; \`${item2.word}\` mang giống \`${item2.article}\` nên dùng mạo từ bất định \`${indWord}\`.`;
         extra.translation = `Đây có phải là ${m1} không? – Không, đó không phải là ${m1}. Đó là một ${m2}. (Ist das ${qIndefinite} ${item1.word}? – Nein, das ist ${negWord} ${item1.word}. Das ist ${indWord} ${item2.word}.)`;
@@ -1989,7 +1989,7 @@ function generateNewNumberData(ex, fallbackIndex = null, usedNumbers = null) {
         const defWord = chosenItem.article; // der / die / das
         const m = cleanViMeaning(chosenItem.meaning) || chosenItem.word;
 
-        ex.question = `[Mạo từ Xác Định & Sở Hữu (Random)]: Hoàn thành câu xác nhận đồ vật của ${chosenName}: "Ist das ___ ${chosenItem.word}?" → "Ja, das ist ___ ${chosenItem.word} von ${personName}." (Điền 2 mạo từ cách nhau bởi dấu phẩy):`;
+        ex.question = `[Mạo từ Xác Định & Sở Hữu (Random)]: Hoàn thành câu xác nhận đồ vật của ${chosenName}: "Ist das ___ ${chosenItem.word}?" → "Ja, das ist ___ ${chosenItem.word} von ${personName}." (Điền 2 mạo từ: chỗ 1 là mạo từ bất định, chỗ 2 là mạo từ xác định):`;
         ex.correct_answer = `${indWord}, ${defWord}`;
         ex.explanation = `\`${chosenItem.word}\` (${m}) mang giống \`${defWord}\` → Mạo từ bất định là \`${indWord}\`, và khi có cụm sở hữu \`von\` + Tên riêng ta dùng mạo từ xác định \`${defWord}\` (\`${defWord} ${chosenItem.word} von ${personName}\`).`;
         extra.translation = `Đây có phải là ${m} không? – Vâng, đó là ${m} của ${chosenName}. (Ist das ${indWord} ${chosenItem.word}? – Ja, das ist ${defWord} ${chosenItem.word} von ${personName}.)`;
