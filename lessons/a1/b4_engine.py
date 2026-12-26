@@ -331,7 +331,7 @@ RANDOM_DIALOGUES_B4 = [
             ("A", "Hat dein Zimmer schon Möbel?", "Phòng của bạn đã có đồ nội thất chưa?"),
             ("B", "Ja, es gibt ein Bett, einen Schrank und einen Tisch.", "Có rồi, có một chiếc giường, một chiếc tủ và một cái bàn."),
         ],
-        "explanation": "Hỏi nơi ở ký túc xá → mô tả phòng nhỏ nhưng yên tĩnh → hỏi đồ nội thất → liệt kê giường, tủ, bàn. (Thứ tự đúng: **1 → 2 → 3 → 4**.)",
+        "explanation": "Hỏi nơi ở ký túc xá → mô tả phòng nhỏ nhưng yên tĩnh → hỏi đồ nội thất → liệt kê giường, tủ, bàn.",
     },
     {
         "situation": "chọn mua ghế sofa và tấm thảm ở cửa hàng nội thất",
@@ -341,7 +341,7 @@ RANDOM_DIALOGUES_B4 = [
             ("A", "Stimmt. Und wie findest du den Teppich hier?", "Đúng vậy. Thế bạn thấy tấm thảm ở đây thế nào?"),
             ("B", "Der Teppich ist modern und günstig. Wir kaufen den Teppich!", "Tấm thảm này hiện đại và giá phải chăng. Chúng mình mua tấm thảm này đi!"),
         ],
-        "explanation": "Hỏi nhận xét ghế sofa → chê đắt và lỗi thời → hỏi sang tấm thảm → khen hiện đại, phải chăng và chốt mua. (Thứ tự đúng: **1 → 2 → 3 → 4**.)",
+        "explanation": "Hỏi nhận xét ghế sofa → chê đắt và lỗi thời → hỏi sang tấm thảm → khen hiện đại, phải chăng và chốt mua.",
     },
     {
         "situation": "khách hỏi thuê căn hộ có ga-ra và phòng tắm sáng sủa",
@@ -351,7 +351,7 @@ RANDOM_DIALOGUES_B4 = [
             ("A", "Und wie ist das Badezimmer? Hat es ein Fenster?", "Thế còn phòng tắm thì sao? Nó có cửa sổ không?"),
             ("B", "Ja, das Badezimmer hat ein Fenster und einen Spiegel. Es ist sehr hell!", "Có, phòng tắm có một cửa sổ và một chiếc gương. Nó rất sáng sủa!"),
         ],
-        "explanation": "Hỏi ga-ra → báo không có ga-ra nhưng có tầng hầm → hỏi cửa sổ phòng tắm → xác nhận có cửa sổ và gương rất sáng. (Thứ tự đúng: **1 → 2 → 3 → 4**.)",
+        "explanation": "Hỏi ga-ra → báo không có ga-ra nhưng có tầng hầm → hỏi cửa sổ phòng tắm → xác nhận có cửa sổ và gương rất sáng.",
     },
     {
         "situation": "hai vợ chồng bàn mua tủ lạnh và đèn cho bếp mới",
@@ -361,7 +361,7 @@ RANDOM_DIALOGUES_B4 = [
             ("A", "Wie findest du den Kühlschrank hier? Er ist groß und modern.", "Em thấy chiếc tủ lạnh này thế nào? Nó rộng và hiện đại đấy."),
             ("B", "Super, und er ist nicht teuer! Wir nehmen den Kühlschrank und die Lampe.", "Tuyệt quá, mà nó lại không đắt! Chúng mình lấy chiếc tủ lạnh và cây đèn này nhé."),
         ],
-        "explanation": "Nêu thiếu tủ lạnh → bổ sung thiếu đèn vì bếp tối → giới thiệu mẫu tủ lạnh → khen giá tốt và chốt lấy cả hai. (Thứ tự đúng: **1 → 2 → 3 → 4**.)",
+        "explanation": "Nêu thiếu tủ lạnh → bổ sung thiếu đèn vì bếp tối → giới thiệu mẫu tủ lạnh → khen giá tốt và chốt lấy cả hai.",
     },
     {
         "situation": "hỏi mượn ghế và nhận diện đồ đạc của hàng xóm",
@@ -371,7 +371,7 @@ RANDOM_DIALOGUES_B4 = [
             ("A", "Eure Terrasse ist auch toll! Sind die Stühle dort neu?", "Sân hiên của hai bạn cũng tuyệt thật! Mấy chiếc ghế đằng kia là mới à?"),
             ("B", "Ja, die Möbel sind ganz neu und sehr gemütlich!", "Ừ, đồ nội thất hoàn toàn mới và rất thoải mái!"),
         ],
-        "explanation": "Hỏi khu vườn của hai bạn → xác nhận vườn và ban công → khen sân hiên và hỏi ghế → xác nhận nội thất mới. (Thứ tự đúng: **1 → 2 → 3 → 4**.)",
+        "explanation": "Hỏi khu vườn của hai bạn → xác nhận vườn và ban công → khen sân hiên và hỏi ghế → xác nhận nội thất mới.",
     },
     {
         "situation": "tìm phòng cho con và kiểm tra kệ sách",
@@ -381,7 +381,7 @@ RANDOM_DIALOGUES_B4 = [
             ("A", "Oh, habt ihr schon ein Bücherregal für eure Kinder?", "Ồ, các bạn đã có kệ sách cho các con của các bạn chưa?"),
             ("B", "Noch nicht. Morgen kaufen wir ein Bücherregal und einen Teppich.", "Vẫn chưa. Ngày mai chúng mình sẽ mua một kệ sách và một tấm thảm."),
         ],
-        "explanation": "Hỏi vị trí phòng trẻ em → chỉ hướng và mô tả sáng sủa → hỏi kệ sách cho con → trả lời mai sẽ mua. (Thứ tự đúng: **1 → 2 → 3 → 4**.)",
+        "explanation": "Hỏi vị trí phòng trẻ em → chỉ hướng và mô tả sáng sủa → hỏi kệ sách cho con → trả lời mai sẽ mua.",
     },
     {
         "situation": "nhận xét phòng ăn và sân hiên nhà ông Müller",
@@ -391,7 +391,7 @@ RANDOM_DIALOGUES_B4 = [
             ("A", "Ich finde Ihre Terrasse wunderschön. Ist die Straße hier ruhig?", "Tôi thấy sân hiên của ông đẹp quá. Con đường ở đây có yên tĩnh không?"),
             ("B", "Ja, die Straße ist sehr leise und ruhig.", "Vâng, con đường rất êm ả và yên tĩnh."),
         ],
-        "explanation": "Khen phòng ăn của ông Müller → cảm ơn và giới thiệu sân hiên → khen sân hiên và hỏi đường → xác nhận yên tĩnh. (Thứ tự đúng: **1 → 2 → 3 → 4**.)",
+        "explanation": "Khen phòng ăn của ông Müller → cảm ơn và giới thiệu sân hiên → khen sân hiên và hỏi đường → xác nhận yên tĩnh.",
     },
     {
         "situation": "sinh viên tìm mua bàn ghế cũ giá rẻ",
@@ -401,7 +401,7 @@ RANDOM_DIALOGUES_B4 = [
             ("A", "Der Tisch dort kostet viel. Findest du den Tisch nicht zu teuer?", "Cái bàn đằng kia đắt lắm. Bạn không thấy cái bàn đó quá đắt sao?"),
             ("B", "Doch, er ist zu teuer. Ich brauche einen Tisch, aber billig!", "Có chứ, nó đắt quá. Mình cần một cái bàn nhưng phải rẻ!"),
         ],
-        "explanation": "Hỏi tìm mua gì → nêu cần bàn ghế cho phòng làm việc → cảnh báo mẫu bàn đắt → đồng ý và nói cần bàn rẻ. (Thứ tự đúng: **1 → 2 → 3 → 4**.)",
+        "explanation": "Hỏi tìm mua gì → nêu cần bàn ghế cho phòng làm việc → cảnh báo mẫu bàn đắt → đồng ý và nói cần bàn rẻ.",
     },
 ]
 
@@ -422,6 +422,12 @@ def generate_random_125_b4(seed: int = 1, forbidden_pairs: set[tuple[str, str]] 
     fem_nouns = [n for n in noun_keys if B4_NOUNS[n][0] == "die"]
     neut_nouns = [n for n in noun_keys if B4_NOUNS[n][0] == "das"]
 
+    def fmt_tr_vi_de(vi_s: str, de_s: str) -> str:
+        v = vi_s.strip()
+        if v and v[-1] not in ".!?":
+            v += "."
+        return f"{v} ({de_s.strip()})"
+
     def try_add(ex_type: str, prompt_body: str, options: list[str] | None, ans: str, exp: str, extra: dict, xp: int = 15) -> bool:
         k = (norm_key(prompt_body), norm_key(ans))
         if k in forbidden or k in used_pairs:
@@ -430,6 +436,9 @@ def generate_random_125_b4(seed: int = 1, forbidden_pairs: set[tuple[str, str]] 
         opts_out = list(options) if options else None
         if opts_out and ex_type != "dung_sai":
             rng.shuffle(opts_out)
+        ext_out = dict(extra)
+        if opts_out and ans in opts_out:
+            ext_out["correct_option_index"] = opts_out.index(ans)
         result_by_type[ex_type].append({
             "exercise_type": ex_type,
             "question_body": prompt_body,
@@ -437,7 +446,7 @@ def generate_random_125_b4(seed: int = 1, forbidden_pairs: set[tuple[str, str]] 
             "correct_answer": ans,
             "explanation": exp,
             "exp_reward": xp,
-            "extra_data": extra,
+            "extra_data": ext_out,
         })
         return True
 
@@ -464,7 +473,7 @@ def generate_random_125_b4(seed: int = 1, forbidden_pairs: set[tuple[str, str]] 
         prompt = f"Chọn mạo từ đúng: \"{tpl_de.format(n=n)}\""
         audio = tpl_de.format(n=n).replace("___", ans)
         exp = f"{rule_vi}; `{art} {n}` dùng `{ans}`."
-        mc_candidates.append((prompt, opts, ans, exp, {"translation": tpl_vi.format(vi=vi), "audio_text": audio}))
+        mc_candidates.append((prompt, opts, ans, exp, {"translation": fmt_tr_vi_de(tpl_vi.format(vi=vi), audio), "audio_text": audio}))
 
     # E2: Possessiv 9 ngôi trắc nghiệm
     e2_owners = [
@@ -489,10 +498,12 @@ def generate_random_125_b4(seed: int = 1, forbidden_pairs: set[tuple[str, str]] 
                 POSSESSIV_9_PERSONS[person]["m_akk"],
             }
             if person == "ihr":
-                trap_set.update(["euere", "eueren"])
+                trap_set.update(["eurer", "deinen"])
+            elif person == "Sie":
+                trap_set.update(["deinen", "seinen"])
             else:
                 trap_set.update([POSSESSIV_9_PERSONS["er"]["m_akk"], POSSESSIV_9_PERSONS["sie"]["f"]])
-            distractors = [ (d[0].upper() + d[1:] if is_start else d) for d in trap_set if (d[0].upper() + d[1:] if is_start else d) != ans ]
+            distractors = [ (d[0].upper() + d[1:] if (is_start and d not in ("Ihr", "Ihre", "Ihren")) else d) for d in trap_set if (d[0].upper() + d[1:] if (is_start and d not in ("Ihr", "Ihre", "Ihren")) else d) != ans ]
             rng.shuffle(distractors)
             opts = [ans] + distractors[:3]
             while len(opts) < 4:
@@ -505,7 +516,7 @@ def generate_random_125_b4(seed: int = 1, forbidden_pairs: set[tuple[str, str]] 
             audio = tpl_de.format(n=n).replace("___", ans)
             vi_cap = vi[0].upper() + vi[1:]
             exp = f"Ngôi `{person}` (`{base_stem}-`) đi với `{art} {n}` ở {c_mode}. → `{ans}`."
-            mc_candidates.append((prompt, opts, ans, exp, {"translation": tpl_vi.format(vi=vi, vi_cap=vi_cap), "audio_text": audio}))
+            mc_candidates.append((prompt, opts, ans, exp, {"translation": fmt_tr_vi_de(tpl_vi.format(vi=vi, vi_cap=vi_cap), audio), "audio_text": audio}))
 
     rng.shuffle(mc_candidates)
     for prm, opts, ans, exp, ext in mc_candidates:
@@ -518,24 +529,27 @@ def generate_random_125_b4(seed: int = 1, forbidden_pairs: set[tuple[str, str]] 
     # -------------------------------------------------------------------------
     dk_candidates: list[tuple[str, str, str, dict]] = []
     for n in rng.sample(noun_keys, len(noun_keys)):
-        art, _, vi, _ = B4_NOUNS[n]
+        art, pl, vi, _ = B4_NOUNS[n]
         # Mẫu 1: kein- ở Akkusativ
         k_ans = kein_art(art, "Akk")
         s_de = f"Leider hat unsere Wohnung ___ {n}."
+        aud_k = s_de.replace("___", k_ans)
+        sg_note = " (danh từ số ít)" if pl == n else ""
         dk_candidates.append((
-            f"Điền mạo từ phủ định (`kein-`): \"{s_de}\"",
+            f"Điền mạo từ phủ định (`kein-`): \"{s_de}\"{sg_note}",
             k_ans,
             f"`{art} {n}` đứng sau `hat` (Akkusativ) → phủ định là `{k_ans}`.",
-            {"translation": f"Tiếc là căn hộ của chúng tôi không có {vi}.", "audio_text": s_de.replace("___", k_ans), "accepted_answers": [k_ans]},
+            {"translation": fmt_tr_vi_de(f"Tiếc là căn hộ của chúng tôi không có {vi}.", aud_k), "audio_text": aud_k, "accepted_answers": [k_ans]},
         ))
         # Mẫu 2: ein/einen/eine ở Akkusativ
         i_ans = indef_art(art, "Akk")
         s_de2 = f"Für das Zimmer kaufen wir ___ {n}."
+        aud_i = s_de2.replace("___", i_ans)
         dk_candidates.append((
             f"Điền mạo từ bất định: \"{s_de2}\"",
             i_ans,
             f"`{art} {n}` đứng sau `kaufen` (Akkusativ) → `{i_ans}`.",
-            {"translation": f"Cho căn phòng, chúng tôi mua một {vi}.", "audio_text": s_de2.replace("___", i_ans), "accepted_answers": [i_ans]},
+            {"translation": fmt_tr_vi_de(f"Cho căn phòng, chúng tôi mua một {vi}.", aud_i), "audio_text": aud_i, "accepted_answers": [i_ans]},
         ))
 
     # Mẫu 3: phó từ zu + tính từ phàn nàn
@@ -543,11 +557,12 @@ def generate_random_125_b4(seed: int = 1, forbidden_pairs: set[tuple[str, str]] 
         art, _, vi, _ = B4_NOUNS[n]
         d_akk = def_art(art, "Akk")
         s_de3 = f"Wir kaufen {d_akk} {n} nicht. Ich finde {d_akk} {n} ___ {adj_neg}."
+        aud_z = s_de3.replace("___", "zu")
         dk_candidates.append((
             f"Điền phó từ mang sắc thái phàn nàn (\"quá mức\"): \"{s_de3}\"",
             "zu",
-            f"Phó từ `zu` + `{adj_neg}` diễn tả mức độ quá mức mong muốn (`zu {adj_neg}`).",
-            {"translation": f"Chúng tôi không mua {vi} đó. Tôi thấy {vi} đó quá {B4_ADJ_VI[adj_neg]}.", "audio_text": s_de3.replace("___", "zu"), "accepted_answers": ["zu"]},
+            f"`zu` + `{adj_neg}` diễn tả mức độ vượt quá mong muốn (`zu {adj_neg}`).",
+            {"translation": fmt_tr_vi_de(f"Chúng tôi không mua {vi} đó. Tôi thấy {vi} đó quá {B4_ADJ_VI[adj_neg]}.", aud_z), "audio_text": aud_z, "accepted_answers": ["zu"]},
         ))
 
     # Mẫu 4: sở hữu các ngôi
@@ -562,11 +577,12 @@ def generate_random_125_b4(seed: int = 1, forbidden_pairs: set[tuple[str, str]] 
     for person, n, c_mode, s_de4, tr4 in poss_dk_specs:
         art = B4_NOUNS[n][0]
         p_ans = possessiv_form(person, art, c_mode)
+        aud_p = s_de4.replace("___", p_ans)
         dk_candidates.append((
             f"Điền mạo từ sở hữu của ngôi `{person}`: \"{s_de4}\"",
             p_ans,
             f"Ngôi `{person}` + `{art} {n}` ({c_mode}.) → `{p_ans}`.",
-            {"translation": tr4, "audio_text": s_de4.replace("___", p_ans), "accepted_answers": [p_ans]},
+            {"translation": fmt_tr_vi_de(tr4, aud_p), "audio_text": aud_p, "accepted_answers": [p_ans]},
         ))
 
     rng.shuffle(dk_candidates)
@@ -705,10 +721,7 @@ def generate_random_125_b4(seed: int = 1, forbidden_pairs: set[tuple[str, str]] 
     for title_prm, pairs, tr in noi_o_templates:
         if len(result_by_type["noi_o"]) >= 6:
             break
-        left_str = " | ".join(l for l, _ in pairs)
-        right_shuffled = [r for _, r in pairs]
-        rng.shuffle(right_shuffled)
-        prm = f"{title_prm}. Cột trái: {left_str}. Cột phải: {' | '.join(right_shuffled)}."
+        prm = f"{title_prm}."
         ans = "; ".join(f"{l} ↔ {r}" for l, r in pairs)
         is_vi_right = "nghĩa tiếng Việt" in title_prm
         exp = "Các cặp nối đúng: " + ", ".join(
@@ -724,13 +737,13 @@ def generate_random_125_b4(seed: int = 1, forbidden_pairs: set[tuple[str, str]] 
     # Lần 1 bất định -> lần 2 xác định (giống đực)
     for n in rng.sample(masc_nouns, len(masc_nouns)):
         _, _, vi, _ = B4_NOUNS[n]
-        adj = rng.choice(["modern", "schön", "groß", "günstig", "praktisch" if False else "neu"])
+        adj = rng.choice(["modern", "schön", "groß", "günstig", "neu"])
         prm = f"Lần 1 bất định → Lần 2 xác định: \"Julia kauft [1] {n} und findet [2] {n} sehr {adj}.\""
         ans = "einen, den"
         audio = f"Julia kauft einen {n} und findet den {n} sehr {adj}."
-        tr = f"Julia mua một {vi} và thấy {vi} đó rất {B4_ADJ_VI[adj]}."
+        tr = fmt_tr_vi_de(f"Julia mua một {vi} và thấy {vi} đó rất {B4_ADJ_VI[adj]}.", audio)
         exp = f"`der {n}` ở Akkusativ: nhắc lần 1 dùng `einen`, nhắc lần 2 đã xác định dùng `den`."
-        dt_candidates.append((prm, ans, exp, {"translation": tr, "audio_text": audio, "accepted_answers": ["einen, den", "einen / den"]}))
+        dt_candidates.append((prm, ans, exp, {"translation": tr, "audio_text": audio, "multi_slot_hint_type": "b4_two_words", "accepted_answers": ["einen, den", "einen / den"]}))
 
     # Bẫy Nominativ + Akkusativ
     for n1 in rng.sample(neut_nouns, len(neut_nouns)):
@@ -740,19 +753,19 @@ def generate_random_125_b4(seed: int = 1, forbidden_pairs: set[tuple[str, str]] 
             prm = f"Phân biệt Nominativ & Akkusativ: \"Hier ist [1] {n1}, und wir suchen noch [2] {n2}.\""
             ans = "ein, einen"
             audio = f"Hier ist ein {n1}, und wir suchen noch einen {n2}."
-            tr = f"Ở đây là một {vi1}, và chúng tôi vẫn đang tìm một {vi2}."
+            tr = fmt_tr_vi_de(f"Ở đây là một {vi1}, và chúng tôi vẫn đang tìm một {vi2}.", audio)
             exp = f"`das {n1}` sau `ist` là Nominativ (`ein`); `der {n2}` sau `suchen` là Akkusativ (`einen`)."
-            dt_candidates.append((prm, ans, exp, {"translation": tr, "audio_text": audio, "accepted_answers": ["ein, einen", "ein / einen"]}))
+            dt_candidates.append((prm, ans, exp, {"translation": tr, "audio_text": audio, "multi_slot_hint_type": "b4_two_words", "accepted_answers": ["ein, einen", "ein / einen"]}))
 
-    # Bẫy euer vs euren / eure
+    # Mạo từ sở hữu ngôi ihr
     for n_neut in ["Zimmer", "Sofa", "Bett", "Bad"]:
         for n_masc in ["Balkon", "Flur", "Tisch", "Kühlschrank"]:
-            prm = f"Ngôi `ihr` (giữ `e` vs. rụng `e`): \"Freunde, ist das [1] {n_neut}? Wir finden [2] {n_masc} super!\""
+            prm = f"Mạo từ sở hữu của ngôi `ihr`: \"Freunde, ist das [1] {n_neut}? Wir finden [2] {n_masc} super!\""
             ans = "euer, euren"
             audio = f"Freunde, ist das euer {n_neut}? Wir finden euren {n_masc} super!"
-            tr = f"Các bạn ơi, đó là {B4_NOUNS[n_neut][2]} của các bạn à? Chúng mình thấy {B4_NOUNS[n_masc][2]} của các bạn tuyệt lắm!"
-            exp = f"`das {n_neut}` (Nom.) giữ nguyên `euer`; `der {n_masc}` (Akk.) thêm `-en` rụng `e` thành `euren`."
-            dt_candidates.append((prm, ans, exp, {"translation": tr, "audio_text": audio, "accepted_answers": ["euer, euren", "euer / euren"]}))
+            tr = fmt_tr_vi_de(f"Các bạn ơi, đó là {B4_NOUNS[n_neut][2]} của các bạn à? Chúng mình thấy {B4_NOUNS[n_masc][2]} của các bạn tuyệt lắm!", audio)
+            exp = f"`das {n_neut}` (Nom.) giữ nguyên `euer`; `der {n_masc}` (Akk.) thêm `-en`, dạng chuẩn thường dùng lược chữ `e` thành `euren`."
+            dt_candidates.append((prm, ans, exp, {"translation": tr, "audio_text": audio, "multi_slot_hint_type": "b4_two_words", "accepted_answers": ["euer, euren", "euer / euren"], "silent_accepted_answers": ["euer, eueren", "euer, euern", "euer / eueren", "euer / euern"]}))
 
     # Mạo từ bất định + Đại từ thay thế
     for n in ["Keller", "Spiegel", "Teppich", "Balkon", "Lampe", "Garage", "Sofa", "Bett"]:
@@ -763,9 +776,9 @@ def generate_random_125_b4(seed: int = 1, forbidden_pairs: set[tuple[str, str]] 
         prm = f"Mạo từ bất định + đại từ thay thế: \"Die Wohnung hat [1] {n}. [2] ist sehr {adj}.\""
         ans = f"{a1}, {pr}"
         audio = f"Die Wohnung hat {a1} {n}. {pr} ist sehr {adj}."
-        tr = f"Căn hộ có một {vi}. Nó rất {B4_ADJ_VI[adj]}."
+        tr = fmt_tr_vi_de(f"Căn hộ có một {vi}. Nó rất {B4_ADJ_VI[adj]}.", audio)
         exp = f"`{art} {n}` sau `hat` dùng `{a1}`; đại từ chủ ngữ thay cho `{art}` ở đầu câu sau là `{pr}`."
-        dt_candidates.append((prm, ans, exp, {"translation": tr, "audio_text": audio, "accepted_answers": [ans, f"{a1} / {pr}"]}))
+        dt_candidates.append((prm, ans, exp, {"translation": tr, "audio_text": audio, "multi_slot_hint_type": "b4_two_words", "accepted_answers": [ans, f"{a1} / {pr}"]}))
 
     rng.shuffle(dt_candidates)
     for prm, ans, exp, ext in dt_candidates:
@@ -774,7 +787,7 @@ def generate_random_125_b4(seed: int = 1, forbidden_pairs: set[tuple[str, str]] 
         try_add("dien_tao_cau", prm, None, ans, exp, ext)
 
     # -------------------------------------------------------------------------
-    # 7. NGHE de-DE VÀ ĐIỀN TỪ / CHÉP CÂU (10 câu: 7 điền từ + 3 chép câu)
+    # 7. NGHE (1.0x & 0.65x) (10 câu: 7 điền từ + 3 chép câu)
     # -------------------------------------------------------------------------
     nghe_gap_pool: list[tuple[str, str, str, dict]] = []
     for n in rng.sample(masc_nouns, len(masc_nouns)):
@@ -784,7 +797,7 @@ def generate_random_125_b4(seed: int = 1, forbidden_pairs: set[tuple[str, str]] 
         nghe_gap_pool.append((
             f"Nghe và điền mạo từ còn thiếu: \"{disp_s}\"",
             "einen",
-            f"`es gibt` + Akkusativ giống đực `der {n}` → `einen`.",
+            f"Âm thanh phát âm: `{full_s}` — `es gibt` + Akkusativ giống đực `der {n}` → `einen`.",
             {"audio_text": full_s, "full_sentence": full_s, "display_sentence": disp_s, "translation": f"Trong phòng khách có một {vi}.", "accepted_answers": ["einen"]},
         ))
     for n in ["Terrasse", "Wohnung", "Spüle", "Lampe", "Bücherregal", "Teppich", "Fernseher", "Spiegel"]:
@@ -795,7 +808,7 @@ def generate_random_125_b4(seed: int = 1, forbidden_pairs: set[tuple[str, str]] 
         nghe_gap_pool.append((
             f"Nghe và điền danh từ: \"{disp_s}\"",
             n,
-            f"Danh từ nghe được là `{n}` (`{art} {n}` = {vi}).",
+            f"Âm thanh phát âm: `{full_s}` — Danh từ nghe được là `{n}` (`{art} {n}` = {vi}).",
             {"audio_text": full_s, "full_sentence": full_s, "display_sentence": disp_s, "translation": f"Hôm nay chúng tôi mua một {vi}.", "accepted_answers": [n]},
         ))
     for adj in ["altmodisch", "ungemütlich", "günstig", "hell", "dunkel", "modern"]:
@@ -804,7 +817,7 @@ def generate_random_125_b4(seed: int = 1, forbidden_pairs: set[tuple[str, str]] 
         nghe_gap_pool.append((
             f"Nghe và điền tính từ: \"{disp_s}\"",
             adj,
-            f"Tính từ nghe được là `{adj}` ({B4_ADJ_VI[adj]}).",
+            f"Âm thanh phát âm: `{full_s}` — Tính từ nghe được là `{adj}` ({B4_ADJ_VI[adj]}).",
             {"audio_text": full_s, "full_sentence": full_s, "display_sentence": disp_s, "translation": f"Tôi thấy căn phòng rất {B4_ADJ_VI[adj]}.", "accepted_answers": [adj]},
         ))
 
@@ -833,7 +846,7 @@ def generate_random_125_b4(seed: int = 1, forbidden_pairs: set[tuple[str, str]] 
             "Nghe và viết lại câu hoàn chỉnh bằng tiếng Đức:",
             None,
             full_s,
-            f"Câu hoàn chỉnh nghe được: `{full_s}`",
+            f"Âm thanh phát âm: `{full_s}`",
             {"audio_text": full_s, "full_sentence": full_s, "dictation_mode": True, "translation": tr, "accepted_answers": [full_s]},
         )
 
@@ -841,18 +854,18 @@ def generate_random_125_b4(seed: int = 1, forbidden_pairs: set[tuple[str, str]] 
     # 8. DỊCH CÂU: VIỆT → ĐỨC (8 câu)
     # -------------------------------------------------------------------------
     vd_sent_pool = [
-        ("Căn hộ của chúng tôi rộng và yên tĩnh.", "Unsere Wohnung ist groß und ruhig.", ["Unsere Wohnung ist groß und ruhig.", "Unsere Wohnung ist ruhig und groß."], "`die Wohnung` (giống cái, Nom.) → `Unsere Wohnung` → Câu chuẩn: `Unsere Wohnung ist groß und ruhig.`"),
-        ("Trong phòng khách có một ghế sofa và một tấm thảm.", "Im Wohnzimmer gibt es ein Sofa und einen Teppich.", ["Im Wohnzimmer gibt es ein Sofa und einen Teppich.", "Im Wohnzimmer gibt es einen Teppich und ein Sofa."], "`es gibt` + Akkusativ: `ein Sofa` (`das`), `einen Teppich` (`der`) → Câu chuẩn: `Im Wohnzimmer gibt es ein Sofa und einen Teppich.`"),
-        ("Tôi cần một chiếc giường và một chiếc tủ.", "Ich brauche ein Bett und einen Schrank.", ["Ich brauche ein Bett und einen Schrank.", "Ich brauche einen Schrank und ein Bett."], "`brauchen` + Akkusativ: `ein Bett` (`das`), `einen Schrank` (`der`) → Câu chuẩn: `Ich brauche ein Bett und einen Schrank.`"),
-        ("Ngôi nhà không có tầng hầm và không có ga-ra.", "Das Haus hat keinen Keller und keine Garage.", ["Das Haus hat keinen Keller und keine Garage.", "Das Haus hat keine Garage und keinen Keller."], "Phủ định Akkusativ: `keinen Keller` (`der`), `keine Garage` (`die`) → Câu chuẩn: `Das Haus hat keinen Keller und keine Garage.`"),
-        ("Tôi thấy chiếc ghế sofa quá đắt.", "Ich finde das Sofa zu teuer.", ["Ich finde das Sofa zu teuer."], "`finden` + Akkusativ (`das Sofa`) + `zu teuer` → Câu chuẩn: `Ich finde das Sofa zu teuer.`"),
-        ("Phòng tắm của tôi sáng sủa và có một chiếc gương.", "Mein Badezimmer ist hell und hat einen Spiegel.", ["Mein Badezimmer ist hell und hat einen Spiegel.", "Mein Bad ist hell und hat einen Spiegel.", "Mein Badezimmer ist hell und es hat einen Spiegel."], "`das Badezimmer` → `Mein Badezimmer`; `der Spiegel` (Akk.) → `einen Spiegel` → Câu chuẩn: `Mein Badezimmer ist hell und hat einen Spiegel.`"),
-        ("Các bạn thấy căn hộ của chúng tôi thế nào?", "Wie findet ihr unsere Wohnung?", ["Wie findet ihr unsere Wohnung?"], "`finden` ngôi `ihr` là `findet`; `die Wohnung` + `wir` → `unsere Wohnung` → Câu chuẩn: `Wie findet ihr unsere Wohnung?`"),
-        ("Cô ấy đang tìm một căn phòng ở München.", "Sie sucht ein Zimmer in München.", ["Sie sucht ein Zimmer in München."], "`das Zimmer` ở Akkusativ giữ nguyên `ein Zimmer` → Câu chuẩn: `Sie sucht ein Zimmer in München.`"),
-        ("Họ mua một cái kệ và một cây đèn.", "Sie kaufen ein Regal und eine Lampe.", ["Sie kaufen ein Regal und eine Lampe.", "Sie kaufen eine Lampe und ein Regal."], "`das Regal` → `ein Regal`; `die Lampe` → `eine Lampe` → Câu chuẩn: `Sie kaufen ein Regal und eine Lampe.`"),
-        ("Phòng ăn của anh ấy nhỏ nhưng rất ấm cúng.", "Sein Esszimmer ist klein, aber sehr gemütlich.", ["Sein Esszimmer ist klein, aber sehr gemütlich."], "`das Esszimmer` + ngôi `er` → `Sein Esszimmer` → Câu chuẩn: `Sein Esszimmer ist klein, aber sehr gemütlich.`"),
-        ("Ở phía dưới có một tầng hầm, nhưng nó tối.", "Unten gibt es einen Keller, aber er ist dunkel.", ["Unten gibt es einen Keller, aber er ist dunkel."], "`der Keller` sau `gibt es` là `einen Keller`, đại từ thay thế là `er` → Câu chuẩn: `Unten gibt es einen Keller, aber er ist dunkel.`"),
-        ("Ông Müller, tôi thấy ngôi nhà của ông rất đẹp.", "Herr Müller, ich finde Ihr Haus sehr schön.", ["Herr Müller, ich finde Ihr Haus sehr schön."], "Ngôi lịch sự `Sie` với `das Haus` (Akk.) giữ nguyên `Ihr Haus` → Câu chuẩn: `Herr Müller, ich finde Ihr Haus sehr schön.`"),
+        ("Căn hộ của chúng tôi rộng và yên tĩnh.", "Unsere Wohnung ist groß und ruhig.", ["Unsere Wohnung ist groß und ruhig.", "Unsere Wohnung ist ruhig und groß."], "`die Wohnung` (giống cái, Nom.) → `Unsere Wohnung`."),
+        ("Trong phòng khách có một ghế sofa và một tấm thảm.", "Im Wohnzimmer gibt es ein Sofa und einen Teppich.", ["Im Wohnzimmer gibt es ein Sofa und einen Teppich.", "Im Wohnzimmer gibt es einen Teppich und ein Sofa."], "`es gibt` + Akkusativ: `ein Sofa` (`das`), `einen Teppich` (`der`)."),
+        ("Tôi cần một chiếc giường và một chiếc tủ.", "Ich brauche ein Bett und einen Schrank.", ["Ich brauche ein Bett und einen Schrank.", "Ich brauche einen Schrank und ein Bett."], "`brauchen` + Akkusativ: `ein Bett` (`das`), `einen Schrank` (`der`)."),
+        ("Ngôi nhà không có tầng hầm và không có ga-ra.", "Das Haus hat keinen Keller und keine Garage.", ["Das Haus hat keinen Keller und keine Garage.", "Das Haus hat keine Garage und keinen Keller."], "Phủ định Akkusativ: `keinen Keller` (`der`), `keine Garage` (`die`)."),
+        ("Tôi thấy chiếc ghế sofa quá đắt.", "Ich finde das Sofa zu teuer.", ["Ich finde das Sofa zu teuer."], "`finden` + Akkusativ (`das Sofa`) + `zu teuer`."),
+        ("Phòng tắm của tôi sáng sủa và có một chiếc gương.", "Mein Badezimmer ist hell und hat einen Spiegel.", ["Mein Badezimmer ist hell und hat einen Spiegel.", "Mein Bad ist hell und hat einen Spiegel.", "Mein Badezimmer ist hell und es hat einen Spiegel."], "`das Badezimmer` → `Mein Badezimmer`; `der Spiegel` (Akk.) → `einen Spiegel`."),
+        ("Các bạn thấy căn hộ của chúng tôi thế nào?", "Wie findet ihr unsere Wohnung?", ["Wie findet ihr unsere Wohnung?"], "`finden` ngôi `ihr` là `findet`; `die Wohnung` + `wir` → `unsere Wohnung`."),
+        ("Cô ấy đang tìm một căn phòng ở München.", "Sie sucht ein Zimmer in München.", ["Sie sucht ein Zimmer in München."], "`das Zimmer` ở Akkusativ giữ nguyên `ein Zimmer`."),
+        ("Họ mua một cái kệ và một cây đèn.", "Sie kaufen ein Regal und eine Lampe.", ["Sie kaufen ein Regal und eine Lampe.", "Sie kaufen eine Lampe und ein Regal."], "`das Regal` → `ein Regal`; `die Lampe` → `eine Lampe`."),
+        ("Phòng ăn của anh ấy nhỏ nhưng rất ấm cúng.", "Sein Esszimmer ist klein, aber sehr gemütlich.", ["Sein Esszimmer ist klein, aber sehr gemütlich."], "`das Esszimmer` + ngôi `er` → `Sein Esszimmer`."),
+        ("Ở phía dưới có một tầng hầm, nhưng nó tối.", "Unten gibt es einen Keller, aber er ist dunkel.", ["Unten gibt es einen Keller, aber er ist dunkel."], "`der Keller` sau `gibt es` là `einen Keller`, đại từ thay thế là `er`."),
+        ("Ông Müller, tôi thấy ngôi nhà của ông rất đẹp.", "Herr Müller, ich finde Ihr Haus sehr schön.", ["Herr Müller, ich finde Ihr Haus sehr schön."], "Ngôi lịch sự `Sie` với `das Haus` (Akk.) giữ nguyên `Ihr Haus`."),
     ]
     rng.shuffle(vd_sent_pool)
     for vi_s, de_s, acc, exp in vd_sent_pool:
@@ -865,22 +878,23 @@ def generate_random_125_b4(seed: int = 1, forbidden_pairs: set[tuple[str, str]] 
             de_s,
             exp,
             {"translation": vi_s, "audio_text": de_s, "accepted_answers": acc},
+            xp=20,
         )
 
     # -------------------------------------------------------------------------
     # 9. DỊCH CÂU: ĐỨC → VIỆT (8 câu)
     # -------------------------------------------------------------------------
     dv_sent_pool = [
-        ("Unser Badezimmer hat ein Fenster und ist sehr hell.", "Phòng tắm của chúng tôi có một cửa sổ và rất sáng sủa.", ["Phòng tắm của chúng tôi có một cửa sổ và rất sáng sủa.", "Phòng tắm của chúng tôi có một cửa sổ và rất sáng."], "`Unser Badezimmer` = phòng tắm của chúng tôi; `sehr hell` = rất sáng sủa → Dịch chuẩn: **Phòng tắm của chúng tôi có một cửa sổ và rất sáng sủa.**"),
-        ("Wir kaufen keinen Schrank, denn er ist zu teuer.", "Chúng tôi không mua tủ, vì nó quá đắt.", ["Chúng tôi không mua tủ, vì nó quá đắt.", "Chúng tôi không mua chiếc tủ nào, vì nó quá đắt."], "`keinen Schrank` = không mua tủ; `zu teuer` = quá đắt → Dịch chuẩn: **Chúng tôi không mua tủ, vì nó quá đắt.**"),
-        ("Eure Terrasse ist groß, und euer Garten ist ruhig.", "Sân hiên của các bạn rộng, và khu vườn của các bạn yên tĩnh.", ["Sân hiên của các bạn rộng, và khu vườn của các bạn yên tĩnh.", "Sân hiên của các bạn lớn và khu vườn của các bạn yên tĩnh."], "`Eure Terrasse` (giống cái) vs. `euer Garten` (giống đực) → Dịch chuẩn: **Sân hiên của các bạn rộng, và khu vườn của các bạn yên tĩnh.**"),
-        ("Im Schlafzimmer gibt es ein Bett, aber keinen Fernseher.", "Trong phòng ngủ có một chiếc giường, nhưng không có tivi.", ["Trong phòng ngủ có một chiếc giường, nhưng không có tivi.", "Trong phòng ngủ có một cái giường nhưng không có tivi."], "`ein Bett` = một chiếc giường; `keinen Fernseher` = không có tivi → Dịch chuẩn: **Trong phòng ngủ có một chiếc giường, nhưng không có tivi.**"),
-        ("Lisa sucht ihren Tisch und ihre Lampe.", "Lisa đang tìm cái bàn và cây đèn của cô ấy.", ["Lisa đang tìm cái bàn và cây đèn của cô ấy.", "Lisa tìm chiếc bàn và chiếc đèn của mình."], "`ihren Tisch` (Akk. giống đực) và `ihre Lampe` (Akk. giống cái) → Dịch chuẩn: **Lisa đang tìm cái bàn và cây đèn của cô ấy.**"),
-        ("Der Keller unten ist alt, dunkel und ungemütlich.", "Tầng hầm ở phía dưới cũ, tối và không ấm cúng.", ["Tầng hầm ở phía dưới cũ, tối và không ấm cúng.", "Tầng hầm bên dưới cũ, tối tăm và không thoải mái."], "`unten` = ở phía dưới; `ungemütlich` = không ấm cúng → Dịch chuẩn: **Tầng hầm ở phía dưới cũ, tối và không ấm cúng.**"),
-        ("Frau Weber findet ihre Küche modern, aber ein bisschen klein.", "Bà Weber thấy phòng bếp của bà hiện đại, nhưng hơi nhỏ một chút.", ["Bà Weber thấy phòng bếp của bà hiện đại, nhưng hơi nhỏ một chút.", "Bà Weber thấy nhà bếp của mình hiện đại nhưng hơi nhỏ."], "`ein bisschen klein` = hơi nhỏ một chút → Dịch chuẩn: **Bà Weber thấy phòng bếp của bà hiện đại, nhưng hơi nhỏ một chút.**"),
-        ("Mein Kinderzimmer hat ein Bücherregal und einen Teppich.", "Phòng trẻ em của tôi có một kệ sách và một tấm thảm.", ["Phòng trẻ em của tôi có một kệ sách và một tấm thảm.", "Phòng trẻ em của tôi có một giá sách và một cái thảm."], "`ein Bücherregal` = kệ sách; `einen Teppich` = tấm thảm → Dịch chuẩn: **Phòng trẻ em của tôi có một kệ sách và một tấm thảm.**"),
-        ("Hier oben gibt es zwei Zimmer und eine Toilette.", "Ở phía trên này có hai căn phòng và một nhà vệ sinh.", ["Ở phía trên này có hai căn phòng và một nhà vệ sinh.", "Ở trên đây có hai phòng và một nhà vệ sinh."], "`Hier oben` = ở phía trên này; `zwei Zimmer` = hai căn phòng → Dịch chuẩn: **Ở phía trên này có hai căn phòng và một nhà vệ sinh.**"),
-        ("Sein Haus hat eine Garage, und der Garten ist sehr schön.", "Ngôi nhà của anh ấy có một ga-ra, và khu vườn rất đẹp.", ["Ngôi nhà của anh ấy có một ga-ra, và khu vườn rất đẹp.", "Nhà của anh ấy có một gara và khu vườn rất đẹp."], "`Sein Haus` = ngôi nhà của anh ấy; `eine Garage` = một ga-ra → Dịch chuẩn: **Ngôi nhà của anh ấy có một ga-ra, và khu vườn rất đẹp.**"),
+        ("Unser Badezimmer hat ein Fenster und ist sehr hell.", "Phòng tắm của chúng tôi có một cửa sổ và rất sáng sủa.", ["Phòng tắm của chúng tôi có một cửa sổ và rất sáng sủa.", "Phòng tắm của chúng tôi có một cửa sổ và rất sáng."], "`Unser Badezimmer` = phòng tắm của chúng tôi; `sehr hell` = rất sáng sủa."),
+        ("Wir kaufen keinen Schrank, denn er ist zu teuer.", "Chúng tôi không mua tủ, vì nó quá đắt.", ["Chúng tôi không mua tủ, vì nó quá đắt.", "Chúng tôi không mua chiếc tủ nào, vì nó quá đắt."], "`keinen Schrank` = không mua tủ; `zu teuer` = quá đắt."),
+        ("Eure Terrasse ist groß, und euer Garten ist ruhig.", "Sân hiên của các bạn rộng, và khu vườn của các bạn yên tĩnh.", ["Sân hiên của các bạn rộng, và khu vườn của các bạn yên tĩnh.", "Sân hiên của các bạn lớn và khu vườn của các bạn yên tĩnh."], "`Eure Terrasse` (giống cái) vs. `euer Garten` (giống đực)."),
+        ("Im Schlafzimmer gibt es ein Bett, aber keinen Fernseher.", "Trong phòng ngủ có một chiếc giường, nhưng không có tivi.", ["Trong phòng ngủ có một chiếc giường, nhưng không có tivi.", "Trong phòng ngủ có một cái giường nhưng không có tivi."], "`ein Bett` = một chiếc giường; `keinen Fernseher` = không có tivi."),
+        ("Lisa sucht ihren Tisch und ihre Lampe.", "Lisa đang tìm cái bàn và cây đèn của cô ấy.", ["Lisa đang tìm cái bàn và cây đèn của cô ấy.", "Lisa tìm chiếc bàn và chiếc đèn của mình."], "`ihren Tisch` (Akk. giống đực) và `ihre Lampe` (Akk. giống cái)."),
+        ("Der Keller unten ist alt, dunkel und ungemütlich.", "Tầng hầm ở phía dưới cũ, tối và không ấm cúng.", ["Tầng hầm ở phía dưới cũ, tối và không ấm cúng.", "Tầng hầm bên dưới cũ, tối tăm và không thoải mái."], "`unten` = ở phía dưới; `ungemütlich` = không ấm cúng."),
+        ("Frau Weber findet ihre Küche modern, aber ein bisschen klein.", "Bà Weber thấy phòng bếp của bà hiện đại, nhưng hơi nhỏ một chút.", ["Bà Weber thấy phòng bếp của bà hiện đại, nhưng hơi nhỏ một chút.", "Bà Weber thấy nhà bếp của mình hiện đại nhưng hơi nhỏ."], "`ein bisschen klein` = hơi nhỏ một chút."),
+        ("Mein Kinderzimmer hat ein Bücherregal und einen Teppich.", "Phòng trẻ em của tôi có một kệ sách và một tấm thảm.", ["Phòng trẻ em của tôi có một kệ sách và một tấm thảm.", "Phòng trẻ em của tôi có một giá sách và một cái thảm."], "`ein Bücherregal` = kệ sách; `einen Teppich` = tấm thảm."),
+        ("Hier oben gibt es zwei Zimmer und eine Toilette.", "Ở phía trên này có hai căn phòng và một nhà vệ sinh.", ["Ở phía trên này có hai căn phòng và một nhà vệ sinh.", "Ở trên đây có hai phòng và một nhà vệ sinh."], "`Hier oben` = ở phía trên này; `zwei Zimmer` = hai căn phòng."),
+        ("Sein Haus hat eine Garage, und der Garten ist sehr schön.", "Ngôi nhà của anh ấy có một ga-ra, và khu vườn rất đẹp.", ["Ngôi nhà của anh ấy có một ga-ra, và khu vườn rất đẹp.", "Nhà của anh ấy có một gara và khu vườn rất đẹp."], "`Sein Haus` = ngôi nhà của anh ấy; `eine Garage` = một ga-ra."),
     ]
     rng.shuffle(dv_sent_pool)
     for de_s, vi_s, acc, exp in dv_sent_pool:
@@ -893,6 +907,7 @@ def generate_random_125_b4(seed: int = 1, forbidden_pairs: set[tuple[str, str]] 
             vi_s,
             exp,
             {"translation": vi_s, "audio_text": de_s, "accepted_answers": acc},
+            xp=20,
         )
 
     # -------------------------------------------------------------------------
@@ -955,8 +970,8 @@ def generate_random_125_b4(seed: int = 1, forbidden_pairs: set[tuple[str, str]] 
         ("Unten gibt es ein Keller.", "Unten gibt es einen Keller.", "Ở phía dưới có một tầng hầm.", "`es gibt` đòi hỏi Akkusativ (`der Keller` → `einen Keller`) → `Unten gibt es einen Keller.`"),
         ("Im Bad gibt es ein Spiegel.", "Im Bad gibt es einen Spiegel.", "Trong phòng tắm có một chiếc gương.", "`es gibt` đi với Akkusativ (`der Spiegel` → `einen Spiegel`) → `Im Bad gibt es einen Spiegel.`"),
         ("Wir kaufen der Teppich.", "Wir kaufen den Teppich.", "Chúng tôi mua tấm thảm đó.", "`kaufen` đi với Akkusativ (`der` → `den`) → `Wir kaufen den Teppich.`"),
-        ("Ist das euere Wohnung, Anna und Tom?", "Ist das eure Wohnung, Anna und Tom?", "Anna và Tom, đó có phải là căn hộ của hai bạn không?", "`euer-` thêm `-e` phải rụng chữ `e` ở giữa (`eure`) → `Ist das eure Wohnung, Anna und Tom?`"),
-        ("Wir finden eueren Balkon sehr schön.", "Wir finden euren Balkon sehr schön.", "Chúng tôi thấy ban công của các bạn rất đẹp.", "`euer-` + `-en` rụng chữ `e` ở giữa thành `euren` → `Wir finden euren Balkon sehr schön.`"),
+        ("Ist das euer Wohnung, Anna und Tom?", "Ist das eure Wohnung, Anna und Tom?", "Anna và Tom, đó có phải là căn hộ của hai bạn không?", "Danh từ giống cái `die Wohnung` đi với mạo từ sở hữu ngôi `ihr`, dạng chuẩn thường dùng lược chữ `e` → `Ist das eure Wohnung, Anna und Tom?`"),
+        ("Wir finden euer Balkon sehr schön.", "Wir finden euren Balkon sehr schön.", "Chúng tôi thấy ban công của các bạn rất đẹp.", "`der Balkon` ở Akkusativ + ngôi `ihr`, dạng chuẩn thường dùng lược chữ `e` → `Wir finden euren Balkon sehr schön.`"),
         ("Das Wohnzimmer ist moderne.", "Das Wohnzimmer ist modern.", "Phòng khách thì hiện đại.", "Tính từ đứng sau `sein` giữ nguyên không chia đuôi → `Das Wohnzimmer ist modern.`"),
         ("Die Küche hat einen Kühlschrank. Es ist neu.", "Die Küche hat einen Kühlschrank. Er ist neu.", "Phòng bếp có một tủ lạnh. Nó còn mới.", "`der Kühlschrank` là giống đực nên đại từ thay thế phải là `Er` → `Die Küche hat einen Kühlschrank. Er ist neu.`"),
         ("Das Zimmer hat keinen Fenster.", "Das Zimmer hat kein Fenster.", "Căn phòng không có cửa sổ.", "`das Fenster` là giống trung nên phủ định ở Akkusativ là `kein` → `Das Zimmer hat kein Fenster.`"),
@@ -1184,17 +1199,17 @@ def generate_random_125_b4(seed: int = 1, forbidden_pairs: set[tuple[str, str]] 
         a1, pl1, vi1, _ = B4_NOUNS[n1]
         a2, pl2, vi2, _ = B4_NOUNS[n2]
         src = f"Das Haus hat {indef_art(a1, 'Akk')} {n1} und {indef_art(a2, 'Akk')} {n2}."
-        ins = "Đổi số lượng cả hai đồ vật sang số nhiều **2 (`zwei`)**"
+        ins = "Đổi số lượng của cả hai đồ vật thành 2 (zwei)"
         ans = f"Das Haus hat zwei {pl1} und zwei {pl2}."
         ans_num = f"Das Haus hat 2 {pl1} und 2 {pl2}."
-        rw_pool.append((f"{ins}: \"{src}\"", src, ins, ans, f"Ngôi nhà có hai {vi1} và hai {vi2}.", [ans, ans_num]))
+        rw_pool.append(("Viết lại câu theo yêu cầu:", src, ins, ans, f"Ngôi nhà có hai {vi1} và hai {vi2}.", [ans, ans_num]))
 
     rng.shuffle(rw_pool)
-    for prm, src, ins, ans, tr, acc in rw_pool:
+    for _, src, ins, ans, tr, acc in rw_pool:
         if len(result_by_type["viet_lai_cau"]) >= 6:
             break
         exp = f"Biến đổi đúng quy tắc ngữ pháp Bài 4 → `{ans}`"
-        try_add("viet_lai_cau", prm, None, ans, exp, {
+        try_add("viet_lai_cau", "Viết lại câu theo yêu cầu:", None, ans, exp, {
             "source_sentence": src,
             "instruction_vi": ins,
             "translation": tr,
