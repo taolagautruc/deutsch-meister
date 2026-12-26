@@ -361,6 +361,7 @@ def ensure_db_initialized():
                     or 'Rätoromanisch' not in b3_gc
                     or 'Liebe Anna, lieber Marc,' not in b3_gc
                     or 'er/sie/es hatte, wir hatten, ihr hattet, sie/Sie hatten' not in b3_gc
+                    or 'in die Schweiz' not in b3_gc
                 )
             ):
                 from lessons.a1.seed_a1_b3 import build_b3_grammar_html

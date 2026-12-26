@@ -266,6 +266,10 @@ def build_b3_grammar_html():
                     </table>
                 </div>
 
+                <p class="text-xs text-slate-700 bg-rose-50/70 border border-rose-200 rounded-2xl p-3.5">
+                    ✈️ Đi đến các nước này dùng <code>in</code> + Akkusativ: <code>in die Schweiz</code>, <code>in die Türkei</code>, <code>in die Slowakei</code>, <code>in den Iran</code>, <code>in die USA</code>, <code>in die Niederlande</code>.
+                </p>
+
                 <div class="p-4 rounded-2xl bg-indigo-50 border border-indigo-200 text-xs text-indigo-950 space-y-1">
                     <p class="font-bold text-indigo-900">🔥 Mẹo Vàng Ghi Nhớ:</p>
                     <p>• Mọi quốc gia tận cùng bằng hậu tố <b>-ei</b> (<i>die Türkei, die Slowakei, die Mongolei</i>) luôn luôn mang giống cái (<b>die</b>).</p>
@@ -432,7 +436,7 @@ def build_b3_grammar_html():
                             <td class="p-3 font-bold text-blue-700">der Süden</td>
                             <td class="p-3 font-semibold text-indigo-700">im Süden von</td>
                             <td class="p-3 font-semibold text-purple-700">südlich von</td>
-                            <td class="p-3">Ho-Chi-Minh-Stadt liegt <b>im Süden von</b> Vietnam (<b>südlich von</b> Nha Trang).</td>
+                            <td class="p-3">Ho-Chi-Minh-Stadt liegt <b>im Süden von</b> Vietnam. Nha Trang liegt <b>südlich von</b> Da Nang.</td>
                         </tr>
                         <tr class="hover:bg-slate-50 transition">
                             <td class="p-3 font-bold text-slate-900">Đông (East)</td>
@@ -460,14 +464,14 @@ def build_b3_grammar_html():
                             <td class="p-3 font-bold text-blue-700">der Südosten</td>
                             <td class="p-3 font-semibold text-indigo-700">im Südosten von</td>
                             <td class="p-3 font-semibold text-purple-700">südöstlich von</td>
-                            <td class="p-3">Dresden liegt <b>im Südosten von</b> Deutschland (<b>südöstlich von</b> Leipzig).</td>
+                            <td class="p-3">Passau liegt <b>im Südosten von</b> Deutschland (<b>südöstlich von</b> Nürnberg).</td>
                         </tr>
                         <tr class="hover:bg-slate-50 transition">
                             <td class="p-3 font-bold text-slate-900">Tây Bắc (Northwest)</td>
                             <td class="p-3 font-bold text-blue-700">der Nordwesten</td>
                             <td class="p-3 font-semibold text-indigo-700">im Nordwesten von</td>
                             <td class="p-3 font-semibold text-purple-700">nordwestlich von</td>
-                            <td class="p-3">Dien Bien liegt <b>im Nordwesten von</b> Vietnam (<b>nordwestlich von</b> Hanoi).</td>
+                            <td class="p-3">Lao Cai liegt <b>im Nordwesten von</b> Vietnam (<b>nordwestlich von</b> Hanoi).</td>
                         </tr>
                         <tr class="hover:bg-slate-50 transition">
                             <td class="p-3 font-bold text-slate-900">Tây Nam (Southwest)</td>
@@ -501,7 +505,7 @@ def build_b3_grammar_html():
                     <div class="inline-block px-3 py-1.5 rounded-lg bg-purple-600 text-white font-bold leading-snug pt-1.5">Cách 2: Dùng Tính Từ (-lich von) — Nằm BÊN NGOÀI</div>
                     <p class="text-slate-800 font-semibold">Công thức: <code>[Địa điểm A] + liegt + [Tính từ -lich] + von + [Địa điểm B].</code></p>
                     <p class="text-slate-700 italic">Ý nghĩa: Địa điểm A nằm <b>bên ngoài</b> địa điểm B, về phía...</p>
-                    <p class="text-slate-600 italic">👉 "Hamburg liegt <b>nördlich von</b> Berlin." <span class="text-purple-700 font-medium">(Hamburg nằm về phía Bắc của Berlin — nằm ngoài Berlin)</span></p>
+                    <p class="text-slate-600 italic">👉 "Hamburg liegt <b>nordwestlich von</b> Berlin." <span class="text-purple-700 font-medium">(Hamburg nằm về phía Tây Bắc của Berlin — nằm ngoài Berlin)</span></p>
                     <p class="text-slate-600 italic">👉 "Österreich liegt <b>südlich von</b> Deutschland." <span class="text-purple-700 font-medium">(Nước Áo nằm về phía Nam của nước Đức — nằm ngoài Đức)</span></p>
                 </div>
             </div>
@@ -712,12 +716,13 @@ def build_b3_grammar_html():
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
                 <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200 space-y-1.5">
-                    <p class="font-bold text-amber-900">⏰ Dấu hiệu nhận biết thì Quá khứ (Präteritum):</p>
+                    <p class="font-bold text-amber-900">⏰ Từ chỉ thời gian quá khứ (hay đi với war / hatte):</p>
                     <p>• <b>gestern</b>: hôm qua (<i>Gestern waren wir in Hai Phong.</i>)</p>
                     <p>• <b>vorgestern</b>: hôm kia</p>
                     <p>• <b>früher</b>: trước đây, ngày xưa</p>
                     <p>• <b>letzte Woche / letztes Jahr</b>: tuần trước / năm ngoái</p>
                     <p>• <b>schon (mal)</b> (đi với <i>sein</i> ở Präteritum: <i>war/warst/waren/wart</i>): đã từng (hỏi trải nghiệm quá khứ: <i>Warst du schon [mal] in Hanoi?</i>)</p>
+                    <p class="pt-1 text-amber-900/90 italic">💡 Với đa số động từ khác, văn nói thường dùng thì Perfekt (sẽ học sau).</p>
                 </div>
 
                 <div class="p-4 rounded-2xl bg-indigo-50 border border-indigo-200 space-y-1.5">
